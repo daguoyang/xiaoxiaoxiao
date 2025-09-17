@@ -25,9 +25,9 @@ export class LoadingScene extends BaseViewCmpt {
 
     startLoadResources() {
         let url = [
-            "./prefab/ui/acrossView",
-            "./prefab/ui/homeView",
-            "./prefab/ui/gameView",
+            "prefab/ui/acrossView",
+            "prefab/ui/homeView",
+            "prefab/ui/gameView",
         ];
         ResLoadHelper.preloadPath(url, (finish: number, total: number, item: AssetManager.RequestItem) => {
             let per = `${(finish / total * 100).toFixed(2)}%`;
