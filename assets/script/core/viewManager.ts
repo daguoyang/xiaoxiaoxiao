@@ -60,6 +60,30 @@ export class ViewManager extends SingletonClass<ViewManager> {
 
     protected onInit(canvas: Node): void {
         this.sceneNode = canvas;
+
+        // 确保所有必需的UI层节点存在
+        this.ensureUILayers();
+
+        PrintLog("✅ ViewManager初始化完成");
+    }
+
+    /**
+     * 确保所有必需的UI层节点存在
+     */
+    private ensureUILayers(): void {
+        const requiredLayers = ['map', 'view', 'tips', 'marquee', 'toast', 'network'];
+
+        requiredLayers.forEach(layerName => {
+            let layer = this.sceneNode.getChildByName(layerName);
+            if (!layer) {
+                layer = new Node(layerName);
+                layer.addComponent(UITransform);
+                this.sceneNode.addChild(layer);
+                PrintLog(`🔧 创建缺失的UI层: ${layerName}`);
+            }
+        });
+
+        PrintLog(`✅ UI层检查完成，所有必需层已就绪`);
     }
 
     /** 打开窗口 */
@@ -320,7 +344,13 @@ export class ViewManager extends SingletonClass<ViewManager> {
                 root = this.sceneNode.getChildByName('network');
                 break;
         }
-        !root && (root = director.getScene().getChildByName('Canvas')) || director.getScene();
+
+        // 增强的兜底逻辑
+        if (!root) {
+            root = director.getScene().getChildByName('Canvas') || director.getScene() || this.sceneNode;
+            PrintLog(`⚠️ 使用兜底根节点: ${root?.name} (viewType: ${viewType})`);
+        }
+
         return root;
     }
 

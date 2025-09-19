@@ -14,9 +14,33 @@ export class mainCmpt extends BaseNodeCmpt {
     
     onLoad() {
         super.onLoad();
-        App.init(this.canvase);
+
+        // 确保Canvas节点正确
+        const canvas = this.getCanvasNode();
+        console.log(`🎯 使用Canvas节点: ${canvas?.name}`);
+
+        App.init(canvas);
         this.initView();
         this.connectServer();
+    }
+
+    /**
+     * 获取Canvas节点
+     */
+    private getCanvasNode(): Node {
+        // 方法1：使用绑定的节点
+        if (this.canvase) {
+            console.log(`✅ 使用绑定的节点: ${this.canvase.name}`);
+            return this.canvase;
+        }
+
+        // 方法2：查找Canvas节点
+        let current = this.node;
+        while (current.parent) {
+            current = current.parent;
+        }
+        console.log(`✅ 使用根节点: ${current.name}`);
+        return current;
     }
 
     addEvent() {
