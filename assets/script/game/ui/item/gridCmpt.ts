@@ -19,12 +19,19 @@ export class gridCmpt extends Component {
             this.type = Math.floor(Math.random() * App.gameLogic.blockCount);
             // this.type = Math.floor(Math.random() * 6);
         }
-        this.node.getChildByName('icon').children.forEach(item => {
-            item.active = false;
-            if (item.name == `Match${this.type}`) {
-                item.active = true;
-            }
-        });
+
+        const iconNode = this.node.getChildByName('icon');
+        if (iconNode && iconNode.children) {
+            iconNode.children.forEach(item => {
+                item.active = false;
+                if (item.name == `Match${this.type}`) {
+                    item.active = true;
+                }
+            });
+        } else {
+            console.warn(`❌ 找不到 'icon' 节点或其 children 属性在 gridCmpt.initData [${h},${v}]`);
+        }
+
         this.showPos(h, v);
     }
 
@@ -44,26 +51,126 @@ export class gridCmpt extends Component {
     /** 选中状态 */
     setSelected(bool: boolean) {
         if (!isValid(this)) return;
-        this.node.getChildByName('icon').children.forEach(item => {
-            if (item.active && item.getChildByName('s')) {
-                item.getChildByName('s').active = bool;
-            }
-        })
+
+        const iconNode = this.node.getChildByName('icon');
+        if (iconNode && iconNode.children) {
+            iconNode.children.forEach(item => {
+                if (item.active && item.getChildByName('s')) {
+                    item.getChildByName('s').active = bool;
+                }
+            });
+        } else {
+            console.warn(`❌ 找不到 'icon' 节点或其 children 属性在 gridCmpt.setSelected`);
+        }
     }
 
     getMoveState() {
         return false;
     }
 
+    private visualType: number = -1; // 存储显示类型
+
     setType(type: number) {
         if (!isValid(this)) return;
         this.type = type;
-        this.node.getChildByName('icon').children.forEach(item => {
-            item.active = false;
-            if (item.name == `Match${this.type}`) {
-                item.active = true;
+
+        const iconNode = this.node.getChildByName('icon');
+        const toolsNode = this.node.getChildByName('tools');
+
+        if (this.type >= 8 && this.type <= 11) {
+            // 特效元素：优先使用tools节点，如果不存在则在icon节点中查找
+            let found = false;
+
+            // 方案1：尝试使用tools节点
+            if (toolsNode && toolsNode.children) {
+                // 隐藏普通icon
+                if (iconNode && iconNode.children) {
+                    iconNode.children.forEach(item => item.active = false);
+                }
+                if (iconNode) iconNode.active = false;
+
+                const toolResourceName = `Match${this.type}`;
+                toolsNode.children.forEach(item => {
+                    item.active = false;
+                    if (item.name == toolResourceName) {
+                        item.active = true;
+                        found = true;
+                    }
+                });
+
+                if (found) {
+                    toolsNode.active = true;
+                } else {
+                    // 尝试备用命名
+                    const fallbackNames = [`tool${this.type}`, `Tool${this.type}`, `Match${this.type - 1}`];
+                    for (const fallbackName of fallbackNames) {
+                        toolsNode.children.forEach(item => {
+                            if (item.name == fallbackName) {
+                                item.active = true;
+                                found = true;
+                                toolsNode.active = true;
+                            }
+                        });
+                        if (found) break;
+                    }
+                }
             }
-        });
+
+            // 方案2：如果tools节点不存在或没找到资源，回退到icon节点
+            if (!found && iconNode && iconNode.children) {
+                if (toolsNode) {
+                    toolsNode.active = false;
+                    toolsNode.children?.forEach(item => item.active = false);
+                }
+                iconNode.active = true;
+
+                // 在icon节点中查找特效资源
+                const powerUpNames = [`Match${this.type}`, `Tool${this.type}`, `Power${this.type}`, `Effect${this.type}`];
+                for (const powerUpName of powerUpNames) {
+                    iconNode.children.forEach(item => {
+                        item.active = false;
+                        if (item.name == powerUpName) {
+                            item.active = true;
+                            found = true;
+                        }
+                    });
+                    if (found) break;
+                }
+
+                // 如果还是没找到，使用一个可用的普通糖果作为占位
+                if (!found) {
+                    const fallbackType = this.type % 6; // 映射到0-5的普通糖果
+                    iconNode.children.forEach(item => {
+                        item.active = false;
+                        if (item.name == `Match${fallbackType}`) {
+                            item.active = true;
+                            found = true;
+                        }
+                    });
+                }
+            }
+
+            if (!found) {
+                console.warn(`❌ 特效元素 ${this.type} 无法找到合适的显示资源`);
+            }
+        } else {
+            // 普通元素：使用icon节点显示
+            if (toolsNode) {
+                toolsNode.active = false;
+                toolsNode.children?.forEach(item => item.active = false);
+            }
+            if (iconNode) {
+                iconNode.active = true;
+                if (iconNode.children) {
+                    iconNode.children.forEach(item => {
+                        item.active = false;
+                        if (item.name == `Match${this.type}`) {
+                            item.active = true;
+                        }
+                    });
+                }
+            }
+        }
     }
     setCount(count: number) {
         let lb = this.node.getChildByName('lb');
@@ -72,7 +179,6 @@ export class gridCmpt extends Component {
         if (okNode) {
             okNode.active = count == 0;
         }
-        console.log(`gridCmpt setCount: ${count}, ok显示: ${count == 0}`);
     }
     showGou(bool: boolean) {
         this.node.getChildByName('gou').active = bool;

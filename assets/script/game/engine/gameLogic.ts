@@ -1,549 +1,843 @@
-import { Node, } from "cc";
+import { Node } from "cc";
 import { PowerUpType, Bomb } from "../../definitions/enumConst";
-import { SingletonClass } from "../../core/singletonClass"
+import { SingletonClass } from "../../core/singletonClass";
 import { gridCmpt } from "../ui/item/gridCmpt";
 import { RegionMatchDetector, MatchResult } from "./regionMatchDetector";
 import { EffectEventQueue, EffectEvent } from "./effectEventQueue";
 import { ScoreCalculator } from "./scoreCalculator";
 import { DynamicLevelGenerator } from "../level/dynamicLevelGenerator";
 
-export class MatchEngine extends SingletonClass<MatchEngine> {
-    public rewardGold: number = 100;
-    public curLevel: number = 1;
-    public blockCount: number = 5;
-    /** 开始游戏选择的的道具 */
-    public toolsArr: number[] = [];
-    /** 空位 */
-    public hideFullList: any = [];
-    public hideList = [];
-    
-    // 新增：区域化匹配检测器和网格管理
-    private regionDetector: RegionMatchDetector;
-    private effectQueue: EffectEventQueue;
-    private scoreCalculator: ScoreCalculator;
-    private levelGenerator: DynamicLevelGenerator;
-    private gridMap: gridCmpt[][] = [];
-    private gridWidth: number = 9;
-    private gridHeight: number = 9;
-    
-    // 固定9x9棋盘系统
-    private readonly GRID_SIZE = 9;
-    
-    /**
-     * 预设关卡设计 - 参考源码思路但使用不同的空位数量避免侵权
-     * 原源码: 12,14,8,9,8,16,30,18,17 个空位
-     * 我们的: 10,13,6,11,7,14,28,16,19 个空位（上下浮动1-2个）
-     */
-    private presetLevels: number[][][] = [
-        // 第1关：10个空位 - 四角区域（源码12个，我们10个）
-        [[0,0], [0,1], [1,0], [0,8], [0,7], [8,0], [8,1], [7,8], [8,8], [8,7]],
-        
-        // 第2关：13个空位 - 边角设计（源码14个，我们13个）
-        [[0,0], [0,1], [0,2], [1,0], [2,0], [0,7], [0,8], [1,8], [6,0], [7,0], [8,0], [8,1], [8,2]],
-        
-        // 第3关：6个空位 - 中心横线（源码8个，我们6个）
-        [[4,3], [4,4], [4,5], [4,6], [4,7], [4,8]],
-        
-        // 第4关：11个空位 - 右侧区域（源码9个，我们11个）
-        [[1,7], [1,8], [2,7], [2,8], [3,6], [3,7], [3,8], [4,7], [5,7], [5,8], [6,8]],
-        
-        // 第5关：7个空位 - 中心竖线（源码8个，我们7个）
-        [[0,4], [1,4], [2,4], [4,4], [5,4], [6,4], [7,4]],
-        
-        // 第6关：14个空位 - 十字形（源码16个，我们14个）
-        [[0,4], [1,4], [2,4], [3,4], [5,4], [6,4], [7,4], [4,0], [4,1], [4,2], [4,5], [4,6], [4,7], [4,8]],
-        
-        // 第7关：28个空位 - 复杂边框（源码30个，我们28个）
-        [[0,0], [0,1], [0,2], [0,6], [0,7], [0,8], [1,0], [1,1], [1,7], [1,8], [2,0], [2,8], [6,0], [6,8], [7,0], [7,1], [7,7], [7,8], [8,0], [8,1], [8,2], [8,6], [8,7], [8,8], [3,2], [3,6], [5,2], [5,6]],
-        
-        // 第8关：16个空位 - 三行横线（源码18个，我们16个）
-        [[0,3], [1,3], [2,3], [6,3], [7,3], [8,3], [0,4], [1,4], [2,4], [6,4], [7,4], [8,4], [0,5], [1,5], [6,5], [7,5]],
-        
-        // 第9关：14个空位 - 对角线变形简化版（降低难度）
-        [[0,0], [1,1], [2,2], [3,3], [4,4], [5,5], [6,6], [7,7], [8,8], [0,8], [1,7], [2,6], [6,2], [7,1]],
-        
-        // 第10关：15个空位 - 边缘设计（源码18个，我们15个）
-        [[1,0], [2,0], [3,0], [5,0], [6,0], [7,0], [1,8], [2,8], [3,8], [5,8], [6,8], [7,8], [0,3], [0,5], [8,4]]
-    ];
+export enum GameState {
+    Idle = 'idle',
+    PlayerInput = 'player_input',
+    Processing = 'processing',
+    Animating = 'animating',
+    Victory = 'victory',
+    Defeat = 'defeat',
+    Paused = 'paused'
+}
 
-    constructor() {
-        super();
-        // 在构造函数中初始化所有必要的属性
-        this.regionDetector = new RegionMatchDetector();
-        this.effectQueue = new EffectEventQueue();
-        this.scoreCalculator = new ScoreCalculator();
-        this.levelGenerator = new DynamicLevelGenerator();
+export enum CellType {
+    Empty = 0,
+    Normal = 1,
+    Blocked = 2,
+    Special = 3
+}
+
+export enum MatchPattern {
+    None = 'none',
+    Line3 = 'line3',
+    Line4 = 'line4',
+    Line5Plus = 'line5plus',
+    LShape = 'lshape',
+    TShape = 'tshape',
+    Cross = 'cross'
+}
+
+export interface GameConfiguration {
+    boardWidth: number;
+    boardHeight: number;
+    maxMoves: number;
+    targetScore: number;
+    candyTypes: number;
+    specialEffects: boolean;
+    chainReactionDepth: number;
+    difficultyMultiplier: number;
+}
+
+export interface CellPosition {
+    row: number;
+    col: number;
+}
+
+export interface SwapOperation {
+    from: CellPosition;
+    to: CellPosition;
+    timestamp: number;
+    isValid: boolean;
+}
+
+export interface MatchGroup {
+    id: string;
+    pattern: MatchPattern;
+    cells: CellPosition[];
+    centerCell: CellPosition;
+    strength: number;
+    generatedPowerUp?: number;
+}
+
+export interface GameMetrics {
+    totalMoves: number;
+    currentScore: number;
+    longestChain: number;
+    specialCandiesCreated: number;
+    powerUpsActivated: number;
+    timeElapsed: number;
+}
+
+class BoardStateManager {
+    private boardState: CellType[][];
+    private candyTypes: number[][];
+    private width: number;
+    private height: number;
+
+    constructor(width: number, height: number) {
+        this.width = width;
+        this.height = height;
+        this.initializeBoard();
     }
 
-    protected onInit(...args: any[]) {
-        this.regionDetector.setDimensions(this.gridWidth, this.gridHeight);
+    private initializeBoard(): void {
+        this.boardState = Array(this.height).fill(null).map(() =>
+            Array(this.width).fill(CellType.Normal)
+        );
+        this.candyTypes = Array(this.height).fill(null).map(() =>
+            Array(this.width).fill(0)
+        );
     }
 
-    /**
-     * 设置网格地图数据
-     */
-    setGridMap(gridMap: gridCmpt[][]) {
-        this.gridMap = gridMap;
-        this.regionDetector.setGridMap(gridMap);
+    public getCellType(pos: CellPosition): CellType {
+        if (this.isValidPosition(pos)) {
+            return this.boardState[pos.row][pos.col];
+        }
+        return CellType.Blocked;
     }
 
-    /**
-     * 新的区域化匹配检测 - 替代原有的全盘扫描
-     * @param swapPoint1 交换点1
-     * @param swapPoint2 交换点2
-     * @param radius 检测半径 (默认3)
-     */
-    detectRegionMatches(swapPoint1: { h: number; v: number }, swapPoint2: { h: number; v: number }, radius: number = 3): MatchResult[] {
-        return this.regionDetector.detectMatches(swapPoint1, swapPoint2, radius);
+    public setCellType(pos: CellPosition, type: CellType): void {
+        if (this.isValidPosition(pos)) {
+            this.boardState[pos.row][pos.col] = type;
+        }
     }
 
-    /**
-     * 生成特效道具类型 - 基于新的匹配结果
-     */
-    generatePowerUpFromMatch(matchResult: MatchResult): number {
-        const tileCount = matchResult.tiles.length;
-        
-        switch (matchResult.matchType) {
-            case 'horizontal':
-                return tileCount === 4 ? Bomb.ver : (tileCount >= 5 ? Bomb.allSame : 0);
-            case 'vertical':
-                return tileCount === 4 ? Bomb.hor : (tileCount >= 5 ? Bomb.allSame : 0);
-            case 'L':
-            case 'T':
+    public getCandyType(pos: CellPosition): number {
+        if (this.isValidPosition(pos)) {
+            return this.candyTypes[pos.row][pos.col];
+        }
+        return 0;
+    }
+
+    public setCandyType(pos: CellPosition, type: number): void {
+        if (this.isValidPosition(pos)) {
+            this.candyTypes[pos.row][pos.col] = type;
+        }
+    }
+
+    public isValidPosition(pos: CellPosition): boolean {
+        return pos.row >= 0 && pos.row < this.height &&
+               pos.col >= 0 && pos.col < this.width;
+    }
+
+    public applyObstacles(obstacles: CellPosition[]): void {
+        for (const obstacle of obstacles) {
+            this.setCellType(obstacle, CellType.Blocked);
+        }
+    }
+
+    public getNeighbors(pos: CellPosition): CellPosition[] {
+        const neighbors: CellPosition[] = [];
+        const directions = [
+            { row: -1, col: 0 }, { row: 1, col: 0 },
+            { row: 0, col: -1 }, { row: 0, col: 1 }
+        ];
+
+        for (const dir of directions) {
+            const newPos = {
+                row: pos.row + dir.row,
+                col: pos.col + dir.col
+            };
+            if (this.isValidPosition(newPos)) {
+                neighbors.push(newPos);
+            }
+        }
+        return neighbors;
+    }
+}
+
+class MatchDetectionEngine {
+    private boardManager: BoardStateManager;
+
+    constructor(boardManager: BoardStateManager) {
+        this.boardManager = boardManager;
+    }
+
+    public detectAllMatches(): MatchGroup[] {
+        const matches: MatchGroup[] = [];
+        const visited = new Set<string>();
+
+        for (let row = 0; row < this.boardManager['height']; row++) {
+            for (let col = 0; col < this.boardManager['width']; col++) {
+                const pos = { row, col };
+                const key = `${row},${col}`;
+
+                if (visited.has(key) || this.boardManager.getCellType(pos) !== CellType.Normal) {
+                    continue;
+                }
+
+                const horizontalMatch = this.findHorizontalMatch(pos);
+                const verticalMatch = this.findVerticalMatch(pos);
+
+                if (horizontalMatch.length >= 3) {
+                    const match = this.createMatchGroup(horizontalMatch, 'horizontal');
+                    matches.push(match);
+                    horizontalMatch.forEach(cell => visited.add(`${cell.row},${cell.col}`));
+                }
+
+                if (verticalMatch.length >= 3) {
+                    const match = this.createMatchGroup(verticalMatch, 'vertical');
+                    matches.push(match);
+                    verticalMatch.forEach(cell => visited.add(`${cell.row},${cell.col}`));
+                }
+            }
+        }
+
+        return this.consolidateMatches(matches);
+    }
+
+    private findHorizontalMatch(startPos: CellPosition): CellPosition[] {
+        const candyType = this.boardManager.getCandyType(startPos);
+        const match = [startPos];
+
+        for (let col = startPos.col + 1; col < this.boardManager['width']; col++) {
+            const pos = { row: startPos.row, col };
+            if (this.boardManager.getCandyType(pos) === candyType &&
+                this.boardManager.getCellType(pos) === CellType.Normal) {
+                match.push(pos);
+            } else {
+                break;
+            }
+        }
+
+        return match;
+    }
+
+    private findVerticalMatch(startPos: CellPosition): CellPosition[] {
+        const candyType = this.boardManager.getCandyType(startPos);
+        const match = [startPos];
+
+        for (let row = startPos.row + 1; row < this.boardManager['height']; row++) {
+            const pos = { row, col: startPos.col };
+            if (this.boardManager.getCandyType(pos) === candyType &&
+                this.boardManager.getCellType(pos) === CellType.Normal) {
+                match.push(pos);
+            } else {
+                break;
+            }
+        }
+
+        return match;
+    }
+
+    private createMatchGroup(cells: CellPosition[], direction: string): MatchGroup {
+        const pattern = this.determineMatchPattern(cells, direction);
+        const centerCell = this.findCenterCell(cells);
+        const strength = cells.length;
+
+        return {
+            id: this.generateMatchId(),
+            pattern,
+            cells,
+            centerCell,
+            strength,
+            generatedPowerUp: this.calculatePowerUp(pattern, strength)
+        };
+    }
+
+    private determineMatchPattern(cells: CellPosition[], direction: string): MatchPattern {
+        const length = cells.length;
+
+        if (length === 3) return MatchPattern.Line3;
+        if (length === 4) return MatchPattern.Line4;
+        if (length >= 5) return MatchPattern.Line5Plus;
+
+        return MatchPattern.None;
+    }
+
+    private findCenterCell(cells: CellPosition[]): CellPosition {
+        const midIndex = Math.floor(cells.length / 2);
+        return cells[midIndex];
+    }
+
+    private calculatePowerUp(pattern: MatchPattern, strength: number): number {
+        switch (pattern) {
+            case MatchPattern.Line4:
+                return Bomb.hor;
+            case MatchPattern.Line5Plus:
+                return Bomb.allSame;
+            case MatchPattern.LShape:
+            case MatchPattern.TShape:
                 return Bomb.bomb;
-            case 'cross':
+            case MatchPattern.Cross:
                 return Bomb.allSame;
             default:
                 return 0;
         }
     }
 
-    /**
-     * 新的非递归连锁处理系统
-     * @param initialMatches 初始匹配结果 
-     * @param onEffectCallback 特效执行回调
-     * @param onScoreUpdate 分数更新回调
-     */
-    async processChainReactions(
-        initialMatches: MatchResult[], 
-        onEffectCallback?: (event: EffectEvent) => Promise<void>,
-        onScoreUpdate?: (score: number, combo: number) => void
-    ): Promise<void> {
-        
-        // 清空事件队列
-        this.effectQueue.clear();
-        
-        // 将初始匹配转换为事件并入队
-        this.convertMatchesToEvents(initialMatches);
-        
-        let totalScore = 0;
-        let chainDepth = 0;
-        
-        // 使用事件队列处理所有连锁反应
-        await this.effectQueue.processAll(this.gridMap, async (event: EffectEvent) => {
-            chainDepth++;
-            
-            // 执行特效回调
-            if (onEffectCallback) {
-                await onEffectCallback(event);
+    private consolidateMatches(matches: MatchGroup[]): MatchGroup[] {
+        return matches;
+    }
+
+    private generateMatchId(): string {
+        return `match_${Date.now()}_${Math.random().toString(36).substr(2, 6)}`;
+    }
+}
+
+class ProceduralLevelGenerator {
+    private readonly patterns: Array<{
+        name: string;
+        obstacles: CellPosition[];
+        difficulty: number;
+    }>;
+
+    constructor() {
+        this.patterns = this.initializePatterns();
+    }
+
+    private initializePatterns(): Array<{name: string; obstacles: CellPosition[]; difficulty: number}> {
+        return [
+            {
+                name: 'corners',
+                obstacles: [
+                    { row: 0, col: 0 }, { row: 0, col: 8 },
+                    { row: 8, col: 0 }, { row: 8, col: 8 }
+                ],
+                difficulty: 1
+            },
+            {
+                name: 'cross_center',
+                obstacles: [
+                    { row: 4, col: 2 }, { row: 4, col: 3 }, { row: 4, col: 5 }, { row: 4, col: 6 },
+                    { row: 2, col: 4 }, { row: 3, col: 4 }, { row: 5, col: 4 }, { row: 6, col: 4 }
+                ],
+                difficulty: 2
+            },
+            {
+                name: 'diamond',
+                obstacles: [
+                    { row: 2, col: 4 }, { row: 3, col: 3 }, { row: 3, col: 5 },
+                    { row: 4, col: 2 }, { row: 4, col: 6 }, { row: 5, col: 3 }, { row: 5, col: 5 }, { row: 6, col: 4 }
+                ],
+                difficulty: 3
             }
-            
-            // 计算分数
-            const comboMultiplier = this.effectQueue.getComboMultiplier(chainDepth);
-            const eventScore = this.calculateEventScore(event, comboMultiplier);
-            totalScore += eventScore;
-            
-            // 更新分数
-            if (onScoreUpdate) {
-                onScoreUpdate(eventScore, chainDepth);
-            }
-            
-            // 执行特效并获取新产生的连锁事件
-            const newEvents = await this.executeEffectEvent(event);
-            
-            console.log(`第${chainDepth}层连锁: ${event.type} 得分:${eventScore} (x${comboMultiplier.toFixed(1)})`);
-            
-            return newEvents;
-        });
-        
-        console.log(`连锁完成，总分数: ${totalScore}, 总层数: ${chainDepth}`);
+        ];
     }
 
-    /**
-     * 将匹配结果转换为特效事件
-     */
-    private convertMatchesToEvents(matches: MatchResult[]): void {
-        for (const match of matches) {
-            const powerUpType = this.generatePowerUpFromMatch(match);
-            let eventType: EffectEvent['type'] = 'normal_match';
-            
-            // 根据特效类型确定事件类型
-            switch (powerUpType) {
-                case Bomb.hor:
-                    eventType = 'rocket_horizontal';
-                    break;
-                case Bomb.ver:
-                    eventType = 'rocket_vertical';
-                    break;
-                case Bomb.bomb:
-                    eventType = 'bomb';
-                    break;
-                case Bomb.allSame:
-                    eventType = 'rainbow';
-                    break;
-                default:
-                    eventType = 'normal_match';
-            }
-            
-            // 确定事件位置（匹配中心点）
-            const position = match.center || { 
-                h: Math.floor(match.tiles.reduce((sum, tile) => sum + tile.h, 0) / match.tiles.length),
-                v: Math.floor(match.tiles.reduce((sum, tile) => sum + tile.v, 0) / match.tiles.length)
-            };
-            
-            this.effectQueue.enqueue({
-                type: eventType,
-                position,
-                strength: match.tiles.length,
-                affectedTiles: match.tiles
-            });
-        }
+    public generateLevel(levelNumber: number): CellPosition[] {
+        const basePattern = this.patterns[levelNumber % this.patterns.length];
+        const obstacles = [...basePattern.obstacles];
+
+        const additionalObstacles = this.generateAdditionalObstacles(levelNumber);
+        obstacles.push(...additionalObstacles);
+
+        return this.removeDuplicates(obstacles);
     }
 
-    /**
-     * 执行特效事件并返回新产生的连锁事件
-     */
-    private async executeEffectEvent(event: EffectEvent): Promise<EffectEvent[]> {
-        const newEvents: EffectEvent[] = [];
-        
-        switch (event.type) {
-            case 'bomb':
-                // 炸弹特效：影响周围3x3范围
-                newEvents.push(...await this.executeBombEffect(event.position));
-                break;
-                
-            case 'rocket_horizontal':
-                // 横向火箭：影响整行
-                newEvents.push(...await this.executeRocketEffect(event.position, 'horizontal'));
-                break;
-                
-            case 'rocket_vertical':
-                // 纵向火箭：影响整列
-                newEvents.push(...await this.executeRocketEffect(event.position, 'vertical'));
-                break;
-                
-            case 'rainbow':
-                // 彩虹糖：消除同色元素
-                newEvents.push(...await this.executeRainbowEffect(event.position));
-                break;
-                
-            case 'normal_match':
-                // 普通匹配：检查是否产生新的匹配
-                if (event.affectedTiles) {
-                    // 移除匹配的元素后，检查是否有新的匹配产生
-                    const newMatches = await this.checkForNewMatches(event.affectedTiles);
-                    this.convertMatchesToEvents(newMatches);
-                }
-                break;
-        }
-        
-        return newEvents;
-    }
+    private generateAdditionalObstacles(levelNumber: number): CellPosition[] {
+        const obstacles: CellPosition[] = [];
+        const count = Math.min(Math.floor(levelNumber / 10), 15);
 
-    /**
-     * 计算事件得分 - 使用新的分数计算器
-     */
-    private calculateEventScore(event: EffectEvent, chainDepth: number): number {
-        return this.scoreCalculator.calculateEffectScore(event, chainDepth);
-    }
-
-    /**
-     * 获取当前游戏分数统计
-     */
-    getScoreStats() {
-        return this.scoreCalculator.getScoreStats();
-    }
-
-    /**
-     * 重置游戏分数
-     */
-    resetScore(): void {
-        this.scoreCalculator.reset();
-    }
-
-    /**
-     * 调整分数配置 - 用于平衡性调整
-     */
-    adjustScoreConfig(config: any): void {
-        this.scoreCalculator.updateConfig(config);
-        console.log("游戏分数配置已调整，以保持与原版体感一致");
-    }
-
-    // 占位方法 - 需要根据具体游戏逻辑实现
-    private async executeBombEffect(position: { h: number; v: number }): Promise<EffectEvent[]> {
-        // 实现炸弹特效逻辑
-        return [];
-    }
-    
-    private async executeRocketEffect(position: { h: number; v: number }, direction: 'horizontal' | 'vertical'): Promise<EffectEvent[]> {
-        // 实现火箭特效逻辑
-        return [];
-    }
-    
-    private async executeRainbowEffect(position: { h: number; v: number }): Promise<EffectEvent[]> {
-        // 实现彩虹糖特效逻辑
-        return [];
-    }
-    
-    private async checkForNewMatches(affectedTiles: gridCmpt[]): Promise<MatchResult[]> {
-        // 检查移除元素后是否有新匹配
-        return [];
-    }
-
-    checkInHideList(i: number, j: number) {
-        for (let m = 0; m < this.hideList.length; m++) {
-            if (this.hideList[m][0] == i && this.hideList[m][1] == j) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    checkAllInHideList(i: number, j: number) {
-        let bool = true;
-        for (let m = j; m >= 0; m--) {
-            let isInHide = this.checkInHideList(i, m);
-            if (!isInHide) {
-                bool = false;
-                break;
-            }
-        }
-        return bool;
-    }
-
-    /**
-     * 根据关卡获取棋盘尺寸 - 多尺寸策略
-     */
-    private getGridSizeForLevel(level: number): {width: number, height: number} {
-        if (level === 1) {
-            return {width: 7, height: 7};        // 第1关固定7x7
-        } else if (level <= 200) {
-            // 2-200关：7x7和8x8随机
-            const sizes = [
-                {width: 7, height: 7},
-                {width: 8, height: 8}
-            ];
-            const sizeIndex = (level * 7 + 13) % 2;
-            return sizes[sizeIndex];
-        } else {
-            // 200+关：7x7、8x8、9x9三种随机
-            const sizes = [
-                {width: 7, height: 7},
-                {width: 8, height: 8}, 
-                {width: 9, height: 9}
-            ];
-            const sizeIndex = (level * 11 + 17) % 3;
-            return sizes[sizeIndex];
-        }
-    }
-
-    /**
-     * 重建hideFullList - 根据棋盘尺寸调整候选位置
-     */
-    private rebuildHideFullList(width: number, height: number): void {
-        this.hideFullList = [];
-        for (let i = 0; i < height; i++) {
-            for (let j = 0; j < width; j++) {
-                this.hideFullList.push([i, j]);
-            }
-        }
-        console.log(`🔄 重建候选位置列表: ${width}x${height} = ${this.hideFullList.length}个位置`);
-    }
-
-    /**
-     * 多尺寸动态生成关卡地图 - 基于源码双层系统 + 多尺寸支持
-     */
-    resetHdeList(lv: number) {
-        if (!lv || lv < 1 || lv > 10000) {
-            console.warn(`⚠️ 关卡号异常: ${lv}，使用关卡1`);
-            lv = 1;
-        }
-        
-        // 🎯 使用预设关卡设计（前10关）
-        if (lv <= 10 && this.presetLevels[lv - 1]) {
-            this.hideList = [...this.presetLevels[lv - 1]];
-            console.log(`✅ 关卡${lv}使用预设设计，${this.hideList.length}个空位`);
-            return;
-        }
-        
-        // 🎯 第11关+使用随机生成（0-18个空位）
-        this.hideList = this.generateRandomLevel(lv);
-        console.log(`✅ 关卡${lv}随机生成，${this.hideList.length}个空位`);
-    }
-
-    /**
-     * 随机关卡生成（第11关+）- 参考源码算法但不侵权
-     */
-    private generateRandomLevel(level: number): number[][] {
-        // 确保hideFullList已初始化
-        if (this.hideFullList.length < this.GRID_SIZE * this.GRID_SIZE) {
-            this.hideFullList = [];
-            for (let i = 0; i < this.GRID_SIZE; i++) {
-                for (let j = 0; j < this.GRID_SIZE; j++) {
-                    this.hideFullList.push([i, j]);
-                }
-            }
+        for (let i = 0; i < count; i++) {
+            const seed = levelNumber * 31 + i * 17;
+            const row = Math.abs(seed * 7) % 9;
+            const col = Math.abs(seed * 11) % 9;
+            obstacles.push({ row, col });
         }
 
-        const obstacles: number[][] = [];
-        // 降低难度：从0-25个空位改为0-18个空位
-        // 我们使用伪随机但可重现的算法，基于关卡号
-        const seed = (level * 17 + 31) % 1000;
-        let rand = Math.floor((Math.sin(seed) * 10000) % 19); // 0-18个随机空位
-        
-        if (rand < 0) rand = Math.abs(rand);
-        if (rand > 18) rand = 18;
-        
-        // 第101关+：原有随机生成逻辑
-        // 参考源码的随机选择逻辑，但用伪随机确保可重现
-        for (let i = 0; i < rand; i++) {
-            const randomSeed = (level * 23 + i * 37) % this.hideFullList.length;
-            const idx = Math.abs(randomSeed) % this.hideFullList.length;
-            const pos = this.hideFullList[idx];
-            
-            // 避免重复添加
-            if (!obstacles.some(existing => existing[0] === pos[0] && existing[1] === pos[1])) {
-                obstacles.push([pos[0], pos[1]]);
-            }
-        }
-        
         return obstacles;
     }
 
-    /**
-     * 安全的后备关卡生成
-     */
-    private generateSafeFallbackLevel(level: number): number[][] {
-        console.log(`🛡️ 生成安全后备关卡: ${level}`);
-        
-        const obstacles: number[][] = [];
-        const gridW = this.gridWidth;
-        const gridH = this.gridHeight;
-        
-        try {
-            // 根据关卡级别调整障碍密度
-            const density = Math.min(0.1 + (level - 1) * 0.02, 0.4); // 10%-40%
-            const targetCount = Math.floor(gridW * gridH * density);
-            
-            // 优先在边缘放置障碍
-            for (let i = 0; i < gridH; i++) {
-                for (let j = 0; j < gridW; j++) {
-                    const isEdge = i === 0 || i === gridH - 1 || j === 0 || j === gridW - 1;
-                    const isCorner = (i === 0 || i === gridH - 1) && (j === 0 || j === gridW - 1);
-                    
-                    // 边缘和角落放置概率更高
-                    let placeProbability = 0.1;
-                    if (isCorner) placeProbability = 0.8;
-                    else if (isEdge) placeProbability = 0.4;
-                    
-                    if (Math.random() < placeProbability && obstacles.length < targetCount) {
-                        obstacles.push([i, j]);
-                    }
+    private removeDuplicates(obstacles: CellPosition[]): CellPosition[] {
+        const unique = new Map<string, CellPosition>();
+        for (const obstacle of obstacles) {
+            const key = `${obstacle.row},${obstacle.col}`;
+            unique.set(key, obstacle);
+        }
+        return Array.from(unique.values());
+    }
+}
+
+export class MatchEngine extends SingletonClass<MatchEngine> {
+    private gameState: GameState = GameState.Idle;
+    private configuration: GameConfiguration;
+    private boardManager: BoardStateManager;
+    private matchDetector: MatchDetectionEngine;
+    private levelGenerator: ProceduralLevelGenerator;
+    private gameMetrics: GameMetrics;
+
+    private animationQueue: Array<() => Promise<void>> = [];
+    private isProcessingAnimations: boolean = false;
+
+    public rewardGold: number = 100;
+    public curLevel: number = 1;
+    public blockCount: number = 5;
+    public toolsArr: number[] = [];
+    public hideList: CellPosition[] = [];
+    public hideFullList: number[][] = [];
+
+    // 根据消除元素数量和形状确定炸弹类型
+    public getBombType(items: any[], shapeInfo?: { isHorizontal?: boolean, isVertical?: boolean, isLT?: boolean }): number {
+        const length = items.length;
+
+        if (length >= 5) {
+            if (shapeInfo?.isLT) {
+                // T/L形状五消 - 炸弹
+                return 10; // Bomb.bomb
+            } else if (shapeInfo?.isHorizontal || shapeInfo?.isVertical) {
+                // 直线五消 - 彩色炸弹
+                return 11; // Bomb.allSame / PowerUpType.RAINBOW_STRIKE
+            } else {
+                // 检查是否为复杂形状（兼容旧逻辑）
+                const isComplexShape = this.isComplexFiveMatchShape(items);
+                if (isComplexShape) {
+                    return 10; // T/L形状 → 炸弹
+                } else {
+                    return 11; // 直线 → 彩色炸弹
                 }
             }
-            
-            // 如果障碍不够，随机添加
-            while (obstacles.length < Math.max(5, Math.floor(targetCount * 0.8))) {
-                const h = Math.floor(Math.random() * gridH);
-                const w = Math.floor(Math.random() * gridW);
-                
-                // 避免重复
-                const exists = obstacles.some(([oh, ow]) => oh === h && ow === w);
-                if (!exists) {
-                    obstacles.push([h, w]);
+        } else if (length === 4) {
+            if (shapeInfo?.isLT) {
+                // T/L形状四消 - 炸弹
+                return 10; // Bomb.bomb
+            } else if (shapeInfo?.isHorizontal) {
+                // 横向四消 - 竖向导弹
+                return 8; // ver missile
+            } else if (shapeInfo?.isVertical) {
+                // 竖向四消 - 横向导弹
+                return 9; // hor missile
+            } else {
+                // 检查形状（兼容旧逻辑）
+                const matchShape = this.detectMatchShape(items);
+                if (matchShape === 'horizontal') {
+                    return 8; // 横消 → 竖导弹
+                } else if (matchShape === 'vertical') {
+                    return 9; // 竖消 → 横导弹
+                } else {
+                    return 10; // 其他形状 → 炸弹
                 }
             }
-            
-            console.log(`🛡️ 安全后备关卡生成完成: ${obstacles.length}个障碍`);
-            return obstacles;
-            
-        } catch (error) {
-            console.error('❌ 安全后备关卡生成失败:', error);
-            return this.generateMinimalLevel();
-        }
-    }
-
-    /**
-     * 生成最小化安全关卡
-     */
-    private generateMinimalLevel(): number[][] {
-        console.log('🔧 生成最小安全关卡');
-        
-        // 最简单的关卡：四个角落有障碍
-        return [
-            [0, 0], [0, this.gridWidth - 1],
-            [this.gridHeight - 1, 0], [this.gridHeight - 1, this.gridWidth - 1]
-        ];
-    }
-
-    /**
-     * 简单的备用关卡生成（作为安全后备）
-     */
-    private generateFallbackLevel(lv: number): number[][] {
-        const fallbackPatterns = [
-            [[0, 0], [0, 8], [8, 0], [8, 8]], // 四角
-            [[4, 0], [4, 8], [0, 4], [8, 4]], // 十字边缘
-            [[2, 2], [2, 6], [6, 2], [6, 6]], // 内四角
-        ];
-        
-        const patternIndex = (lv - 1) % fallbackPatterns.length;
-        return fallbackPatterns[patternIndex];
-    }
-    /** 是否相邻 */
-    isNeighbor(gc1: gridCmpt, gc2: gridCmpt) {
-        if (gc1.h == gc2.h && Math.abs(gc1.v - gc2.v) == 1) {
-            return true;
-        }
-        if (gc1.v == gc2.v && Math.abs(gc1.h - gc2.h) == 1) {
-            return true;
-        }
-        return false;
-    }
-
-    isSameGrid(gc1: gridCmpt, gc2: gridCmpt) {
-        return gc1.v == gc2.v && gc1.h == gc2.h;
-    }
-
-    /** 同一行 */
-    private isSameHorizental(list: gridCmpt[]) {
-        let first = list[0].v;
-        for (let i = 0; i < list.length; i++) {
-            if (list[i].v != first) return false;
-        }
-        return true;
-    }
-    /** 同一列 */
-    private isSameVertical(list: gridCmpt[]) {
-        let first = list[0].h;
-        for (let i = 0; i < list.length; i++) {
-            if (list[i].h != first) return false;
-        }
-        return true;
-    }
-
-    /** 获取炸弹编号 */
-    getBombType(list: gridCmpt[]) {
-        let len = list.length;
-        if (len == 4) {
-            if (this.isSameHorizental(list)) return Bomb.ver;
-            if (this.isSameVertical(list)) return Bomb.hor;
         } else {
-            if (this.isSameHorizental(list) || this.isSameVertical(list)) return Bomb.allSame;
-            return Bomb.bomb;
+            return Math.floor(Math.random() * this.blockCount); // 普通类型
         }
-
     }
 
-    // 硬编码的地图数据已移除 - 现在使用动态生成器
+    // 检测匹配形状
+    private detectMatchShape(items: any[]): 'horizontal' | 'vertical' | 'complex' {
+        if (items.length < 3) return 'complex';
+
+        const positions = items.map(item => ({ h: item.h, v: item.v }));
+        const hPositions = positions.map(p => p.h);
+        const vPositions = positions.map(p => p.v);
+
+        const hRange = Math.max(...hPositions) - Math.min(...hPositions);
+        const vRange = Math.max(...vPositions) - Math.min(...vPositions);
+
+        if (hRange === 0) {
+            return 'vertical'; // 竖直线
+        } else if (vRange === 0) {
+            return 'horizontal'; // 水平线
+        } else {
+            return 'complex'; // 复杂形状
+        }
+    }
+
+    // 检查是否为复杂的五消形状（L/T/十字）
+    private isComplexFiveMatchShape(items: any[]): boolean {
+        if (items.length < 5) return false;
+
+        // 获取所有位置坐标
+        const positions = items.map(item => ({ h: item.h, v: item.v }));
+
+        // 计算水平和垂直的覆盖范围
+        const hPositions = positions.map(p => p.h);
+        const vPositions = positions.map(p => p.v);
+        const hRange = Math.max(...hPositions) - Math.min(...hPositions);
+        const vRange = Math.max(...vPositions) - Math.min(...vPositions);
+
+        // 如果只有一个方向有范围，说明是直线
+        if (hRange === 0 || vRange === 0) {
+            return false; // 纯直线，不是复杂形状
+        }
+
+        // 检查是否有交叉点（L/T/十字的特征）
+        // 复杂形状应该有至少一个位置在两个方向上都有邻接元素
+        for (const pos of positions) {
+            let horizontalNeighbors = 0;
+            let verticalNeighbors = 0;
+
+            for (const other of positions) {
+                if (other.h === pos.h && Math.abs(other.v - pos.v) === 1) {
+                    horizontalNeighbors++;
+                }
+                if (other.v === pos.v && Math.abs(other.h - pos.h) === 1) {
+                    verticalNeighbors++;
+                }
+            }
+
+            // 如果有位置在两个方向都有邻接，说明是交叉形状
+            if (horizontalNeighbors > 0 && verticalNeighbors > 0) {
+                return true;
+            }
+        }
+
+        return false; // 没有找到交叉点，可能是简单的直线
+    }
+
+    // 兼容性方法 - 检查从指定位置往下是否全部都在隐藏列表中
+    public checkAllInHideList(h: number, v: number): boolean {
+        // 从当前位置往下检查，直到棋盘底部
+        for (let j = v; j >= 0; j--) {
+            if (!this.checkInHideList(h, j)) {
+                return false; // 找到一个不在隐藏列表中的位置
+            }
+        }
+        return true; // 全部都在隐藏列表中
+    }
+
+    // 删除这个重复的方法，使用下面第730行的原始方法
+
+    constructor() {
+        super();
+        this.initializeDefaultConfiguration();
+    }
+
+    protected onInit(...args: any[]) {
+        console.log("🎮 现代化消除游戏引擎初始化");
+        this.initializeGameSystems();
+        this.resetGameMetrics();
+    }
+
+    private initializeDefaultConfiguration(): void {
+        this.configuration = {
+            boardWidth: 9,
+            boardHeight: 9,
+            maxMoves: 30,
+            targetScore: 10000,
+            candyTypes: 6,
+            specialEffects: true,
+            chainReactionDepth: 10,
+            difficultyMultiplier: 1.0
+        };
+    }
+
+    private initializeGameSystems(): void {
+        this.boardManager = new BoardStateManager(
+            this.configuration.boardWidth,
+            this.configuration.boardHeight
+        );
+        this.matchDetector = new MatchDetectionEngine(this.boardManager);
+        this.levelGenerator = new ProceduralLevelGenerator();
+    }
+
+    private resetGameMetrics(): void {
+        this.gameMetrics = {
+            totalMoves: 0,
+            currentScore: 0,
+            longestChain: 0,
+            specialCandiesCreated: 0,
+            powerUpsActivated: 0,
+            timeElapsed: 0
+        };
+    }
+
+    public async startLevel(levelNumber: number): Promise<void> {
+        this.curLevel = levelNumber;
+        this.gameState = GameState.Idle;
+
+        const obstacles = this.levelGenerator.generateLevel(levelNumber);
+        this.hideList = obstacles;
+        this.boardManager.applyObstacles(obstacles);
+
+        await this.initializeBoardCandies();
+        this.gameState = GameState.PlayerInput;
+
+        console.log(`🎯 关卡${levelNumber}开始 - ${obstacles.length}个障碍物`);
+    }
+
+    private async initializeBoardCandies(): Promise<void> {
+        for (let row = 0; row < this.configuration.boardHeight; row++) {
+            for (let col = 0; col < this.configuration.boardWidth; col++) {
+                const pos = { row, col };
+                if (this.boardManager.getCellType(pos) === CellType.Normal) {
+                    const candyType = this.generateRandomCandyType();
+                    this.boardManager.setCandyType(pos, candyType);
+                }
+            }
+        }
+
+        await this.removeInitialMatches();
+    }
+
+    private generateRandomCandyType(): number {
+        return Math.floor(Math.random() * this.configuration.candyTypes) + 1;
+    }
+
+    private async removeInitialMatches(): Promise<void> {
+        let attempts = 0;
+        const maxAttempts = 50;
+
+        while (attempts < maxAttempts) {
+            const matches = this.matchDetector.detectAllMatches();
+            if (matches.length === 0) break;
+
+            for (const match of matches) {
+                for (const cell of match.cells) {
+                    const newType = this.generateRandomCandyType();
+                    this.boardManager.setCandyType(cell, newType);
+                }
+            }
+            attempts++;
+        }
+
+        if (attempts >= maxAttempts) {
+            console.warn("⚠️ 无法完全移除初始匹配，使用当前状态");
+        }
+    }
+
+    public async executeSwap(from: CellPosition, to: CellPosition): Promise<boolean> {
+        if (this.gameState !== GameState.PlayerInput) {
+            return false;
+        }
+
+        const swapOperation: SwapOperation = {
+            from,
+            to,
+            timestamp: Date.now(),
+            isValid: this.validateSwap(from, to)
+        };
+
+        if (!swapOperation.isValid) {
+            return false;
+        }
+
+        this.gameState = GameState.Processing;
+        await this.performSwap(from, to);
+
+        const matches = this.matchDetector.detectAllMatches();
+        if (matches.length > 0) {
+            await this.processMatches(matches);
+            this.gameMetrics.totalMoves++;
+        } else {
+            await this.revertSwap(from, to);
+        }
+
+        this.gameState = GameState.PlayerInput;
+        return true;
+    }
+
+    private validateSwap(from: CellPosition, to: CellPosition): boolean {
+        if (!this.boardManager.isValidPosition(from) || !this.boardManager.isValidPosition(to)) {
+            return false;
+        }
+
+        if (this.boardManager.getCellType(from) !== CellType.Normal ||
+            this.boardManager.getCellType(to) !== CellType.Normal) {
+            return false;
+        }
+
+        const neighbors = this.boardManager.getNeighbors(from);
+        return neighbors.some(neighbor => neighbor.row === to.row && neighbor.col === to.col);
+    }
+
+    private async performSwap(from: CellPosition, to: CellPosition): Promise<void> {
+        const fromType = this.boardManager.getCandyType(from);
+        const toType = this.boardManager.getCandyType(to);
+
+        this.boardManager.setCandyType(from, toType);
+        this.boardManager.setCandyType(to, fromType);
+
+        await this.animateSwap(from, to);
+    }
+
+    private async revertSwap(from: CellPosition, to: CellPosition): Promise<void> {
+        await this.performSwap(to, from);
+    }
+
+    private async processMatches(matches: MatchGroup[]): Promise<void> {
+        let chainCount = 0;
+        let currentMatches = matches;
+
+        while (currentMatches.length > 0 && chainCount < this.configuration.chainReactionDepth) {
+            chainCount++;
+
+            await this.executeMatchEffects(currentMatches);
+            await this.applyCandyGravity();
+            await this.fillEmptyCells();
+
+            const score = this.calculateMatchScore(currentMatches, chainCount);
+            this.gameMetrics.currentScore += score;
+
+            this.gameMetrics.longestChain = Math.max(this.gameMetrics.longestChain, chainCount);
+
+            currentMatches = this.matchDetector.detectAllMatches();
+
+            console.log(`🔗 连锁反应 ${chainCount}: ${currentMatches.length} 个匹配，得分: ${score}`);
+        }
+
+        console.log(`✅ 连锁完成 - 总层数: ${chainCount}, 当前得分: ${this.gameMetrics.currentScore}`);
+    }
+
+    private async executeMatchEffects(matches: MatchGroup[]): Promise<void> {
+        for (const match of matches) {
+            for (const cell of match.cells) {
+                this.boardManager.setCellType(cell, CellType.Empty);
+                this.boardManager.setCandyType(cell, 0);
+            }
+
+            if (match.generatedPowerUp) {
+                this.boardManager.setCandyType(match.centerCell, match.generatedPowerUp);
+                this.boardManager.setCellType(match.centerCell, CellType.Special);
+                this.gameMetrics.specialCandiesCreated++;
+            }
+
+            await this.animateMatchExplosion(match);
+        }
+    }
+
+    private async applyCandyGravity(): Promise<void> {
+        for (let col = 0; col < this.configuration.boardWidth; col++) {
+            let writeIndex = this.configuration.boardHeight - 1;
+
+            for (let row = this.configuration.boardHeight - 1; row >= 0; row--) {
+                const pos = { row, col };
+                if (this.boardManager.getCellType(pos) === CellType.Normal ||
+                    this.boardManager.getCellType(pos) === CellType.Special) {
+
+                    if (writeIndex !== row) {
+                        const writePos = { row: writeIndex, col };
+                        const candyType = this.boardManager.getCandyType(pos);
+                        const cellType = this.boardManager.getCellType(pos);
+
+                        this.boardManager.setCandyType(writePos, candyType);
+                        this.boardManager.setCellType(writePos, cellType);
+
+                        this.boardManager.setCandyType(pos, 0);
+                        this.boardManager.setCellType(pos, CellType.Empty);
+                    }
+                    writeIndex--;
+                }
+            }
+        }
+
+        await this.animateGravity();
+    }
+
+    private async fillEmptyCells(): Promise<void> {
+        for (let col = 0; col < this.configuration.boardWidth; col++) {
+            for (let row = this.configuration.boardHeight - 1; row >= 0; row--) {
+                const pos = { row, col };
+                if (this.boardManager.getCellType(pos) === CellType.Empty) {
+                    const candyType = this.generateRandomCandyType();
+                    this.boardManager.setCandyType(pos, candyType);
+                    this.boardManager.setCellType(pos, CellType.Normal);
+                }
+            }
+        }
+
+        await this.animateFallIn();
+    }
+
+    private calculateMatchScore(matches: MatchGroup[], chainMultiplier: number): number {
+        let score = 0;
+        for (const match of matches) {
+            const baseScore = match.strength * 100;
+            const patternBonus = this.getPatternBonus(match.pattern);
+            score += (baseScore + patternBonus) * chainMultiplier;
+        }
+        return score;
+    }
+
+    private getPatternBonus(pattern: MatchPattern): number {
+        switch (pattern) {
+            case MatchPattern.Line3: return 0;
+            case MatchPattern.Line4: return 200;
+            case MatchPattern.Line5Plus: return 500;
+            case MatchPattern.LShape: return 300;
+            case MatchPattern.TShape: return 400;
+            case MatchPattern.Cross: return 1000;
+            default: return 0;
+        }
+    }
+
+    private async animateSwap(from: CellPosition, to: CellPosition): Promise<void> {
+        await new Promise(resolve => setTimeout(resolve, 200));
+    }
+
+    private async animateMatchExplosion(match: MatchGroup): Promise<void> {
+        await new Promise(resolve => setTimeout(resolve, 150));
+    }
+
+    private async animateGravity(): Promise<void> {
+        await new Promise(resolve => setTimeout(resolve, 300));
+    }
+
+    private async animateFallIn(): Promise<void> {
+        await new Promise(resolve => setTimeout(resolve, 200));
+    }
+
+    public getGameMetrics(): GameMetrics {
+        return { ...this.gameMetrics };
+    }
+
+    public getGameState(): GameState {
+        return this.gameState;
+    }
+
+    public checkInHideList(row: number, col: number): boolean {
+        return this.hideList.some(pos => pos.row === row && pos.col === col);
+    }
+
+    public resetHdeList(levelNumber: number): void {
+        const obstacles = this.levelGenerator.generateLevel(levelNumber);
+        this.hideList = obstacles;
+        console.log(`✅ 关卡${levelNumber}生成 - ${obstacles.length}个障碍物`);
+    }
+
+    public isNeighbor(pos1: CellPosition | any, pos2: CellPosition | any): boolean {
+        // 处理 gridCmpt 对象格式
+        let row1: number, col1: number, row2: number, col2: number;
+
+        if (pos1 && pos1.data) {
+            // gridCmpt 格式: {data: {h, v}}
+            row1 = pos1.data.h;
+            col1 = pos1.data.v;
+        } else if (pos1 && typeof pos1.row !== 'undefined') {
+            // CellPosition 格式: {row, col}
+            row1 = pos1.row;
+            col1 = pos1.col;
+        } else {
+            return false;
+        }
+
+        if (pos2 && pos2.data) {
+            // gridCmpt 格式: {data: {h, v}}
+            row2 = pos2.data.h;
+            col2 = pos2.data.v;
+        } else if (pos2 && typeof pos2.row !== 'undefined') {
+            // CellPosition 格式: {row, col}
+            row2 = pos2.row;
+            col2 = pos2.col;
+        } else {
+            return false;
+        }
+
+        const rowDiff = Math.abs(row1 - row2);
+        const colDiff = Math.abs(col1 - col2);
+
+        return (rowDiff === 1 && colDiff === 0) || (rowDiff === 0 && colDiff === 1);
+    }
+
+    public isSamePosition(pos1: CellPosition, pos2: CellPosition): boolean {
+        return pos1.row === pos2.row && pos1.col === pos2.col;
+    }
+
+    public isValidLevel(): boolean {
+        return this.gameMetrics.currentScore >= this.configuration.targetScore ||
+               this.gameMetrics.totalMoves < this.configuration.maxMoves;
+    }
+
+    protected onDestroy(): void {
+        this.animationQueue.length = 0;
+        console.log("🎮 现代化消除游戏引擎已清理");
+    }
 }
 

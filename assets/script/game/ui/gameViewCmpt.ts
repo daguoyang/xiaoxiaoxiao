@@ -421,11 +421,14 @@ export class SweetMatchGameView extends BaseViewCmpt {
         if (!this.hasStartedTouch) return;
         let pos = this.gridNode.getComponent(UITransform).convertToNodeSpaceAR(new Vec3(p.x, p.y, 1));
         let bc = this.checkClickOnBlock(pos);
-        if (bc && App.gameLogic.isNeighbor(bc, this.curTwo[0])) {
-            bc.setSelected(true);
-            this.curTwo.push(bc);
-            this.shouldStartChange = true;
-            this.startChangeCurTwoPos();
+        if (bc && this.curTwo[0]) {
+            let isNeighborResult = App.gameLogic.isNeighbor(bc, this.curTwo[0]);
+            if (isNeighborResult) {
+                bc.setSelected(true);
+                this.curTwo.push(bc);
+                this.shouldStartChange = true;
+                this.startChangeCurTwoPos();
+            }
         }
     }
     /** 触控事件（结束 ） */
@@ -614,7 +617,6 @@ export class SweetMatchGameView extends BaseViewCmpt {
                 App.audio.play("explosive_blast_fx")
                 break;
             case Bomb.allSame:
-                console.log("五消元素被触发，位置:", bc.h, bc.v, "节点状态:", bc.node ? "存在" : "已销毁");
                 let curType: number = -1;
                 // 先尝试从用户选中的元素中获取目标类型（用户主动触发的情况）
                 // 只有当用户选中的两个元素中有一个是当前五消元素时，才使用用户选择的目标类型
@@ -633,13 +635,10 @@ export class SweetMatchGameView extends BaseViewCmpt {
                             curType = this.curTwo[i].type;
                         }
                     }
-                    console.log("从用户选中元素获取目标类型:", curType);
                 } else {
-                    console.log("五消元素被其他炸弹波及");
                 }
                 // 如果没有找到目标类型，说明是被其他炸弹波及，随机选择一个类型
                 if (curType < 0) {
-                    console.log("五消元素被波及，寻找目标类型");
                     // 先尝试从周围找一个非炸弹类型
                     for (let i = bc.h - 1; i <= bc.h + 1 && i < this.H; i++) {
                         for (let j = bc.v - 1; j <= bc.v + 1 && j < this.V; j++) {
@@ -649,8 +648,7 @@ export class SweetMatchGameView extends BaseViewCmpt {
                                 let gridComp = item.getComponent(gridCmpt);
                                 if (gridComp && !this.isBomb(gridComp) && curType < 0) {
                                     curType = gridComp.type;
-                                    console.log("找到周围目标类型:", curType);
-                                    break;
+                                        break;
                                 }
                             }
                         }
@@ -671,7 +669,6 @@ export class SweetMatchGameView extends BaseViewCmpt {
                             let rotateComponent = node.getComponent('rotateSelf');
                             if (rotateComponent) {
                                 node.removeComponent('rotateSelf');
-                                console.log("移除五消元素旋转组件");
                             }
                             // 重置角度为0，确保不再旋转
                             node.angle = 0;
@@ -680,9 +677,7 @@ export class SweetMatchGameView extends BaseViewCmpt {
                 }
                 if (curType < 0) {
                     curType = Math.floor(Math.random() * App.gameLogic.blockCount);
-                    console.log("随机选择目标类型:", curType);
                 }
-                console.log("Final target type:", curType, "Begin eliminating same-type elements");
                 App.audio.play("rocket_launch_sound")
                 let eliminatedCount = 0;
                 for (let i = 0; i < this.H; i++) {
@@ -1137,34 +1132,75 @@ export class SweetMatchGameView extends BaseViewCmpt {
         if (!center) {
             center = item[Math.floor(item.length / 2)];
         }
-        let bombType = App.gameLogic.getBombType(item);
+
+        // 检测匹配形状
+        const shapeInfo = this.detectMatchShapeInfo(item);
+        let bombType = App.gameLogic.getBombType(item, shapeInfo);
+
+        // 调试信息：显示道具生成逻辑
+        const shapeDesc = shapeInfo.isHorizontal ? "横向" :
+                         shapeInfo.isVertical ? "竖向" :
+                         shapeInfo.isLT ? "T/L形状" : "未知";
+        const bombDesc = bombType === 8 ? "竖向导弹" :
+                        bombType === 9 ? "横向导弹" :
+                        bombType === 10 ? "炸弹" :
+                        bombType === 11 ? "彩色炸弹" : "普通";
+        console.log(`🎯 ${item.length}消${shapeDesc} → ${bombDesc}(类型${bombType})`);
+
         App.audio.play("banner_dismiss_audio");
+
+        // 先统计和飞行所有元素
         for (let j = 0; j < item.length; j++) {
             let ele: gridCmpt = item[j];
             let tp = ele.type;
             let worldPosition = ele.node.worldPosition
-            // 生成特效元素时也要统计目标
             this.flyItem(tp, worldPosition);
             this.addScoreByType(tp);
-            tween(ele.node).to(0.1, { position: this.blockPosArr[center.h][center.v] }).call(async (target) => {
-                let gt = target.getComponent(gridCmpt);
-                console.log(gt.h, gt.v)
-                if (gt.h == center.h && gt.v == center.v) {
-                    gt.setType(bombType);
-                }
-                else {
-                    // 在销毁前检查是否是特效元素，如果是则先触发特效
-                    if (this.isBomb(gt)) {
-                        console.log(`synthesisBomb中发现特效元素，位置:(${gt.h},${gt.v}), 类型:${gt.type}, 先触发特效`);
-                        await this.handleBomb(gt);
-                    } else {
-                        this.blockArr[gt.h][gt.v] = null;
-                        gt.node.destroy();
-                    }
-                }
-            }).start();
-
         }
+
+        // 清空所有位置，只保留中心位置
+        for (let j = 0; j < item.length; j++) {
+            let ele: gridCmpt = item[j];
+            if (ele.h != center.h || ele.v != center.v) {
+                // 非中心元素：清空blockArr并销毁
+                this.blockArr[ele.h][ele.v] = null;
+                tween(ele.node).to(0.1, { position: this.blockPosArr[center.h][center.v] }).call(() => {
+                    ele.node.destroy();
+                }).start();
+            }
+        }
+
+        // 中心元素转换为特效
+        center.setType(bombType);
+    }
+
+    /** 检测匹配形状信息 */
+    private detectMatchShapeInfo(item: gridCmpt[]): { isHorizontal?: boolean, isVertical?: boolean, isLT?: boolean } {
+        if (item.length < 3) return {};
+
+        const positions = item.map(grid => ({ h: grid.h, v: grid.v }));
+        const hPositions = positions.map(p => p.h);
+        const vPositions = positions.map(p => p.v);
+
+        const hRange = Math.max(...hPositions) - Math.min(...hPositions);
+        const vRange = Math.max(...vPositions) - Math.min(...vPositions);
+
+        // 纯水平线
+        if (hRange > 0 && vRange === 0) {
+            return { isHorizontal: true };
+        }
+
+        // 纯垂直线
+        if (vRange > 0 && hRange === 0) {
+            return { isVertical: true };
+        }
+
+        // 复杂形状（L/T）
+        if (hRange > 0 && vRange > 0) {
+            return { isLT: true };
+        }
+
+        return {};
     }
     /**
      * 去掉不合法的
@@ -1443,6 +1479,10 @@ export class SweetMatchGameView extends BaseViewCmpt {
             }
             // await ToolsHelper.delayTime(0.2);
             await this.checkReplenishBlock();
+
+            // 补充完成后检测并处理新的匹配
+            await this.autoEliminateLoop();
+
             resolve("");
         });
     }
@@ -1466,20 +1506,40 @@ export class SweetMatchGameView extends BaseViewCmpt {
     /** 补充新方块填补空缺 */
     async checkReplenishBlock() {
         return new Promise(async resolve => {
-            for (let i = 0; i < this.H; i++) {
-                for (let j = 0; j < this.V; j++) {
+            let replenishCount = 0;
+            let completedCount = 0;
+
+            // 从底部开始检查，确保从下往上填补
+            for (let j = 0; j < this.V; j++) {
+                for (let i = 0; i < this.H; i++) {
                     let block = this.blockArr[i][j];
                     let isHide = App.gameLogic.checkInHideList(i, j);
                     if (!block && !isHide) {
+                        replenishCount++;
                         let pos = this.blockPosArr[i][this.V - 1]
-                        let block = this.addBlock(i, j, v3(pos.x, pos.y + Constant.Width + 20, 1));
-                        this.blockArr[i][j] = block;
-                        tween(block).to(0.5, { position: this.blockPosArr[i][j] }, { easing: 'backOut' }).call(resolve).start();
+                        let newBlock = this.addBlock(i, j, v3(pos.x, pos.y + Constant.Width + 20, 1));
+                        if (newBlock) {
+                            this.blockArr[i][j] = newBlock;
+                            tween(newBlock)
+                                .to(0.5, { position: this.blockPosArr[i][j] }, { easing: 'backOut' })
+                                .call(() => {
+                                    completedCount++;
+                                    if (completedCount >= replenishCount) {
+                                        resolve("");
+                                    }
+                                })
+                                .start();
+                        } else {
+                            replenishCount--; // 如果创建失败，减少计数
+                        }
                     }
                 }
             }
-            await ToolsHelper.delayTime(0.5);
-            resolve("");
+
+            // 如果没有需要补充的方块，直接resolve
+            if (replenishCount === 0) {
+                resolve("");
+            }
         });
     }
 
@@ -1507,9 +1567,14 @@ export class SweetMatchGameView extends BaseViewCmpt {
                 }
                 count++;
                 let block = this.addBlock(i, j, pos);
-                block.setScale(v3(0, 0, 0));
-                tween(block).to(count / 100, { scale: v3(1, 1, 1) }).start();
-                this.blockArr[i][j] = block;
+                if (block) {
+                    block.setScale(v3(0, 0, 0));
+                    tween(block).to(count / 100, { scale: v3(1, 1, 1) }).start();
+                    this.blockArr[i][j] = block;
+                } else {
+                    console.error(`❌ 创建游戏方块失败 [${i},${j}]，跳过该位置`);
+                    this.blockArr[i][j] = null;
+                }
             }
         }
         await ToolsHelper.delayTime(0.8);
@@ -1524,9 +1589,25 @@ export class SweetMatchGameView extends BaseViewCmpt {
     }
 
     addBlock(i: number, j: number, pos: Vec3 = null) {
+        if (!this.gridPre) {
+            console.error(`❌ gridPre 为 null，无法创建方块 [${i},${j}]`);
+            return null;
+        }
+
         let block = instantiate(this.gridPre);
+        if (!block) {
+            console.error(`❌ 创建方块失败 [${i},${j}]`);
+            return null;
+        }
+
         this.gridNode.addChild(block);
-        block.getComponent(gridCmpt).initData(i, j);
+        const gridComponent = block.getComponent(gridCmpt);
+        if (gridComponent) {
+            gridComponent.initData(i, j);
+        } else {
+            console.error(`❌ 找不到 gridCmpt 组件 [${i},${j}]`);
+        }
+
         if (pos) {
             block.setPosition(pos);
         }
@@ -2235,9 +2316,9 @@ export class SweetMatchGameView extends BaseViewCmpt {
     /** 播放提示跳动动画 */
     playHintBounce() {
         if (!this.hintElements) return;
-        
-        const element1 = this.blockArr[this.hintElements.pos1.h][this.hintElements.pos1.v];
-        const element2 = this.blockArr[this.hintElements.pos2.h][this.hintElements.pos2.v];
+
+        const element1 = this.blockArr[this.hintElements.pos1.h]?.[this.hintElements.pos1.v];
+        const element2 = this.blockArr[this.hintElements.pos2.h]?.[this.hintElements.pos2.v];
         
         if (element1) {
             tween(element1)
@@ -2257,9 +2338,9 @@ export class SweetMatchGameView extends BaseViewCmpt {
     /** 重置提示元素的缩放 */
     resetHintElementsScale() {
         if (!this.hintElements) return;
-        
-        const element1 = this.blockArr[this.hintElements.pos1.h][this.hintElements.pos1.v];
-        const element2 = this.blockArr[this.hintElements.pos2.h][this.hintElements.pos2.v];
+
+        const element1 = this.blockArr[this.hintElements.pos1.h]?.[this.hintElements.pos1.v];
+        const element2 = this.blockArr[this.hintElements.pos2.h]?.[this.hintElements.pos2.v];
         
         if (element1) {
             element1.setScale(1, 1, 1);
