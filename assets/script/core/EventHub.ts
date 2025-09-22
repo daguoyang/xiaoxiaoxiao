@@ -9,7 +9,7 @@ interface Listener {
 /**
  * 事件管理
  */
-export class EventManager extends SingletonClass<EventManager> {
+export class EventHub extends SingletonClass<EventHub> {
     private _mapListener: Map<string, Listener[]> = new Map<string, Listener[]>();
 
     protected onDestroy() {

@@ -15,6 +15,7 @@ export class BaseSceneController extends Component {
     }
 
     destroy(): void {
+        this.viewList.clear();
         super.destroy();
     }
 

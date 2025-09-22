@@ -26,7 +26,7 @@ const NETWORK_ZINDEX = MSG_ZINDEX * 10;
 /**
  * 窗口管理
  */
-export class ViewManager extends SingletonClass<ViewManager> {
+export class UIFlowController extends SingletonClass<UIFlowController> {
     private sceneNode: Node;
     /** 所有独立窗口 */
     private allView: Map<string, BaseViewCmpt> = new Map();

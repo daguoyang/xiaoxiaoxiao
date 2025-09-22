@@ -356,7 +356,7 @@ class ProceduralLevelGenerator {
     }
 }
 
-export class MatchEngine extends SingletonClass<MatchEngine> {
+export class PlayfieldEngine extends SingletonClass<PlayfieldEngine> {
     private gameState: GameState = GameState.Idle;
     private configuration: GameConfiguration;
     private boardManager: BoardStateManager;
