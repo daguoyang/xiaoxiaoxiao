@@ -38,7 +38,7 @@ export class WebPlatform extends BasePlatform {
             selection.removeAllRanges();
             selection.addRange(originalRange);
         }
-        App.panel.showMsgTips('复制成功');
+        App.view.showMsgTips('复制成功');
     }
     async getClipboardContent(callback?: Function): Promise<string> {
         try {

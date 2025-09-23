@@ -131,7 +131,7 @@ export class GameConfigController extends BaseViewCmpt {
             () => {
                 // 广告播放成功，获得体力，直接重新开始
                 console.log("广告播放完成，获得体力，重新开始游戏");
-                App.panel.showMsgTips("获得1点体力！");
+                App.view.showMsgTips("获得1点体力！");
                 // 延迟一下再重新开始游戏
                 setTimeout(() => {
                     this.restartGame();
@@ -140,7 +140,7 @@ export class GameConfigController extends BaseViewCmpt {
             () => {
                 // 广告播放失败或用户取消
                 console.log("广告播放失败或用户取消");
-                App.panel.showMsgTips("未获得体力，无法重新开始");
+                App.view.showMsgTips("未获得体力，无法重新开始");
             }
         );
     }
@@ -149,7 +149,7 @@ export class GameConfigController extends BaseViewCmpt {
     private restartGame() {
         // 再次检查体力并消耗
         if (!App.heartManager.consumeHeart(1)) {
-            App.panel.showMsgTips("体力不足！");
+            App.view.showMsgTips("体力不足！");
             return;
         }
         
@@ -175,9 +175,9 @@ export class GameConfigController extends BaseViewCmpt {
         // 通过视图管理器正确关闭，确保从allView Map中删除
         // 检查是游戏内设置还是普通设置页面
         let viewName = ViewName.Single.eSettingView;
-        if (App.panel.getPanel(ViewName.Single.esettingGameView)) {
+        if (App.view.getViewByName(ViewName.Single.esettingGameView)) {
             viewName = ViewName.Single.esettingGameView;
         }
-        App.panel.hidePanel(viewName); 
+        App.view.closeView(viewName); 
     }
 }

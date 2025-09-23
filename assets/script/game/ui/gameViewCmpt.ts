@@ -109,7 +109,7 @@ export class SweetMatchGameView extends BaseViewCmpt {
     }
     /** 初始化 */
     async loadExtraData(lv: number) {
-        App.panel.hidePanel(ViewName.Single.eHomeView);
+        App.view.closeView(ViewName.Single.eHomeView);
         Advertise.showInterstitialAds();
         this.level = lv;
         this.data = await LevelConfig.getLevelData(lv);
@@ -283,7 +283,7 @@ export class SweetMatchGameView extends BaseViewCmpt {
             //lose
             if (this.flyingAnimationCount <= 0) {
                 // 没有飞行动画，立即失败
-                App.panel.showPanel(ViewName.Single.eResultView, this.level, false);
+                App.view.openView(ViewName.Single.eResultView, this.level, false);
             } else {
                 // 有飞行动画，标记需要在动画完成后检查
                 this.needCheckAfterAnimation = true;
@@ -382,7 +382,7 @@ export class SweetMatchGameView extends BaseViewCmpt {
         this.hasStartedTouch = false;
         this.updateStep();
         // Close result dialog, continue game
-        App.panel.hidePanel(ViewName.Single.eResultView);
+        App.view.closeView(ViewName.Single.eResultView);
     }
 
     /*********************************************  gameLogic *********************************************/
@@ -397,8 +397,8 @@ export class SweetMatchGameView extends BaseViewCmpt {
         // 如果已经胜利，不允许再操作
         if (this.hasWon) return;
         if (this.stepCount <= 0) {
-            App.panel.showMsgTips("步数不足");
-            App.panel.showPanel(ViewName.Single.eResultView, this.level, false);
+            App.view.showMsgTips("步数不足");
+            App.view.openView(ViewName.Single.eResultView, this.level, false);
             return;
         }
         
@@ -1724,19 +1724,19 @@ export class SweetMatchGameView extends BaseViewCmpt {
 
     /** 设置 */
     openGameSettings() {
-        App.panel.showPanel(ViewName.Single.esettingGameView);
+        App.view.openView(ViewName.Single.esettingGameView);
     }
 
     /** 购买金币 */
     enterShopMode() {
         App.sound.playAudio('ui_touch_feedback');
-        App.panel.showPanel(ViewName.Single.eBuyView);
+        App.view.openView(ViewName.Single.eBuyView);
     }
 
     /** 暂停 */
     async pauseGameplay() {
         App.sound.playAudio('ui_touch_feedback');
-        App.panel.showPanel(ViewName.Single.esettingGameView);
+        App.view.openView(ViewName.Single.esettingGameView);
     }
 
     /** 添加道具，广告位 */
@@ -1763,7 +1763,7 @@ export class SweetMatchGameView extends BaseViewCmpt {
             () => {
                 // 广告播放成功，获得道具
                 console.log(`广告播放完成，获得道具！`);
-                App.panel.showMsgTips(`获得道具！`);
+                App.view.showMsgTips(`获得道具！`);
                 
                 // 更新道具数量显示
                 this.updateToolsInfo();
@@ -1771,7 +1771,7 @@ export class SweetMatchGameView extends BaseViewCmpt {
             () => {
                 // 广告播放失败或用户取消
                 console.log("广告播放失败或用户取消");
-                App.panel.showMsgTips("未获得道具");
+                App.view.showMsgTips("未获得道具");
             }
         );
     }
@@ -1834,7 +1834,7 @@ export class SweetMatchGameView extends BaseViewCmpt {
             () => {
                 // 广告播放成功，获得道具
                 console.log(`广告播放完成，获得${toolNames[toolType]}`);
-                App.panel.showMsgTips(`获得${toolNames[toolType]}！`);
+                App.view.showMsgTips(`获得${toolNames[toolType]}！`);
                 
                 // 更新道具显示
                 this.updateToolsInfo();
@@ -1850,7 +1850,7 @@ export class SweetMatchGameView extends BaseViewCmpt {
             () => {
                 // 广告播放失败或用户取消
                 console.log("广告播放失败或用户取消");
-                App.panel.showMsgTips("未获得道具");
+                App.view.showMsgTips("未获得道具");
             }
         );
     }
@@ -2638,7 +2638,7 @@ export class SweetMatchGameView extends BaseViewCmpt {
             console.log(`  分数阈值: [${this.data?.scores?.join(', ')}]`);
             console.log(`  计算出的星数: ${this.starCount}`);
             console.log(`🎯 传递给胜利弹窗的数据: 关卡${this.level}, 星数${this.starCount}`);
-            App.panel.showPanel(ViewName.Single.eResultView, this.level, true, this.coutArr, this.starCount);
+            App.view.openView(ViewName.Single.eResultView, this.level, true, this.coutArr, this.starCount);
             return;
         }
         
@@ -2654,7 +2654,7 @@ export class SweetMatchGameView extends BaseViewCmpt {
                 console.log(`  分数阈值: [${this.data?.scores?.join(', ')}]`);
                 console.log(`  计算出的星数: ${this.starCount}`);
                 console.log(`🎯 延迟检查传递给胜利弹窗的数据: 关卡${this.level}, 星数${this.starCount}`);
-                App.panel.showPanel(ViewName.Single.eResultView, this.level, true, this.coutArr, this.starCount);
+                App.view.openView(ViewName.Single.eResultView, this.level, true, this.coutArr, this.starCount);
             } else {
                 // 递归继续检查
                 this.checkAndShowWinDialog();
@@ -2676,6 +2676,6 @@ export class SweetMatchGameView extends BaseViewCmpt {
     async onClick_pauseBtn() { await this.pauseGameplay(); }
     onClick_closeBtn() { 
         // 通过视图管理器正确关闭，确保从allView Map中删除
-        App.panel.hidePanel(ViewName.Single.eGameView); 
+        App.view.closeView(ViewName.Single.eGameView); 
     }
 }

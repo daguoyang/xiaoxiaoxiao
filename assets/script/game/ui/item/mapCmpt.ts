@@ -66,10 +66,10 @@ export class mapCmpt extends ScrollItemCmpt {
         let lv = App.gameLogic.curLevel;
         let idx = (this.index - 1) * 8 + +item.name;
         if (idx > lv) {
-            App.panel.showMsgTips("请先完成前面的关卡");
+            App.view.showMsgTips("请先完成前面的关卡");
             return;
         }
-        App.panel.showPanel(ViewName.Single.eChallengeView, idx);
+        App.view.openView(ViewName.Single.eChallengeView, idx);
     }
 
     /** 更新地图标记头像 */

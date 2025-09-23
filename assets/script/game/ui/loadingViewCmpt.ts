@@ -37,8 +37,8 @@ export class LoadingScene extends BaseViewCmpt {
             }
         }, async () => {
             this.scheduleOnce(() => {
-                // App.panel.showPanel(ViewName.Single.eHomeView);
-                App.panel.showPanel(ViewName.Single.eAcrossView);
+                // App.view.openView(ViewName.Single.eHomeView);
+                App.view.openView(ViewName.Single.eAcrossView);
                 // this.onClick_closeBtn();
             }, 1)
         }, async (err) => {

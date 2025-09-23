@@ -99,7 +99,7 @@ export class ModernGameView extends BaseViewCmpt {
     async loadExtraData(levelNumber: number): Promise<void> {
         try {
             // 关闭主菜单视图
-            App.panel.hidePanel(ViewName.Single.eHomeView);
+            App.view.closeView(ViewName.Single.eHomeView);
 
             // 加载关卡数据
             const levelData = await LevelConfig.getLevelData(levelNumber);
@@ -451,7 +451,7 @@ export class ModernGameView extends BaseViewCmpt {
     private handleInitializationError(error: any): void {
         console.error('游戏初始化失败:', error);
         // 返回主菜单或显示错误信息
-        App.panel.showPanel(ViewName.Single.eHomeView);
+        App.view.openView(ViewName.Single.eHomeView);
     }
 
     /**
@@ -459,7 +459,7 @@ export class ModernGameView extends BaseViewCmpt {
      */
     private handleGameEnd(gameEndData: any): void {
         // 显示结果界面
-        App.panel.showPanel(ViewName.Single.eResultView, gameEndData);
+        App.view.openView(ViewName.Single.eResultView, gameEndData);
     }
 
     /**

@@ -26,7 +26,7 @@ export class MainController extends BaseNodeCmpt {
 
     initView() {
         App.gameLogic.curLevel = LevelConfig.getCurLevel();
-        App.panel.showPanel(ViewName.Single.eLoadingView);
+        App.view.openView(ViewName.Single.eLoadingView);
     }
 
     evtKeyDown(key: EventKeyboard) {

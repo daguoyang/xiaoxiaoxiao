@@ -82,7 +82,7 @@ export class SubGameManager extends SingletonClass<SubGameManager> {
     //     /** 准备进入游戏 */
     //     async joinGame(gameInfo: clientmsg.IGameInfo) {
     //         if (this.isJoinGaming) {
-    //             App.panel.showMsgTips("110")
+    //             App.view.showMsgTips("110")
     //             return false;
     //         }
     //         this._joinTime = App.timer.timeJoinGameConst;
@@ -152,7 +152,7 @@ export class SubGameManager extends SingletonClass<SubGameManager> {
     //         }
 
     //         let msg = this.isWatchGame ? this.watchGameMsg : this.normalGameMsg;
-    //         App.panel.showPanel(`game${this.gameId}`, this.gameId, msg, this.isWatchGame);
+    //         App.view.openView(`game${this.gameId}`, this.gameId, msg, this.isWatchGame);
     //         // 字游戏显示出来完在隐藏大厅
     //         App.event.emit(EventName.Lobby.GAME_LOADING, true, this.gameId);
     //     }
@@ -166,7 +166,7 @@ export class SubGameManager extends SingletonClass<SubGameManager> {
     //     closeGame() {
     //         if (!this.gameId) return;
     //         ResLoadHelper.setBundle();
-    //         App.panel.hidePanel(`game${this.gameId}`);
+    //         App.view.closeView(`game${this.gameId}`);
     //         this.releaseGame();
     //         this.gameId = null;
     //         this.isPlay = false;
@@ -210,7 +210,7 @@ export class SubGameManager extends SingletonClass<SubGameManager> {
     //         this._joinTime--;
     //         if (this._joinTime < 0 && this.isJoinGaming) {
     //             this.closeGame();
-    //             App.panel.showMsgTips("111")
+    //             App.view.showMsgTips("111")
     //             this.isJoinGaming = false;
     //         }
     //     }

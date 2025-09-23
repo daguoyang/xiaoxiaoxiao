@@ -127,7 +127,7 @@ export class LevelSelectController extends BaseViewCmpt {
             () => {
                 // 广告播放成功，获得体力，直接开始游戏
                 console.log("广告播放完成，获得体力，开始游戏");
-                App.panel.showMsgTips("获得1点体力！");
+                App.view.showMsgTips("获得1点体力！");
                 // 延迟一下再开始游戏，让用户看到获得体力的提示
                 setTimeout(() => {
                     this.startGame();
@@ -136,7 +136,7 @@ export class LevelSelectController extends BaseViewCmpt {
             () => {
                 // 广告播放失败或用户取消
                 console.log("广告播放失败或用户取消");
-                App.panel.showMsgTips("未获得体力，无法开始游戏");
+                App.view.showMsgTips("未获得体力，无法开始游戏");
             }
         );
     }
@@ -154,7 +154,7 @@ export class LevelSelectController extends BaseViewCmpt {
             () => {
                 // 广告播放成功，获得道具
                 console.log(`广告播放完成，获得${toolNames[toolIndex]}`);
-                App.panel.showMsgTips(`获得${toolNames[toolIndex]}！`);
+                App.view.showMsgTips(`获得${toolNames[toolIndex]}！`);
                 
                 // 更新道具数量显示
                 this[`tCount${toolIndex}`] = GlobalFuncHelper.getBomb(toolTypes[toolIndex]);
@@ -169,7 +169,7 @@ export class LevelSelectController extends BaseViewCmpt {
             () => {
                 // 广告播放失败或用户取消
                 console.log("广告播放失败或用户取消");
-                App.panel.showMsgTips("未获得道具");
+                App.view.showMsgTips("未获得道具");
             }
         );
     }
@@ -178,7 +178,7 @@ export class LevelSelectController extends BaseViewCmpt {
     private startGame() {
         // 再次检查体力并消耗
         if (!App.heartManager.consumeHeart(1)) {
-            App.panel.showMsgTips("体力不足！");
+            App.view.showMsgTips("体力不足！");
             return;
         }
         
@@ -207,13 +207,13 @@ export class LevelSelectController extends BaseViewCmpt {
             }
         }
         this.handleClosePanel();
-        App.panel.showPanel(ViewName.Single.eGameView, this.lv);
+        App.view.openView(ViewName.Single.eGameView, this.lv);
     }
     
     // 兼容旧的按钮绑定系统  
     onClick_playBtn() { this.triggerStartGame(); }
     onClick_closeBtn() { 
         // 通过视图管理器正确关闭，确保从allView Map中删除
-        App.panel.hidePanel(ViewName.Single.eChallengeView); 
+        App.view.closeView(ViewName.Single.eChallengeView); 
     }
 }

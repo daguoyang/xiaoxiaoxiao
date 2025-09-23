@@ -144,7 +144,7 @@ export class BaseViewCmpt extends Component {
     protected handleClosePanel() {
         let viewName = this.node["viewName"];
         if (viewName) {
-            App.panel.hidePanel(viewName);
+            App.view.closeView(viewName);
         } else {
             this.onClose();
         }

@@ -128,7 +128,7 @@ class Helper {
 
     /** 显示失败界面 */
     showLoseView() {
-        App.panel.showPanel(ViewName.Single.eloseView);
+        App.view.openView(ViewName.Single.eloseView);
     }
 
 }
