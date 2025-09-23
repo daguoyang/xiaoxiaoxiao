@@ -79,7 +79,7 @@ export class LevelSelectController extends BaseViewCmpt {
     }
 
     triggerStartGame() {
-        App.audio.play('ui_touch_feedback');
+        App.sound.playAudio('ui_touch_feedback');
         
         // 检查体力是否足够
         if (!App.heartManager.hasEnoughHeart(1)) {
@@ -93,7 +93,7 @@ export class LevelSelectController extends BaseViewCmpt {
     }
 
     onClickToolBtn(btn: Node) {
-        App.audio.play('ui_touch_feedback');
+        App.sound.playAudio('ui_touch_feedback');
         let idx = +btn.name.substring(btn.name.length - 1, btn.name.length);
         if (this[`tCount${idx}`] <= 0) {
             // 道具不足时显示广告获取道具

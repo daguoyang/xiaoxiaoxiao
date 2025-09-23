@@ -3,7 +3,7 @@ import { SingletonClass } from "./singletonClass";
 import { I18nManager } from "./i18nManager";
 import { EventHub } from "./EventHub";
 import { UIFlowController } from "./UIFlowController";
-import { AudioManager, SoundType } from "./audioManager";
+import { SoundSystem, AudioChannel } from "./soundSystem";
 import { SubGameManager } from "./subGameManager";
 import { PlatformManager } from "./platformManager";
 import { UserInfo } from "./userInfo";
@@ -25,7 +25,7 @@ class GameApplication extends SingletonClass<GameApplication> {
     get subGame() { return SubGameManager.getInstance<SubGameManager>(SubGameManager); }
     get view() { return UIFlowController.getInstance<UIFlowController>(UIFlowController); }
     get event() { return EventHub.getInstance<EventHub>(EventHub); }
-    get audio() { return AudioManager.getInstance<AudioManager>(AudioManager); }
+    get sound() { return SoundSystem.getInstance<SoundSystem>(SoundSystem); }
     get i18n() { return I18nManager.getInstance<I18nManager>(I18nManager); }
     get notice() { return NoticeManager.getInstance<NoticeManager>(NoticeManager); }
     get timer() { return TimeManager.getInstance<TimeManager>(TimeManager); }
@@ -34,7 +34,7 @@ class GameApplication extends SingletonClass<GameApplication> {
 
     protected async onInit(canvas: Node) {
         this.user.init();
-        this.audio.init(canvas);
+        this.sound.init(canvas);
         this.view.init(canvas);
         this.timer.init();
         this.heartManager.init();
@@ -45,7 +45,7 @@ class GameApplication extends SingletonClass<GameApplication> {
 
     backHome(isStart: boolean = false, pageIdx: number = 2) {
         this.view.openView(ViewName.Single.eHomeView, isStart, pageIdx);
-        this.audio.play('game_theme_music', SoundType.Music, true);
+        this.sound.playAudio('game_theme_music', AudioChannel.BGM, true);
     }
 
     setBackLobby() {

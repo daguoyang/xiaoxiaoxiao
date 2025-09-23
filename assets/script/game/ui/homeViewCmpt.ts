@@ -12,7 +12,7 @@ import { ResLoadHelper } from '../../helpers/resLoadHelper';
 import { StorageHelper, StorageHelperKey } from '../../helpers/storageHelper';
 import { ToolsHelper } from '../../helpers/toolsHelper';
 import { Advertise } from '../../wx/advertise';
-import { SoundType } from '../../core/audioManager';
+import { AudioChannel } from '../../core/soundSystem';
 const { ccclass, property } = _decorator;
 
 enum Pages {
@@ -48,7 +48,7 @@ export class MainMenuController extends BaseViewCmpt {
         super.onLoad();
         
         // 播放主页面背景音乐
-        App.audio.play('game_theme_music', SoundType.Music, true);
+        App.sound.playAudio('game_theme_music', AudioChannel.BGM, true);
         
         this.btnNode = this.viewList.get("bottom/btn");
         this.pageView = this.viewList.get("page").getComponent(PageView);
@@ -244,7 +244,7 @@ export class MainMenuController extends BaseViewCmpt {
     }
 
     pressLocalButton() {
-        App.audio.play('ui_touch_feedback');
+        App.sound.playAudio('ui_touch_feedback');
         let offsetY = this.scrollview.getMaxScrollOffset().y;
         let lv = App.gameLogic.curLevel;
         this.scrollview.scrollToOffset(v2(0, offsetY - Math.floor(lv / 8) * 1024), 1);
@@ -252,7 +252,7 @@ export class MainMenuController extends BaseViewCmpt {
     }
 
     selectPlayerHead() {
-        App.audio.play('ui_touch_feedback');
+        App.sound.playAudio('ui_touch_feedback');
         this.showSelectedBtn('settingBtn');
         this.pageView.getPages().forEach((item, idx) => {
             item.active = idx == Pages.setting;
@@ -266,7 +266,7 @@ export class MainMenuController extends BaseViewCmpt {
     }
 
     openSettingsPanel(node: Node) {
-        App.audio.play('ui_touch_feedback');
+        App.sound.playAudio('ui_touch_feedback');
         this.showSelectedBtn(node.name);
         this.pageView.getPages().forEach((item, idx) => {
             item.active = idx == Pages.setting;
@@ -274,7 +274,7 @@ export class MainMenuController extends BaseViewCmpt {
         this.pageView.scrollToPage(Pages.setting, this.pageTime);
     }
     openShopPanel(node: Node) {
-        App.audio.play('ui_touch_feedback');
+        App.sound.playAudio('ui_touch_feedback');
         this.showSelectedBtn(node.name);
         this.pageView.getPages().forEach((item, idx) => {
             item.active = idx == Pages.shop;
@@ -282,7 +282,7 @@ export class MainMenuController extends BaseViewCmpt {
         this.pageView.scrollToPage(Pages.shop, this.pageTime);
     }
     returnToHome(node: Node) {
-        App.audio.play('ui_touch_feedback');
+        App.sound.playAudio('ui_touch_feedback');
         this.showSelectedBtn(node.name);
         this.pageView.getPages().forEach((item, idx) => {
             item.active = idx == Pages.home;
@@ -293,7 +293,7 @@ export class MainMenuController extends BaseViewCmpt {
         }
     }
     showRankingList(node: Node) {
-        App.audio.play('ui_touch_feedback');
+        App.sound.playAudio('ui_touch_feedback');
         this.showSelectedBtn(node.name);
         this.pageView.getPages().forEach((item, idx) => {
             item.active = idx == Pages.rank;
@@ -301,7 +301,7 @@ export class MainMenuController extends BaseViewCmpt {
         this.pageView.scrollToPage(Pages.rank, this.pageTime);
     }
     shareGameResult(node: Node) {
-        App.audio.play('ui_touch_feedback');
+        App.sound.playAudio('ui_touch_feedback');
         this.showSelectedBtn(node.name);
         this.pageView.getPages().forEach((item, idx) => {
             item.active = idx == Pages.share;
@@ -364,7 +364,7 @@ export class MainMenuController extends BaseViewCmpt {
     }
 
     activateSharePage() {
-        App.audio.play('ui_touch_feedback');
+        App.sound.playAudio('ui_touch_feedback');
         console.log("显示广告，广告ID：adunit-7fc34b1dba8ed852");
         Advertise.showVideoAds();
     }

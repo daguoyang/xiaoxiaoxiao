@@ -27,7 +27,7 @@ class Helper {
             }
             //需要自定义音效的按钮，末尾加入Audio字符串
             if (n.name.indexOf('Audio') < 0) {
-                // App.audio.play(1000002);
+                // App.sound.playAudio(1000002);
             }
             callback.call(target, n, ...args);
         })

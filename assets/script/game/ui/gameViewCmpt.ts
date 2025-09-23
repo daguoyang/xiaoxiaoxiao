@@ -5,7 +5,7 @@ import { EventName } from '../../definitions/eventName';
 import { LevelConfig } from '../../definitions/levelConfig';
 import { ViewName } from '../../definitions/viewNameConst';
 import { App } from '../../core/app';
-import { SoundType } from '../../core/audioManager';
+import { AudioChannel } from '../../core/soundSystem';
 import { CocosHelper } from '../../helpers/cocosHelper';
 import { GlobalFuncHelper } from '../../helpers/globalFuncHelper';
 import { ResLoadHelper } from '../../helpers/resLoadHelper';
@@ -78,7 +78,7 @@ export class SweetMatchGameView extends BaseViewCmpt {
             this[`onClick_toolBtn${i}`] = this.onClickToolButton.bind(this);
         }
         super.onLoad();
-        App.audio.play('ambient_melody', SoundType.Music, true);
+        App.sound.playAudio('ambient_melody', AudioChannel.BGM, true);
         this.gridMgr = this.viewList.get('center/gridManager').getComponent(GameGridManager);
         this.gridNode = this.viewList.get('center/gridNode');
         this.effNode = this.viewList.get('center/effNode');
@@ -338,7 +338,7 @@ export class SweetMatchGameView extends BaseViewCmpt {
     }
 
     throwTools(bombType: number = -1, worldPosition: Vec3 = null, isRemainingStep: boolean = false) {
-        App.audio.play("rocket_launch_sound")
+        App.sound.playAudio("rocket_launch_sound")
         let originPos = worldPosition || this.lbStep.worldPosition;
         let p1 = this.effNode.getComponent(UITransform).convertToNodeSpaceAR(originPos);
         let particle = instantiate(this.particlePre);
@@ -577,7 +577,7 @@ export class SweetMatchGameView extends BaseViewCmpt {
                         list.push(item.getComponent(gridCmpt));
                     }
                 }
-                App.audio.play("line_clear_audio")
+                App.sound.playAudio("line_clear_audio")
                 let rocket1 = instantiate(this.rocketPre);
                 this.effNode.addChild(rocket1);
                 if (bc.node) {
@@ -594,7 +594,7 @@ export class SweetMatchGameView extends BaseViewCmpt {
                         list.push(item.getComponent(gridCmpt));
                     }
                 }
-                App.audio.play("line_clear_audio")
+                App.sound.playAudio("line_clear_audio")
                 let rocket = instantiate(this.rocketPre);
                 this.effNode.addChild(rocket);
                 if (bc.node) {
@@ -614,7 +614,7 @@ export class SweetMatchGameView extends BaseViewCmpt {
                         }
                     }
                 }
-                App.audio.play("explosive_blast_fx")
+                App.sound.playAudio("explosive_blast_fx")
                 break;
             case Bomb.allSame:
                 let curType: number = -1;
@@ -678,7 +678,7 @@ export class SweetMatchGameView extends BaseViewCmpt {
                 if (curType < 0) {
                     curType = Math.floor(Math.random() * App.gameLogic.blockCount);
                 }
-                App.audio.play("rocket_launch_sound")
+                App.sound.playAudio("rocket_launch_sound")
                 let eliminatedCount = 0;
                 for (let i = 0; i < this.H; i++) {
                     for (let j = 0; j < this.V; j++) {
@@ -723,7 +723,7 @@ export class SweetMatchGameView extends BaseViewCmpt {
                         list.push(item.getComponent(gridCmpt));
                     }
                 }
-                App.audio.play("line_clear_audio")
+                App.sound.playAudio("line_clear_audio")
                 let rocket1 = instantiate(this.rocketPre);
                 this.effNode.addChild(rocket1);
                 rocket1.setPosition(bc.node.position);
@@ -736,7 +736,7 @@ export class SweetMatchGameView extends BaseViewCmpt {
                         list.push(item.getComponent(gridCmpt));
                     }
                 }
-                App.audio.play("line_clear_audio")
+                App.sound.playAudio("line_clear_audio")
                 let rocket = instantiate(this.rocketPre);
                 this.effNode.addChild(rocket);
                 rocket.setPosition(bc.node.position);
@@ -752,7 +752,7 @@ export class SweetMatchGameView extends BaseViewCmpt {
                         }
                     }
                 }
-                App.audio.play("explosive_blast_fx")
+                App.sound.playAudio("explosive_blast_fx")
                 break;
         }
         return list;
@@ -765,14 +765,14 @@ export class SweetMatchGameView extends BaseViewCmpt {
         switch (bc.type) {
             case Bomb.hor:
             case Bomb.ver:
-                App.audio.play("line_clear_audio");
+                App.sound.playAudio("line_clear_audio");
                 let rocket = instantiate(this.rocketPre);
                 this.effNode.addChild(rocket);
                 rocket.setPosition(bc.node.position);
                 rocket.getComponent(rocketCmpt).initData(bc.type);
                 break;
             case Bomb.bomb:
-                App.audio.play("explosive_blast_fx");
+                App.sound.playAudio("explosive_blast_fx");
                 break;
         }
     }
@@ -834,10 +834,10 @@ export class SweetMatchGameView extends BaseViewCmpt {
         let time = Constant.changeTime;
         let one = this.curTwo[0], two = this.curTwo[1];
         if (!isBack) {
-            App.audio.play("banner_appear_fx")
+            App.sound.playAudio("banner_appear_fx")
         }
         else {
-            App.audio.play("banner_dismiss_audio")
+            App.sound.playAudio("banner_dismiss_audio")
         }
         if (!one || !two) return;
         tween(one.node).to(time, { position: this.blockPosArr[two.h][two.v] }).start();
@@ -1052,9 +1052,9 @@ export class SweetMatchGameView extends BaseViewCmpt {
                     continue;
                 }
                 if (item.length > 3) {
-                    // App.audio.play(soundList[rand]) // 注释掉不存在的combo音效
+                    // App.sound.playAudio(soundList[rand]) // 注释掉不存在的combo音效
                 } else {
-                    App.audio.play('match_elimination');
+                    App.sound.playAudio('match_elimination');
                 }
                 for (let j = 0; j < item.length; j++) {
                     let ele: gridCmpt = item[j];
@@ -1089,7 +1089,7 @@ export class SweetMatchGameView extends BaseViewCmpt {
             // let rand = Math.floor(Math.random() * soundList.length);
             // this.scheduleOnce(() => {
             //     if (isValid(this)) {
-            //         App.audio.play(soundList[rand])
+            //         App.sound.playAudio(soundList[rand])
             //     }
             // }, 0.2); // 注释掉不存在的combo音效
             // 移除
@@ -1147,7 +1147,7 @@ export class SweetMatchGameView extends BaseViewCmpt {
                         bombType === 11 ? "彩色炸弹" : "普通";
         console.log(`🎯 ${item.length}消${shapeDesc} → ${bombDesc}(类型${bombType})`);
 
-        App.audio.play("banner_dismiss_audio");
+        App.sound.playAudio("banner_dismiss_audio");
 
         // 先统计和飞行所有元素
         for (let j = 0; j < item.length; j++) {
@@ -1693,7 +1693,7 @@ export class SweetMatchGameView extends BaseViewCmpt {
                     this.checkResult();
                 }
             }
-            // App.audio.play('Full');
+            // App.sound.playAudio('Full');
         }).start();
     }
 
@@ -1729,19 +1729,19 @@ export class SweetMatchGameView extends BaseViewCmpt {
 
     /** 购买金币 */
     enterShopMode() {
-        App.audio.play('ui_touch_feedback');
+        App.sound.playAudio('ui_touch_feedback');
         App.view.openView(ViewName.Single.eBuyView);
     }
 
     /** 暂停 */
     async pauseGameplay() {
-        App.audio.play('ui_touch_feedback');
+        App.sound.playAudio('ui_touch_feedback');
         App.view.openView(ViewName.Single.esettingGameView);
     }
 
     /** 添加道具，广告位 */
     onClickAddButton(btnNode: Node) {
-        App.audio.play('ui_touch_feedback');
+        App.sound.playAudio('ui_touch_feedback');
         let type: number = -1;
         switch (btnNode.name) {
             case "addBtn1":
@@ -1778,7 +1778,7 @@ export class SweetMatchGameView extends BaseViewCmpt {
     private isUsingBomb: boolean = false;
     /** 道具 */
     onClickToolButton(btnNode: Node) {
-        App.audio.play('ui_touch_feedback');
+        App.sound.playAudio('ui_touch_feedback');
         if (this.isUsingBomb) return;
         
         // 用户操作，重置提示计时器
@@ -2092,7 +2092,7 @@ export class SweetMatchGameView extends BaseViewCmpt {
             }
             
             // 播放洗牌音效
-            App.audio.play('banner_dismiss_audio');
+            App.sound.playAudio('banner_dismiss_audio');
         });
     }
 
@@ -2553,7 +2553,7 @@ export class SweetMatchGameView extends BaseViewCmpt {
         console.log(`当前目标完成状态:`, this.coutArr.map((item, index) => `目标${index}[类型${item[0]}]:${item[1]}`));
         
         // 播放全屏消除动画
-        App.audio.play("rocket_launch_sound");
+        App.sound.playAudio("rocket_launch_sound");
         for (let element of allElements) {
             let particle = instantiate(this.particlePre);
             this.effNode.addChild(particle);
