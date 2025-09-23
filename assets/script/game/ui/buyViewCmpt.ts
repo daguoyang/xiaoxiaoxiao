@@ -23,7 +23,7 @@ export class ShopController extends BaseViewCmpt {
     }
 
     loadExtraData() {
-        App.sound.playAudio('interface_popup_sound');
+        App.audio.play('interface_popup_sound');
         this.updateGoldDisplay();
     }
 
@@ -41,7 +41,7 @@ export class ShopController extends BaseViewCmpt {
      * 处理所有按钮点击 - 统一显示广告并给奖励
      */
     handleBtnEvent(btn: Node) {
-        App.sound.playAudio('ui_touch_feedback');
+        App.audio.play('ui_touch_feedback');
         
         // 显示广告
         console.log("显示广告，广告ID：adunit-7fc34b1dba8ed852");

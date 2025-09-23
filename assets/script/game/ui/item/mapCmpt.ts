@@ -62,7 +62,7 @@ export class mapCmpt extends ScrollItemCmpt {
     }
 
     activateLevel(item: Node) {
-        App.sound.playAudio('ui_touch_feedback');
+        App.audio.play('ui_touch_feedback');
         let lv = App.gameLogic.curLevel;
         let idx = (this.index - 1) * 8 + +item.name;
         if (idx > lv) {

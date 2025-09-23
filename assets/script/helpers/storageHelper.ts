@@ -122,10 +122,10 @@ class Helper {
         this.setData(key, data);
         if (key == StorageHelperKey.Music_Status) {
             if (defData) {
-                App.sound.unmute();
+                App.audio.resumeMusic();
             }
             else {
-                App.sound.muteAll();
+                App.audio.stopMusic();
             }
         }
     }

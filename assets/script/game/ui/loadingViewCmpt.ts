@@ -2,7 +2,7 @@ import { _decorator, Node, UITransform, AssetManager } from 'cc';
 import { BaseViewCmpt } from '../../base/baseViewCmpt';
 import { ViewName } from '../../definitions/viewNameConst';
 import { App } from '../../core/app';
-import { AudioChannel } from '../../core/soundSystem';
+import { SoundType } from '../../core/audioManager';
 import { CocosHelper } from '../../helpers/cocosHelper';
 import { ResLoadHelper } from '../../helpers/resLoadHelper';
 const { ccclass } = _decorator;
@@ -20,7 +20,7 @@ export class LoadingScene extends BaseViewCmpt {
         this.spPro.getComponent(UITransform).width = 0;
         CocosHelper.updateLabelText(this.lbPro, "Loading... 0.00%", false);
         this.startLoadResources();
-        App.sound.playAudio('game_theme_music', AudioChannel.BGM, true);
+        App.audio.play('game_theme_music', SoundType.Music, true);
     }
 
     startLoadResources() {
