@@ -6,6 +6,8 @@ import { RegionMatchDetector, MatchResult } from "./regionMatchDetector";
 import { EffectEventQueue, EffectEvent } from "./effectEventQueue";
 import { ScoreCalculator } from "./scoreCalculator";
 import { DynamicLevelGenerator } from "../level/dynamicLevelGenerator";
+import { IncrementalMatcher } from "./IncrementalMatcher";
+import { PhysicsFallSystem } from "./PhysicsFallSystem";
 
 export enum GameState {
     Idle = 'idle',
@@ -155,80 +157,28 @@ class BoardStateManager {
 
 class MatchDetectionEngine {
     private boardManager: BoardStateManager;
+    private incrementalMatcher: IncrementalMatcher;
 
     constructor(boardManager: BoardStateManager) {
         this.boardManager = boardManager;
+        this.incrementalMatcher = new IncrementalMatcher(
+            boardManager['width'],
+            boardManager['height'],
+            (pos) => this.boardManager.getCellType(pos),
+            (pos) => this.boardManager.getCandyType(pos),
+            (pos) => this.boardManager.isValidPosition(pos)
+        );
     }
 
     public detectAllMatches(): MatchGroup[] {
-        const matches: MatchGroup[] = [];
-        const visited = new Set<string>();
+        this.incrementalMatcher.markFullBoard();
+        const newMatches = this.incrementalMatcher.detectCombos();
 
-        for (let row = 0; row < this.boardManager['height']; row++) {
-            for (let col = 0; col < this.boardManager['width']; col++) {
-                const pos = { row, col };
-                const key = `${row},${col}`;
-
-                if (visited.has(key) || this.boardManager.getCellType(pos) !== CellType.Normal) {
-                    continue;
-                }
-
-                const horizontalMatch = this.findHorizontalMatch(pos);
-                const verticalMatch = this.findVerticalMatch(pos);
-
-                if (horizontalMatch.length >= 3) {
-                    const match = this.createMatchGroup(horizontalMatch, 'horizontal');
-                    matches.push(match);
-                    horizontalMatch.forEach(cell => visited.add(`${cell.row},${cell.col}`));
-                }
-
-                if (verticalMatch.length >= 3) {
-                    const match = this.createMatchGroup(verticalMatch, 'vertical');
-                    matches.push(match);
-                    verticalMatch.forEach(cell => visited.add(`${cell.row},${cell.col}`));
-                }
-            }
-        }
-
-        return this.consolidateMatches(matches);
+        return this.consolidateMatches(newMatches);
     }
 
-    private findHorizontalMatch(startPos: CellPosition): CellPosition[] {
-        const candyType = this.boardManager.getCandyType(startPos);
-        const match = [startPos];
 
-        for (let col = startPos.col + 1; col < this.boardManager['width']; col++) {
-            const pos = { row: startPos.row, col };
-            if (this.boardManager.getCandyType(pos) === candyType &&
-                this.boardManager.getCellType(pos) === CellType.Normal) {
-                match.push(pos);
-            } else {
-                break;
-            }
-        }
-
-        return match;
-    }
-
-    private findVerticalMatch(startPos: CellPosition): CellPosition[] {
-        const candyType = this.boardManager.getCandyType(startPos);
-        const match = [startPos];
-
-        for (let row = startPos.row + 1; row < this.boardManager['height']; row++) {
-            const pos = { row, col: startPos.col };
-            if (this.boardManager.getCandyType(pos) === candyType &&
-                this.boardManager.getCellType(pos) === CellType.Normal) {
-                match.push(pos);
-            } else {
-                break;
-            }
-        }
-
-        return match;
-    }
-
-    private createMatchGroup(cells: CellPosition[], direction: string): MatchGroup {
-        const pattern = this.determineMatchPattern(cells, direction);
+    private createMatchGroup(cells: CellPosition[], pattern: MatchPattern, candyType?: number): MatchGroup {
         const centerCell = this.findCenterCell(cells);
         const strength = cells.length;
 
@@ -273,8 +223,10 @@ class MatchDetectionEngine {
         }
     }
 
-    private consolidateMatches(matches: MatchGroup[]): MatchGroup[] {
-        return matches;
+    private consolidateMatches(matches: any[]): MatchGroup[] {
+        return matches.map(match => {
+            return this.createMatchGroup(match.cells, match.pattern, match.candyType);
+        });
     }
 
     private generateMatchId(): string {
@@ -363,6 +315,7 @@ export class PlayfieldEngine extends SingletonClass<PlayfieldEngine> {
     private matchDetector: MatchDetectionEngine;
     private levelGenerator: ProceduralLevelGenerator;
     private gameMetrics: GameMetrics;
+    private fallSystem: PhysicsFallSystem;
 
     private animationQueue: Array<() => Promise<void>> = [];
     private isProcessingAnimations: boolean = false;
@@ -526,6 +479,14 @@ export class PlayfieldEngine extends SingletonClass<PlayfieldEngine> {
         );
         this.matchDetector = new MatchDetectionEngine(this.boardManager);
         this.levelGenerator = new ProceduralLevelGenerator();
+        this.fallSystem = new PhysicsFallSystem(
+            this.configuration.boardWidth,
+            this.configuration.boardHeight,
+            (pos) => this.boardManager.getCellType(pos),
+            (pos) => this.boardManager.getCandyType(pos),
+            (pos, type) => this.boardManager.setCellType(pos, type),
+            (pos, type) => this.boardManager.setCandyType(pos, type)
+        );
     }
 
     private resetGameMetrics(): void {
@@ -694,31 +655,7 @@ export class PlayfieldEngine extends SingletonClass<PlayfieldEngine> {
     }
 
     private async applyCandyGravity(): Promise<void> {
-        for (let col = 0; col < this.configuration.boardWidth; col++) {
-            let writeIndex = this.configuration.boardHeight - 1;
-
-            for (let row = this.configuration.boardHeight - 1; row >= 0; row--) {
-                const pos = { row, col };
-                if (this.boardManager.getCellType(pos) === CellType.Normal ||
-                    this.boardManager.getCellType(pos) === CellType.Special) {
-
-                    if (writeIndex !== row) {
-                        const writePos = { row: writeIndex, col };
-                        const candyType = this.boardManager.getCandyType(pos);
-                        const cellType = this.boardManager.getCellType(pos);
-
-                        this.boardManager.setCandyType(writePos, candyType);
-                        this.boardManager.setCellType(writePos, cellType);
-
-                        this.boardManager.setCandyType(pos, 0);
-                        this.boardManager.setCellType(pos, CellType.Empty);
-                    }
-                    writeIndex--;
-                }
-            }
-        }
-
-        await this.animateGravity();
+        await this.fallSystem.executeFalling();
     }
 
     private async fillEmptyCells(): Promise<void> {
