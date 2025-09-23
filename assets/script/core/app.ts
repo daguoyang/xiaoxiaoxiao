@@ -1,4 +1,3 @@
-// 恢复原始App实现，只重命名项目标识
 import { SingletonClass } from "./singletonClass";
 import { I18nManager } from "./i18nManager";
 import { EventHub } from "./EventHub";
@@ -15,33 +14,48 @@ import { PlayfieldEngine } from "../game/engine/PlayfieldEngine";
 import { WxMgr } from "../wx/wxManager";
 import { ViewName } from "../definitions/viewNameConst";
 import { Node } from "cc";
+import { GameServices, Services } from "./GameServices";
 
-/**
- * 游戏应用管理器
- */
 class GameApplication extends SingletonClass<GameApplication> {
-    get user() { return UserInfo.getInstance<UserInfo>(UserInfo); }
-    get platform() { return PlatformManager.getInstance<PlatformManager>(PlatformManager); }
-    get subGame() { return SubGameManager.getInstance<SubGameManager>(SubGameManager); }
-    get view() { return UIFlowController.getInstance<UIFlowController>(UIFlowController); }
-    get event() { return EventHub.getInstance<EventHub>(EventHub); }
-    get audio() { return AudioManager.getInstance<AudioManager>(AudioManager); }
-    get i18n() { return I18nManager.getInstance<I18nManager>(I18nManager); }
-    get notice() { return NoticeManager.getInstance<NoticeManager>(NoticeManager); }
-    get timer() { return TimeManager.getInstance<TimeManager>(TimeManager); }
-    get heartManager() { return SimpleHeartManager.getInstance<SimpleHeartManager>(SimpleHeartManager); }
-    get gameLogic() { return PlayfieldEngine.getInstance<PlayfieldEngine>(PlayfieldEngine); }
-
     protected async onInit(canvas: Node) {
-        this.user.init();
-        this.audio.init(canvas);
-        this.view.init(canvas);
-        this.timer.init();
-        this.heartManager.init();
-        this.gameLogic.init();
+        Services.register(GameServices.tokens.User, UserInfo.getInstance<UserInfo>(UserInfo));
+        Services.register(GameServices.tokens.Platform, PlatformManager.getInstance<PlatformManager>(PlatformManager));
+        Services.register(GameServices.tokens.Events, EventHub.getInstance<EventHub>(EventHub));
+        Services.register(GameServices.tokens.Views, UIFlowController.getInstance<UIFlowController>(UIFlowController));
+        Services.register(GameServices.tokens.Audio, AudioManager.getInstance<AudioManager>(AudioManager));
+        Services.register(GameServices.tokens.I18n, I18nManager.getInstance<I18nManager>(I18nManager));
+        Services.register(GameServices.tokens.Notice, NoticeManager.getInstance<NoticeManager>(NoticeManager));
+        Services.register(GameServices.tokens.Engine, PlayfieldEngine.getInstance<PlayfieldEngine>(PlayfieldEngine));
+
+        const subGameToken = Symbol('SubGame');
+        const timerToken = Symbol('Timer');
+        const heartToken = Symbol('Heart');
+        Services.register(subGameToken, SubGameManager.getInstance<SubGameManager>(SubGameManager));
+        Services.register(timerToken, TimeManager.getInstance<TimeManager>(TimeManager));
+        Services.register(heartToken, SimpleHeartManager.getInstance<SimpleHeartManager>(SimpleHeartManager));
+
+        Services.get<UserInfo>(GameServices.tokens.User).init();
+        Services.get<AudioManager>(GameServices.tokens.Audio).init(canvas);
+        Services.get<UIFlowController>(GameServices.tokens.Views).init(canvas);
+        Services.get<TimeManager>(timerToken).init();
+        Services.get<SimpleHeartManager>(heartToken).init();
+        Services.get<PlayfieldEngine>(GameServices.tokens.Engine).init();
+
         StorageHelper.initData();
         WxMgr.init();
     }
+
+    get user() { return Services.get<UserInfo>(GameServices.tokens.User); }
+    get platform() { return Services.get<PlatformManager>(GameServices.tokens.Platform); }
+    get subGame() { return SubGameManager.getInstance<SubGameManager>(SubGameManager); }
+    get view() { return Services.get<UIFlowController>(GameServices.tokens.Views); }
+    get event() { return Services.get<EventHub>(GameServices.tokens.Events); }
+    get audio() { return Services.get<AudioManager>(GameServices.tokens.Audio); }
+    get i18n() { return Services.get<I18nManager>(GameServices.tokens.I18n); }
+    get notice() { return Services.get<NoticeManager>(GameServices.tokens.Notice); }
+    get timer() { return TimeManager.getInstance<TimeManager>(TimeManager); }
+    get heartManager() { return SimpleHeartManager.getInstance<SimpleHeartManager>(SimpleHeartManager); }
+    get gameLogic() { return Services.get<PlayfieldEngine>(GameServices.tokens.Engine); }
 
     backHome(isStart: boolean = false, pageIdx: number = 2) {
         this.view.openView(ViewName.Single.eHomeView, isStart, pageIdx);

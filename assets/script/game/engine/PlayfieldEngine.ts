@@ -78,8 +78,8 @@ export interface GameMetrics {
 }
 
 class BoardStateManager {
-    private boardState: CellType[][];
-    private candyTypes: number[][];
+    private gridData: CellType[][];
+    private tileColors: number[][];
     private width: number;
     private height: number;
 
@@ -90,37 +90,37 @@ class BoardStateManager {
     }
 
     private initializeBoard(): void {
-        this.boardState = Array(this.height).fill(null).map(() =>
+        this.gridData = Array(this.height).fill(null).map(() =>
             Array(this.width).fill(CellType.Normal)
         );
-        this.candyTypes = Array(this.height).fill(null).map(() =>
+        this.tileColors = Array(this.height).fill(null).map(() =>
             Array(this.width).fill(0)
         );
     }
 
     public getCellType(pos: CellPosition): CellType {
         if (this.isValidPosition(pos)) {
-            return this.boardState[pos.row][pos.col];
+            return this.gridData[pos.row][pos.col];
         }
         return CellType.Blocked;
     }
 
     public setCellType(pos: CellPosition, type: CellType): void {
         if (this.isValidPosition(pos)) {
-            this.boardState[pos.row][pos.col] = type;
+            this.gridData[pos.row][pos.col] = type;
         }
     }
 
     public getCandyType(pos: CellPosition): number {
         if (this.isValidPosition(pos)) {
-            return this.candyTypes[pos.row][pos.col];
+            return this.tileColors[pos.row][pos.col];
         }
         return 0;
     }
 
     public setCandyType(pos: CellPosition, type: number): void {
         if (this.isValidPosition(pos)) {
-            this.candyTypes[pos.row][pos.col] = type;
+            this.tileColors[pos.row][pos.col] = type;
         }
     }
 
@@ -309,7 +309,7 @@ class ProceduralLevelGenerator {
 }
 
 export class PlayfieldEngine extends SingletonClass<PlayfieldEngine> {
-    private gameState: GameState = GameState.Idle;
+    private playState: GameState = GameState.Idle;
     private configuration: GameConfiguration;
     private boardManager: BoardStateManager;
     private matchDetector: MatchDetectionEngine;
@@ -502,14 +502,14 @@ export class PlayfieldEngine extends SingletonClass<PlayfieldEngine> {
 
     public async startLevel(levelNumber: number): Promise<void> {
         this.curLevel = levelNumber;
-        this.gameState = GameState.Idle;
+        this.playState = GameState.Idle;
 
         const obstacles = this.levelGenerator.generateLevel(levelNumber);
         this.hideList = obstacles;
         this.boardManager.applyObstacles(obstacles);
 
         await this.initializeBoardCandies();
-        this.gameState = GameState.PlayerInput;
+        this.playState = GameState.PlayerInput;
 
         console.log(`🎯 关卡${levelNumber}开始 - ${obstacles.length}个障碍物`);
     }
@@ -519,7 +519,7 @@ export class PlayfieldEngine extends SingletonClass<PlayfieldEngine> {
             for (let col = 0; col < this.configuration.boardWidth; col++) {
                 const pos = { row, col };
                 if (this.boardManager.getCellType(pos) === CellType.Normal) {
-                    const candyType = this.generateRandomCandyType();
+                    const candyType = this.createRandomTile();
                     this.boardManager.setCandyType(pos, candyType);
                 }
             }
@@ -528,7 +528,7 @@ export class PlayfieldEngine extends SingletonClass<PlayfieldEngine> {
         await this.removeInitialMatches();
     }
 
-    private generateRandomCandyType(): number {
+    private createRandomTile(): number {
         return Math.floor(Math.random() * this.configuration.candyTypes) + 1;
     }
 
@@ -542,7 +542,7 @@ export class PlayfieldEngine extends SingletonClass<PlayfieldEngine> {
 
             for (const match of matches) {
                 for (const cell of match.cells) {
-                    const newType = this.generateRandomCandyType();
+                    const newType = this.createRandomTile();
                     this.boardManager.setCandyType(cell, newType);
                 }
             }
@@ -555,7 +555,7 @@ export class PlayfieldEngine extends SingletonClass<PlayfieldEngine> {
     }
 
     public async executeSwap(from: CellPosition, to: CellPosition): Promise<boolean> {
-        if (this.gameState !== GameState.PlayerInput) {
+        if (this.playState !== GameState.PlayerInput) {
             return false;
         }
 
@@ -570,7 +570,7 @@ export class PlayfieldEngine extends SingletonClass<PlayfieldEngine> {
             return false;
         }
 
-        this.gameState = GameState.Processing;
+        this.playState = GameState.Processing;
         await this.performSwap(from, to);
 
         const matches = this.matchDetector.detectAllMatches();
@@ -581,7 +581,7 @@ export class PlayfieldEngine extends SingletonClass<PlayfieldEngine> {
             await this.revertSwap(from, to);
         }
 
-        this.gameState = GameState.PlayerInput;
+        this.playState = GameState.PlayerInput;
         return true;
     }
 
@@ -620,7 +620,7 @@ export class PlayfieldEngine extends SingletonClass<PlayfieldEngine> {
         while (currentMatches.length > 0 && chainCount < this.configuration.chainReactionDepth) {
             chainCount++;
 
-            await this.executeMatchEffects(currentMatches);
+            await this.processMatchResults(currentMatches);
             await this.applyCandyGravity();
             await this.fillEmptyCells();
 
@@ -637,7 +637,7 @@ export class PlayfieldEngine extends SingletonClass<PlayfieldEngine> {
         console.log(`✅ 连锁完成 - 总层数: ${chainCount}, 当前得分: ${this.gameMetrics.currentScore}`);
     }
 
-    private async executeMatchEffects(matches: MatchGroup[]): Promise<void> {
+    private async processMatchResults(matches: MatchGroup[]): Promise<void> {
         for (const match of matches) {
             for (const cell of match.cells) {
                 this.boardManager.setCellType(cell, CellType.Empty);
@@ -663,7 +663,7 @@ export class PlayfieldEngine extends SingletonClass<PlayfieldEngine> {
             for (let row = this.configuration.boardHeight - 1; row >= 0; row--) {
                 const pos = { row, col };
                 if (this.boardManager.getCellType(pos) === CellType.Empty) {
-                    const candyType = this.generateRandomCandyType();
+                    const candyType = this.createRandomTile();
                     this.boardManager.setCandyType(pos, candyType);
                     this.boardManager.setCellType(pos, CellType.Normal);
                 }
@@ -716,7 +716,7 @@ export class PlayfieldEngine extends SingletonClass<PlayfieldEngine> {
     }
 
     public getGameState(): GameState {
-        return this.gameState;
+        return this.playState;
     }
 
     public checkInHideList(row: number, col: number): boolean {
