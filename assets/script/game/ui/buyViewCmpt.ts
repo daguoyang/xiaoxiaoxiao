@@ -52,20 +52,20 @@ export class ShopController extends BaseViewCmpt {
             case 'itemBtn7': // 体力相关
                 App.heartManager.addHeart(1);
                 App.event.emit(EventName.Game.HeartUpdate);
-                App.view.showMsgTips("观看广告获得体力！");
+                App.panel.showMsgTips("观看广告获得体力！");
                 break;
             case 'itemBtn1': // 大礼包
                 GlobalFuncHelper.setGold(100);
                 App.heartManager.addHeart(1);
                 App.event.emit(EventName.Game.UpdataGold);
                 App.event.emit(EventName.Game.HeartUpdate);
-                App.view.showMsgTips("观看广告获得大礼包！");
+                App.panel.showMsgTips("观看广告获得大礼包！");
                 break;
             default:
                 // 其他按钮给金币奖励
                 GlobalFuncHelper.setGold(50);
                 App.event.emit(EventName.Game.UpdataGold);
-                App.view.showMsgTips("观看广告获得金币！");
+                App.panel.showMsgTips("观看广告获得金币！");
                 break;
         }
         
@@ -83,6 +83,6 @@ export class ShopController extends BaseViewCmpt {
     onClick_itemBtn(btn: Node) { this.purchaseItem(btn); }
     onClick_closeBtn() { 
         // 通过视图管理器正确关闭，确保从allView Map中删除
-        App.view.closeView(ViewName.Single.eBuyView); 
+        App.panel.hidePanel(ViewName.Single.eBuyView); 
     }
 }

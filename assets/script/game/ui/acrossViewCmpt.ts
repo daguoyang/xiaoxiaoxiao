@@ -10,11 +10,11 @@ export class TransitionDialog extends BaseViewCmpt {
     }
 
     loadExtraData() {
-        App.view.closeView(ViewName.Single.eLoadingView);
+        App.panel.hidePanel(ViewName.Single.eLoadingView);
 
     }
     initiateTransition() {
-        App.view.openView(ViewName.Single.eHomeView);
+        App.panel.showPanel(ViewName.Single.eHomeView);
     }
     
     // 兼容旧的按钮绑定系统
@@ -23,7 +23,7 @@ export class TransitionDialog extends BaseViewCmpt {
     }
     onClick_closeBtn() { 
         // 通过视图管理器正确关闭，确保从allView Map中删除
-        App.view.closeView(ViewName.Single.eAcrossView); 
+        App.panel.hidePanel(ViewName.Single.eAcrossView); 
     }
 }
 

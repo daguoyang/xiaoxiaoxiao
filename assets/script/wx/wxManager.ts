@@ -230,7 +230,7 @@ export class WxManager {
                 imageUrl: tempFilePath
             })
         } else {
-            App.view.showMsgTips("请在小程序中测试");
+            App.panel.showMsgTips("请在小程序中测试");
             return;
         }
         if (isAdd) {

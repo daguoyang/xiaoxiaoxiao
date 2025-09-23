@@ -88,7 +88,7 @@ export class AndroidPlatform extends NativePlatform {
         switch (operation) {
             case Native_Operation.SavePicture:
             case Native_Operation.CopyToClipboard:
-                App.view.showMsgTips(data);
+                App.panel.showMsgTips(data);
                 break;
 
             case Native_Operation.FaceBookLogin:

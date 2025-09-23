@@ -48,7 +48,7 @@ export class NoticeManager extends SingletonClass<NoticeManager> {
 
     //     /** 跑马灯 */
     //     onHandlerMarqueeMessageNtc(data: clientmsg.IMarqueeMessageNtc) {
-    //         App.view.showMarquee(data);
+    //         App.panel.showMarquee(data);
     //     }
 
     //     /** 邮件*/
@@ -133,7 +133,7 @@ export class NoticeManager extends SingletonClass<NoticeManager> {
     //         switch (data.reason) {
     //             case RechargeReturn.WalletInCus:
     //             case RechargeReturn.WalletInOnline:
-    //                 App.view.showMsgTips("109");
+    //                 App.panel.showMsgTips("109");
     //                 return;
     //         }
 
@@ -168,6 +168,6 @@ export class NoticeManager extends SingletonClass<NoticeManager> {
     //             marqueedata: [data],
     //             operationtype: 1,
     //         }
-    //         App.view.showMarquee(dt);
+    //         App.panel.showMarquee(dt);
     //     }
 }

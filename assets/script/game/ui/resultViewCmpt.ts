@@ -104,7 +104,7 @@ export class GameResultController extends BaseViewCmpt {
         }
         
         // 标记结果已处理，防止重复弹窗
-        let gameView = App.view.getViewByName(ViewName.Single.eGameView);
+        let gameView = App.panel.getPanel(ViewName.Single.eGameView);
         if (gameView) {
             let sweetMatchGameView = gameView.getComponent('SweetMatchGameView');
             if (sweetMatchGameView) {
@@ -113,9 +113,9 @@ export class GameResultController extends BaseViewCmpt {
         }
         
         // 关闭视图并切换到主页
-        App.view.closeView(ViewName.Single.eResultView);
-        App.view.closeView(ViewName.Single.eGameView);
-        App.view.openView(ViewName.Single.eHomeView, true);
+        App.panel.hidePanel(ViewName.Single.eResultView);
+        App.panel.hidePanel(ViewName.Single.eGameView);
+        App.panel.showPanel(ViewName.Single.eHomeView, true);
     }
     /** 获取奖励 - 观看广告 */
     handleShareResult() {
@@ -141,7 +141,7 @@ export class GameResultController extends BaseViewCmpt {
             }
             
             // 标记结果已处理，防止重复弹窗
-            let gameView = App.view.getViewByName(ViewName.Single.eGameView);
+            let gameView = App.panel.getPanel(ViewName.Single.eGameView);
             if (gameView) {
                 let sweetMatchGameView = gameView.getComponent('SweetMatchGameView');
                 if (sweetMatchGameView) {
@@ -150,14 +150,14 @@ export class GameResultController extends BaseViewCmpt {
             }
             
             // 关闭视图并返回主页
-            App.view.closeView(ViewName.Single.eResultView);
-            App.view.closeView(ViewName.Single.eGameView);
-            App.view.openView(ViewName.Single.eHomeView, true);
+            App.panel.hidePanel(ViewName.Single.eResultView);
+            App.panel.hidePanel(ViewName.Single.eGameView);
+            App.panel.showPanel(ViewName.Single.eHomeView, true);
         } else {
             // 失败状态：购买道具继续当前关卡
             let count = +GlobalFuncHelper.getGold();
             if (count < 200) {
-                App.view.showMsgTips("金币不足")
+                App.panel.showMsgTips("金币不足")
                 Advertise.showVideoAds();
                 return;
             }
@@ -186,7 +186,7 @@ export class GameResultController extends BaseViewCmpt {
         console.log(`开始关闭视图并返回主页...`);
         
         // 标记结果已处理，防止重复弹窗
-        let gameView = App.view.getViewByName(ViewName.Single.eGameView);
+        let gameView = App.panel.getPanel(ViewName.Single.eGameView);
         if (gameView) {
             let sweetMatchGameView = gameView.getComponent('SweetMatchGameView');
             if (sweetMatchGameView) {
@@ -196,9 +196,9 @@ export class GameResultController extends BaseViewCmpt {
         }
         
         // 直接关闭所有视图并返回主页
-        App.view.closeView(ViewName.Single.eResultView);
-        App.view.closeView(ViewName.Single.eGameView);
-        App.view.openView(ViewName.Single.eHomeView, true);
+        App.panel.hidePanel(ViewName.Single.eResultView);
+        App.panel.hidePanel(ViewName.Single.eGameView);
+        App.panel.showPanel(ViewName.Single.eHomeView, true);
         console.log(`关闭按钮处理完成`);
     }
 
@@ -214,7 +214,7 @@ export class GameResultController extends BaseViewCmpt {
             }
             
             // 标记结果已处理
-            let gameView = App.view.getViewByName(ViewName.Single.eGameView);
+            let gameView = App.panel.getPanel(ViewName.Single.eGameView);
             if (gameView) {
                 let sweetMatchGameView = gameView.getComponent('SweetMatchGameView');
                 if (sweetMatchGameView) {
@@ -223,9 +223,9 @@ export class GameResultController extends BaseViewCmpt {
             }
             
             // 关闭弹窗并跳转
-            App.view.closeView(ViewName.Single.eResultView);
-            App.view.closeView(ViewName.Single.eGameView);
-            App.view.openView(ViewName.Single.eHomeView, true);
+            App.panel.hidePanel(ViewName.Single.eResultView);
+            App.panel.hidePanel(ViewName.Single.eGameView);
+            App.panel.showPanel(ViewName.Single.eHomeView, true);
             console.log(`自动跳转完成`);
         }
     }
@@ -237,6 +237,6 @@ export class GameResultController extends BaseViewCmpt {
     async onClick_guanbiBtn() { await this.handleCloseDialog(); }
     onClick_closeBtn() { 
         // 通过视图管理器正确关闭，确保从allView Map中删除
-        App.view.closeView(ViewName.Single.eResultView); 
+        App.panel.hidePanel(ViewName.Single.eResultView); 
     }
 }

@@ -95,9 +95,9 @@ export class MainMenuController extends BaseViewCmpt {
         }
     }
     async loadExtraData(isStart: boolean, pageIndex: number = 2) {
-        App.view.closeView(ViewName.Single.eLoadingView);
-        App.view.closeView(ViewName.Single.eGameView);
-        App.view.closeView(ViewName.Single.eAcrossView);
+        App.panel.hidePanel(ViewName.Single.eLoadingView);
+        App.panel.hidePanel(ViewName.Single.eGameView);
+        App.panel.hidePanel(ViewName.Single.eAcrossView);
 
         this.isStart = isStart;
         this.pageView.getPages().forEach((item, idx) => {
@@ -225,7 +225,7 @@ export class MainMenuController extends BaseViewCmpt {
         if (!this.isStart) return;
         this.scheduleOnce(() => {
             let lv = App.gameLogic.curLevel;
-            App.view.openView(ViewName.Single.eChallengeView, lv);
+            App.panel.showPanel(ViewName.Single.eChallengeView, lv);
         }, 1);
     }
 
@@ -240,7 +240,7 @@ export class MainMenuController extends BaseViewCmpt {
 
     /** 滚动到顶端了，给个解锁更多的提示 */
     async scrollingToTop() {
-        App.view.showMsgTips("先完成前面关卡即可解锁更多关卡");
+        App.panel.showMsgTips("先完成前面关卡即可解锁更多关卡");
     }
 
     pressLocalButton() {
@@ -784,7 +784,7 @@ export class MainMenuController extends BaseViewCmpt {
     onClick_sharePageBtn() { this.activateSharePage(); }
     onClick_closeBtn() { 
         // 通过视图管理器正确关闭，确保从allView Map中删除
-        App.view.closeView(ViewName.Single.eHomeView); 
+        App.panel.hidePanel(ViewName.Single.eHomeView); 
     }
 
 }
