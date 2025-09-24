@@ -3,7 +3,7 @@ import { Component, JsonAsset, Label, Node, Sprite, SpriteFrame, _decorator } fr
 import { BaseNodeCmpt } from "./baseNodeCmpt";
 const { ccclass, property } = _decorator;
 @ccclass("scrollItemCmpt")
-export default class ScrollItemCmpt extends BaseNodeCmpt {
+class ScrollableItemComponent extends BaseNodeCmpt {
 
     protected onLoad(): void {
         super.onLoad();
@@ -22,3 +22,6 @@ export default class ScrollItemCmpt extends BaseNodeCmpt {
 
     }
 }
+
+export default ScrollableItemComponent;
+export { ScrollableItemComponent as ScrollItemCmpt };

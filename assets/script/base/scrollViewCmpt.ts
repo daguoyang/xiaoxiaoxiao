@@ -11,7 +11,7 @@ export interface InitData {
 }
 
 @ccclass("scrollViewCmpt")
-export class ScrollViewCmpt extends ScrollView {
+export class ScrollViewComponent extends ScrollView {
 
     @property(Node)
     scrollItem: Node = null;
@@ -120,3 +120,5 @@ export class ScrollViewCmpt extends ScrollView {
         }
     }
 }
+
+export { ScrollViewComponent as ScrollViewCmpt };

@@ -11,7 +11,7 @@ const CLICK_WAIT_TIME = 0;
  * 处理基本窗口
  */
 @ccclass("baseViewCmpt")
-export class BaseViewCmpt extends Component {
+export class ViewComponentBase extends Component {
     @property({ displayName: '是否遍历所有节点' })
     protected isSelectNode: boolean = true;
 
@@ -266,4 +266,6 @@ export class BaseViewCmpt extends Component {
         }
     }
 }
+
+export { ViewComponentBase as BaseViewCmpt };
 

@@ -6,7 +6,7 @@ const { ccclass, property } = _decorator;
  * 预制体对象池
  */
 @ccclass
-export class PrefabPool {
+export class PooledPrefabManager {
     // 是否启用组件事件
     protected cmpt: { prototype: Component } | string;
 
@@ -131,3 +131,5 @@ export class PrefabPool {
         return this._nodeName;
     }
 }
+
+export { PooledPrefabManager as PrefabPool };

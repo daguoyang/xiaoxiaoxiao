@@ -5,7 +5,7 @@ const { ccclass, property } = _decorator;
  * 基础场景控制器 - 简化版本，避免复杂依赖
  */
 @ccclass('BaseSceneController')
-export class BaseSceneController extends Component {
+export class SceneControllerBase extends Component {
     protected viewList: Map<string, Node> = new Map();
     protected isSceneInitialized: boolean = false;
 
@@ -28,3 +28,5 @@ export class BaseSceneController extends Component {
         // 子类可以实现
     }
 }
+
+export { SceneControllerBase as BaseSceneController };

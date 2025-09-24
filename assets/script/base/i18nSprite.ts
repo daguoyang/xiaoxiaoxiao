@@ -2,7 +2,7 @@ import { App } from "../core/app";
 import { Component, JsonAsset, Label, Node, Sprite, SpriteFrame, _decorator } from "cc";
 const { ccclass, property } = _decorator;
 @ccclass
-export default class i18nSprite extends Component {
+class LocalizedSprite extends Component {
     @property({ tooltip: '资源路径' })
     url: string = '';
 
@@ -36,3 +36,6 @@ export default class i18nSprite extends Component {
         this.setPath(this.url);
     }
 }
+
+export default LocalizedSprite;
+export { LocalizedSprite as i18nSprite };

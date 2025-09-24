@@ -2,7 +2,7 @@ import { _decorator, Component, Node } from 'cc';
 const { ccclass, property } = _decorator;
 
 @ccclass('rotateSelf')
-export class rotateSelf extends Component {
+export class SelfRotatingComponent extends Component {
     start() {
 
     }
@@ -11,5 +11,7 @@ export class rotateSelf extends Component {
         this.node.angle--;
     }
 }
+
+export { SelfRotatingComponent as rotateSelf };
 
 
