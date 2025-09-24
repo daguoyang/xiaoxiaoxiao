@@ -36,26 +36,22 @@ class ToolsHelperCompat {
      * @param chipsRange 筹码金额范围
      * @returns 
      */
-    getChipsByMoney(money: number, chipsRange: number[]) {
-        let chips: number[] = [];
-        for (let i = chipsRange.length - 1; i >= 0; i--) {
-            let tempChips = chipsRange[i];
-            if (tempChips > money) {
-                continue;
-            }
-            let count = Math.floor(money / tempChips);
-            if (count < 1) {
-                continue;
-            }
-            while (count-- > 0) {
-                chips.push(chipsRange[i]);
-            }
-            money = money % tempChips;
-            if (money === 0) {
-                break;
+    getChipsByMoney(amt: number, denominations: number[]) {
+        const result: number[] = [];
+        let remaining = amt;
+
+        for (let i = denominations.length - 1; i >= 0; i--) {
+            const denom = denominations[i];
+            if (denom > remaining) continue;
+
+            const qty = Math.floor(remaining / denom);
+            if (qty > 0) {
+                result.push(...Array(qty).fill(denom));
+                remaining %= denom;
+                if (remaining === 0) break;
             }
         }
-        return chips;
+        return result;
     }
 
     getRandom(min: number, max: number, isClosed = true) {
@@ -63,18 +59,17 @@ class ToolsHelperCompat {
         return Math.floor(Math.random() * range + min);
     }
 
-    getRandf(min: number, max: number): number {
-        const rnd = Math.random();
-        const sign = Math.round(Math.random()) ? -1 : 1;
-        return (rnd * sign / 2 + 0.5) * (max - min) + min;
+    getRandf(lower: number, upper: number): number {
+        const r = Math.random();
+        const s = Math.round(Math.random()) ? -1 : 1;
+        return (r * s / 2 + 0.5) * (upper - lower) + lower;
     }
 
-    toSecBySeconds(sec: number) {
-        if (sec <= 0) return "00:00:00";
-        const minPart = this.toMinBySeconds(sec);
-        const secVal = Math.floor(sec % 60);
-        const secStr = secVal < 10 ? `0${secVal}` : `${secVal}`;
-        return `${minPart}:${secStr}`;
+    toSecBySeconds(s: number) {
+        if (s <= 0) return "00:00:00";
+        const hhmm = this.toMinBySeconds(s);
+        const ss = Math.floor(s % 60);
+        return `${hhmm}:${ss < 10 ? '0' + ss : ss}`;
     }
 
     toMinBySeconds(sec: number) {
@@ -86,77 +81,55 @@ class ToolsHelperCompat {
         return `${hrStr}:${mnStr}`;
     }
     /** 将时间转位时分 00:00*/
-    toMinBySeconds2(s: number) {
-        if (s <= 0) {
-            return "00:00";
-        }
-        let t = '';
-        let hour = Math.floor(s / 3600);
-        let min = Math.floor(s / 60) % 60;
-        if (min < 10) {
-            if (min > 0) {
-                t = '0' + min + ":";
-            } else {
-                t = '00:';
-            }
-        } else {
-            t = min + ":";
-        }
-        let sec = Math.floor(s % 60);
-        if (sec < 10) {
-            t += "0"
-        }
-        t += sec.toFixed(0);
-        return t;
+    toMinBySeconds2(seconds: number) {
+        if (seconds <= 0) return "00:00";
+
+        const m = Math.floor(seconds / 60) % 60;
+        const s = Math.floor(seconds % 60);
+        const mStr = m < 10 ? `0${m}` : `${m}`;
+        const sStr = s < 10 ? `0${s}` : `${s}`;
+        return `${mStr}:${sStr}`;
     }
 
     /** 得到时间的天/时/分/秒 */
-    toDayHourBySeconds(seconds: number): any {
-        let res = { day: 0, h: 0, m: 0, s: 0 }
-        if (seconds < 0) return res;
-        let days = Math.floor(seconds / 86400);
-        seconds %= 86400;
-        let hours = Math.floor(seconds / 3600);
-        seconds %= 3600;
-        let minutes = Math.floor(seconds / 60);
-        seconds %= 60;
+    toDayHourBySeconds(total: number): any {
+        if (total < 0) return { day: 0, h: 0, m: 0, s: 0 };
 
-        res = { day: days, h: hours, m: minutes, s: seconds }
-        return res;
+        const d = Math.floor(total / 86400);
+        const h = Math.floor((total % 86400) / 3600);
+        const m = Math.floor((total % 3600) / 60);
+        const s = total % 60;
+
+        return { day: d, h, m, s };
     }
 
     /** 年月日时分秒 */
-    toFullTimeData(seconds: number) {
-        let dt: Date = new Date(seconds * 1000);
+    toFullTimeData(timestamp: number) {
+        const date = new Date(timestamp * 1000);
         return {
-            y: dt.getFullYear(),
-            m1: dt.getMonth() + 1,
-            d: dt.getDate(),
-            h: dt.getHours(),
-            m2: dt.getMinutes(),
-            s: dt.getSeconds(),
+            y: date.getFullYear(),
+            m1: date.getMonth() + 1,
+            d: date.getDate(),
+            h: date.getHours(),
+            m2: date.getMinutes(),
+            s: date.getSeconds(),
         }
     }
 
     /** 复制Map */
-    cloneMap<T, K>(oldMap: Map<T, K>) {
-        if (!(oldMap instanceof Map)) return null;
-        let newMap: Map<T, K> = new Map();
-        for (const [k, v] of oldMap) {
-            let newV: any;
-            if (v instanceof Map) {
-                newV = this.cloneMap(v);
-            } else {
-                newV = v;
-            }
-            newMap.set(k, newV);
-        }
-        return newMap;
+    cloneMap<T, K>(src: Map<T, K>) {
+        if (!(src instanceof Map)) return null;
+        const dest: Map<T, K> = new Map();
+        src.forEach((val, key) => {
+            const clonedVal = val instanceof Map ? this.cloneMap(val) : val;
+            dest.set(key, clonedVal);
+        });
+        return dest;
     }
 
     /** 复制对象 */
-    cloneObject<T>(oldObj: T) {
-        return JSON.parse(JSON.stringify(oldObj));
+    cloneObject<T>(obj: T) {
+        return JSON.parse(JSON.stringify(obj));
     }
 
     /**
@@ -164,222 +137,141 @@ class ToolsHelperCompat {
      * @param num 金额需要除以100转成元
      * @returns 
      */
-    moneyToThousands(num: number): string {
-        num = num / 100;
-        let numStr = parseFloat((num + "").replace(/[^\d\.-]/g, "")).toFixed(2) + "";
-        let l = numStr.split(".")[0].split("").reverse();
-        let r = numStr.split(".")[1];
-        let t = "";
-        for (let i = 0; i < l.length; i++) {
-            t += l[i] + ((i + 1) % 3 == 0 && (i + 1) != l.length ? "," : "");
-        }
-        return t.split("").reverse().join("") + "." + r;
+    moneyToThousands(amount: number): string {
+        const val = (amount / 100).toFixed(2);
+        const [intPart, decPart] = val.split('.');
+        const formatted = intPart.split('').reverse()
+            .map((digit, idx) => digit + ((idx + 1) % 3 === 0 && idx + 1 !== intPart.length ? ',' : ''))
+            .reverse().join('');
+        return `${formatted}.${decPart}`;
     }
     /**
      * 金额显示万分位格式化
      * @param num 金额需要除以10000转成元
      * @returns 
      */
-    moneyToMillion(num: number): string {
-        num = num / 10000;
-        let numStr = parseFloat((num + "").replace(/[^\d\.-]/g, "")).toFixed(2) + "";
-        let l = numStr.split(".")[0].split("").reverse();
-        let r = numStr.split(".")[1];
-        let t = "";
-        for (let i = 0; i < l.length; i++) {
-            t += l[i] + ((i + 1) % 3 == 0 && (i + 1) != l.length ? "," : "");
-        }
-        return t.split("").reverse().join("") + "." + r;
+    moneyToMillion(amount: number): string {
+        const val = (amount / 10000).toFixed(2);
+        const [intPart, decPart] = val.split('.');
+        const formatted = intPart.split('').reverse()
+            .map((digit, idx) => digit + ((idx + 1) % 3 === 0 && idx + 1 !== intPart.length ? ',' : ''))
+            .reverse().join('');
+        return `${formatted}.${decPart}`;
     }
 
     getCurTime() {
-        var date = new Date();
-        var Y = date.getFullYear() + '-';
-        var M = (date.getMonth() + 1 < 10 ? '0' + (date.getMonth() + 1) : date.getMonth() + 1) + '-';
-        var D = date.getDate() + ' ';
-        var h = date.getHours() + ':';
-        var m = date.getMinutes() + ':';
-        var s = date.getSeconds();
-        return Y + M + D + h + m + s + ":>>";
+        const now = new Date();
+        const y = now.getFullYear();
+        const mo = now.getMonth() + 1;
+        const d = now.getDate();
+        const h = now.getHours();
+        const mi = now.getMinutes();
+        const s = now.getSeconds();
+        const moStr = mo < 10 ? `0${mo}` : `${mo}`;
+        return `${y}-${moStr}-${d} ${h}:${mi}:${s}:>>`;
     }
 
     /** 计时器管理 */
-    _timeoutIdTab: Map<number, number[]> = new Map();;
-    /** 延迟执行 */
-    async delayTime(time: number = 0, cmptID = 0) {
-        if (!this._timeoutIdTab.has(cmptID)) {
-            this._timeoutIdTab.set(cmptID, []);
+    _timerRegistry: Map<number, number[]> = new Map();
+    async delayTime(duration: number = 0, compId = 0) {
+        if (!this._timerRegistry.has(compId)) {
+            this._timerRegistry.set(compId, []);
         }
-        let idArr = this._timeoutIdTab.get(cmptID);
-        let timeoutId;
-        await new Promise(r => {
-            timeoutId = setTimeout(r, time * 1000);
-            idArr.push(timeoutId);
-        })
-        // 清除计时器
-        let idx = idArr.indexOf(timeoutId)
-        ~idx && idArr.splice(idx, 1)
+        const timers = this._timerRegistry.get(compId);
+        let timerId;
+        await new Promise(resolve => {
+            timerId = setTimeout(resolve, duration * 1000);
+            timers.push(timerId);
+        });
+        const pos = timers.indexOf(timerId);
+        if (pos !== -1) timers.splice(pos, 1);
     }
 
-    clearDelayTime(cmptID = 0) {
-        if (!this._timeoutIdTab.has(cmptID)) return;
-        let idArr = this._timeoutIdTab.get(cmptID);
-        idArr.forEach(timeId => { clearTimeout(timeId) });
+    clearDelayTime(compId = 0) {
+        if (!this._timerRegistry.has(compId)) return;
+        const timers = this._timerRegistry.get(compId);
+        timers.forEach(id => clearTimeout(id));
     }
 
-    /** 创建唯一token */
     getUUid(): string {
-        // let uuid: string = StorageHelper.getData(StorageHelperKey.DeviceUUID);
-        // if (uuid) return uuid;
-        // return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, (c) => {
-        //     let r = Math.random() * 16 | 0;
-        //     return (c === "x" ? r : (r & 0x3 | 0x8)).toString(16);
-        // });
         return "";
     }
 
-    /** 匹配汉字 */
-    matchChinese(str: string): boolean {
-        var reg = /[\u4E00-\u9FA5\uF900-\uFA2D]/;
-        return reg.test(str);
+    matchChinese(text: string): boolean {
+        return /[\u4E00-\u9FA5\uF900-\uFA2D]/.test(text);
     }
 
-    /** 匹配字符串中的字母和数字 */
-    matchLetterNumber(str: string): string[] {
-        let reg = /[a-zA-Z0-9]*/g;
-        let arr = str.match(reg);
-        return arr;
+    matchLetterNumber(text: string): string[] {
+        return text.match(/[a-zA-Z0-9]*/g);
     }
 
-    /** 匹配html元素，<开头，>结尾 的所有内容 */
-    matchHtmlElement(str: string): string[] {
-        let reg1 = /<([^>]+)>/g
-        let arr = str.match(reg1)
-        return arr;
+    matchHtmlElement(html: string): string[] {
+        return html.match(/<([^>]+)>/g);
     }
 
-    /** 检查账号是否存在 */
     checkAccountExist(): { account: string, pwd: string } {
-        // let data: { account: string, pwd: string } = StorageHelper.getData(StorageHelperKey.Account_Password);
-        // if (data && !js.isEmptyObject(data)) {
-        //     return data;
-        // }
         return null;
     }
 
-    /** 匹配字符串中的html元素 */
-    matchHtmlContent(str: string) {
-        const regex = /<([a-zA-Z]+)[^>]*>([^<]*)<\/\1>/g;
-        let m = str;
-        return m.match(regex) ? true : false;
+    matchHtmlContent(content: string) {
+        const pattern = /<([a-zA-Z]+)[^>]*>([^<]*)<\/\1>/g;
+        return pattern.test(content);
     }
 
 
-    /** 显示/隐藏清除按钮 */
-    showClearEditContentBtn(str: string, btn: Node) {
-        if (str.trim() != "") {
-            btn.active = true;
-        }
-        else {
-            btn.active = false;
-        }
+    showClearEditContentBtn(text: string, button: Node) {
+        button.active = text.trim() !== "";
     }
 
-    /** 匹配剪贴板中的特定内容 */
-    matchClipboardContent(str: string): string {
-        let reg = /Nuggets-Share=.*?/
-        if (reg.test(str)) {
-            return str;
-        }
-        return "";
+    matchClipboardContent(clipboard: string): string {
+        return /Nuggets-Share=.*?/.test(clipboard) ? clipboard : "";
     }
 
-    /** 匹配数字 */
-    matchNumber(str: string): string[] {
-        let reg = /\d+/g;
-        return str.match(reg);
+    matchNumber(text: string): string[] {
+        return text.match(/\d+/g);
     }
 
-    /** 格式化时间，返回格式 2023/06/19  12:25:20 */
-    getFullTime(time: number) {
-        let fullDate = this.toFullTimeData(time);
-        let m1 = fullDate.m1 > 9 ? fullDate.m1 : "0" + fullDate.m1;
-        let d = fullDate.d > 9 ? fullDate.d : "0" + fullDate.d;
-        let h = fullDate.h > 9 ? fullDate.h : "0" + fullDate.h;
-        let m2 = fullDate.m2 > 9 ? fullDate.m2 : "0" + fullDate.m2;
-        let s = fullDate.s > 9 ? fullDate.s : "0" + fullDate.s;
-        let timeStr = fullDate.y + "/" + m1 + "/" + d + " " + h + ":" + m2 + ":" + s;
-        return timeStr;
+    getFullTime(timestamp: number) {
+        const dt = this.toFullTimeData(timestamp);
+        const pad = (n: number) => n > 9 ? `${n}` : `0${n}`;
+        return `${dt.y}/${pad(dt.m1)}/${pad(dt.d)} ${pad(dt.h)}:${pad(dt.m2)}:${pad(dt.s)}`;
     }
 
-    /** 多语言货币单位 */
-    getMoneyByContry(gold: number): string {
-        let money = ToolsHelper.moneyToThousands(gold)
-        let moneyType = this.getMoneyType();
-        return moneyType + money;
+    getMoneyByContry(coins: number): string {
+        const formatted = ToolsHelper.moneyToThousands(coins);
+        const currency = this.getMoneyType();
+        return currency + formatted;
     }
 
-    /** 获取货币单位 */
     getMoneyType(): string {
-        let moneyType = "R$";
-        // switch (App.i18n.getLanguage()) {
-        //     case LanguageKey['0']:
-        //         moneyType = "R$";
-        //         break
-        //     case LanguageKey['1']:
-        //         moneyType = "$";
-        //         break
-        //     case LanguageKey['2']:
-        //         moneyType = "￥";
-        //         break
-        // }
-        return moneyType;
+        return "R$";
     }
 
-    /** 打开外部网页链接 */
-    openUrl(url: string) {
-        sys.openURL(url);
+    openUrl(link: string) {
+        sys.openURL(link);
     }
 
-    /** 转化角色名称，4个字符以后显示*** */
-    convertRoleName(name: string) {
-        let prefixStr: string = '';
-        let prefixLen = 4;
-        if (name.length > prefixLen) {
-            prefixStr = name.substring(0, prefixLen);
-        } else {
-            prefixStr = name.substring(0, Math.floor(name.length * 0.5));
-        }
-        return `${prefixStr}***`;
+    convertRoleName(username: string) {
+        const maxLen = 4;
+        const visible = username.length > maxLen
+            ? username.substring(0, maxLen)
+            : username.substring(0, Math.floor(username.length * 0.5));
+        return `${visible}***`;
     }
-    /** 转化角色名称，指定个字符以后显示*** */
-    convertRoleName2(name: string, count: number = 4) {
-        let prefixStr: string = name;
-        let prefixLen = count;
-        if (name.length > prefixLen) {
-            prefixStr = name.substring(0, prefixLen) + "***";
-        }
-        return prefixStr;
+    convertRoleName2(username: string, visibleChars: number = 4) {
+        return username.length > visibleChars
+            ? username.substring(0, visibleChars) + "***"
+            : username;
     }
 
-    /** 检查2维数组 */
-    reSet2DArray(arr) {
-        let res = arr;
-        if (!Array.isArray(arr[0])) {
-            let temp = arr[0];
-            res = [temp];
-        }
-        return res;
+    reSet2DArray(data) {
+        return Array.isArray(data[0]) ? data : [data[0]];
     }
 
-    setNodeGray(node: Node, isGray: boolean) {
-        let sp = node.getComponent(Sprite);
-        if (sp) {
-            sp.grayscale = isGray;
-        }
-        for (let i = 0; i < node.children.length; i++) {
-            this.setNodeGray(node.children[i], isGray);
-        }
+    setNodeGray(target: Node, grayscale: boolean) {
+        const sprite = target.getComponent(Sprite);
+        if (sprite) sprite.grayscale = grayscale;
+        target.children.forEach(child => this.setNodeGray(child, grayscale));
     }
 
 }

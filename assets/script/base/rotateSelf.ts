@@ -1,14 +1,12 @@
-import { _decorator, Component, Node } from 'cc';
-const { ccclass, property } = _decorator;
+import { _decorator, Component } from 'cc';
+const { ccclass } = _decorator;
 
 @ccclass('rotateSelf')
 export class SelfRotatingComponent extends Component {
-    start() {
-
-    }
+    start() {}
 
     update(deltaTime: number) {
-        this.node.angle--;
+        this.node.angle -= 1;
     }
 }
 

@@ -19,11 +19,11 @@ export class ScrollViewComponent extends ScrollView {
     @property
     gap: number = 5;
 
-    private loopCount: number = 0;
-    private itemArr: any[] = [];
-    private posArr: any[] = [];
-    private bottomY: number = -100000;
-    private m_data: any = null;
+    private visibleCount: number = 0;
+    private itemPool: any[] = [];
+    private positionCache: any[] = [];
+    private lowerBound: number = -100000;
+    private dataSource: any = null;
 
     start(): void {
         super.start();
@@ -31,92 +31,90 @@ export class ScrollViewComponent extends ScrollView {
         this.scrollItem.active = false;
     }
 
-    resetContentSize(datalist: any[]) {
-        let widget = this.node.getComponent(Widget);
-        if (widget) {
-            widget.updateAlignment();
-        }
-        let itemH = this.scrollItem.getComponent(UITransform).height;
-        let height = datalist.length * (itemH + this.gap);
-        this.content.getComponent(UITransform).setContentSize(size(this.node.getComponent(UITransform).width, height))
-        let len1 = Math.ceil(this.node.getComponent(UITransform).height / (itemH + this.gap));
-        let len2 = datalist.length;
-        this.loopCount = len2 > len1 ? len1 : len2;
+    resetContentSize(dataList: any[]) {
+        const w = this.node.getComponent(Widget);
+        w?.updateAlignment();
+
+        const itemHeight = this.scrollItem.getComponent(UITransform).height;
+        const totalHeight = dataList.length * (itemHeight + this.gap);
+        const viewWidth = this.node.getComponent(UITransform).width;
+        const viewHeight = this.node.getComponent(UITransform).height;
+
+        this.content.getComponent(UITransform).setContentSize(size(viewWidth, totalHeight));
+
+        const capacity = Math.ceil(viewHeight / (itemHeight + this.gap));
+        this.visibleCount = Math.min(capacity, dataList.length);
     }
 
     initData(dataObj: InitData) {
+        const { list: dataList, target } = dataObj;
+        this.dataSource = dataObj;
+        this.resetContentSize(dataList);
 
-        let datalist = dataObj.list;
-        this.m_data = dataObj;
-        this.resetContentSize(datalist);
-        if (this.itemArr.length > 0) {
-            this.itemArr.forEach(item => { item.active = false });
-        }
-        let itemH = this.scrollItem.getComponent(UITransform).height;
-        this.posArr = [];
-        for (let i = 0; i < datalist.length; i++) {
-            let posY = -(itemH + this.gap) * i - (itemH / 2 + this.gap);
-            this.posArr.push(posY);
-            if (i <= this.loopCount) {
-                let node: Node = this.itemArr[i];
-                if (!node) {
-                    node = instantiate(this.scrollItem);
-                    this.content.addChild(node);
-                    this.itemArr.push(node);
-                }
-                let script: ScrollItemCmpt = node.getComponent(ScrollItemCmpt);
-                node.active = true;
-                if (script) {
-                    script.initData(datalist[i], this.m_data.target)
-                }
-                node.setPosition(new Vec3(0, posY, 0));
-            }
+        this.itemPool.forEach(elem => elem.active = false);
+
+        const itemHeight = this.scrollItem.getComponent(UITransform).height;
+        const halfItem = itemHeight / 2;
+        this.positionCache = dataList.map((_, i) => -(itemHeight + this.gap) * i - (halfItem + this.gap));
+
+        for (let i = 0; i <= this.visibleCount && i < dataList.length; i++) {
+            let elem: Node = this.itemPool[i] || (() => {
+                const newElem = instantiate(this.scrollItem);
+                this.content.addChild(newElem);
+                this.itemPool.push(newElem);
+                return newElem;
+            })();
+
+            elem.active = true;
+            elem.getComponent(ScrollItemCmpt)?.initData(dataList[i], target);
+            elem.setPosition(new Vec3(0, this.positionCache[i], 0));
         }
     }
 
-    updateItemInfo(item, idx) {
-        if (!item) return;
-        let script: ScrollItemCmpt = item.getComponent(ScrollItemCmpt);
-        if (script && this.m_data.list[idx]) {
-            script.initData(this.m_data.list[idx], this.m_data.target)
+    updateItemInfo(elem, index) {
+        if (!elem) return;
+        const component: ScrollItemCmpt = elem.getComponent(ScrollItemCmpt);
+        const data = this.dataSource.list[index];
+        if (component && data) {
+            component.initData(data, this.dataSource.target);
         }
     }
 
     scrolling() {
-        if (!this.itemArr[0]) return;
+        if (!this.itemPool[0]) return;
         App.event.emit(EventName.Game.Scrolling, this.node);
-        for (let i = 0; i < this.itemArr.length; i++) {
-            let item: Node = this.itemArr[i];
-            if (!item || !item.parent) continue; // 添加null检查
-            let pos = item.getPosition();
-            let worldPos = item.parent.getComponent(UITransform).convertToWorldSpaceAR(pos);
-            if (!this.node.parent) continue; // 添加null检查
-            let thisPos = this.node.parent.getComponent(UITransform).convertToWorldSpaceAR(this.node.getPosition());
-            let gap = this.node.getComponent(UITransform).height / 2;
-            if (worldPos.y >= thisPos.y + gap + this.scrollItem.getComponent(UITransform).height) {
-                let index = this.posArr.indexOf(pos.y);
-                if (index + this.loopCount + 1 > this.posArr.length - 1) return;
-                let newPos = item.getPosition();
-                newPos.y = this.posArr[index + this.loopCount + 1];
-                item.setPosition(newPos);
-                this.updateItemInfo(item, index + this.loopCount + 1)
-            }
-            if (worldPos.y < this.bottomY) {
-                let index = this.posArr.indexOf(pos.y);
-                if (index - this.loopCount - 1 >= 0) {
-                    let newPos = item.getPosition();
-                    newPos.y = this.posArr[index - this.loopCount - 1];
-                    item.setPosition(newPos);
-                    this.updateItemInfo(item, index - this.loopCount - 1)
+
+        const viewTransform = this.node.getComponent(UITransform);
+        const itemHeight = this.scrollItem.getComponent(UITransform).height;
+        const halfView = viewTransform.height / 2;
+        const containerWorld = this.node.parent?.getComponent(UITransform).convertToWorldSpaceAR(this.node.getPosition());
+
+        if (!containerWorld) return;
+
+        for (const elem of this.itemPool) {
+            if (!elem?.parent) continue;
+
+            const local = elem.getPosition();
+            const world = elem.parent.getComponent(UITransform).convertToWorldSpaceAR(local);
+            const currentIdx = this.positionCache.indexOf(local.y);
+
+            if (world.y >= containerWorld.y + halfView + itemHeight) {
+                const nextIdx = currentIdx + this.visibleCount + 1;
+                if (nextIdx < this.positionCache.length) {
+                    elem.setPosition(0, this.positionCache[nextIdx], 0);
+                    this.updateItemInfo(elem, nextIdx);
+                }
+            } else if (world.y < this.lowerBound) {
+                const prevIdx = currentIdx - this.visibleCount - 1;
+                if (prevIdx >= 0) {
+                    elem.setPosition(0, this.positionCache[prevIdx], 0);
+                    this.updateItemInfo(elem, prevIdx);
                 }
             }
+        }
 
-            item = this.itemArr[this.itemArr.length - 1];
-            pos = item.getPosition();
-            worldPos = item.parent.getComponent(UITransform).convertToWorldSpaceAR(pos);
-            if (this.bottomY == -100000) {
-                this.bottomY = thisPos.y - gap - this.scrollItem.getComponent(UITransform).height
-            }
+        if (this.lowerBound === -100000 && this.itemPool.length > 0) {
+            this.lowerBound = containerWorld.y - halfView - itemHeight;
         }
     }
 }
