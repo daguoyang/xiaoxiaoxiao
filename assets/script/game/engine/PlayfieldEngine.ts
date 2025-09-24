@@ -1,6 +1,6 @@
 import { Node } from "cc";
 import { PowerUpType, Bomb } from "../../definitions/enumConst";
-import { SingletonClass } from "../../core/singletonClass";
+import { SingletonClass } from "../../core/InstanceManager";
 import { gridCmpt } from "../ui/item/gridCmpt";
 import { RegionMatchDetector, MatchResult } from "./regionMatchDetector";
 import { EffectEventQueue, EffectEvent } from "./effectEventQueue";
@@ -453,7 +453,7 @@ export class PlayfieldEngine extends SingletonClass<PlayfieldEngine> {
         this.initializeDefaultConfiguration();
     }
 
-    protected onInit(...args: any[]) {
+    protected onSetup(...args: any[]) {
         console.log("🎮 现代化消除游戏引擎初始化");
         this.initializeGameSystems();
         this.resetGameMetrics();

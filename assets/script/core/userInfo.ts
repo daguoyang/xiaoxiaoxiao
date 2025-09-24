@@ -5,7 +5,7 @@ import { Router } from "../net/routers";
 import { GlobalFuncHelper } from "../helpers/globalFuncHelper";
 import { StorageHelper, StorageHelperKey } from "../helpers/storageHelper";
 import { App } from "./app";
-import { SingletonClass } from "./singletonClass";
+import { SingletonClass } from "./InstanceManager";
 
 /**
  * 用户管理

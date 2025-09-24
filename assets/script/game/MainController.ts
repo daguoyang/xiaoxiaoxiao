@@ -14,7 +14,7 @@ export class MainController extends BaseNodeCmpt {
 
     onLoad() {
         super.onLoad();
-        App.init(this.canvase);
+        App.setup(this.canvase);
         this.initView();
         this.connectServer();
     }

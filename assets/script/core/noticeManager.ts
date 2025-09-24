@@ -3,7 +3,7 @@
 // import { EventName } from "../definitions/eventName";
 // import { GlobalFuncHelper } from "../helpers/globalFuncHelper";
 // import { App } from "./app";
-import { SingletonClass } from "./singletonClass";
+import { SingletonClass } from "./InstanceManager";
 
 /**
  * 推送数据管理

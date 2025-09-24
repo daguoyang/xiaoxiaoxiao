@@ -3,7 +3,7 @@ import { PrintError, PrintLog } from "../helpers/logHelper";
 import { ResLoadHelper } from "../helpers/resLoadHelper";
 import { StorageHelper, StorageHelperKey } from "../helpers/storageHelper";
 import { App } from "./app";
-import { SingletonClass } from "./singletonClass";
+import { SingletonClass } from "./InstanceManager";
 
 /** 配置属性 */
 interface Configure {
@@ -34,7 +34,7 @@ export class AudioManager extends SingletonClass<AudioManager> {
     private _bgAudio: AudioSource = undefined;
     private _effectCtrlAudio: AudioSource = undefined;              // 灵活控制音效
 
-    protected onInit(bindNode: Node) {
+    protected onSetup(bindNode: Node) {
         this._audioVol = StorageHelper.getData(StorageHelperKey.Audio_Volume, 1.0);
         this._isHide = !this._audioVol;
 

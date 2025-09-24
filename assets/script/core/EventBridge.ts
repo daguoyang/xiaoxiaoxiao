@@ -1,5 +1,5 @@
 import { Component, Node } from "cc";
-import { SingletonClass } from "./singletonClass";
+import { SingletonClass } from "./InstanceManager";
 
 interface Subscription {
     fn: Function;

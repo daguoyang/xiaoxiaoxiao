@@ -19,7 +19,7 @@ export class mainCmpt extends BaseNodeCmpt {
         const canvas = this.getCanvasNode();
         console.log(`🎯 使用Canvas节点: ${canvas?.name}`);
 
-        App.init(canvas);
+        App.setup(canvas);
         this.initView();
         this.connectServer();
     }

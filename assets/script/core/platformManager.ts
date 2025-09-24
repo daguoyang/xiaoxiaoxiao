@@ -1,4 +1,4 @@
-import { SingletonClass } from "./singletonClass";
+import { SingletonClass } from "./InstanceManager";
 import { IPlatform } from "../helpers/platform/basePlatform";
 import { AndroidPlatform } from "../helpers/platform/androidPlatform";
 import { IosPlatform } from "../helpers/platform/iosPlatform";

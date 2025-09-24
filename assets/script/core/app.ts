@@ -1,4 +1,4 @@
-import { SingletonClass } from "./singletonClass";
+import { SingletonClass } from "./InstanceManager";
 import { I18nManager } from "./i18nManager";
 import { EventHub } from "./EventHub";
 import { UIFlowController } from "./UIFlowController";
@@ -17,29 +17,29 @@ import { Node } from "cc";
 import { GameServices, Services } from "./GameServices";
 
 class GameApplication extends SingletonClass<GameApplication> {
-    protected async onInit(canvas: Node) {
-        Services.register(GameServices.tokens.User, UserInfo.getInstance<UserInfo>(UserInfo));
-        Services.register(GameServices.tokens.Platform, PlatformManager.getInstance<PlatformManager>(PlatformManager));
-        Services.register(GameServices.tokens.Events, EventHub.getInstance<EventHub>(EventHub));
-        Services.register(GameServices.tokens.Views, UIFlowController.getInstance<UIFlowController>(UIFlowController));
-        Services.register(GameServices.tokens.Audio, AudioManager.getInstance<AudioManager>(AudioManager));
-        Services.register(GameServices.tokens.I18n, I18nManager.getInstance<I18nManager>(I18nManager));
-        Services.register(GameServices.tokens.Notice, NoticeManager.getInstance<NoticeManager>(NoticeManager));
-        Services.register(GameServices.tokens.Engine, PlayfieldEngine.getInstance<PlayfieldEngine>(PlayfieldEngine));
+    protected async onSetup(canvas: Node) {
+        Services.register(GameServices.tokens.User, UserInfo.acquire<UserInfo>(UserInfo));
+        Services.register(GameServices.tokens.Platform, PlatformManager.acquire<PlatformManager>(PlatformManager));
+        Services.register(GameServices.tokens.Events, EventHub.acquire<EventHub>(EventHub));
+        Services.register(GameServices.tokens.Views, UIFlowController.acquire<UIFlowController>(UIFlowController));
+        Services.register(GameServices.tokens.Audio, AudioManager.acquire<AudioManager>(AudioManager));
+        Services.register(GameServices.tokens.I18n, I18nManager.acquire<I18nManager>(I18nManager));
+        Services.register(GameServices.tokens.Notice, NoticeManager.acquire<NoticeManager>(NoticeManager));
+        Services.register(GameServices.tokens.Engine, PlayfieldEngine.acquire<PlayfieldEngine>(PlayfieldEngine));
 
         const subGameToken = Symbol('SubGame');
         const timerToken = Symbol('Timer');
         const heartToken = Symbol('Heart');
-        Services.register(subGameToken, SubGameManager.getInstance<SubGameManager>(SubGameManager));
-        Services.register(timerToken, TimeManager.getInstance<TimeManager>(TimeManager));
-        Services.register(heartToken, SimpleHeartManager.getInstance<SimpleHeartManager>(SimpleHeartManager));
+        Services.register(subGameToken, SubGameManager.acquire<SubGameManager>(SubGameManager));
+        Services.register(timerToken, TimeManager.acquire<TimeManager>(TimeManager));
+        Services.register(heartToken, SimpleHeartManager.acquire<SimpleHeartManager>(SimpleHeartManager));
 
-        Services.get<UserInfo>(GameServices.tokens.User).init();
-        Services.get<AudioManager>(GameServices.tokens.Audio).init(canvas);
-        Services.get<UIFlowController>(GameServices.tokens.Views).init(canvas);
-        Services.get<TimeManager>(timerToken).init();
-        Services.get<SimpleHeartManager>(heartToken).init();
-        Services.get<PlayfieldEngine>(GameServices.tokens.Engine).init();
+        Services.get<UserInfo>(GameServices.tokens.User).setup();
+        Services.get<AudioManager>(GameServices.tokens.Audio).setup(canvas);
+        Services.get<UIFlowController>(GameServices.tokens.Views).setup(canvas);
+        Services.get<TimeManager>(timerToken).setup();
+        Services.get<SimpleHeartManager>(heartToken).setup();
+        Services.get<PlayfieldEngine>(GameServices.tokens.Engine).setup();
 
         StorageHelper.initData();
         WxMgr.init();
@@ -47,14 +47,14 @@ class GameApplication extends SingletonClass<GameApplication> {
 
     get user() { return Services.get<UserInfo>(GameServices.tokens.User); }
     get platform() { return Services.get<PlatformManager>(GameServices.tokens.Platform); }
-    get subGame() { return SubGameManager.getInstance<SubGameManager>(SubGameManager); }
+    get subGame() { return SubGameManager.acquire<SubGameManager>(SubGameManager); }
     get view() { return Services.get<UIFlowController>(GameServices.tokens.Views); }
     get event() { return Services.get<EventHub>(GameServices.tokens.Events); }
     get audio() { return Services.get<AudioManager>(GameServices.tokens.Audio); }
     get i18n() { return Services.get<I18nManager>(GameServices.tokens.I18n); }
     get notice() { return Services.get<NoticeManager>(GameServices.tokens.Notice); }
-    get timer() { return TimeManager.getInstance<TimeManager>(TimeManager); }
-    get heartManager() { return SimpleHeartManager.getInstance<SimpleHeartManager>(SimpleHeartManager); }
+    get timer() { return TimeManager.acquire<TimeManager>(TimeManager); }
+    get heartManager() { return SimpleHeartManager.acquire<SimpleHeartManager>(SimpleHeartManager); }
     get gameLogic() { return Services.get<PlayfieldEngine>(GameServices.tokens.Engine); }
 
     backHome(isStart: boolean = false, pageIdx: number = 2) {
@@ -71,7 +71,7 @@ class GameApplication extends SingletonClass<GameApplication> {
     }
 }
 
-export const App: GameApplication = GameApplication.getInstance<GameApplication>(GameApplication);
+export const App: GameApplication = GameApplication.acquire<GameApplication>(GameApplication);
 // 全局游戏引擎访问
 window["GameEngine"] = App;
 

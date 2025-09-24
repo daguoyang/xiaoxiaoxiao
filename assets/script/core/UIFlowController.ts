@@ -8,7 +8,7 @@ import { NotificationWidget } from "../game/ui/tipsViewCmpt";
 import { PrintError, PrintLog } from "../helpers/logHelper";
 import { ResLoadHelper } from "../helpers/resLoadHelper";
 import { App } from "./app";
-import { SingletonClass } from "./singletonClass";
+import { SingletonClass } from "./InstanceManager";
 
 interface IMultiViewData {
     cmpt: BaseViewCmpt,
@@ -58,7 +58,7 @@ export class UIFlowController extends SingletonClass<UIFlowController> {
         this.msgPool.initPool(`${ViewName.Multiple.eMsg}`, 10);
     }
 
-    protected onInit(canvas: Node): void {
+    protected onSetup(canvas: Node): void {
         this.sceneNode = canvas;
 
         // 确保所有必需的UI层节点存在

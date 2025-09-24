@@ -3,7 +3,7 @@ import i18nLabel from "../base/i18nLabel";
 import i18nSprite from "../base/i18nSprite";
 import { PrintError, PrintLog } from "../helpers/logHelper";
 import { ResLoadHelper } from "../helpers/resLoadHelper";
-import { SingletonClass } from "./singletonClass";
+import { SingletonClass } from "./InstanceManager";
 
 /**
  * 多语言管理
@@ -21,7 +21,7 @@ export class I18nManager extends SingletonClass<I18nManager> {
      * */
     private replaceArr = ["data1", "data2", "data3", "data4", "data5", "data6", "data7", "data8"]
 
-    protected async onInit(lang: string) {
+    protected async onSetup(lang: string) {
         // this.loadLuanguageCfg();
         // this.updateLanguage();
     }

@@ -10,7 +10,7 @@ export class TimeController extends SingletonClass<TimeController> {
     private paused: boolean = false;
     private lastTime: number = 0;
 
-    protected onInit(...args: any[]) {
+    protected onSetup(...args: any[]) {
         this.lastTime = Date.now();
         console.log('TimeController system initialized');
     }

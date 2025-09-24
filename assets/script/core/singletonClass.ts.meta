@@ -2,10 +2,8 @@
   "ver": "4.0.24",
   "importer": "typescript",
   "imported": true,
-  "uuid": "2bc1b858-a77d-42f0-8e72-8ee9d38b4dfb",
+  "uuid": "f140a6d9-64fe-421c-9ca0-e4791517dce9",
   "files": [],
   "subMetas": {},
-  "userData": {
-    "simulateGlobals": []
-  }
+  "userData": {}
 }

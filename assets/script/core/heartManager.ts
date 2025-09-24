@@ -18,7 +18,7 @@ export class HeartManager extends SingletonClass<HeartManager> {
     
     private checkTimerInterval: any = null;
     
-    protected onInit(...args: any[]) {
+    protected onSetup(...args: any[]) {
         console.log('HeartManager system initialized');
         
         // 初始化体力恢复时间戳

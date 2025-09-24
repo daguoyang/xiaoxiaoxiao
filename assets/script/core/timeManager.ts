@@ -1,7 +1,7 @@
 
 import { EventName } from "../definitions/eventName";
 import { App } from "./app";
-import { SingletonClass } from "./singletonClass";
+import { SingletonClass } from "./InstanceManager";
 
 /**
  * 全局定时器管理
@@ -18,7 +18,7 @@ export default class TimeManager extends SingletonClass<TimeManager> {
         super();
     }
 
-    protected onInit(): void {
+    protected onSetup(): void {
         setInterval(this.updateSecound.bind(this), 1000);
     }
 

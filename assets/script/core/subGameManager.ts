@@ -4,7 +4,7 @@
 // import { ResLoadHelper } from "../helpers/resLoadHelper";
 // import { ToolsHelper } from "../helpers/toolsHelper";
 // import { App } from "./app";
-import { SingletonClass } from "./singletonClass"
+import { SingletonClass } from "./InstanceManager"
 
 // /** 游戏配置 */
 // export interface ISubGameConfig {

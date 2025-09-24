@@ -1,4 +1,4 @@
-import { SingletonClass } from './singletonClass';
+import { SingletonClass } from './InstanceManager';
 import { GlobalFuncHelper } from '../helpers/globalFuncHelper';
 import { StorageHelper, StorageHelperKey } from '../helpers/storageHelper';
 import { EventName } from '../definitions/eventName';
@@ -15,7 +15,7 @@ export class SimpleHeartManager extends SingletonClass<SimpleHeartManager> {
     
     private checkTimerInterval: any = null;
     
-    protected onInit(...args: any[]) {
+    protected onSetup(...args: any[]) {
         console.log('SimpleHeartManager system initialized');
         
         // 初始化体力恢复时间戳
