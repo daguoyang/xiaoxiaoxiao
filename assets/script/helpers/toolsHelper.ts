@@ -4,43 +4,30 @@ import { StorageHelper, StorageHelperKey } from "./storageHelper";
 
 class ToolsHelperCompat {
     /** 数组内随机一个 */
-    arrayRandomItem<T>(array: T[]): T {
-        if (!Array.isArray(array)) {
-            return array;
-        }
-        return array[Math.ceil(Math.random() * array.length) - 1];
+    arrayRandomItem<T>(arr: T[]): T {
+        if (!Array.isArray(arr)) return arr;
+        const idx = Math.floor(Math.random() * arr.length);
+        return arr[idx];
     }
 
     /** 获取随机字符 */
     getRandomCode() {
-        let random = ToolsHelper.getRandom(0, 10);
-        let code;
-        if (random < 3) {
-            /** a-z */
-            code = String.fromCodePoint(ToolsHelper.getRandom(97, 122));
-        } else if (random < 6) {
-            /** A-Z */
-            code = String.fromCodePoint(ToolsHelper.getRandom(65, 90));
-        } else {
-            /** 0~9 */
-            code = String.fromCodePoint(ToolsHelper.getRandom(48, 57))
-        }
-        return code;
+        const rnd = ToolsHelper.getRandom(0, 10);
+        const ranges = [[97, 122], [65, 90], [48, 57]];
+        const rangeIdx = rnd < 3 ? 0 : (rnd < 6 ? 1 : 2);
+        const [min, max] = ranges[rangeIdx];
+        return String.fromCodePoint(ToolsHelper.getRandom(min, max));
     }
 
-    weightedRandom<T>(weights: number[], values: T[]): T | null {
-        const totalWeight = weights.reduce((sum, weight) => sum + weight, 0);
-        const randomValue = Math.random() * totalWeight;
-
-        let cumulativeWeight = 0;
-        for (let i = 0; i < weights.length; i++) {
-            cumulativeWeight += weights[i];
-            if (randomValue <= cumulativeWeight) {
-                return values[i];
-            }
-        }
-
-        return null;
+    weightedRandom<T>(wts: number[], vals: T[]): T | null {
+        const total = wts.reduce((acc, w) => acc + w, 0);
+        const target = Math.random() * total;
+        let accum = 0;
+        const result = vals.find((_, i) => {
+            accum += wts[i];
+            return target <= accum;
+        });
+        return result ?? null;
     }
 
     /**
@@ -71,63 +58,32 @@ class ToolsHelperCompat {
         return chips;
     }
 
-    /**
-     * 获取随机区间
-     * @param min 
-     * @param max 
-     * @param isClosed 是否闭区间 [min, max]
-     * @returns 
-     */
     getRandom(min: number, max: number, isClosed = true) {
-        let differ = isClosed ? max - min + 1 : max - min;
-        let random = Math.random() * differ
-        return Math.floor(random + min)
+        const range = isClosed ? (max - min + 1) : (max - min);
+        return Math.floor(Math.random() * range + min);
     }
 
-    /** 随机小数 */
     getRandf(min: number, max: number): number {
-        let r = Math.random()
-        let a = r * (Math.round(Math.random()) ? -1 : 1)
-        return (a / 2 + 0.5) * (max - min) + min
+        const rnd = Math.random();
+        const sign = Math.round(Math.random()) ? -1 : 1;
+        return (rnd * sign / 2 + 0.5) * (max - min) + min;
     }
 
-    /** 将时间转位时分秒 00:00:00*/
-    toSecBySeconds(s: number) {
-        if (s <= 0) {
-            return "00:00:00";
-        }
-        let t = this.toMinBySeconds(s);
-        t += ":"
-        let sec = Math.floor(s % 60);
-        if (sec < 10) {
-            t += "0"
-        }
-        t += sec.toFixed(0)
-        return t;
+    toSecBySeconds(sec: number) {
+        if (sec <= 0) return "00:00:00";
+        const minPart = this.toMinBySeconds(sec);
+        const secVal = Math.floor(sec % 60);
+        const secStr = secVal < 10 ? `0${secVal}` : `${secVal}`;
+        return `${minPart}:${secStr}`;
     }
 
-    /** 将时间转位时分 00:00*/
-    toMinBySeconds(s: number) {
-        if (s <= 0) {
-            return "00:00";
-        }
-        let t = '';
-        let hour = Math.floor(s / 3600);
-        let min = Math.floor(s / 60) % 60;
-        if (hour < 10) {
-            if (hour > 0) {
-                t = '0' + hour + ":";
-            } else {
-                t = '00:';
-            }
-        } else {
-            t = hour + ":";
-        }
-        if (min < 10) {
-            t += "0"
-        }
-        t += min;
-        return t;
+    toMinBySeconds(sec: number) {
+        if (sec <= 0) return "00:00";
+        const hr = Math.floor(sec / 3600);
+        const mn = Math.floor(sec / 60) % 60;
+        const hrStr = hr === 0 ? '00' : (hr < 10 ? `0${hr}` : `${hr}`);
+        const mnStr = mn < 10 ? `0${mn}` : `${mn}`;
+        return `${hrStr}:${mnStr}`;
     }
     /** 将时间转位时分 00:00*/
     toMinBySeconds2(s: number) {
