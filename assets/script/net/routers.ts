@@ -1,11 +1,2 @@
-export const Router = {
-    /** 创建房间 */
-    rut_login: "1001",
-    /** 用户列表 */
-    rut_list: "1002",
-    /** 刷新数据 */
-    rut_update: "1003",
-}
-
-
-
+// 向后兼容 - 重定向到新端点注册表
+export { EndpointRegistry as Router } from "./EndpointRegistry";
