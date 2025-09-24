@@ -148,19 +148,22 @@ class CocosHelperCompat {
         }, false, true);
     }
 
-    updateUserHeadSpriteAsync(node: Node, url: string) {
+    async updateUserHeadSpriteAsync(node: Node, logo: string | number) {
         if (!isValid(node)) {
-            PrintError(`updateSpriteAsync not node = ${url}`);
+            PrintError(`updateUserHeadSpriteAsync not node = ${logo}`);
             return;
         }
         let sprite: Sprite = node.getComponent(Sprite);
         if (!sprite) {
-            PrintError(`updateSpriteAsync not sprite = ${url}`);
+            PrintError(`updateUserHeadSpriteAsync not sprite = ${logo}`);
             return;
         }
-        ResLoadHelper.loadAssetAsync(url, SpriteFrame, (sf: SpriteFrame) => {
-            sprite.spriteFrame = sf;
-        }, true, true);
+
+        let defaultLogo = '1';
+        if (!logo) logo = defaultLogo;
+        let url = `head/head${logo}`;
+        let spr = await ResLoadHelper.loadCommonAssetSync(url, SpriteFrame);
+        node.getComponent(Sprite).spriteFrame = spr;
     }
 
     convertToNodeSpaceAR(curNode: Node, targetNode: Node) {
