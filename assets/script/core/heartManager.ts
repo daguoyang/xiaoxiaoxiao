@@ -171,18 +171,69 @@ export class HeartManager extends SingletonClass<HeartManager> {
      * 体力不足提示
      */
     showHeartInsufficientTips(): void {
-        console.log("体力不足！");
-        this.showMessageTips("体力不足！");
-        // 可以在这里添加跳转到商店的逻辑
+        // 直接调用带广告选项的提示
+        this.showHeartInsufficientTipsWithAd();
     }
     
     /**
      * 体力不足提示（带广告选项）
      */
     showHeartInsufficientTipsWithAd(): void {
-        // TODO: 实现观看广告获取体力的弹窗
-        console.log("体力不足！可以在商店购买体力或等待恢复");
-        this.showMessageTips("体力不足！可以在商店购买体力或等待恢复");
+        console.log("体力不足！显示广告获取体力弹窗");
+
+        // 使用全局事件系统，避免循环依赖
+        if (typeof window !== 'undefined' && window['StarCombinationEngine']) {
+            const engine = window['StarCombinationEngine'];
+
+            // 显示确认弹窗：是否观看广告获取体力
+            engine.view.showConfirm(
+                "体力不足",
+                "观看广告可获得1点体力，是否观看？",
+                () => {
+                    // 用户点击确认，显示广告
+                    console.log("用户选择观看广告获取体力");
+                    this.showAdForHeart();
+                },
+                () => {
+                    // 用户点击取消
+                    console.log("用户取消观看广告");
+                    this.showMessageTips("体力不足，请稍后再试或等待恢复");
+                }
+            );
+        } else {
+            // 降级处理
+            this.showMessageTips("体力不足！请等待恢复");
+        }
+    }
+
+    /**
+     * 显示广告获取体力
+     */
+    private showAdForHeart(): void {
+        // 使用全局事件系统获取广告管理器
+        if (typeof window !== 'undefined' && window['StarCombinationEngine']) {
+            const engine = window['StarCombinationEngine'];
+
+            // 调用广告系统的体力奖励方法
+            if (engine.wx && engine.wx.ads) {
+                engine.wx.ads.showVideoAdsForHeart(
+                    () => {
+                        // 广告播放成功，体力已由WxMgr.addHeartReward()添加
+                        console.log("广告播放完成，体力奖励已发放");
+                        this.showMessageTips("获得1点体力！");
+                        this.refreshHeartDisplay();
+                    },
+                    () => {
+                        // 广告播放失败
+                        console.log("广告播放失败");
+                        this.showMessageTips("广告加载失败，请稍后再试");
+                    }
+                );
+            } else {
+                console.error("广告系统未初始化");
+                this.showMessageTips("广告暂时无法加载");
+            }
+        }
     }
     
     /**
