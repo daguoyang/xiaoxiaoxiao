@@ -46,7 +46,7 @@ class StorageKey {
     HeartRecoverTime = "HeartRecoverTime";
 }
 
-class Helper {
+class StorageHelperCompat {
     /** 初始化一些必要的设置 */
     initData() {
         if (!this.getData(StorageHelperKey.Icon)) {
@@ -178,5 +178,5 @@ class Helper {
     }
 }
 
-export let StorageHelper = new Helper();
-export let StorageHelperKey = new StorageKey();
+export const StorageHelper = new StorageHelperCompat();
+export const StorageHelperKey = new StorageKey();

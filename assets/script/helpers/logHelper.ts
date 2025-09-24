@@ -2,14 +2,14 @@ import { js } from "cc";
 import { GlobalFuncHelper } from "./globalFuncHelper";
 
 
-class Helper {
+class LogHelperCompat {
     Is_Print_Log = true;
     printLog(...args) {
         let info = "log:  " + JSON.stringify([...arguments])
         GlobalFuncHelper.pushDebugInfo(info);
         if (!LogHelper.Is_Print_Log) return;
         let log = console.log || print
-        log.call(this, "%c%s" + JSON.stringify([...arguments]), "color:#857F7F;", Helper.stack(2));
+        log.call(this, "%c%s" + JSON.stringify([...arguments]), "color:#857F7F;", LogHelperCompat.stack(2));
     }
 
     printNet(...args) {
@@ -17,7 +17,7 @@ class Helper {
         GlobalFuncHelper.pushDebugInfo(info);
         if (!LogHelper.Is_Print_Log) return;
         let log = console.log || print
-        log.call(this, "%c%s" + JSON.stringify([...arguments]), "color:#00D1FF;", Helper.stack(2));
+        log.call(this, "%c%s" + JSON.stringify([...arguments]), "color:#00D1FF;", LogHelperCompat.stack(2));
     }
 
     printError(...args) {
@@ -25,7 +25,7 @@ class Helper {
         GlobalFuncHelper.pushDebugInfo(info);
         if (!LogHelper.Is_Print_Log) return;
         let log = console.log || print
-        log.call(this, "%c%s" + js.formatStr.apply(cc, arguments), "color:red", Helper.stack(2));
+        log.call(this, "%c%s" + js.formatStr.apply(cc, arguments), "color:red", LogHelperCompat.stack(2));
         console.error("error trace");
     }
 
@@ -83,7 +83,7 @@ class Helper {
     }
 }
 
-let LogHelper = new Helper();
-export let PrintLog = LogHelper.printLog;
-export let PrintNet = LogHelper.printNet;
-export let PrintError = LogHelper.printError;
+const LogHelper = new LogHelperCompat();
+export const PrintLog = LogHelper.printLog;
+export const PrintNet = LogHelper.printNet;
+export const PrintError = LogHelper.printError;

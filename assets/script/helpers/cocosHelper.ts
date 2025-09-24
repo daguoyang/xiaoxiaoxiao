@@ -4,15 +4,179 @@
 // import { PrintError, PrintLog } from "./logHelper";
 // import { ResLoadHelper } from "./resLoadHelper";
 // import { ToolsHelper } from "./toolsHelper";
-import { _decorator, Component, Node, isValid, Sprite, SpriteFrame, Label, EditBox, RichText, UITransform, Vec2, Vec3, Camera, tween, } from 'cc';
+import { _decorator, Component, Node, isValid, Sprite, SpriteFrame, Label, EditBox, RichText, UITransform, Vec2, Vec3, Camera, tween } from 'cc';
 import { App } from '../core/app';
 import { PrintError } from './logHelper';
 import { ResLoadHelper } from './resLoadHelper';
 import { ToolsHelper } from './toolsHelper';
-// /**
-//  * cocos相关方法
-//  */
-class Helper {
+
+class CocosHelperCompat {
+    addButtonLister(n: Node, event: string, callback: Function, target: any, waitTimeSec = 0, ...args) {
+        n.off(event);
+        n.on(event, () => {
+            if (waitTimeSec) {
+                let clickTime = n['clickTime'] || new Date().getTime();
+                let nowTime = new Date().getTime();
+                let offsetTime = (nowTime - clickTime) / 1000;
+                if (offsetTime && offsetTime < waitTimeSec) return;
+                n.attr({ clickTime: nowTime });
+            }
+            if (n.name.indexOf('Audio') < 0) {
+            }
+            callback.call(target, n, ...args);
+        });
+    }
+
+    addEditBoxLister(n: Node, callback: Function, target: any, waitTimeSec = 0, eventName: string = "editing-did-ended", ...args) {
+        n.off(eventName);
+        n.on(eventName, () => {
+            if (waitTimeSec) {
+                let clickTime = n['clickTime'] || new Date().getTime();
+                let nowTime = new Date().getTime();
+                let offsetTime = (nowTime - clickTime) / 1000;
+                if (offsetTime && offsetTime < waitTimeSec) return;
+                n.attr({ clickTime: nowTime });
+            }
+            callback.call(target, n, ...args);
+        });
+    }
+
+    addEventHandler(n: Node, className: string, callFuncName: string, customData = '') {
+        let handler = new Component.EventHandler();
+        handler.target = n;
+        handler.component = className;
+        handler.handler = callFuncName;
+        handler.customEventData = customData;
+        return handler;
+    }
+
+    async updateCommonSpriteSync(node: Node, url: string) {
+        if (!isValid(node)) {
+            PrintError(`updateCommonSpriteSync not node = ${url}`);
+            return;
+        }
+        let sprite: Sprite = node.getComponent(Sprite);
+        if (!sprite) {
+            PrintError(`updateCommonSpriteSync not sprite = ${url}`);
+            return;
+        }
+        let sf: SpriteFrame = await ResLoadHelper.loadAssetSync(`sprite/${url}`, SpriteFrame);
+        if (!sf) {
+            PrintError(`updateCommonSpriteSync not SpriteFrame = ${url}`);
+            return;
+        }
+        sprite.spriteFrame = sf;
+    }
+
+    updateLabelText(node: Node | Label, strKey: string | number, isI18n = false) {
+        if (!isValid(node)) {
+            PrintError(`LabelText not node = ${strKey}`);
+            return;
+        }
+        let label: Label = node instanceof Node ? node.getComponent(Label) : node;
+        if (!label) {
+            PrintError(`LabelText not label = ${strKey}`);
+            return;
+        }
+        let newText = isI18n ? App.i18n.getString(strKey as string) : strKey;
+        label.string = newText + "";
+    }
+
+    updateEditBoxText(node: Node | EditBox, strKey: string, isI18n = true) {
+        if (!isValid(node)) {
+            PrintError(`LabelText not node = ${strKey}`);
+            return;
+        }
+        let label: EditBox = node instanceof Node ? node.getComponent(EditBox) : node;
+        if (!label) {
+            PrintError(`LabelText not label = ${strKey}`);
+            return;
+        }
+        let newText = isI18n ? App.i18n.getString(strKey) : strKey;
+        label.string = newText + "";
+    }
+
+    updateRichText(node: Node | RichText, strKey: string, isI18n = true) {
+        if (!isValid(node)) {
+            PrintError(`LabelText not node = ${strKey}`);
+            return;
+        }
+        let label: RichText = node instanceof Node ? node.getComponent(RichText) : node;
+        if (!label) {
+            PrintError(`LabelText not label = ${strKey}`);
+            return;
+        }
+        let newText = isI18n ? App.i18n.getString(strKey) : strKey;
+        label.string = newText + "";
+    }
+
+    updateMoneyLab(node: Node, money: number) {
+        let moneyStr = ToolsHelper.moneyToThousands(money);
+        this.updateLabelText(node, moneyStr);
+    }
+
+    async updateSpriteSync(node: Node, url: string) {
+        if (!isValid(node)) {
+            PrintError(`updateSpriteSync not node = ${url}`);
+            return;
+        }
+        let sprite: Sprite = node.getComponent(Sprite);
+        if (!sprite) {
+            PrintError(`updateSpriteSync not sprite = ${url}`);
+            return;
+        }
+        let spr = await ResLoadHelper.loadCommonAssetSync(`${url}`, SpriteFrame);
+        if (!spr) {
+            PrintError(`updateSpriteSync not SpriteFrame = ${url}`);
+            return;
+        }
+        sprite.spriteFrame = spr;
+    }
+
+    updateSpriteAsync(node: Node, url: string) {
+        if (!isValid(node)) {
+            PrintError(`updateSpriteAsync not node = ${url}`);
+            return;
+        }
+        let sprite: Sprite = node.getComponent(Sprite);
+        if (!sprite) {
+            PrintError(`updateSpriteAsync not sprite = ${url}`);
+            return;
+        }
+        ResLoadHelper.loadAssetAsync(`${url}`, SpriteFrame, (sf: SpriteFrame) => {
+            sprite.spriteFrame = sf;
+        }, false, true);
+    }
+
+    updateUserHeadSpriteAsync(node: Node, url: string) {
+        if (!isValid(node)) {
+            PrintError(`updateSpriteAsync not node = ${url}`);
+            return;
+        }
+        let sprite: Sprite = node.getComponent(Sprite);
+        if (!sprite) {
+            PrintError(`updateSpriteAsync not sprite = ${url}`);
+            return;
+        }
+        ResLoadHelper.loadAssetAsync(url, SpriteFrame, (sf: SpriteFrame) => {
+            sprite.spriteFrame = sf;
+        }, true, true);
+    }
+
+    convertToNodeSpaceAR(curNode: Node, targetNode: Node) {
+        return targetNode.getComponent(UITransform).convertToNodeSpaceAR(curNode.worldPosition);
+    }
+
+    convertToPosSpaceAR(nodePos: Vec3, targetNode: Node) {
+        return targetNode.getComponent(UITransform).convertToNodeSpaceAR(nodePos);
+    }
+
+    wordToScree(camera: Camera, nodePos: Vec3) {
+        return camera.worldToScreen(nodePos);
+    }
+}
+
+class Helper_OLD_BACKUP {
     /** 添加按钮点击事件 */
     addButtonLister(n: Node, event: string, callback: Function, target: any, waitTimeSec = 0, ...args) {
         n.off(event);
@@ -466,4 +630,4 @@ class Helper {
     //     }
 }
 
-export let CocosHelper = new Helper();
+export const CocosHelper = new CocosHelperCompat();

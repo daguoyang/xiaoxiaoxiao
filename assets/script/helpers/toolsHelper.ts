@@ -2,7 +2,7 @@ import { js, Node, Sprite, sys } from "cc";
 import { App } from "../core/app";
 import { StorageHelper, StorageHelperKey } from "./storageHelper";
 
-class Helper {
+class ToolsHelperCompat {
     /** 数组内随机一个 */
     arrayRandomItem<T>(array: T[]): T {
         if (!Array.isArray(array)) {
@@ -427,4 +427,4 @@ class Helper {
     }
 
 }
-export let ToolsHelper = new Helper();
+export const ToolsHelper = new ToolsHelperCompat();

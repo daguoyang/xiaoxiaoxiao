@@ -4,7 +4,7 @@ import { PrintError, PrintLog } from "./logHelper";
 /**
  * 加载资源
  */
-class Helper {
+class ResLoadHelperCompat {
     private resBundle: AssetManager.Bundle = resources;
     setBundle(bundle?: AssetManager.Bundle) {
         this.resBundle = bundle || resources;
@@ -144,4 +144,4 @@ class Helper {
     }
 }
 
-export let ResLoadHelper: Helper = new Helper();
+export const ResLoadHelper = new ResLoadHelperCompat();
