@@ -231,7 +231,7 @@
       "__expectedType__": "cc.ParticleAsset"
     },
     "_spriteFrame": {
-      "__uuid__": "c421452a-64d0-4f63-a98a-47d247141919@f9941",
+      "__uuid__": "e6232649-8b23-4509-bb96-f52ee3a63c10@f9941",
       "__expectedType__": "cc.SpriteFrame"
     },
     "_totalParticles": 24,
@@ -436,7 +436,7 @@
       "__expectedType__": "cc.ParticleAsset"
     },
     "_spriteFrame": {
-      "__uuid__": "2ae4afcf-40e1-4f83-a87f-c3f27cb2b195@f9941",
+      "__uuid__": "2ec8a807-4a55-44a0-9bce-c0119def7a13@f9941",
       "__expectedType__": "cc.SpriteFrame"
     },
     "_totalParticles": 24,
@@ -641,7 +641,7 @@
       "__expectedType__": "cc.ParticleAsset"
     },
     "_spriteFrame": {
-      "__uuid__": "feeb378a-0fe4-487e-9e7a-d0db7605138d@f9941",
+      "__uuid__": "6ae85517-ae1b-4373-be52-6527a86ec452@f9941",
       "__expectedType__": "cc.SpriteFrame"
     },
     "_totalParticles": 24,
@@ -846,7 +846,7 @@
       "__expectedType__": "cc.ParticleAsset"
     },
     "_spriteFrame": {
-      "__uuid__": "5464428d-8198-4ac8-91b2-f888dc01fc71@f9941",
+      "__uuid__": "f2cd7610-c943-4fce-b5f0-c4b61db16adb@f9941",
       "__expectedType__": "cc.SpriteFrame"
     },
     "_totalParticles": 24,
@@ -1051,7 +1051,7 @@
       "__expectedType__": "cc.ParticleAsset"
     },
     "_spriteFrame": {
-      "__uuid__": "b29adbfc-2392-4e7d-a954-0bbb2e7a1ff2@f9941",
+      "__uuid__": "19f3761a-c105-40a3-805d-c856c69947ff@f9941",
       "__expectedType__": "cc.SpriteFrame"
     },
     "_totalParticles": 24,
@@ -1256,7 +1256,7 @@
       "__expectedType__": "cc.ParticleAsset"
     },
     "_spriteFrame": {
-      "__uuid__": "cfd00659-a4db-416f-a2f9-4b7a0c33786b@f9941",
+      "__uuid__": "c840d0d3-1eba-40e0-98b8-356fa49bebde@f9941",
       "__expectedType__": "cc.SpriteFrame"
     },
     "_totalParticles": 24,
@@ -1461,7 +1461,7 @@
       "__expectedType__": "cc.ParticleAsset"
     },
     "_spriteFrame": {
-      "__uuid__": "4e2e6fca-9ce3-406e-a81d-b5f056216007@f9941",
+      "__uuid__": "5eab384d-2e45-4f46-a24f-94e9422fd5ec@f9941",
       "__expectedType__": "cc.SpriteFrame"
     },
     "_totalParticles": 100,
