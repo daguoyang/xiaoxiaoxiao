@@ -1,0 +1,13 @@
+{
+  "timestamp": "20250925_162504",
+  "total_conflicts": 238,
+  "by_type": {
+    "ui_resource": 175,
+    "other_resource": 48,
+    "prefab": 15
+  },
+  "files": {
+    "mapping_table": "uuid_map_20250925_162504.json",
+    "detailed_info": "uuid_mapping_detail_20250925_162504.json"
+  }
+}
