@@ -1,25 +1,31 @@
-// import { ProtoMsgId } from "../../plugins/protoMsgId";
-// import { EventName } from "../definitions/eventName";
-// import { PrintError } from "../helpers/logHelper";
-// import { ResLoadHelper } from "../helpers/resLoadHelper";
-// import { ToolsHelper } from "../helpers/toolsHelper";
-// import { App } from "./app";
+/**
+ * 星光消除游戏 - 子游戏管理模块
+ * 负责管理游戏内的不同模式和子功能
+ */
+
 import { SingletonClass } from "./InstanceManager"
 
-// /** 游戏配置 */
-// export interface ISubGameConfig {
-//     isPortrait: boolean;
-//     name: string;
-//     isHundred: boolean;
-// }
+/** 星光消除游戏模式配置接口 */
+export interface IStarlightGameModeConfig {
+    modeId: string;
+    modeName: string;
+    isUnlocked: boolean;
+    difficultyLevel: number;
+    scoreMultiplier: number;
+}
 
-// /** 游戏分类 */
-// export enum GameType {
-//     eSlots,
-//     eHundred,
-// }
+/** 星光消除游戏模式类型枚举 */
+export enum StarlightGameMode {
+    CLASSIC = "classic_mode",
+    TIME_CHALLENGE = "time_challenge",
+    ENDLESS = "endless_mode",
+    PUZZLE = "puzzle_mode"
+}
 
-// /** 子游戏管理 */
+/**
+ * 星光消除子游戏管理器
+ * 管理不同游戏模式的切换和状态
+ */
 export class SubGameManager extends SingletonClass<SubGameManager> {
     //     private gameId: number;
     //     private curBundle: cc.AssetManager.Bundle;

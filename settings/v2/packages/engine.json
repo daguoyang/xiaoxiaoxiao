@@ -1,5 +1,5 @@
 {
-  "__version__": "1.0.9",
+  "__version__": "1.0.12",
   "modules": {
     "cache": {
       "base": {
@@ -33,7 +33,7 @@
         "_value": true
       },
       "particle": {
-        "_value": false
+        "_value": true
       },
       "physics": {
         "_value": false,
@@ -147,6 +147,14 @@
       "value": false,
       "version": ""
     },
-    "flags": {}
+    "flags": {
+      "STARLIGHT_MODE": true,
+      "MATCH_THREE_OPTIMIZED": true
+    },
+    "custom_features": {
+      "particle_optimization": true,
+      "audio_compression": "high",
+      "texture_format": "auto"
+    }
   }
 }

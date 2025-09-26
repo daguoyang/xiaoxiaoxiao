@@ -1,9 +1,20 @@
 {
-  /* Base configuration. Do not edit this field. */
+  /* TypeScript 配置文件 - 星光消除项目 */
   "extends": "./temp/tsconfig.cocos.json",
 
-  /* Add your custom configuration here. */
+  /* 项目特定配置 */
   "compilerOptions": {
-    "strict": false
-  }
+    "strict": false,
+    "skipLibCheck": true,
+    "allowSyntheticDefaultImports": true,
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "target": "ES2020",
+    "module": "ESNext"
+  },
+  "exclude": [
+    "node_modules",
+    "build",
+    "temp"
+  ]
 }

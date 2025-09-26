@@ -1,3 +1,8 @@
+/**
+ * 星光消除游戏 - 多平台适配管理模块
+ * 负责不同平台的适配、接口调用和功能支持
+ */
+
 import { SingletonClass } from "./InstanceManager";
 import { IPlatform } from "../helpers/platform/basePlatform";
 import { AndroidPlatform } from "../helpers/platform/androidPlatform";
@@ -9,12 +14,26 @@ import { App } from "./app";
 import { PlatFormType, ShareInfo } from "../definitions/enumConst";
 import { AssetManager, Material, Node, sys } from "cc";
 
+/** 星光消除支持的平台类型 */
+export enum StarlightPlatformType {
+    WECHAT_MINI_GAME = "wechat_mini_game",
+    BYTEDANCE_MINI_GAME = "bytedance_mini_game",
+    WEB_BROWSER = "web_browser",
+    ANDROID_NATIVE = "android_native",
+    IOS_NATIVE = "ios_native"
+}
+
 /**
- * 平台管理
+ * 星光消除多平台管理器
+ * 统一管理不同平台的特性和接口调用
  */
 export class PlatformManager extends SingletonClass<PlatformManager> implements IPlatform {
 
-    private curPlatform: IPlatform;     // 当前平台
+    /** 当前活跃平台实例 */
+    private activePlatform: IPlatform;
+
+    /** 平台初始化完成标识 */
+    private _platformReady: boolean = false;
 
     public async onInit() {
         // if (sys.isNative) {

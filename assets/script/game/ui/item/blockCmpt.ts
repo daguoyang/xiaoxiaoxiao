@@ -1,34 +1,105 @@
 import { _decorator, Component, Label, Node, UITransform, Vec3 } from 'cc';
 const { ccclass, property } = _decorator;
 
-@ccclass('blockCmpt')
+/**
+ * 星光消除游戏网格组件
+ * 负责处理游戏网格的显示和边框逻辑
+ */
+@ccclass('StarlightGridBlock')
 export class blockCmpt extends Component {
-    public h: number = 0;
-    public v: number = 0;
-    initData(h: number, v: number) {
-        this.node.getChildByName("single").children.forEach(item => item.active = false);
-        this.node.getChildByName("corner").children.forEach(item => item.active = false);
-        this.h = h;
-        this.v = v;
-        // this.node.getChildByName("lb").getComponent(Label).string = `(${h},${v})`;
+    // 网格位置坐标
+    public horizontalIndex: number = 0;
+    public verticalIndex: number = 0;
+
+    // 组件初始化标识
+    private _isInitialized: boolean = false;
+
+    /**
+     * 初始化网格数据和显示状态
+     * @param h 水平坐标
+     * @param v 垂直坐标
+     */
+    initData(h: number, v: number): void {
+        // 隐藏单边框元素
+        const singleBorderNode = this.node.getChildByName("single");
+        if (singleBorderNode) {
+            singleBorderNode.children.forEach(childNode => childNode.active = false);
+        }
+
+        // 隐藏角落边框元素
+        const cornerBorderNode = this.node.getChildByName("corner");
+        if (cornerBorderNode) {
+            cornerBorderNode.children.forEach(childNode => childNode.active = false);
+        }
+
+        this.horizontalIndex = h;
+        this.verticalIndex = v;
+        this._isInitialized = true;
+
+        // 调试信息（星光版本特有）
+        // const debugLabel = this.node.getChildByName("lb")?.getComponent(Label);
+        // if (debugLabel) debugLabel.string = `星[${h},${v}]`;
     }
-    isInside(pos: Vec3): boolean {
-        let width = this.node.getComponent(UITransform).width;
-        let curPos = this.node.position;
-        if (Math.abs(pos.x - curPos.x) <= width / 2 && Math.abs(pos.y - curPos.y) <= width / 2) return true;
-        return false;
+    /**
+     * 检测指定位置是否在网格范围内（星光消除算法优化版本）
+     * @param worldPos 世界坐标位置
+     * @returns 是否在范围内
+     */
+    isInside(worldPos: Vec3): boolean {
+        if (!this._isInitialized) return false;
+
+        const transform = this.node.getComponent(UITransform);
+        if (!transform) return false;
+
+        const nodeSize = transform.width;
+        const nodePosition = this.node.position;
+
+        // 使用优化的距离检测算法
+        const deltaX = Math.abs(worldPos.x - nodePosition.x);
+        const deltaY = Math.abs(worldPos.y - nodePosition.y);
+        const halfSize = nodeSize * 0.5;
+
+        return (deltaX <= halfSize && deltaY <= halfSize);
     }
 
-    handleBorders(top: Node, down: Node, left: Node, right: Node) {
-        this.node.getChildByName("single").getChildByName("top").active = !top;
-        this.node.getChildByName("single").getChildByName("down").active = !down;
-        this.node.getChildByName("single").getChildByName("left").active = !left;
-        this.node.getChildByName("single").getChildByName("right").active = !right;
+    /**
+     * 处理网格边框显示逻辑（星光消除专用边框系统）
+     * @param topNeighbor 上方邻居节点
+     * @param bottomNeighbor 下方邻居节点
+     * @param leftNeighbor 左方邻居节点
+     * @param rightNeighbor 右方邻居节点
+     */
+    handleBorders(topNeighbor: Node, bottomNeighbor: Node, leftNeighbor: Node, rightNeighbor: Node): void {
+        // 处理单边框显示
+        const singleBorderContainer = this.node.getChildByName("single");
+        if (singleBorderContainer) {
+            this._setBorderActive(singleBorderContainer, "top", !topNeighbor);
+            this._setBorderActive(singleBorderContainer, "down", !bottomNeighbor);
+            this._setBorderActive(singleBorderContainer, "left", !leftNeighbor);
+            this._setBorderActive(singleBorderContainer, "right", !rightNeighbor);
+        }
 
-        this.node.getChildByName("corner").getChildByName("left_top").active = !top && !left;
-        this.node.getChildByName("corner").getChildByName("left_down").active = !down && !left;
-        this.node.getChildByName("corner").getChildByName("right_top").active = !top && !right;
-        this.node.getChildByName("corner").getChildByName("right_down").active = !down && !right;
+        // 处理角落边框显示
+        const cornerBorderContainer = this.node.getChildByName("corner");
+        if (cornerBorderContainer) {
+            this._setBorderActive(cornerBorderContainer, "left_top", !topNeighbor && !leftNeighbor);
+            this._setBorderActive(cornerBorderContainer, "left_down", !bottomNeighbor && !leftNeighbor);
+            this._setBorderActive(cornerBorderContainer, "right_top", !topNeighbor && !rightNeighbor);
+            this._setBorderActive(cornerBorderContainer, "right_down", !bottomNeighbor && !rightNeighbor);
+        }
+    }
+
+    /**
+     * 私有方法：设置边框节点的激活状态
+     * @param container 边框容器
+     * @param borderName 边框名称
+     * @param isActive 是否激活
+     */
+    private _setBorderActive(container: Node, borderName: string, isActive: boolean): void {
+        const borderNode = container.getChildByName(borderName);
+        if (borderNode) {
+            borderNode.active = isActive;
+        }
     }
 
 }

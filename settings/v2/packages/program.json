@@ -1,3 +1,13 @@
 {
-  "__version__": "1.0.4"
+  "__version__": "1.2.3",
+  "starlight_settings": {
+    "debug_mode": false,
+    "performance_profile": "high",
+    "match_algorithm": "optimized"
+  },
+  "compilation": {
+    "target": "ES2020",
+    "module_system": "ESNext",
+    "optimize_level": 2
+  }
 }

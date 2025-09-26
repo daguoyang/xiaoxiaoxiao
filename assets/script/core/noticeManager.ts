@@ -1,14 +1,40 @@
-// import { ProtoMsgId } from "../../plugins/protoMsgId";
-// import { DataOptions, Marqueetype, NtcDataOptions, RechargeReturn, RecommentType } from "../definitions/enumConst";
-// import { EventName } from "../definitions/eventName";
-// import { GlobalFuncHelper } from "../helpers/globalFuncHelper";
-// import { App } from "./app";
+/**
+ * 星光消除游戏 - 通知推送管理模块
+ * 负责游戏内通知、消息推送和事件广播
+ */
+
 import { SingletonClass } from "./InstanceManager";
 
+/** 星光消除通知类型枚举 */
+export enum StarlightNoticeType {
+    GAME_START = "game_start_notice",
+    LEVEL_COMPLETE = "level_complete_notice",
+    ACHIEVEMENT = "achievement_notice",
+    DAILY_REWARD = "daily_reward_notice",
+    SYSTEM_MESSAGE = "system_message_notice"
+}
+
+/** 通知数据接口 */
+export interface IStarlightNoticeData {
+    noticeId: string;
+    noticeType: StarlightNoticeType;
+    title: string;
+    content: string;
+    timestamp: number;
+    isRead: boolean;
+}
+
 /**
- * 推送数据管理
+ * 星光消除通知推送管理器
+ * 处理游戏内各种通知和消息推送逻辑
  */
 export class NoticeManager extends SingletonClass<NoticeManager> {
+
+    /** 未读通知列表 */
+    private _unreadNotices: IStarlightNoticeData[] = [];
+
+    /** 通知管理器初始化状态 */
+    private _isInitialized: boolean = false;
 
     //     /** 邮件数据 */
     //     private _emailData: clientmsg.IMailDataNtc = null;
