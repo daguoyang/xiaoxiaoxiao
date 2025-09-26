@@ -84,31 +84,38 @@ class ResLoadHelperCompat {
         });
     }
 
-    /** 异步加载资源 */
+    /**
+     * 异步加载资源
+     * 统一封装远程图片到 SpriteFrame 的转换逻辑，减少重复代码。
+     */
     loadAssetAsync(url: string, type: typeof Asset, call: (res: Asset) => void, isRemote: boolean = false, isCommon = false) {
+        const makeSpriteFromImage = (img: ImageAsset): SpriteFrame => {
+            const spr = new SpriteFrame();
+            const texture2d = new Texture2D();
+            texture2d.image = img;
+            spr.texture = texture2d;
+            return spr;
+        };
+        const loadRemoteExt = (u: string, ext: '.png' | '.jpg', onOk: (img: ImageAsset) => void, onErr: (e: any) => void) => {
+            assetManager.loadRemote(u, { ext }, (err, texture: ImageAsset) => {
+                if (err) return onErr(err);
+                onOk(texture);
+            });
+        };
         if (isRemote) {
-            assetManager.loadRemote(url, { ext: '.png' }, (err, texture: ImageAsset) => {
-                if (err) {
-                    PrintError(`loadAssetAsync remote png 加载asset失败, url:${url}, err: ${err}`);
-                    assetManager.loadRemote(url, { ext: '.jpg' }, (err, texture: ImageAsset) => {
-                        if (err) {
-                            PrintError(`loadAssetAsync remote jpg 加载asset失败, url:${url}, err: ${err}`);
+            loadRemoteExt(url, '.png',
+                (img) => { call && call(makeSpriteFromImage(img) as unknown as Asset); },
+                (_errPng) => {
+                    PrintError(`loadAssetAsync remote png 加载asset失败, url:${url}, err: ${_errPng}`);
+                    loadRemoteExt(url, '.jpg',
+                        (img) => { call && call(makeSpriteFromImage(img) as unknown as Asset); },
+                        (errJpg) => {
+                            PrintError(`loadAssetAsync remote jpg 加载asset失败, url:${url}, err: ${errJpg}`);
                             return null;
                         }
-                        let spr = new SpriteFrame();
-                        let texture2d = new Texture2D();
-                        texture2d.image = texture;
-                        spr.texture = texture2d
-                        call && call(spr);
-                    })
-                    return null;
+                    );
                 }
-                let spr = new SpriteFrame();
-                let texture2d = new Texture2D();
-                texture2d.image = texture;
-                spr.texture = texture2d
-                call && call(spr);
-            })
+            );
         }
         else {
             // let bundle = isCommon ? resources : this.resBundle;

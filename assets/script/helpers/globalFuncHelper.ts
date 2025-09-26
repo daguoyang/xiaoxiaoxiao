@@ -35,17 +35,13 @@ class Helper {
     /** 获取指定等级的星数 */
     getStarScore(lv?: number) {
         return +StorageHelper.getData(StorageHelperKey.StarScore, 0);
-
     }
 
     /** 设置指定等级的星数 */
     setStarScore(lv: number, score: number) {
-        let cur = this.getStarScore();
-        score += cur;
-        return StorageHelper.setData(StorageHelperKey.StarScore, score);
+        const cur = this.getStarScore();
+        return StorageHelper.setData(StorageHelperKey.StarScore, cur + score);
     }
-//电子邮件zheliyo@qq.com
-//官网https://zheliyo.com
 
     /** 是否已领星级宝箱 */
     getStarReward(lv: number): boolean {
@@ -81,7 +77,7 @@ class Helper {
     }
 
     setIcon(icon: number) {
-        StorageHelper.setData(StorageHelperKey.Icon, icon + "");
+        StorageHelper.setData(StorageHelperKey.Icon, String(icon));
     }
     getHeart() {
         let hert = +StorageHelper.getData(StorageHelperKey.Heart, 1);
@@ -90,8 +86,8 @@ class Helper {
     }
 
     setHeart(heart: number) {
-        let num = this.getHeart() + heart
-        StorageHelper.setData(StorageHelperKey.Heart, num + "");
+        const num = this.getHeart() + heart;
+        StorageHelper.setData(StorageHelperKey.Heart, String(num));
     }
 
     getBomb(type: Bomb) {
@@ -108,22 +104,16 @@ class Helper {
     }
 
     setBomb(type: Bomb, count: number) {
-        let baseNum = this.getBomb(type);
-        let ct = baseNum + count >= 0 ? baseNum + count : 0;
-        switch (type) {
-            case Bomb.hor:
-                StorageHelper.setData(StorageHelperKey.BombHor, ct + "");
-                break;
-            case Bomb.ver:
-                StorageHelper.setData(StorageHelperKey.BombVer, ct + "");
-                break;
-            case Bomb.bomb:
-                StorageHelper.setData(StorageHelperKey.BombBomb, ct + "");
-                break;
-            case Bomb.allSame:
-                StorageHelper.setData(StorageHelperKey.BombAllSame, ct + "");
-                break;
-        }
+        const base = this.getBomb(type);
+        const next = Math.max(0, base + count);
+        const keyMap = {
+            [Bomb.hor]: StorageHelperKey.BombHor,
+            [Bomb.ver]: StorageHelperKey.BombVer,
+            [Bomb.bomb]: StorageHelperKey.BombBomb,
+            [Bomb.allSame]: StorageHelperKey.BombAllSame,
+        } as const;
+        const k = keyMap[type];
+        if (k != null) StorageHelper.setData(k, String(next));
     }
 
     /** 显示失败界面 */

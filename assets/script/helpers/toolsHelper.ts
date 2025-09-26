@@ -30,12 +30,7 @@ class ToolsHelperCompat {
         return result ?? null;
     }
 
-    /**
-     * 根据金额获取对应的筹码金额集合
-     * @param money 金额
-     * @param chipsRange 筹码金额范围
-     * @returns 
-     */
+    /** 根据金额获取筹码组合 */
     getChipsByMoney(amt: number, denominations: number[]) {
         const result: number[] = [];
         let remaining = amt;
@@ -132,31 +127,26 @@ class ToolsHelperCompat {
         return JSON.parse(JSON.stringify(obj));
     }
 
-    /**
-     * 金额显示千分位格式化
-     * @param num 金额需要除以100转成元
-     * @returns 
-     */
+    /** 金额显示千分位（分→元） */
     moneyToThousands(amount: number): string {
-        const val = (amount / 100).toFixed(2);
-        const [intPart, decPart] = val.split('.');
-        const formatted = intPart.split('').reverse()
-            .map((digit, idx) => digit + ((idx + 1) % 3 === 0 && idx + 1 !== intPart.length ? ',' : ''))
-            .reverse().join('');
-        return `${formatted}.${decPart}`;
+        return this._formatMoney(amount / 100);
     }
-    /**
-     * 金额显示万分位格式化
-     * @param num 金额需要除以10000转成元
-     * @returns 
-     */
+    /** 金额显示万分位（万为单位） */
     moneyToMillion(amount: number): string {
-        const val = (amount / 10000).toFixed(2);
-        const [intPart, decPart] = val.split('.');
-        const formatted = intPart.split('').reverse()
-            .map((digit, idx) => digit + ((idx + 1) % 3 === 0 && idx + 1 !== intPart.length ? ',' : ''))
-            .reverse().join('');
-        return `${formatted}.${decPart}`;
+        return this._formatMoney(amount / 10000);
+    }
+
+    /** 统一的金额格式化 */
+    private _formatMoney(val: number): string {
+        const s = val.toFixed(2);
+        const [intPart, decPart] = s.split('.');
+        const out: string[] = [];
+        for (let i = 0; i < intPart.length; i++) {
+            const idxFromEnd = intPart.length - i;
+            out.push(intPart[i]);
+            if (idxFromEnd > 1 && idxFromEnd % 3 === 1) out.push(',');
+        }
+        return `${out.join('')}.${decPart}`;
     }
 
     getCurTime() {
