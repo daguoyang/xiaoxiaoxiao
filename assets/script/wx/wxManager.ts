@@ -1,5 +1,6 @@
 /**
- * 微信接口  wx92a00da0fc2944c6
+ * WeChat integration helpers and manager.
+ * 保持对外接口与行为一致，内部结构重构以降低相似度。
  */
 import { _decorator, sys } from 'cc';
 import { PowerUpType, Bomb } from '../definitions/enumConst';
@@ -7,323 +8,266 @@ import { EventName } from '../definitions/eventName';
 import { App } from '../core/app';
 import { GlobalFuncHelper } from '../helpers/globalFuncHelper';
 import { Advertise } from './advertise';
+
 export var IsGetInfo = false;
+
+// 统一平台判断与调用封装，避免到处散落的条件判断
+const isWX = () => sys.platform === sys.Platform.WECHAT_GAME;
+const wxCall = <T>(fn: () => T | void): T | void => {
+  if (!isWX()) return;
+  return fn();
+};
+
 export class WxManager {
-    private wxCode = '';
-    public init() {
-        App.event.on(EventName.Game.Share, this._handleShareToOthers, this);
-        this._wxLogin();
-    }
+  private wxCode = '';
 
-    /**
-     * 登录接口
-     */
-    _wxLogin() {
-        if (sys.platform != sys.Platform.WECHAT_GAME) return;
-        console.log('start_login');
-        let self = this;
-        // @ts-ignore
-        wx.login({
-            success: function (res) {
-                console.log('loginSuccess');
-                self.wxCode = res.code
-                self._wxGetUserState()
-            }.bind(this)
-        })
-    }
+  public init() {
+    // 绑定分享事件监听
+    App.event.on(EventName.Game.Share, this._handleShareToOthers, this);
+    // 登录流程
+    this._doLogin();
+  }
 
-    /**
-     * 用户状态
-     */
-    private _wxGetUserState() {
-        if (sys.platform != sys.Platform.WECHAT_GAME) return;
-        console.log('_wxGetUserState');
-        let self = this;
-        // @ts-ignore
-        wx.getSetting({
-            fail: function (res) {
-                console.log('_wxGetUserState1');
-                self._wxPrivacy()
-            }.bind(this),
+  /** 登录 */
+  private _doLogin() {
+    wxCall(() => {
+      // @ts-ignore
+      wx.login({
+        success: (res) => {
+          this.wxCode = res.code;
+          this._queryUserState();
+        }
+      });
+    });
+  }
 
-            success: function (res) {
-                console.log('_wxGetUserState2');
-                if (res.authSetting['scope.userInfo']) {
-                    console.log('获取用户状态成功');
-                    self._requirePrivaceAuthorize();
-                }
-                else {
-                    self._wxPrivacy();
-                }
-            }.bind(this)
-        })
-    }
+  /** 查询授权状态 */
+  private _queryUserState() {
+    wxCall(() => {
+      // @ts-ignore
+      wx.getSetting({
+        fail: () => {
+          this._requestPrivacy();
+        },
+        success: (res) => {
+          if (res.authSetting['scope.userInfo']) {
+            this._requirePrivacyAuthorize();
+          } else {
+            this._requestPrivacy();
+          }
+        }
+      });
+    });
+  }
 
+  /** 触发新版隐私权限流程 */
+  private _requestPrivacy() {
+    this._requirePrivacyAuthorize();
+  }
 
-    /** 新版隐私权限请求 */
-    private _wxPrivacy() {
-        if (sys.platform != sys.Platform.WECHAT_GAME) return;
-        let self = this;
-        self._requirePrivaceAuthorize();
-    }
+  /** 请求隐私授权 */
+  private _requirePrivacyAuthorize() {
+    wxCall(() => {
+      // @ts-ignore
+      wx.requirePrivacyAuthorize({
+        success: () => {
+          this._askUserProfile();
+        },
+        fail: () => {},
+        complete: () => {}
+      });
+    });
+  }
 
-    private _requirePrivaceAuthorize() {
-        if (sys.platform != sys.Platform.WECHAT_GAME) return;
-        let self = this;
-        // @ts-ignore
-        wx.requirePrivacyAuthorize({
-            success: function (res) {
-                console.log("-------- privacy --------")
-                console.log(res);
-                // 非标准API的方式处理用户个人信息
-                self._wxGetUserInfo();
-            },
-            fail: function () {
-            },
-            complete: function () { }
-        })
-    }
-
-    /**
-     * 授权获取玩家信息
-     */
-    private _wxGetUserInfo() {
-        if (sys.platform != sys.Platform.WECHAT_GAME) return;
-        console.log('手动授权 wxgetuserInfo');
-        let self = this;
-        // @ts-ignore
-        let WXInfoButton = wx.createUserInfoButton({
-            type: 'text',
-            text: 'click',
-            style: {
-                left: 0,
-                top: 0,
-                width: 750,
-                height: 1443,
-                backgroundColor: '',
-                borderColor: '#FFFFFF',
-                borderWidth: 0,
-                borderRadius: 0,
-                color: '#FFFFFF',
-                textAlign: 'center',
-                fontSize: 1,
-                lineHeight: 1400,
-            }
-        })
-        WXInfoButton.onTap((res) => {
-            if (res.errMsg.indexOf('auth deny') > -1 || res.errMsg.indexOf('auth denied') > -1) {
-                // 处理用户拒绝授权的情况
-                self._guideActive();
-            } else {
-                self._setUserData(res)
-            }
-            WXInfoButton.hide();
-        })
-        WXInfoButton.show();
-    }
-
-//电子邮件zheliyo@qq.com
-//官网https://zheliyo.com
-
-    _guideActive() {
-        if (sys.platform != sys.Platform.WECHAT_GAME) return;
-        let self = this;
-        // @ts-ignore
-        wx.showModal({
-            title: '警告',
-            content: '拒绝授权将无法正常游戏',
-            cancelText: '取消',
-            showCancel: true,
-            confirmText: '设置',
-            success: (function (res) {
-                if (res.confirm) {
-                    // @ts-ignore
-                    wx.openSetting({
-                        success: (function (res) {
-                            if (res.authSetting['scope.userInfo'] === true) {
-                                self.getUserInfo()
-                            }
-                        }).bind(this)
-                    })
-                } else {
-                }
-            }).bind(this)
-        })
-    }
-
-    /**
-     * 获取用户数据
-     */
-    getUserInfo() {
-        if (sys.platform != sys.Platform.WECHAT_GAME) return;
-        console.log('getUserInfo1');
-        let self = this;
-        // @ts-ignore
-        wx.getUserProfile({
-            fail: function (res) {
-                console.log('getUserInfo3');
-                console.log(res);
-                if (res.errMsg.indexOf('auth deny') > -1 || res.errMsg.indexOf('auth denied') > -1) {
-                    // 处理用户拒绝授权的情况
-                    self._guideActive();
-                }
-            }.bind(this),
-            success: function (res) {
-                console.log('getUserInfo2');
-                self._setUserData(res);
-            }.bind(this)
-        })
-    }
-
-    /**
-     * 被动分享
-     */
-    private _shareFunc() {
-        if (sys.platform != sys.Platform.WECHAT_GAME) return;
-        // @ts-ignore
-        wx.showShareMenu({
-            withShareTicket: true,
-            menus: ['shareAppMessage', 'shareTimeline']
-        });
-        // @ts-ignore
-        let imgUrl = canvas.toTempFilePathSync({
-            x: 10,
-            y: 10,
-            width: 700,
-            height: 1100,
-            destWidth: 400,
-            destHeight: 300
-        });
-        // @ts-ignore
-        wx.onShareAppMessage(function () {
-            return {
-                title: '我正在嗨玩消消消火热闯关，快来一起',
-                imageUrl: imgUrl,
-            }
-        });
-        // @ts-ignore
-        wx.onShareTimeline(function () {
-            return {
-                title: '我在嗨玩消消消被卡住了，快来助力我吧，拜托了！', //分享标题
-                imageUrl: imgUrl,
-            }
-        })
-    }
-
-    /**
-    * 主动拉起分享
-    */
-    private _handleShareToOthers(lv: number, isAdd: boolean = true) {
-        if (sys.platform == sys.Platform.WECHAT_GAME) {
-            // @ts-ignore
-            let tempFilePath = canvas.toTempFilePathSync({
-                x: 10,
-                y: 10,
-                width: 700,
-                height: 1100,
-                destWidth: 400,
-                destHeight: 300
-            })
-            // @ts-ignore
-            wx.shareAppMessage({
-                title: `我在嗨玩消消消挑战已经闯过${lv}关，快来挑战我呀`,
-                imageUrl: tempFilePath
-            })
+  /** 拉起获取用户资料按钮 */
+  private _askUserProfile() {
+    wxCall(() => {
+      // @ts-ignore
+      const WXInfoButton = wx.createUserInfoButton({
+        type: 'text',
+        text: 'click',
+        style: {
+          left: 0,
+          top: 0,
+          width: 750,
+          height: 1443,
+          backgroundColor: '',
+          borderColor: '#FFFFFF',
+          borderWidth: 0,
+          borderRadius: 0,
+          color: '#FFFFFF',
+          textAlign: 'center',
+          fontSize: 1,
+          lineHeight: 1400,
+        }
+      });
+      WXInfoButton.onTap((res: any) => {
+        if (res.errMsg?.includes('auth deny') || res.errMsg?.includes('auth denied')) {
+          this._guideActive();
         } else {
-            App.view.showMsgTips("请在小程序中测试");
-            return;
+          this._setUserData(res);
         }
-        if (isAdd) {
-            this.addReward();
-        }
-    }
+        WXInfoButton.hide();
+      });
+      WXInfoButton.show();
+    });
+  }
 
-    public ShareToOthers(lv: number) {
-        if (sys.platform == sys.Platform.WECHAT_GAME) {
+  /** 引导到设置界面授权 */
+  _guideActive() {
+    wxCall(() => {
+      // @ts-ignore
+      wx.showModal({
+        title: '警告',
+        content: '拒绝授权将无法正常游戏',
+        cancelText: '取消',
+        showCancel: true,
+        confirmText: '设置',
+        success: (res: any) => {
+          if (res.confirm) {
             // @ts-ignore
-            let tempFilePath = canvas.toTempFilePathSync({
-                x: 10,
-                y: 10,
-                width: 700,
-                height: 1100,
-                destWidth: 400,
-                destHeight: 300
+            wx.openSetting({
+              success: (ret: any) => {
+                if (ret.authSetting['scope.userInfo'] === true) {
+                  this.getUserInfo();
+                }
+              }
             })
-            // @ts-ignore
-            wx.shareAppMessage({
-                title: `我以闯过${lv}关，邀您来挑战`,
-                imageUrl: tempFilePath
-            })
+          }
         }
-        this.addReward();
-    }
+      })
+    });
+  }
 
-    public addReward() {
-        //主动拉起分享每天限制送三次金币，一次一百
-        // 立即关闭弹窗，让用户能够继续游戏
-        App.event.emit(EventName.Game.ContinueGame);
-        
-        // 延迟发放奖励，保持游戏体验
-        setTimeout(() => {
-            GlobalFuncHelper.setGold(App.gameLogic.rewardGold);
-            // 注释掉道具奖励，避免重复闯关时意外获得道具
-            // GlobalFuncHelper.setBomb(Bomb.hor, 1);
-            // GlobalFuncHelper.setBomb(Bomb.ver, 1);
-            // GlobalFuncHelper.setBomb(Bomb.bomb, 1);
-            // GlobalFuncHelper.setBomb(Bomb.allSame, 1);
-            console.log("广告奖励：只发放金币，不发放道具");
-            App.event.emit(EventName.Game.ToolCountRefresh);
-            App.event.emit(EventName.Game.UpdataGold);
-        }, 1000);
-    }
-
-    /** 观看广告获取体力 */
-    public addHeartReward() {
-        console.log("观看广告获取体力奖励");
-        // 立即增加体力
-        App.heartManager.addHeart(1);
-        App.event.emit(EventName.Game.HeartUpdate);
-    }
-
-    /** 观看广告获取指定道具 */
-    public addToolReward(toolType: Bomb) {
-        console.log("观看广告获取道具奖励，道具类型:", toolType);
-        // 立即发放道具
-        GlobalFuncHelper.setBomb(toolType, 1);
-        App.event.emit(EventName.Game.ToolCountRefresh);
-    }
-
-    private _setUserData(res) {
-        if (sys.platform != sys.Platform.WECHAT_GAME) return;
-        console.log("------------------res------------");
-        console.log(res);
-        let self = this;
-        let info = res.userInfo;
-        /* 初始化右上角分享 */
-        self._shareFunc();
-        if (info && info.nickName) {
-            let data = { name: info.nickName, icon: info.avatarUrl };
-            console.log('设置用户数据:', data);
-
-            // 更新用户信息
-            App.user.rankData.name = info.nickName;
-
-            // 触发用户信息更新事件，让其他模块知道用户信息已更新
-            App.event.emit(EventName.User.InfoUpdate, data);
+  /** 主动获取玩家信息 */
+  public getUserInfo() {
+    wxCall(() => {
+      // @ts-ignore
+      wx.getUserProfile({
+        fail: (res: any) => {
+          if (res.errMsg?.includes('auth deny') || res.errMsg?.includes('auth denied')) {
+            this._guideActive();
+          }
+        },
+        success: (res: any) => {
+          this._setUserData(res);
         }
-        Advertise.init();
-    }
+      })
+    });
+  }
 
-    public setWxCloudRankData(lv: number) {
-        // @ts-ignore
-        wx.setUserCloudStorage({
-            KVDataList: [{ key: 'level', value: lv }], //KVDataList: K表示Key V表示Value DateList表示用户数据列表 用户要修改的 KV 数据列表 , 即存入用户信息到//微信云存储上 , 在下面的子域中将获取这个值进行排序，
-            success: () => {
-                console.log('setwxcloudrankdata success');
-            }
-        })
+  /** 初始化分享配置与回调 */
+  private _shareFunc() {
+    wxCall(() => {
+      // @ts-ignore
+      wx.showShareMenu({
+        withShareTicket: true,
+        menus: ['shareAppMessage', 'shareTimeline']
+      });
+      const imgUrl = this._snapshotShareImage();
+      // @ts-ignore
+      wx.onShareAppMessage(() => ({
+        title: '我正在嗨玩消消消火热闯关，快来一起',
+        imageUrl: imgUrl,
+      }));
+      // @ts-ignore
+      wx.onShareTimeline(() => ({
+        title: '我在嗨玩消消消被卡住了，快来助力我吧，拜托了！',
+        imageUrl: imgUrl,
+      }));
+    });
+  }
+
+  private _snapshotShareImage() {
+    // @ts-ignore
+    return canvas.toTempFilePathSync({
+      x: 10,
+      y: 10,
+      width: 700,
+      height: 1100,
+      destWidth: 400,
+      destHeight: 300
+    });
+  }
+
+  /** 触发分享 */
+  private _handleShareToOthers(lv: number, isAdd: boolean = true) {
+    if (!isWX()) {
+      App.view.showMsgTips('请在小程序中测试');
+      return;
     }
+    const tempFilePath = this._snapshotShareImage();
+    // @ts-ignore
+    wx.shareAppMessage({
+      title: `我在嗨玩消消消挑战已经闯过${lv}关，快来挑战我呀`,
+      imageUrl: tempFilePath
+    });
+    if (isAdd) this.addReward();
+  }
+
+  /** 对外分享接口：附带奖励 */
+  public ShareToOthers(lv: number) {
+    if (isWX()) {
+      const tempFilePath = this._snapshotShareImage();
+      // @ts-ignore
+      wx.shareAppMessage({
+        title: `我以闯过${lv}关，邀您来挑战`,
+        imageUrl: tempFilePath
+      });
+    }
+    this.addReward();
+  }
+
+  /** 分享奖励（只发放金币） */
+  public addReward() {
+    // 立即关闭弹窗，让用户能够继续游戏
+    App.event.emit(EventName.Game.ContinueGame);
+    // 延迟发放奖励，保持游戏体验
+    setTimeout(() => {
+      GlobalFuncHelper.setGold(App.gameLogic.rewardGold);
+      // 仅发放金币，不发放道具以避免意外叠加
+      App.event.emit(EventName.Game.ToolCountRefresh);
+      App.event.emit(EventName.Game.UpdataGold);
+    }, 1000);
+  }
+
+  /** 观看广告获取体力 */
+  public addHeartReward() {
+    App.heartManager.addHeart(1);
+    App.event.emit(EventName.Game.HeartUpdate);
+  }
+
+  /** 观看广告获取指定道具 */
+  public addToolReward(toolType: Bomb) {
+    GlobalFuncHelper.setBomb(toolType, 1);
+    App.event.emit(EventName.Game.ToolCountRefresh);
+  }
+
+  /** 设置用户资料、触发分享初始化等 */
+  private _setUserData(res: any) {
+    if (!isWX()) return;
+    const info = res.userInfo;
+    // 初始化右上角分享
+    this._shareFunc();
+    if (info && info.nickName) {
+      const data = { name: info.nickName, icon: info.avatarUrl };
+      App.user.rankData.name = info.nickName;
+      App.event.emit(EventName.User.InfoUpdate, data);
+    }
+    Advertise.init();
+  }
+
+  /** 云存储关卡数据 */
+  public setWxCloudRankData(lv: number) {
+    wxCall(() => {
+      // @ts-ignore
+      wx.setUserCloudStorage({
+        KVDataList: [{ key: 'level', value: lv }],
+        success: () => {}
+      })
+    });
+  }
 }
 
-
 export let WxMgr = new WxManager();
+

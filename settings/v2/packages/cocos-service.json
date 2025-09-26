@@ -1,9 +1,5 @@
 {
-  "game": {
-    "name": "UNKNOW GAME",
-    "app_id": "UNKNOW",
-    "c_id": "0"
-  },
+  "__version__": "3.0.7",
   "appConfigMaps": [
     {
       "app_id": "STARLIGHT_MATCH",
@@ -20,11 +16,11 @@
       "config_id": "a7f9e2",
       "config_name": "StarlightDefault",
       "config_remarks": "星光消除专用配置",
-      "services": [],
       "custom_settings": {
-        "theme": "starlight",
-        "performance_mode": "optimized"
-      }
+        "performance_mode": "optimized",
+        "theme": "starlight"
+      },
+      "services": []
     },
     {
       "app_id": "UNKNOW",
@@ -34,5 +30,9 @@
       "services": []
     }
   ],
-  "__version__": "3.0.7"
+  "game": {
+    "name": "UNKNOW GAME",
+    "app_id": "UNKNOW",
+    "c_id": "0"
+  }
 }

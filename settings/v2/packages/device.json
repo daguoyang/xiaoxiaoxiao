@@ -1,17 +1,17 @@
 {
-  "__version__": "1.0.1",
+  "__version__": "1.0.1", 
   "device_settings": {
-    "platform": "universal",
-    "orientation": "portrait",
+    "orientation": "portrait", 
+    "platform": "universal", 
     "resolution_policy": "fixed_width"
-  },
+  }, 
   "starlight_device_config": {
-    "touch_optimization": true,
     "gesture_support": [
-      "tap",
-      "swipe",
+      "tap", 
+      "swipe", 
       "pinch"
-    ],
-    "performance_mode": "balanced"
+    ], 
+    "performance_mode": "balanced", 
+    "touch_optimization": true
   }
 }

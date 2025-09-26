@@ -22,3 +22,17 @@ node_modules/
 # WebStorm
 #//////////////////////////
 .idea/
+
+# Quarantine (pending manual deletion after review)
+.quarantine/
+
+# Project duplicate copies
+糖果消消乐-经典三消3.8 5/
+
+# Backup directories and backup UI assets
+uuid_backup_*/
+assets/.backup_original_ui/
+
+# Editor profiles/settings packages (to be generated or templated)
+profiles/v2/packages/
+settings/v2/packages/

@@ -1,26 +1,26 @@
 {
-  "__version__": "1.0.6",
-  "general": {
-    "designResolution": {
-      "width": 720,
-      "height": 1334,
-      "fitHeight": false
-    }
-  },
+  "__version__": "1.0.6", 
+  "custom_joint_texture_layouts": [], 
   "fbx": {
     "legacyFbxImporter": {
       "visible": true
     }
-  },
-  "custom_joint_texture_layouts": [],
-  "script": {
-    "preserveSymlinks": true,
-    "allowJs": true,
-    "checkJs": false
-  },
+  }, 
+  "general": {
+    "designResolution": {
+      "fitHeight": false, 
+      "height": 1334, 
+      "width": 720
+    }
+  }, 
   "project_settings": {
-    "auto_atlas": true,
-    "texture_compress": "auto",
-    "custom_pipeline": "starlight_pipeline"
+    "auto_atlas": true, 
+    "custom_pipeline": "starlight_pipeline", 
+    "texture_compress": "auto"
+  }, 
+  "script": {
+    "allowJs": true, 
+    "checkJs": false, 
+    "preserveSymlinks": true
   }
 }

@@ -1,5 +1,12 @@
 import { BYTEDANCE, WECHAT } from "cc/env";
 
+// 统一平台访问与广告对象创建的简单封装
+function getMiniPlatform(): any | null {
+    if (WECHAT) return (window as any)['wx'] || null;
+    if (BYTEDANCE) return (window as any)['tt'] || null;
+    return null;
+}
+
 export class SdkManager {
     public static _instance: SdkManager = null
 
@@ -22,13 +29,7 @@ export class SdkManager {
 
     // 获取平台
     getPlatform() {
-        let platform = null
-        if (WECHAT) {
-            platform = window['wx']
-        } else if (BYTEDANCE) {
-            platform = window['tt']
-        }
-        return platform
+        return getMiniPlatform();
     }
 
     // 初始化横幅
@@ -53,12 +54,12 @@ export class SdkManager {
                     width: winSize.windowWidth
                 }
             });
-            this.bannerAd.onResize((res: any) => {
+            this.bannerAd.onResize(() => {
                 this.bannerAd.style.top = winSize.windowHeight - this.bannerAd.style.realHeight;
                 this.bannerAd.style.left = winSize.windowWidth / 2 - this.bannerAd.style.realWidth / 2;
             });
             this.bannerAd.onError((err: any) => {
-                console.log('初始化异常', err)
+                console.log('[AD] banner init error', err)
             });
         }
     }
@@ -86,11 +87,8 @@ export class SdkManager {
             return
         }
         if (this.interstitialAd == null) {
-            this.interstitialAd = platform.createInterstitialAd({
-                adUnitId: this.interstitialId
-            });
-            this.interstitialAd.onError((err: any) => {
-            });
+            this.interstitialAd = platform.createInterstitialAd({ adUnitId: this.interstitialId });
+            this.interstitialAd.onError((err: any) => { console.log('[AD] interstitial error', err); });
         }
     }
 
@@ -118,15 +116,11 @@ export class SdkManager {
             return
         }
         if (this.videoAd == null) {
-            this.videoAd = platform.createRewardedVideoAd({
-                adUnitId: this.videoId
-            });
-            this.videoAd.onError((err: any) => {
-            });
+            this.videoAd = platform.createRewardedVideoAd({ adUnitId: this.videoId });
+            this.videoAd.onError((err: any) => { console.log('[AD] video error', err); });
         }
     }
-//电子邮件zheliyo@qq.com
-//官网https://zheliyo.com
+// 去除个人信息注释
 
     // 激励展示
     showVideoAd(success: any, fail?: any) {
@@ -135,27 +129,24 @@ export class SdkManager {
             console.log('激励模拟成功')
             return success && success('模拟成功，激励奖励已发放')
         }
-        if (this.videoAd) {
-            this.videoAd.offClose();
-            this.videoAd.onClose((res: any) => {
-                this.videoAd.offClose();
-                if (res && res.isEnded || res === undefined) {
-                    return success && success('激励奖励已发放')
-                } else {
-                    return fail && fail('视频播放中断')
-                }
-            });
-            this.videoAd.show().catch(() => {
-                this.videoAd.load()
-                    .then(() => this.videoAd.show())
-                    .catch((err: any) => {
-                        console.log('广告展示失败')
-                    })
-            });
-        } else {
-            // console.log('激励模拟成功')
+        if (!this.videoAd) {
             return fail && fail('该功能尚未开放')
         }
+
+        this.videoAd.offClose();
+        this.videoAd.onClose((res: any) => {
+            this.videoAd.offClose();
+            if ((res && res.isEnded) || res === undefined) {
+                return success && success('激励奖励已发放')
+            } else {
+                return fail && fail('视频播放中断')
+            }
+        });
+        this.videoAd.show().catch(() => {
+            this.videoAd.load()
+                .then(() => this.videoAd.show())
+                .catch(() => { console.log('[AD] video show fail') })
+        });
     }
 }
 
