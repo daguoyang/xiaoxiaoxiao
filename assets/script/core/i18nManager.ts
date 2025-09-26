@@ -1,3 +1,8 @@
+/**
+ * 星光消除游戏 - 国际化语言管理系统
+ * 负责多语言文本显示、动态切换和资源管理
+ */
+
 import { Component, isValid, JsonAsset, Label, Node, RichText, SpriteFrame } from "cc";
 import i18nLabel from "../base/i18nLabel";
 import i18nSprite from "../base/i18nSprite";
@@ -5,21 +10,36 @@ import { PrintError, PrintLog } from "../helpers/logHelper";
 import { ResLoadHelper } from "../helpers/resLoadHelper";
 import { SingletonClass } from "./InstanceManager";
 
+/** 星光消除支持的语言枚举 */
+export enum StarlightLanguage {
+    SIMPLIFIED_CHINESE = 'zh_CN',
+    TRADITIONAL_CHINESE = 'zh_TW',
+    ENGLISH = 'en_US',
+    JAPANESE = 'ja_JP'
+}
+
 /**
- * 多语言管理
+ * 星光消除国际化管理器
+ * 提供多语言文本、图片资源的统一管理和动态切换
  */
 export class I18nManager extends SingletonClass<I18nManager> {
-    private curLang: string = 'cn'; // 这里初始化,这个值编辑器里面使用，可以设置任意值，实际不会影响游戏运行时的语言，
+    /** 当前选择的语言 */
+    private _currentLanguage: string = StarlightLanguage.SIMPLIFIED_CHINESE;
 
-    private textComponent: Component[] = [];
-    private imgComponent: Component[] = [];
-    private textConfig: Map<string, { en?: string }> = null;;   // 文字配置
-    /** 多语言，字符串替换参数数组，策划配置的参数按照这个顺序来逐个替换 
-     * eg:str = "aaaaaaadata1bbbbbdata2ccccc"
-     * m = getString(str,999,888)
-     * m =  aaaaaaa999bbbbb888ccccc
-     * */
-    private replaceArr = ["data1", "data2", "data3", "data4", "data5", "data6", "data7", "data8"]
+    /** 文本组件注册表 */
+    private _registeredTextComponents: Set<Component> = new Set();
+
+    /** 图片组件注册表 */
+    private _registeredImageComponents: Set<Component> = new Set();
+
+    /** 语言配置缓存 */
+    private _languageConfigCache: Map<string, any> = new Map();
+
+    /** 参数替换模板数组 - 星光消除版本 */
+    private _parameterTemplates = [
+        "{param1}", "{param2}", "{param3}", "{param4}",
+        "{param5}", "{param6}", "{param7}", "{param8}"
+    ];
 
     protected async onSetup(lang: string) {
         // this.loadLuanguageCfg();

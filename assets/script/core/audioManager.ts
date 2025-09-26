@@ -1,3 +1,8 @@
+/**
+ * 星光消除游戏 - 音频管理系统
+ * 负责背景音乐和音效的播放、控制和管理
+ */
+
 import { AudioClip, AudioSource, game, js, JsonAsset, Node } from "cc";
 import { PrintError, PrintLog } from "../helpers/logHelper";
 import { ResLoadHelper } from "../helpers/resLoadHelper";
@@ -5,34 +10,61 @@ import { StorageHelper, StorageHelperKey } from "../helpers/storageHelper";
 import { App } from "./app";
 import { SingletonClass } from "./InstanceManager";
 
-/** 配置属性 */
-interface Configure {
-    ID: number,
-    name: string,
-    /** 音乐1,音效2 */
-    type: number,
-    isLoop: number,
-    isCommon: number,
+/** 星光消除音频配置接口 */
+interface StarlightAudioConfig {
+    audioId: number,
+    fileName: string,
+    /** 音频类型: 1=背景音乐, 2=游戏音效, 3=UI音效 */
+    audioType: number,
+    shouldLoop: boolean,
+    isPreloaded: boolean,
+    volume?: number,
 }
 
-/** 声音类型 */
+/** 星光消除音频类型枚举 */
+export enum StarlightAudioType {
+    BACKGROUND_MUSIC = 1,
+    GAME_EFFECT = 2,
+    UI_EFFECT = 3,
+}
+
+/** 传统音频类型枚举 - 向下兼容 */
 export enum SoundType {
     Music = 1,
     Effect = 2,
 }
 
 /**
- * 声音管理
+ * 星光消除音频管理器
+ * 提供统一的音频播放、暂停、音量控制接口
  */
 export class AudioManager extends SingletonClass<AudioManager> {
-    private _audioVol: number = 1.0;
-    private _isHide: boolean = false;
+    /** 主音量控制 */
+    private _masterVolume: number = 1.0;
 
-    // 储存AudioClip
-    private _commonClipCache: Record<number, AudioClip> = js.createMap();
+    /** 应用是否在后台 */
+    private _isAppInBackground: boolean = false;
 
+    /** 音频管理器是否已初始化 */
+    private _isInitialized: boolean = false;
+
+    // 音频剪辑缓存系统
+    private _audioClipCache: Map<string, AudioClip> = new Map();
+    private _commonClipCache: { [key: string]: AudioClip } = {};
+
+    /** 背景音乐播放器 */
+    private _backgroundAudioSource: AudioSource = undefined;
     private _bgAudio: AudioSource = undefined;
-    private _effectCtrlAudio: AudioSource = undefined;              // 灵活控制音效
+
+    /** 音效播放器 */
+    private _effectAudioSource: AudioSource = undefined;
+    private _effectCtrlAudio: AudioSource = undefined;
+
+    /** 音量控制 */
+    private _audioVol: number = 1.0;
+
+    /** 是否隐藏音频 */
+    private _isHide: boolean = false;
 
     protected onSetup(bindNode: Node) {
         this._audioVol = StorageHelper.getData(StorageHelperKey.Audio_Volume, 1.0);

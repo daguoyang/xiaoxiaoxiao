@@ -1,21 +1,48 @@
 
+/**
+ * 星光消除游戏 - 时间管理系统
+ * 负责游戏内各种计时器、倒计时和时间相关逻辑的统一管理
+ */
+
 import { EventName } from "../definitions/eventName";
 import { App } from "./app";
 import { SingletonClass } from "./InstanceManager";
 
+/** 星光消除时间事件类型 */
+export enum StarlightTimeEvent {
+    GLOBAL_TIMER_TICK = "starlight_global_timer_tick",
+    COUNTDOWN_FINISHED = "starlight_countdown_finished",
+    PAUSE_TIMER = "starlight_pause_timer",
+    RESUME_TIMER = "starlight_resume_timer"
+}
+
 /**
- * 全局定时器管理
+ * 星光消除时间管理器
+ * 提供全局计时、倒计时、暂停/恢复等时间控制功能
  */
 export default class TimeManager extends SingletonClass<TimeManager> {
-    /** 客户聊天，时间间隔60秒 */
-    public TimeDownConst: number = 60;
-    public TimeDown: number = 0;
+    /** 全局倒计时初始值（秒） */
+    public readonly GLOBAL_COUNTDOWN_DURATION: number = 60;
 
+    /** 当前倒计时剩余时间 */
+    public currentCountdown: number = 0;
 
+    /** 时间管理器运行状态 */
+    private _isTimerActive: boolean = true;
+
+    /** 时间管理器是否已初始化 */
+    private _isInitialized: boolean = false;
+
+    /** 是否正在运行 */
     private _isDoing: boolean = true;
+
+    /** 倒计时时间 */
+    private TimeDown: number = 60;
 
     constructor() {
         super();
+        this.currentCountdown = this.GLOBAL_COUNTDOWN_DURATION;
+        this.TimeDown = this.GLOBAL_COUNTDOWN_DURATION;
     }
 
     protected onSetup(): void {
