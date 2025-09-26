@@ -9,6 +9,7 @@ class LocalStorageKeys {
     readonly Star = "Star";
     readonly Guide = "Guide";
     readonly Heart = "Heart";
+    readonly USER_NAME = "USER_NAME";
 
     readonly Audio_Open = 'Audio_Open';
     readonly Audio_Volume = 'Audio_Volume';

@@ -78,4 +78,10 @@ export namespace EventName {
         /** 移动摄像机 */
         MoveCarmera = "MoveCarmera",
     }
+
+    /** 用户相关事件 */
+    export enum User {
+        /** 用户信息更新 */
+        InfoUpdate = "UserInfoUpdate",
+    }
 }

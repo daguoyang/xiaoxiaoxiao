@@ -1,5 +1,5 @@
 {
-  "__version__": "1.0.12",
+  "__version__": "1.0.9",
   "modules": {
     "cache": {
       "base": {
@@ -137,6 +137,7 @@
       "gfx-webgl2",
       "marionette",
       "meshopt",
+      "particle",
       "particle-2d",
       "procedural-animation",
       "profiler",
@@ -147,10 +148,7 @@
       "value": false,
       "version": ""
     },
-    "flags": {
-      "STARLIGHT_MODE": true,
-      "MATCH_THREE_OPTIMIZED": true
-    },
+    "flags": {},
     "custom_features": {
       "particle_optimization": true,
       "audio_compression": "high",

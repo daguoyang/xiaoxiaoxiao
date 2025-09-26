@@ -2,6 +2,7 @@ import { _decorator, Component, Node } from 'cc';
 import { BaseViewCmpt } from '../../base/baseViewCmpt';
 import { ScrollViewCmpt } from '../../base/scrollViewCmpt';
 import { RankData } from '../../definitions/enumConst';
+import { EventName } from '../../definitions/eventName';
 import { LevelConfig } from '../../definitions/levelConfig';
 import { RankConfig } from '../../definitions/rankConfig';
 import { App } from '../../core/app';
@@ -18,7 +19,25 @@ export class RankCmpt extends BaseViewCmpt {
     onLoad() {
         super.onLoad();
         this.scrollView = this.viewList.get('rankScroll').getComponent(ScrollViewCmpt);
+
+        // 监听用户信息更新事件
+        App.event.on(EventName.User.InfoUpdate, this.onUserInfoUpdate, this);
+
         this.initData();
+    }
+
+    /**
+     * 用户信息更新处理
+     */
+    onUserInfoUpdate(data: any) {
+        console.log('排行榜收到用户信息更新:', data);
+        // 重新初始化排行榜数据以反映用户名变更
+        this.initData();
+    }
+
+    onDestroy() {
+        super.onDestroy();
+        App.event.off(EventName.User.InfoUpdate, this);
     }
 
     initData() {
@@ -27,12 +46,16 @@ export class RankCmpt extends BaseViewCmpt {
 
     evtRankList(data) {
         let list: RankData[] = [];
+        // 确保用户名不为空，使用默认值
+        const userName = App.user.rankData.name || "Summer";
+        console.log('排行榜获取用户名:', userName);
+
         let rdt: RankData = {
             star: GlobalFuncHelper.getGold(),
             id: 0,
             level: LevelConfig.getCurLevel(),
             icon: GlobalFuncHelper.getIcon(),
-            name: App.user.rankData.name,
+            name: userName,
             time: "",
             rank: 0,
         }

@@ -30,9 +30,12 @@ export class GameConfigController extends BaseViewCmpt {
         this.content = this.viewList.get('scrollview/view/content');
         this.head = this.viewList.get('bg/head');
         this.updateOperateStatus();
-        
+
         // 监听体力更新事件
         App.event.on(EventName.Game.HeartUpdate, this.updateHeartInfo, this);
+
+        // 监听用户信息更新事件
+        App.event.on(EventName.User.InfoUpdate, this.onUserInfoUpdate, this);
     }
 
     updateOperateStatus() {
@@ -44,8 +47,7 @@ export class GameConfigController extends BaseViewCmpt {
             this.viewList.get('animNode/content/btnMusic/off').active = !StorageHelper.getBooleanData(StorageHelperKey.Music_Status);
         }
         this.updateHeartInfo();
-        if (!this.lbName) return;
-        CocosHelper.updateLabelText(this.lbName, App.user.rankData.name);
+        this.updateUserDisplayName(); // 使用新的方法更新用户名
         this.updateHead();
         this.updateHeadInfo(`head${App.user.rankData.icon}`)
     }
@@ -96,9 +98,29 @@ export class GameConfigController extends BaseViewCmpt {
         }
     }
     
+    /**
+     * 用户信息更新处理
+     * @param data 用户信息数据
+     */
+    onUserInfoUpdate(data: any) {
+        console.log('设置页面收到用户信息更新:', data);
+        this.updateUserDisplayName();
+    }
+
+    /**
+     * 更新用户名显示
+     */
+    updateUserDisplayName() {
+        if (!this.lbName) return;
+        const userName = App.user.rankData.name || "Summer";
+        console.log('设置页面更新用户名显示:', userName);
+        CocosHelper.updateLabelText(this.lbName, userName);
+    }
+
     onDestroy() {
         super.onDestroy();
         App.event.off(EventName.Game.HeartUpdate, this);
+        App.event.off(EventName.User.InfoUpdate, this);
     }
 
     updateHeadInfo(name: string) {

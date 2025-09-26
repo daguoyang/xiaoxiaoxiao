@@ -1,13 +1,17 @@
 {
   "game": {
-    "name": "星光消除匹配游戏",
-    "app_id": "STARLIGHT_MATCH",
-    "c_id": "2025"
+    "name": "UNKNOW GAME",
+    "app_id": "UNKNOW",
+    "c_id": "0"
   },
   "appConfigMaps": [
     {
       "app_id": "STARLIGHT_MATCH",
       "config_id": "a7f9e2"
+    },
+    {
+      "app_id": "UNKNOW",
+      "config_id": "c3e6d1"
     }
   ],
   "configs": [
@@ -21,7 +25,14 @@
         "theme": "starlight",
         "performance_mode": "optimized"
       }
+    },
+    {
+      "app_id": "UNKNOW",
+      "config_id": "c3e6d1",
+      "config_name": "Default",
+      "config_remarks": "",
+      "services": []
     }
   ],
-  "__version__": "3.0.8"
+  "__version__": "3.0.7"
 }

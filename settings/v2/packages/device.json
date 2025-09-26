@@ -1,5 +1,5 @@
 {
-  "__version__": "1.0.5",
+  "__version__": "1.0.1",
   "device_settings": {
     "platform": "universal",
     "orientation": "portrait",
@@ -7,7 +7,11 @@
   },
   "starlight_device_config": {
     "touch_optimization": true,
-    "gesture_support": ["tap", "swipe", "pinch"],
+    "gesture_support": [
+      "tap",
+      "swipe",
+      "pinch"
+    ],
     "performance_mode": "balanced"
   }
 }

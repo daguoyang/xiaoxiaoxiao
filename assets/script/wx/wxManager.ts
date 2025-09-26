@@ -303,8 +303,13 @@ export class WxManager {
         self._shareFunc();
         if (info && info.nickName) {
             let data = { name: info.nickName, icon: info.avatarUrl };
-            console.log(data);
+            console.log('设置用户数据:', data);
+
+            // 更新用户信息
             App.user.rankData.name = info.nickName;
+
+            // 触发用户信息更新事件，让其他模块知道用户信息已更新
+            App.event.emit(EventName.User.InfoUpdate, data);
         }
         Advertise.init();
     }

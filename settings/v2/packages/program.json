@@ -1,5 +1,5 @@
 {
-  "__version__": "1.2.3",
+  "__version__": "1.0.4",
   "starlight_settings": {
     "debug_mode": false,
     "performance_profile": "high",

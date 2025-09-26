@@ -28,7 +28,7 @@ export class WxController {
     static getUserInfo(): Promise<any> {
         // 获取用户信息
         return Promise.resolve({
-            nickName: 'Player',
+            nickName: 'Summer',
             avatarUrl: 'default_avatar'
         });
     }
