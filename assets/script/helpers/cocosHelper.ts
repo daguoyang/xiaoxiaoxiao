@@ -11,18 +11,19 @@ import { ResLoadHelper } from './resLoadHelper';
 import { ToolsHelper } from './toolsHelper';
 
 class CocosHelperCompat {
+    private _throttle(node: Node, seconds: number): boolean {
+        if (!seconds) return false;
+        const now = Date.now();
+        const last = (node as any)._lastClickTime || 0;
+        if ((now - last) / 1000 < seconds) return true;
+        (node as any)._lastClickTime = now;
+        return false;
+    }
+
     addButtonLister(n: Node, event: string, callback: Function, target: any, waitTimeSec = 0, ...args) {
         n.off(event);
         n.on(event, () => {
-            if (waitTimeSec) {
-                let clickTime = n['clickTime'] || new Date().getTime();
-                let nowTime = new Date().getTime();
-                let offsetTime = (nowTime - clickTime) / 1000;
-                if (offsetTime && offsetTime < waitTimeSec) return;
-                n.attr({ clickTime: nowTime });
-            }
-            if (n.name.indexOf('Audio') < 0) {
-            }
+            if (this._throttle(n, waitTimeSec)) return;
             callback.call(target, n, ...args);
         });
     }
@@ -30,13 +31,7 @@ class CocosHelperCompat {
     addEditBoxLister(n: Node, callback: Function, target: any, waitTimeSec = 0, eventName: string = "editing-did-ended", ...args) {
         n.off(eventName);
         n.on(eventName, () => {
-            if (waitTimeSec) {
-                let clickTime = n['clickTime'] || new Date().getTime();
-                let nowTime = new Date().getTime();
-                let offsetTime = (nowTime - clickTime) / 1000;
-                if (offsetTime && offsetTime < waitTimeSec) return;
-                n.attr({ clickTime: nowTime });
-            }
+            if (this._throttle(n, waitTimeSec)) return;
             callback.call(target, n, ...args);
         });
     }
@@ -68,46 +63,31 @@ class CocosHelperCompat {
         sprite.spriteFrame = sf;
     }
 
-    updateLabelText(node: Node | Label, strKey: string | number, isI18n = false) {
+    private _resolveText<T extends Label | EditBox | RichText>(node: Node | T, Type: { new(...args: any[]): T }, key: string | number, isI18n: boolean): T | null {
         if (!isValid(node)) {
-            PrintError(`LabelText not node = ${strKey}`);
-            return;
+            PrintError(`LabelText not node = ${key}`);
+            return null;
         }
-        let label: Label = node instanceof Node ? node.getComponent(Label) : node;
-        if (!label) {
-            PrintError(`LabelText not label = ${strKey}`);
-            return;
+        const comp: T = node instanceof Node ? node.getComponent(Type) : node;
+        if (!comp) {
+            PrintError(`LabelText not component = ${key}`);
+            return null;
         }
-        let newText = isI18n ? App.i18n.getString(strKey as string) : strKey;
-        label.string = newText + "";
+        const text = isI18n ? App.i18n.getString(String(key)) : String(key);
+        (comp as any).string = text;
+        return comp;
+    }
+
+    updateLabelText(node: Node | Label, strKey: string | number, isI18n = false) {
+        this._resolveText(node, Label, strKey, isI18n);
     }
 
     updateEditBoxText(node: Node | EditBox, strKey: string, isI18n = true) {
-        if (!isValid(node)) {
-            PrintError(`LabelText not node = ${strKey}`);
-            return;
-        }
-        let label: EditBox = node instanceof Node ? node.getComponent(EditBox) : node;
-        if (!label) {
-            PrintError(`LabelText not label = ${strKey}`);
-            return;
-        }
-        let newText = isI18n ? App.i18n.getString(strKey) : strKey;
-        label.string = newText + "";
+        this._resolveText(node, EditBox, strKey, isI18n);
     }
 
     updateRichText(node: Node | RichText, strKey: string, isI18n = true) {
-        if (!isValid(node)) {
-            PrintError(`LabelText not node = ${strKey}`);
-            return;
-        }
-        let label: RichText = node instanceof Node ? node.getComponent(RichText) : node;
-        if (!label) {
-            PrintError(`LabelText not label = ${strKey}`);
-            return;
-        }
-        let newText = isI18n ? App.i18n.getString(strKey) : strKey;
-        label.string = newText + "";
+        this._resolveText(node, RichText, strKey, isI18n);
     }
 
     updateMoneyLab(node: Node, money: number) {

@@ -37,43 +37,36 @@ class LocalStorageKeys {
 class StorageHelperCompat {
     initData() {
         const SK = StorageHelperKey;
+        const ensure = (key: string, val: any, isBool = false) => {
+            if (this.getData(key) === undefined || this.getData(key) === null) {
+                isBool ? this.setBooleanData(key, !!val) : this.setData(key, val);
+            }
+        };
 
-        const boolSettings = [
-            [SK.Music_Status, true],
-            [SK.Music_Eff_Status, true],
-            [SK.Zhen_Dong_Status, true],
-        ];
-        boolSettings.forEach(([k, v]) => {
-            !this.getData(k) && this.setBooleanData(k, v);
-        });
+        // bool defaults
+        ensure(SK.Music_Status, true, true);
+        ensure(SK.Music_Eff_Status, true, true);
+        ensure(SK.Zhen_Dong_Status, true, true);
 
-        const numSettings = [
-            [SK.Icon, 1],
-            [SK.Gold, 500],
-            [SK.StarBoxIndex, 0],
-            [SK.Heart, 5],
-        ];
-        numSettings.forEach(([k, v]) => {
-            !this.getData(k) && this.setData(k, v);
-        });
+        // numeric defaults
+        ensure(SK.Icon, 1);
+        ensure(SK.Gold, 500);
+        ensure(SK.StarBoxIndex, 0);
+        ensure(SK.Heart, 5);
 
         if (!this.getData(SK.Level)) {
             this.setData(SK.Level, 1);
             App.gameLogic.curLevel = 1;
         }
 
-        [SK.RefreshTools, SK.ToolTime, SK.ToolReturn].forEach(k => {
-            !this.getData(k) && this.setData(k, 4);
-        });
-
-        [SK.BombHor, SK.BombVer, SK.BombBomb, SK.BombAllSame].forEach(k => {
-            !this.getData(k) && this.setData(k, 3);
-        });
+        [SK.RefreshTools, SK.ToolTime, SK.ToolReturn].forEach(k => ensure(k, 4));
+        [SK.BombHor, SK.BombVer, SK.BombBomb, SK.BombAllSame].forEach(k => ensure(k, 3));
     }
 
     getBooleanData(key: string, fallback?: any) {
-        const val = this.getData(key, fallback);
-        return val ? !!+val : false;
+        const raw = this.getData(key);
+        if (raw === undefined || raw === null) return !!fallback;
+        return !!+raw;
     }
 
     setBooleanData(key: string, value: boolean) {
@@ -91,7 +84,7 @@ class StorageHelperCompat {
         }
 
         const raw = sys.localStorage.getItem(key);
-        if (!raw) return fallback;
+        if (raw === null || raw === undefined || raw === '') return fallback;
 
         try {
             return JSON.parse(raw) || raw;
@@ -107,7 +100,8 @@ class StorageHelperCompat {
         }
 
         try {
-            sys.localStorage.setItem(key, JSON.stringify(value) || value);
+            const data = typeof value === 'string' ? value : JSON.stringify(value);
+            sys.localStorage.setItem(key, data);
         } catch {
             PrintError(`解析失败, data=${value}`);
         }
