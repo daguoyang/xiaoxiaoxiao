@@ -1,16 +1,17 @@
-import { _decorator, Component, Node } from 'cc';
+import { _decorator } from 'cc';
 import { BaseViewCmpt } from '../base/baseViewCmpt';
-const { ccclass, property } = _decorator;
+const { ccclass } = _decorator;
 
 @ccclass('startCmpt')
 export class startCmpt extends BaseViewCmpt {
-    start() {
+  // 轻量生命周期占位，保留行为与导出不变
+  onLoad() {
+    super.onLoad();
+  }
 
-    }
+  start() {}
 
-    update(deltaTime: number) {
-
-    }
+  update(_dt: number) {}
 }
 
 
