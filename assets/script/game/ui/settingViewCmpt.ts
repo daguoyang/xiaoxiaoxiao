@@ -1,4 +1,4 @@
-import { _decorator, Component, Node, isValid } from 'cc';
+import { _decorator, Node, isValid } from 'cc';
 import { BaseViewCmpt } from '../../base/baseViewCmpt';
 import { NavigationIndex, PageIndex } from '../../definitions/enumConst';
 import { EventName } from '../../definitions/eventName';
@@ -47,7 +47,7 @@ export class GameConfigController extends BaseViewCmpt {
             this.viewList.get('animNode/content/btnMusic/off').active = !StorageHelper.getBooleanData(StorageHelperKey.Music_Status);
         }
         this.updateHeartInfo();
-        this.updateUserDisplayName(); // 使用新的方法更新用户名
+        this.updateUserDisplayName();
         this.updateHead();
         this.updateHeadInfo(`head${App.user.rankData.icon}`)
     }
@@ -62,27 +62,28 @@ export class GameConfigController extends BaseViewCmpt {
         }
     }
 
-    onToggleSound() {
-        App.audio.play('ui_touch_feedback');
-        StorageHelper.setBooleanData(StorageHelperKey.Music_Eff_Status, !StorageHelper.getBooleanData(StorageHelperKey.Music_Eff_Status))
-        this.updateOperateStatus();
-    }
+    onToggleSound() { this.toggleSetting(StorageHelperKey.Music_Eff_Status); }
+    onToggleMusic() { this.toggleSetting(StorageHelperKey.Music_Status); }
 
-    onToggleMusic() {
+    private toggleSetting(key: string) {
         App.audio.play('ui_touch_feedback');
-        StorageHelper.setBooleanData(StorageHelperKey.Music_Status, !StorageHelper.getBooleanData(StorageHelperKey.Music_Status))
+        StorageHelper.setBooleanData(key, !StorageHelper.getBooleanData(key));
         this.updateOperateStatus();
     }
 
     onClickHead(btn: Node) {
         App.audio.play('ui_touch_feedback');
         this.updateHeadInfo(btn.name);
-        let icon = +btn.name.substring(btn.name.length - 1, btn.name.length);
+        const icon = this._parseIconName(btn.name);
         App.user.rankData.icon = icon;
         GlobalFuncHelper.setIcon(icon);
         this.updateHead();
-        // 通知其他界面更新头像
         App.event.emit(EventName.Game.UpdateAvatar, icon);
+    }
+
+    private _parseIconName(name: string): number {
+        const d = name.match(/(\d+)$/);
+        return d ? +d[1] : 0;
     }
     
     /** 更新体力显示 - 设置页面只显示数量 */
@@ -113,7 +114,6 @@ export class GameConfigController extends BaseViewCmpt {
     updateUserDisplayName() {
         if (!this.lbName) return;
         const userName = App.user.rankData.name || "Summer";
-        console.log('设置页面更新用户名显示:', userName);
         CocosHelper.updateLabelText(this.lbName, userName);
     }
 

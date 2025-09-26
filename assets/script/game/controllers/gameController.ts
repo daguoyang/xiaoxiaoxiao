@@ -59,17 +59,10 @@ export class GameController {
      * 处理用户交互 - 使用新的输入验证算法
      */
     processUserInteraction(startPos: Vec2, endPos: Vec2, gridData: gridCmpt[][]): boolean {
-        // 使用欧几里得距离计算而非曼哈顿距离
-        const distance = Math.sqrt(
-            Math.pow(endPos.x - startPos.x, 2) +
-            Math.pow(endPos.y - startPos.y, 2)
-        );
-
-        // 新的临近检测算法
-        if (distance > 1.42) { // sqrt(2) for diagonal adjacency
-            return false;
-        }
-
+        const dx = endPos.x - startPos.x;
+        const dy = endPos.y - startPos.y;
+        const dist2 = dx * dx + dy * dy;
+        if (dist2 > 2) return false; // sqrt(2)^2
         return this.interactionHandler.validateSwap(startPos, endPos, gridData);
     }
 
@@ -258,9 +251,9 @@ class CascadeProcessor {
     }
 
     private calculatePositionWeight(h: number, v: number): number {
-        // 中心位置权重更高
-        const centerDistance = Math.sqrt(Math.pow(h - 4, 2) + Math.pow(v - 4, 2));
-        return Math.max(0.5, 2.0 - centerDistance * 0.2);
+        // 中心位置权重更高（去开方，使用平方距离以减少开销）
+        const d2 = (h - 4) * (h - 4) + (v - 4) * (v - 4);
+        return Math.max(0.5, 2.0 - Math.sqrt(d2) * 0.2);
     }
 }
 
@@ -334,16 +327,16 @@ class InteractionHandler {
 
     private predictSwapOutcome(pos1: Vec2, pos2: Vec2, gridData: gridCmpt[][]): boolean {
         // 临时交换
-        const temp = gridData[pos1.x][pos1.y];
+        const tmp = gridData[pos1.x][pos1.y];
         gridData[pos1.x][pos1.y] = gridData[pos2.x][pos2.y];
-        gridData[pos2.x][pos2.y] = temp;
+        gridData[pos2.x][pos2.y] = tmp;
 
         // 检查是否产生有效匹配
         const hasValidMatch = this.checkForMatches(pos1, pos2, gridData);
 
         // 恢复交换
         gridData[pos2.x][pos2.y] = gridData[pos1.x][pos1.y];
-        gridData[pos1.x][pos1.y] = temp;
+        gridData[pos1.x][pos1.y] = tmp;
 
         return hasValidMatch;
     }

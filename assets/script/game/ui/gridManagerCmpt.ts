@@ -1,7 +1,4 @@
-/**
- * 星光消除游戏 - 网格管理器
- * 负责管理9x9游戏棋盘的创建、布局和维护
- */
+/** 网格管理器（9x9棋盘） */
 
 import { _decorator, Component, Node, Prefab, Vec3, v3, instantiate } from 'cc';
 import { Constant } from '../../definitions/enumConst';
@@ -11,21 +8,21 @@ import { ResLoadHelper } from '../../helpers/resLoadHelper';
 import { blockCmpt } from './item/blockCmpt';
 const { ccclass, property } = _decorator;
 
-/** 星光消除网格配置接口 */
+/** 网格配置 */
 interface StarlightGridConfig {
     gridSize: { width: number, height: number };
     blockSpacing: number;
     borderConfig: StarlightBorderConfig;
 }
 
-/** 星光消除边框配置 */
+/** 边框配置 */
 interface StarlightBorderConfig {
     enableBorders: boolean;
     borderThickness: number;
     cornerRadius: number;
 }
 
-/** 星光消除网格状态枚举 */
+/** 网格状态 */
 export enum StarlightGridState {
     INITIALIZING = 0,
     READY = 1,
@@ -35,30 +32,30 @@ export enum StarlightGridState {
 
 @ccclass('StarlightGameGridManager')
 export class GameGridManager extends Component {
-    /** 星光消除方块预制件 */
+    /** 方块预制件 */
     private _starlightBlockPrefab: Prefab = null;
 
-    /** 星光消除障碍物数组 */
+    /** 障碍物 */
     private _starlightObstacles: Node[] = [];
 
-    /** 星光消除方块网格数组 */
+    /** 方块网格 */
     private _starlightBlockGrid: Node[][] = [];
 
-    /** 星光消除位置网格数组 */
+    /** 位置网格 */
     private _starlightPositionGrid: Vec3[][] = [];
 
-    /** 星光消除9x9棋盘配置 */
+    /** 9x9棋盘配置 */
     private readonly STARLIGHT_GRID_ROWS: number = 9;
     private readonly STARLIGHT_GRID_COLS: number = 9;
     private readonly STARLIGHT_BLOCK_WIDTH: number = Constant.Width;
 
-    /** 星光消除隐藏列表 */
+    /** 隐藏列表 */
     private _starlightHiddenCells: number[][] = [];
 
-    /** 星光消除网格状态 */
+    /** 网格状态 */
     private _starlightGridState: StarlightGridState = StarlightGridState.INITIALIZING;
 
-    /** 星光消除配置 */
+    /** 配置 */
     private _starlightConfig: StarlightGridConfig = {
         gridSize: { width: 9, height: 9 },
         blockSpacing: 0,
@@ -68,7 +65,7 @@ export class GameGridManager extends Component {
             cornerRadius: 5
         }
     };
-    /** 初始化星光消除网格系统 */
+    /** 初始化网格系统 */
     public async initGrid(): Promise<void> {
         this._starlightGridState = StarlightGridState.INITIALIZING;
         await this._loadStarlightBlockPrefab();
@@ -76,7 +73,7 @@ export class GameGridManager extends Component {
         this._starlightGridState = StarlightGridState.READY;
     }
 
-    /** 加载星光消除方块预制件 */
+    /** 加载方块预制件 */
     private async _loadStarlightBlockPrefab(): Promise<void> {
         this._starlightBlockPrefab = await ResLoadHelper.loadPieces(ViewName.Pieces.block);
         if (!this._starlightBlockPrefab) {
@@ -84,12 +81,12 @@ export class GameGridManager extends Component {
         }
     }
 
-    /** 初始化星光消除布局 */
+    /** 初始化布局 */
     private _initializeStarlightLayout(): void {
         this._starlightHiddenCells = App.gameLogic.hideList || [];
         this._clearStarlightData();
 
-        const blockSpacing = this._starlightConfig.blockSpacing;
+        const { blockSpacing } = this._starlightConfig;
         const blockWidth = this.STARLIGHT_BLOCK_WIDTH;
 
         for (let row = 0; row < this.STARLIGHT_GRID_ROWS; row++) {
@@ -113,7 +110,7 @@ export class GameGridManager extends Component {
         this._configureStarlightBorders();
     }
 
-    /** 计算星光消除方块位置 */
+    /** 计算方块位置 */
     private _calculateStarlightBlockPosition(row: number, col: number, width: number, spacing: number): Vec3 {
         const totalWidth = width + spacing;
         const centerOffsetX = totalWidth * (this.STARLIGHT_GRID_ROWS - 1) / 2;
@@ -125,12 +122,12 @@ export class GameGridManager extends Component {
         return v3(x, y, 1);
     }
 
-    /** 检查星光消除单元格是否隐藏 */
+    /** 检查单元格是否隐藏 */
     private _isStarlightCellHidden(row: number, col: number): boolean {
         return App.gameLogic.checkInHideList(row, col);
     }
 
-    /** 配置星光消除边框 */
+    /** 配置边框 */
     private _configureStarlightBorders(): void {
         if (!this._starlightConfig.borderConfig.enableBorders) {
             return;
@@ -152,7 +149,7 @@ export class GameGridManager extends Component {
         }
     }
 
-    /** 获取星光消除相邻方块 */
+    /** 获取相邻方块 */
     private _getStarlightNeighbors(row: number, col: number): {
         top: Node | null,
         bottom: Node | null,
@@ -167,7 +164,7 @@ export class GameGridManager extends Component {
         };
     }
 
-    /** 创建星光消除方块 */
+    /** 创建方块 */
     private _createStarlightBlock(row: number, col: number, position: Vec3 = null): Node {
         const block = instantiate(this._starlightBlockPrefab);
         this.node.addChild(block);
@@ -179,11 +176,11 @@ export class GameGridManager extends Component {
             block.setPosition(position);
         }
 
-        App.event.emit('starlight_block_created', { row, col, block });
+        App.event.emit('grid_block_created', { row, col, block });
         return block;
     }
 
-    /** 清理星光消除数据 */
+    /** 清理数据 */
     private _clearStarlightData(): void {
         if (this._starlightBlockGrid.length === 0) return;
 
@@ -207,15 +204,15 @@ export class GameGridManager extends Component {
         this._starlightBlockGrid = [];
         this._starlightPositionGrid = [];
 
-        App.event.emit('starlight_grid_cleared');
+        App.event.emit('grid_cleared');
     }
 
-    /** 获取星光消除网格状态 */
+    /** 获取网格状态 */
     public getStarlightGridState(): StarlightGridState {
         return this._starlightGridState;
     }
 
-    /** 获取星光消除方块网格 */
+    /** 获取方块网格 */
     public getStarlightBlockGrid(): Node[][] {
         return this._starlightBlockGrid;
     }
