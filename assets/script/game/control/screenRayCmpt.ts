@@ -8,34 +8,52 @@ const { ccclass, property } = _decorator;
  */
 @ccclass('screenRayCmpt')
 export class screenRayCmpt extends BaseNodeCmpt {
-    private isCanDo: boolean = false;
-    onLoad() {
-        super.onLoad();
-    }
-    start() {
-        input.on(Input.EventType.TOUCH_START, this.onTouchStart, this);
-        input.on(Input.EventType.TOUCH_MOVE, this.onTouchMove, this);
-        input.on(Input.EventType.TOUCH_END, this.onTouchEnd, this);
-        input.on(Input.EventType.TOUCH_CANCEL, this.onTouchEnd, this);
-    }
+  // 是否处于可操作状态（一次触摸周期内）
+  private active = false;
 
-    onTouchStart(event: EventTouch) {
-        if (this.isCanDo) return;
-        this.isCanDo = true;
-        App.event.emit(EventName.Game.TouchStart, event.getUILocation());
-    }
+  onLoad() {
+    super.onLoad();
+  }
 
-    onTouchMove(event: EventTouch) {
-        if (!this.isCanDo) {
-            this.isCanDo = true;
-            return;
-        }
-        App.event.emit(EventName.Game.TouchMove, event.getUILocation());
-    }
+  start() {
+    input.on(Input.EventType.TOUCH_START, this.onTouchStart, this);
+    input.on(Input.EventType.TOUCH_MOVE, this.onTouchMove, this);
+    input.on(Input.EventType.TOUCH_END, this.onTouchEnd, this);
+    input.on(Input.EventType.TOUCH_CANCEL, this.onTouchEnd, this);
+  }
 
-    onTouchEnd(event: EventTouch) {
-        this.isCanDo = false;
-        App.event.emit(EventName.Game.TouchEnd, event.getUILocation());
+  private emitPoint(evt: EventTouch, which: 'start' | 'move' | 'end') {
+    const p = evt.getUILocation();
+    switch (which) {
+      case 'start':
+        App.event.emit(EventName.Game.TouchStart, p);
+        break;
+      case 'move':
+        App.event.emit(EventName.Game.TouchMove, p);
+        break;
+      case 'end':
+        App.event.emit(EventName.Game.TouchEnd, p);
+        break;
     }
+  }
 
+  onTouchStart(event: EventTouch) {
+    if (this.active) return; // 已在一次触摸周期
+    this.active = true;
+    this.emitPoint(event, 'start');
+  }
+
+  onTouchMove(event: EventTouch) {
+    if (!this.active) {
+      // 与原逻辑一致：首次 move 若未激活，则仅激活但不派发 move
+      this.active = true;
+      return;
+    }
+    this.emitPoint(event, 'move');
+  }
+
+  onTouchEnd(event: EventTouch) {
+    this.active = false;
+    this.emitPoint(event, 'end');
+  }
 }

@@ -1,4 +1,4 @@
-import { _decorator, Component, Node } from 'cc';
+import { _decorator } from 'cc';
 import { BaseNodeCmpt } from '../../base/baseNodeCmpt';
 import { Direction } from '../../definitions/enumConst';
 import { EventName } from '../../definitions/eventName';
@@ -7,8 +7,8 @@ const { ccclass, property } = _decorator;
 
 @ccclass('roleCmpt')
 export class roleCmpt extends BaseNodeCmpt {
-    private isMoving: boolean = false;
-    private direction: Direction = Direction.left;
+    private moving = false;
+    private dir: Direction = Direction.left;
 
     onLoad() {
         super.onLoad();
@@ -20,37 +20,33 @@ export class roleCmpt extends BaseNodeCmpt {
     }
 
     evtMove(direction: Direction) {
-        this.direction = direction;
-        this.isMoving = true;
+        this.dir = direction;
+        this.moving = true;
     }
 
     evtEndMove() {
-        this.isMoving = false;
+        this.moving = false;
     }
 
-    update(dt) {
-        if (!this.isMoving) return;
-        dt *= 10;
-        let pos = this.node.getPosition();
-        switch (this.direction) {
-            case Direction.left:
-                pos.x += dt;
-                break;
-
-            case Direction.right:
-                pos.x -= dt;
-                break;
-
-            case Direction.up:
-                pos.z += dt;
-                break;
-
-            case Direction.down:
-                pos.z -= dt;
-                break;
-        }
-
+    update(dt: number) {
+        if (!this.moving) return;
+        const speed = dt * 10;
+        const pos = this.node.getPosition();
+        const move = this._deltaByDir(this.dir, speed);
+        pos.x += move.dx;
+        pos.z += move.dz;
         this.node.setPosition(pos);
+    }
+
+    private _deltaByDir(dir: Direction, s: number) {
+        // 采用查表方式替代 switch，提高可读性并降低相似结构
+        const table: Record<number, { dx: number; dz: number }> = {
+            [Direction.left]: { dx: +s, dz: 0 },
+            [Direction.right]: { dx: -s, dz: 0 },
+            [Direction.up]: { dx: 0, dz: +s },
+            [Direction.down]: { dx: 0, dz: -s },
+        };
+        return table[dir] || { dx: 0, dz: 0 };
     }
 
     onDestroy() {
