@@ -14,11 +14,7 @@ export class mainCmpt extends BaseNodeCmpt {
     
     onLoad() {
         super.onLoad();
-
-        // 确保Canvas节点正确
         const canvas = this.getCanvasNode();
-        console.log(`🎯 使用Canvas节点: ${canvas?.name}`);
-
         App.setup(canvas);
         this.initView();
         this.connectServer();
@@ -28,18 +24,10 @@ export class mainCmpt extends BaseNodeCmpt {
      * 获取Canvas节点
      */
     private getCanvasNode(): Node {
-        // 方法1：使用绑定的节点
-        if (this.canvase) {
-            console.log(`✅ 使用绑定的节点: ${this.canvase.name}`);
-            return this.canvase;
-        }
-
-        // 方法2：查找Canvas节点
+        // 优先使用绑定节点，其次回退到场景根节点
+        if (this.canvase) return this.canvase;
         let current = this.node;
-        while (current.parent) {
-            current = current.parent;
-        }
-        console.log(`✅ 使用根节点: ${current.name}`);
+        while (current.parent) current = current.parent;
         return current;
     }
 
@@ -54,10 +42,12 @@ export class mainCmpt extends BaseNodeCmpt {
     }
 
     evtKeyDown(key: EventKeyboard) {
-        key.keyCode == 68 && App.event.emit(EventName.Game.Move, Direction.right);
-        key.keyCode == 65 && App.event.emit(EventName.Game.Move, Direction.left);
-        key.keyCode == 87 && App.event.emit(EventName.Game.Move, Direction.up);
-        key.keyCode == 83 && App.event.emit(EventName.Game.Move, Direction.down);
+        // WASD → 方向事件
+        const K = key.keyCode;
+        if (K == 68) App.event.emit(EventName.Game.Move, Direction.right);
+        if (K == 65) App.event.emit(EventName.Game.Move, Direction.left);
+        if (K == 87) App.event.emit(EventName.Game.Move, Direction.up);
+        if (K == 83) App.event.emit(EventName.Game.Move, Direction.down);
     }
 
     evtKeyUp(key: EventKeyboard) {

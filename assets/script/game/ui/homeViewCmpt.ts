@@ -77,9 +77,7 @@ export class MainMenuController extends BaseViewCmpt {
         }, 0.1);
         
         // 延迟再次强制清理，确保所有元素都被处理
-        this.scheduleOnce(() => {
-            this.forceCleanupUI();
-        }, 0.5);
+        this.scheduleOnce(() => this.forceCleanupUI(), 0.5);
     }
 
     onDestroy() {
@@ -266,39 +264,27 @@ export class MainMenuController extends BaseViewCmpt {
     }
 
     openSettingsPanel(node: Node) {
-        App.audio.play('ui_touch_feedback');
+        this.playClick();
         this.showSelectedBtn(node.name);
-        this.pageView.getPages().forEach((item, idx) => {
-            item.active = idx == Pages.setting;
-        });
-        this.pageView.scrollToPage(Pages.setting, this.pageTime);
+        this.gotoPage(Pages.setting);
     }
     openShopPanel(node: Node) {
-        App.audio.play('ui_touch_feedback');
+        this.playClick();
         this.showSelectedBtn(node.name);
-        this.pageView.getPages().forEach((item, idx) => {
-            item.active = idx == Pages.shop;
-        });
-        this.pageView.scrollToPage(Pages.shop, this.pageTime);
+        this.gotoPage(Pages.shop);
     }
     returnToHome(node: Node) {
-        App.audio.play('ui_touch_feedback');
+        this.playClick();
         this.showSelectedBtn(node.name);
-        this.pageView.getPages().forEach((item, idx) => {
-            item.active = idx == Pages.home;
-        });
-        this.pageView.scrollToPage(Pages.home, this.pageTime);
+        this.gotoPage(Pages.home);
         if (this.scrollview.content.children.length < 1) {
             this.initData();
         }
     }
     showRankingList(node: Node) {
-        App.audio.play('ui_touch_feedback');
+        this.playClick();
         this.showSelectedBtn(node.name);
-        this.pageView.getPages().forEach((item, idx) => {
-            item.active = idx == Pages.rank;
-        });
-        this.pageView.scrollToPage(Pages.rank, this.pageTime);
+        this.gotoPage(Pages.rank);
     }
     shareGameResult(node: Node) {
         App.audio.play('ui_touch_feedback');
@@ -364,7 +350,7 @@ export class MainMenuController extends BaseViewCmpt {
     }
 
     activateSharePage() {
-        App.audio.play('ui_touch_feedback');
+        this.playClick();
         console.log("显示广告，广告ID：adunit-7fc34b1dba8ed852");
         Advertise.showVideoAds();
     }
@@ -388,6 +374,17 @@ export class MainMenuController extends BaseViewCmpt {
             shareBtn.active = false;
             console.log("已隐藏分享按钮");
         }
+    }
+    
+    /** 统一跳转与激活页面 */
+    private gotoPage(pageIndex: number) {
+        this.pageView.getPages().forEach((item, idx) => item.active = idx == pageIndex);
+        this.pageView.scrollToPage(pageIndex, this.pageTime);
+    }
+
+    /** 统一的点击音效 */
+    private playClick() {
+        App.audio.play('ui_touch_feedback');
     }
 
     /** 更换底部背景图片为3按钮版本 */

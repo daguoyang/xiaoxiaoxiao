@@ -208,22 +208,25 @@ export class SweetMatchGameView extends BaseViewCmpt {
     }
     /** 更新星级进度和积分 */
     updateScorePercent() {
-        if (!this.viewList || !isValid(this.node)) {
-            console.warn('游戏组件已销毁，跳过 updateScorePercent');
-            return;
-        }
-        
-        let arr = this.data.scores;
-        let percent = this.curScore / arr[arr.length - 1] < 1 ? this.curScore / arr[arr.length - 1] : 1;
-        let width = 190 * percent;
+        if (!this.viewList || !isValid(this.node)) return;
+        const scores = this.data.scores;
+        const max = scores[scores.length - 1];
+        const percent = Math.min(1, this.curScore / max);
+        this._setProgressWidth(percent * 190);
+        this._layoutStars(scores, max);
+    }
+
+    private _setProgressWidth(width: number) {
         this.spPro.getComponent(UITransform).width = width;
+    }
+
+    private _layoutStars(scores: number[], max: number) {
         this.star.children.forEach((item, idx) => {
-            let per = arr[idx] / arr[arr.length - 1];
+            const per = scores[idx] / max;
             item.setPosition(v3(per * 180, 0, 1));
-            item.getChildByName('s').active = this.curScore >= arr[idx];
-            if (this.curScore >= arr[idx]) {
-                this.starCount = idx + 1;
-            }
+            const reached = this.curScore >= scores[idx];
+            item.getChildByName('s').active = reached;
+            if (reached) this.starCount = idx + 1;
         });
     }
 
