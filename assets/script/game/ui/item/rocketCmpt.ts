@@ -85,8 +85,6 @@ export class rocketCmpt extends BaseNodeCmpt {
         const upTarget = v3(0, this.STARLIGHT_EXPLOSION_RANGE.vertical.up, 1);
         const downTarget = v3(0, this.STARLIGHT_EXPLOSION_RANGE.vertical.down, 1);
 
-        App.audio.play('starlight_rocket_vertical', 2, false);
-
         tween(this.viewList.get('down'))
             .to(duration, { position: downTarget })
             .start();
@@ -104,8 +102,6 @@ export class rocketCmpt extends BaseNodeCmpt {
         const duration = this._starlightRocketConfig.animationDuration;
         const rightTarget = v3(this.STARLIGHT_EXPLOSION_RANGE.horizontal.right, 0, 1);
         const leftTarget = v3(this.STARLIGHT_EXPLOSION_RANGE.horizontal.left, 0, 1);
-
-        App.audio.play('starlight_rocket_horizontal', 2, false);
 
         tween(this.viewList.get('right'))
             .to(duration, { position: rightTarget })
