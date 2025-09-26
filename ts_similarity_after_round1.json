@@ -1,0 +1,16 @@
+{
+  "statistics": {
+    "total_files": 39,
+    "identical_files": 0,
+    "highly_similar_files": 0,
+    "identical_percentage": 0.0,
+    "high_similarity_percentage": 0.0,
+    "project1_only_count": 30,
+    "project2_only_count": 2257
+  },
+  "identical_files": [],
+  "highly_similar": [],
+  "moderately_similar": [],
+  "low_similar": [],
+  "different_count": 39
+}
