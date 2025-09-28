@@ -18,6 +18,14 @@ import { GameServices, Services } from "./GameServices";
 
 class GameApplication extends SingletonClass<GameApplication> {
     protected async onSetup(canvas: Node) {
+        this._registerCoreServices();
+        const { timerToken, heartToken } = this._registerAuxServices();
+        this._setupSubsystems(canvas, timerToken, heartToken);
+        StorageHelper.initData();
+        WxMgr.init();
+    }
+
+    private _registerCoreServices() {
         Services.register(GameServices.tokens.User, UserInfo.acquire<UserInfo>(UserInfo));
         Services.register(GameServices.tokens.Platform, PlatformManager.acquire<PlatformManager>(PlatformManager));
         Services.register(GameServices.tokens.Events, EventHub.acquire<EventHub>(EventHub));
@@ -26,23 +34,25 @@ class GameApplication extends SingletonClass<GameApplication> {
         Services.register(GameServices.tokens.I18n, I18nManager.acquire<I18nManager>(I18nManager));
         Services.register(GameServices.tokens.Notice, NoticeManager.acquire<NoticeManager>(NoticeManager));
         Services.register(GameServices.tokens.Engine, PlayfieldEngine.acquire<PlayfieldEngine>(PlayfieldEngine));
+    }
 
+    private _registerAuxServices() {
         const subGameToken = Symbol('SubGame');
         const timerToken = Symbol('Timer');
         const heartToken = Symbol('Heart');
         Services.register(subGameToken, SubGameManager.acquire<SubGameManager>(SubGameManager));
         Services.register(timerToken, TimeManager.acquire<TimeManager>(TimeManager));
         Services.register(heartToken, SimpleHeartManager.acquire<SimpleHeartManager>(SimpleHeartManager));
+        return { subGameToken, timerToken, heartToken };
+    }
 
+    private _setupSubsystems(canvas: Node, timerToken: symbol, heartToken: symbol) {
         Services.get<UserInfo>(GameServices.tokens.User).setup();
         Services.get<AudioManager>(GameServices.tokens.Audio).setup(canvas);
         Services.get<UIFlowController>(GameServices.tokens.Views).setup(canvas);
         Services.get<TimeManager>(timerToken).setup();
         Services.get<SimpleHeartManager>(heartToken).setup();
         Services.get<PlayfieldEngine>(GameServices.tokens.Engine).setup();
-
-        StorageHelper.initData();
-        WxMgr.init();
     }
 
     get user() { return Services.get<UserInfo>(GameServices.tokens.User); }

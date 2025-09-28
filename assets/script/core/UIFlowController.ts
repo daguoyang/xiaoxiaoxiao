@@ -94,26 +94,11 @@ export class UIFlowController extends SingletonClass<UIFlowController> {
             return;
         }
 
-        let viewCmpt: BaseViewCmpt;
         // 要打开的窗口是否已存在
-        if (!this.getViewByName(viewName)) {
-            this.isViewOpening = true;
-            let prefabView = await ResLoadHelper.loadPrefabSync(`${viewName}`);
-            if (!prefabView) {
-                prefabView = await ResLoadHelper.loadCommonAssetSync(`${viewName}`, Prefab);
-                if (!prefabView) {
-                    PrintError(`ViewManager openView not prefab = ${viewName}`);
-                    this.isViewOpening = false;
-                    this.openWaitView();
-                    return;
-                }
-            }
-            let viewNode: Node = instantiate(prefabView);
-            viewCmpt = viewNode.getComponent(BaseViewCmpt);
-        } else {
-            viewCmpt = this.getViewByName(viewName);
-            // 暂时去掉置顶操作
-            // viewCmpt.node.zIndex = this.allView.size;
+        let viewCmpt: BaseViewCmpt = this.getViewByName(viewName);
+        if (!viewCmpt) {
+            viewCmpt = await this._loadViewComponent(viewName);
+            if (!viewCmpt) return;
         }
 
         if (!viewCmpt) {
@@ -243,11 +228,8 @@ export class UIFlowController extends SingletonClass<UIFlowController> {
     }
 
     private isForeverNode(viewName: string): boolean {
-        let idx = this.foreverNodeArr.indexOf(viewName);
-        return idx > -1 ? true : false;
+        return this.foreverNodeArr.indexOf(viewName) > -1;
     }
-//电子邮件zheliyo@qq.com
-//官网https://zheliyo.com
 
     /** 返回大厅 */
     backLobbyView() {
@@ -276,17 +258,11 @@ export class UIFlowController extends SingletonClass<UIFlowController> {
 
     /** 当前窗口是否存在 */
     isExistView(name: string) {
-        for (const [key, cmpt] of this.allView) {
-            let vName = cmpt.node["viewName"];
-            if (vName == name) {
-                return true;
-            }
-        }
-        return false;
+        return this.allView.has(name);
     }
 
     getViews() {
-        return this.allView.keys;
+        return this.allView.keys();
     }
 
     getViewByName(viewName: string) {
@@ -304,8 +280,7 @@ export class UIFlowController extends SingletonClass<UIFlowController> {
     }
 
     protected delViewByName(viewName: string) {
-        let view = this.getViewByName(viewName);
-        view && this.allView.delete(viewName);
+        if (this.allView.has(viewName)) this.allView.delete(viewName);
     }
 
     /** 打开正在等待的窗口 */
@@ -411,5 +386,25 @@ export class UIFlowController extends SingletonClass<UIFlowController> {
         if (prefabItem) {
             return instantiate(prefabItem);
         }
+    }
+
+    /** 内部：加载预制体并返回组件 */
+    private async _loadViewComponent(viewName: string): Promise<BaseViewCmpt | null> {
+        this.isViewOpening = true;
+        let prefabView = await ResLoadHelper.loadPrefabSync(`${viewName}`);
+        if (!prefabView) {
+            prefabView = await ResLoadHelper.loadCommonAssetSync(`${viewName}`, Prefab);
+            if (!prefabView) {
+                PrintError(`ViewManager openView not prefab = ${viewName}`);
+                this.isViewOpening = false;
+                this.openWaitView();
+                return null;
+            }
+        }
+        const viewNode: Node = instantiate(prefabView);
+        const viewCmpt = viewNode.getComponent(BaseViewCmpt);
+        this.isViewOpening = false;
+        this.openWaitView();
+        return viewCmpt;
     }
 }
