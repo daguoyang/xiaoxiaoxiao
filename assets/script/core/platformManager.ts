@@ -95,9 +95,7 @@ export class StarlightPlatformManager extends SingletonClass<StarlightPlatformMa
         [sys.PLATFORM_BYTEDANCE_MINI_GAME]: StarlightPlatformType.BYTEDANCE_MINI_GAME,
     };
 
-    protected async onSetup(): Promise<void> {
-        await this._initializeStarlightPlatform();
-    }
+    protected async onSetup(): Promise<void> { await this._initializeStarlightPlatform(); }
 
     /** 初始化星光消除平台系统 */
     private async _initializeStarlightPlatform(): Promise<void> {
@@ -129,23 +127,21 @@ export class StarlightPlatformManager extends SingletonClass<StarlightPlatformMa
     /** 检测星光消除运行平台 */
     private _detectStarlightPlatform(): void {
         if (sys.isNative) {
-            if (sys.os === sys.OS_ANDROID) {
-                this._currentPlatformType = StarlightPlatformType.ANDROID_NATIVE;
-            } else if (sys.os === sys.OS_IOS) {
-                this._currentPlatformType = StarlightPlatformType.IOS_NATIVE;
-            }
+            this._currentPlatformType = (sys.os === sys.OS_ANDROID)
+                ? StarlightPlatformType.ANDROID_NATIVE
+                : (sys.os === sys.OS_IOS ? StarlightPlatformType.IOS_NATIVE : StarlightPlatformType.UNKNOWN);
         } else {
-            // 检查小程序环境
-            if (typeof wx !== 'undefined') {
-                this._currentPlatformType = StarlightPlatformType.WECHAT_MINI_GAME;
-            } else if (typeof tt !== 'undefined') {
-                this._currentPlatformType = StarlightPlatformType.BYTEDANCE_MINI_GAME;
-            } else {
-                this._currentPlatformType = StarlightPlatformType.WEB_BROWSER;
-            }
+            this._currentPlatformType = this._detectMiniProgram() || StarlightPlatformType.WEB_BROWSER;
         }
-
         PrintLog('检测到星光消除运行平台:', this._currentPlatformType);
+    }
+
+    private _detectMiniProgram(): StarlightPlatformType | null {
+        // 仅通过全局对象是否存在进行轻量检测
+        const g: any = globalThis as any;
+        if (typeof g.wx !== 'undefined') return StarlightPlatformType.WECHAT_MINI_GAME;
+        if (typeof g.tt !== 'undefined') return StarlightPlatformType.BYTEDANCE_MINI_GAME;
+        return null;
     }
 
     /** 创建平台适配器 */
@@ -167,9 +163,7 @@ export class StarlightPlatformManager extends SingletonClass<StarlightPlatformMa
                 break;
         }
 
-        if (this._activePlatform && typeof this._activePlatform.init === 'function') {
-            await this._activePlatform.init();
-        }
+        if (this._activePlatform && typeof this._activePlatform.init === 'function') await this._activePlatform.init();
     }
 
     /** 初始化平台配置 */
@@ -188,14 +182,15 @@ export class StarlightPlatformManager extends SingletonClass<StarlightPlatformMa
 
         // 从本地存储加载自定义配置
         const savedConfig = StorageHelper.getData('starlight_platform_config', '{}');
+        this._mergeCustomConfig(savedConfig);
+    }
+
+    private _mergeCustomConfig(raw: string) {
         try {
-            const customConfig = JSON.parse(savedConfig);
-            this._platformConfig.customSettings = {
-                ...this._platformConfig.customSettings,
-                ...customConfig
-            };
-        } catch (error) {
-            PrintError('加载平台配置失败:', error);
+            const custom = JSON.parse(raw);
+            this._platformConfig!.customSettings = { ...this._platformConfig!.customSettings, ...custom };
+        } catch (e) {
+            PrintError('加载平台配置失败:', e);
         }
     }
 

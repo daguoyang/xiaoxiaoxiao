@@ -49,12 +49,12 @@ export default class TimeManager extends SingletonClass<TimeManager> {
         setInterval(this.updateSecound.bind(this), 1000);
     }
 
-    /** 全局计时器，每秒一次,只执行加、减，不加多余逻辑 */
-    updateSecound() {
+    /** 全局计时器，每秒一次，仅做加减与事件派发 */
+    updateSecound() { this.updateSecond(); }
+
+    private updateSecond() {
         if (!this._isDoing) return;
-        if (!App.gameLogic.isFrezenTime) {
-            this.TimeDown--;
-        }
+        if (!App.gameLogic.isFrezenTime) this.TimeDown--;
         App.event.emit(EventName.Game.TIMER_DOWN);
     }
 
