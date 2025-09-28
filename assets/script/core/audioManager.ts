@@ -107,32 +107,18 @@ export class AudioManager extends SingletonClass<AudioManager> {
      */
     async play(soundKey: string, type: number = SoundType.Effect, isLoop: boolean = false, isInterrupt = false) {
         // if (this._isHide) return;
-        let clip: AudioClip = this._commonClipCache[soundKey];
-        if (!clip) {
-            clip = await ResLoadHelper.loadCommonAudioClip(soundKey);
-            this._commonClipCache[soundKey] = clip;
-        }
-        if (!clip) {
-            return;
-        }
+        const clip = await this._ensureClip(soundKey);
+        if (!clip) return;
         this.playClip(soundKey, type, clip, isLoop, isInterrupt);
     }
 
     private playClip(soundCfg: string, type: number, clip: AudioClip, isLoop: boolean, isInterrupt = false) {
         // 背景音乐先保存下来
-        if (isLoop) {
-            this._bgAudio.stop();
-            this._bgAudio.clip = clip;
-            this._bgAudio.loop = true;
-        }
+        if (isLoop) this._setupBgm(clip);
 
         // 音乐开关
-        let isOpenMusic = StorageHelper.getBooleanData(StorageHelperKey.Music_Status);
-        if (type == SoundType.Music && !isOpenMusic) {
-            return;
-        }
-        let isOpenEff = StorageHelper.getBooleanData(StorageHelperKey.Music_Eff_Status);
-        if (type == SoundType.Effect && !isOpenEff) {
+        if ((type === SoundType.Music && !StorageHelper.getBooleanData(StorageHelperKey.Music_Status)) ||
+            (type === SoundType.Effect && !StorageHelper.getBooleanData(StorageHelperKey.Music_Eff_Status))) {
             return;
         }
 
@@ -145,6 +131,20 @@ export class AudioManager extends SingletonClass<AudioManager> {
             this._effectCtrlAudio.loop = false;
             this._effectCtrlAudio.play();
         }
+    }
+
+    private async _ensureClip(soundKey: string): Promise<AudioClip | null> {
+        let clip = this._commonClipCache[soundKey];
+        if (clip) return clip;
+        clip = await ResLoadHelper.loadCommonAudioClip(soundKey);
+        if (clip) this._commonClipCache[soundKey] = clip;
+        return clip ?? null;
+    }
+
+    private _setupBgm(clip: AudioClip) {
+        this._bgAudio.stop();
+        this._bgAudio.clip = clip;
+        this._bgAudio.loop = true;
     }
 
     /**
@@ -171,8 +171,7 @@ export class AudioManager extends SingletonClass<AudioManager> {
      */
     stopEffect() {
         this._effectCtrlAudio.stop();
-    }//电子邮件zheliyo@qq.com
-//官网https://zheliyo.com
+    }
 
 
     public get isOpen(): boolean { return this._audioVol > 0; }

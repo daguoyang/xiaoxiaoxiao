@@ -78,9 +78,10 @@ export class ResourcePreloader {
             'ui/acrossView'         // 其他界面
         ];
         
-        highPriorityAssets.forEach(asset => this.addToQueue(asset, 'high'));
-        mediumPriorityAssets.forEach(asset => this.addToQueue(asset, 'medium'));
-        lowPriorityAssets.forEach(asset => this.addToQueue(asset, 'low'));
+        const enqueue = (list: string[], pri: 'high'|'medium'|'low') => list.forEach(a => this.addToQueue(a, pri));
+        enqueue(highPriorityAssets, 'high');
+        enqueue(mediumPriorityAssets, 'medium');
+        enqueue(lowPriorityAssets, 'low');
     }
     
     /**
@@ -98,23 +99,13 @@ export class ResourcePreloader {
         this.preloadQueue.set(resourcePath, item);
         
         // 添加到对应优先级队列
-        switch (priority) {
-            case 'high':
-                if (!this.highPriorityQueue.includes(resourcePath)) {
-                    this.highPriorityQueue.push(resourcePath);
-                }
-                break;
-            case 'medium':
-                if (!this.mediumPriorityQueue.includes(resourcePath)) {
-                    this.mediumPriorityQueue.push(resourcePath);
-                }
-                break;
-            case 'low':
-                if (!this.lowPriorityQueue.includes(resourcePath)) {
-                    this.lowPriorityQueue.push(resourcePath);
-                }
-                break;
-        }
+        const map = {
+            high: this.highPriorityQueue,
+            medium: this.mediumPriorityQueue,
+            low: this.lowPriorityQueue,
+        } as const;
+        const bucket = map[priority];
+        if (!bucket.includes(resourcePath)) bucket.push(resourcePath);
         
         console.log(`📦 资源加入预加载队列: ${resourcePath} (${priority})`);
     }
@@ -202,9 +193,7 @@ export class ResourcePreloader {
         }
         
         // 检查是否正在加载
-        if (this.loadingPromises.has(resourcePath)) {
-            return this.loadingPromises.get(resourcePath);
-        }
+        if (this.loadingPromises.has(resourcePath)) return this.loadingPromises.get(resourcePath)!;
         
         const item = this.preloadQueue.get(resourcePath);
         if (!item) return null;
@@ -218,13 +207,10 @@ export class ResourcePreloader {
         
         try {
             const asset = await loadPromise;
-            
             // 加载成功
             this.loadedAssets.set(resourcePath, asset);
             this.loadStats.loaded++;
-            
             console.log(`✅ 预加载成功: ${resourcePath} (${item.type})`);
-            
             return asset;
         } catch (error) {
             this.loadStats.failed++;
