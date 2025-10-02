@@ -166,15 +166,15 @@ export class WxManager {
       });
       const imgUrl = this._snapshotShareImage();
       // @ts-ignore
-      wx.onShareAppMessage(() => ({
-        title: '我正在嗨玩消消消火热闯关，快来一起',
-        imageUrl: imgUrl,
-      }));
+            wx.onShareAppMessage(() => ({
+                title: '我正在嗨玩消消消火热闯关，快来一起',
+                imageUrl: imgUrl,
+            }));
       // @ts-ignore
-      wx.onShareTimeline(() => ({
-        title: '我在嗨玩消消消被卡住了，快来助力我吧，拜托了！',
-        imageUrl: imgUrl,
-      }));
+            wx.onShareTimeline(() => ({
+                title: '我在嗨玩消消消被卡住了，快来助力我吧，拜托了！',
+                imageUrl: imgUrl,
+            }));
     });
   }
 
@@ -198,10 +198,10 @@ export class WxManager {
     }
     const tempFilePath = this._snapshotShareImage();
     // @ts-ignore
-    wx.shareAppMessage({
-      title: `我在嗨玩消消消挑战已经闯过${lv}关，快来挑战我呀`,
-      imageUrl: tempFilePath
-    });
+        wx.shareAppMessage({
+            title: `我在嗨玩消消消挑战已经闯过${lv}关，快来挑战我呀`,
+            imageUrl: tempFilePath
+        });
     if (isAdd) this.addReward();
   }
 
@@ -210,10 +210,10 @@ export class WxManager {
     if (isWX()) {
       const tempFilePath = this._snapshotShareImage();
       // @ts-ignore
-      wx.shareAppMessage({
-        title: `我以闯过${lv}关，邀您来挑战`,
-        imageUrl: tempFilePath
-      });
+            wx.shareAppMessage({
+                title: `我以闯过${lv}关，邀您来挑战`,
+                imageUrl: tempFilePath
+            });
     }
     this.addReward();
   }
@@ -270,4 +270,3 @@ export class WxManager {
 }
 
 export let WxMgr = new WxManager();
-

@@ -259,7 +259,7 @@ export class MainMenuController extends BaseViewCmpt {
 
     evtGotoShop() {
         // 跳转商店逻辑改为显示广告
-        console.log("显示广告，广告ID：adunit-7fc34b1dba8ed852");
+        console.log("显示广告");
         Advertise.showVideoAds();
     }
 
@@ -351,7 +351,7 @@ export class MainMenuController extends BaseViewCmpt {
 
     activateSharePage() {
         this.playClick();
-        console.log("显示广告，广告ID：adunit-7fc34b1dba8ed852");
+        console.log("显示广告");
         Advertise.showVideoAds();
     }
 

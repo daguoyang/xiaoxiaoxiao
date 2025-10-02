@@ -8,8 +8,8 @@
   "_storeId": "f9e8d7c6b5a4932181716151413121110",
   "scripts": {
     "audit:similarity": "python3 audit_and_fix.py --dry-run",
-    "audit:assets": "python3 tools/integrity-audit/asset_fingerprint_detector.py --base '/Users/jiawanzi/Downloads/糖果消消乐-二次上线版本/糖果消消乐-经典三消3.8 5' --target '/Users/jiawanzi/Downloads/糖果消消乐-二次上线版本' --output out",
-    "audit:uuid": "python3 tools/integrity-audit/uuid_conflict_detector.py --base '/Users/jiawanzi/Downloads/糖果消消乐-二次上线版本/糖果消消乐-经典三消3.8 5' --target '/Users/jiawanzi/Downloads/糖果消消乐-二次上线版本' --output out",
+    "audit:assets": "python3 tools/integrity-audit/asset_fingerprint_detector.py --base ../baseline --target . --output out",
+    "audit:uuid": "python3 tools/integrity-audit/uuid_conflict_detector.py --base ../baseline --target . --output out",
     "audit:full": "python3 audit_and_fix.py --install-deps",
     "fix:similarity": "python3 audit_and_fix.py --fix",
     "fix:dry-run": "python3 audit_and_fix.py --fix --dry-run",

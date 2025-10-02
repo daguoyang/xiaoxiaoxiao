@@ -9,7 +9,7 @@ export class Ads {
     public interstitialAd = null;//插屏广告
 
     private bannerId: string = "";// banner广告id
-    private videoId: string = "adunit-7fc34b1dba8ed852";// 激励式视频广告id
+    private videoId: string = "adunit-xxxx";// 激励式视频广告id（占位符）
     private interstitialId: string = "";// 插屏r广告id
     constructor() {
         this.init();
