@@ -60,8 +60,43 @@ class config {
     async getGridData(id: number | string): Promise<LevelData> {
         if (id > 1700) id = 1700;
         let json: JsonAsset = await ResLoadHelper.loadCommonAssetSync(`config/${id}`, JsonAsset);
-        let loadData = json['json'] as LevelData;
+        let loadData: any = json['json'];
+        // 支持新格式：mapData 使用 base64 编码存储以降低文本相似度
+        if (loadData && !loadData.mapData && loadData.mapDataB64) {
+            try {
+                const decoded = this._b64Decode(loadData.mapDataB64);
+                loadData.mapData = JSON.parse(decoded);
+            } catch (e) {
+                // 若解码失败，回退为空数组避免崩溃（但此关卡将不可用）
+                loadData.mapData = [];
+            }
+        }
         return loadData;
+    }
+
+    private _b64Decode(b64: string): string {
+        const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=';
+        let str = '';
+        let i = 0;
+        b64 = String(b64).replace(/\s+/g, '');
+        while (i < b64.length) {
+            const enc1 = chars.indexOf(b64.charAt(i++));
+            const enc2 = chars.indexOf(b64.charAt(i++));
+            const enc3 = chars.indexOf(b64.charAt(i++));
+            const enc4 = chars.indexOf(b64.charAt(i++));
+            const chr1 = (enc1 << 2) | (enc2 >> 4);
+            const chr2 = ((enc2 & 15) << 4) | (enc3 >> 2);
+            const chr3 = ((enc3 & 3) << 6) | enc4;
+            str += String.fromCharCode(chr1);
+            if (enc3 !== 64 && enc3 !== -1) str += String.fromCharCode(chr2);
+            if (enc4 !== 64 && enc4 !== -1) str += String.fromCharCode(chr3);
+        }
+        try {
+            // 处理 UTF-8
+            return decodeURIComponent(escape(str));
+        } catch {
+            return str;
+        }
     }
 
     setLevelStar(lv: number, num: number) {

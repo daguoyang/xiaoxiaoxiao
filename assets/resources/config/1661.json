@@ -1,1 +1,1 @@
-{"mapCount": 1, "blockCount": 5, "moveCount": 44, "scores": [3470, 6661, 20391], "blockRatio": [100, 100, 100, 91, 99], "mapData": [{"m_id": [418, 423], "m_ct": [17, 18], "m_mk": [16, 16]}], "meta": {"note": "level-config customized", "ts": 1759045224}}
+{"mapCount": 1, "blockCount": 5, "moveCount": 44, "scores": [3470, 6661, 20391], "blockRatio": [100, 100, 100, 91, 99], "meta": {"note": "level-config customized", "ts": 1759045224}, "encoding": "b64", "mapDataB64": "W3sibV9pZCI6IFs0MTgsIDQyM10sICJtX2N0IjogWzE3LCAxOF0sICJtX21rIjogWzE2LCAxNl19XQ=="}

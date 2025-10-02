@@ -3,9 +3,9 @@
     "code_files_base": 1791,
     "code_files_target": 8680,
     "matched_code": 1759,
-    "high_risk_code": 4,
-    "medium_risk_code": 1478,
-    "low_risk_code": 277,
+    "high_risk_code": 3,
+    "medium_risk_code": 1477,
+    "low_risk_code": 279,
     "assets_base": 197,
     "assets_target": 231,
     "matched_assets": 29
@@ -58,12 +58,12 @@
     },
     {
       "file": "profiles/v2/packages/wechatgame.json",
-      "similarity": 91.28,
+      "similarity": 94.99,
       "risk": "HIGH"
     },
     {
       "file": "profiles/v2/packages/cocos-service.json",
-      "similarity": 92.17,
+      "similarity": 99.86,
       "risk": "HIGH"
     },
     {
@@ -88,27 +88,27 @@
     },
     {
       "file": "profiles/v2/packages/engine.json",
-      "similarity": 39.61,
+      "similarity": 46.84,
       "risk": "LOW"
     },
     {
       "file": "profiles/v2/packages/scene.json",
-      "similarity": 78.35,
+      "similarity": 82.39,
       "risk": "MEDIUM"
     },
     {
       "file": "profiles/v2/packages/builder.json",
-      "similarity": 79.6,
+      "similarity": 86.19,
       "risk": "MEDIUM"
     },
     {
       "file": "profiles/v2/packages/adsense-h5g-plugin.json",
-      "similarity": 70.38,
-      "risk": "MEDIUM"
+      "similarity": 99.02,
+      "risk": "HIGH"
     },
     {
       "file": "profiles/v2/editor/packages.json",
-      "similarity": 6.98,
+      "similarity": 7.06,
       "risk": "LOW"
     },
     {
@@ -4288,8 +4288,8 @@
     },
     {
       "file": "assets/resources/config/1255.json",
-      "similarity": 98.12,
-      "risk": "HIGH"
+      "similarity": 0.27,
+      "risk": "LOW"
     },
     {
       "file": "assets/resources/config/260.json",
@@ -7603,8 +7603,8 @@
     },
     {
       "file": "assets/resources/config/1343.json",
-      "similarity": 98.08,
-      "risk": "HIGH"
+      "similarity": 0.27,
+      "risk": "LOW"
     },
     {
       "file": "assets/resources/config/726.json",
