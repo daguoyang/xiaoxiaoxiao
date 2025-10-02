@@ -19,10 +19,7 @@ export class RankCmpt extends BaseViewCmpt {
     onLoad() {
         super.onLoad();
         this.scrollView = this.viewList.get('rankScroll').getComponent(ScrollViewCmpt);
-
-        // 监听用户信息更新事件
         App.event.on(EventName.User.InfoUpdate, this.onUserInfoUpdate, this);
-
         this.initData();
     }
 
@@ -40,17 +37,16 @@ export class RankCmpt extends BaseViewCmpt {
         App.event.off(EventName.User.InfoUpdate, this);
     }
 
-    initData() {
-        this.evtRankList(null);
+    initData() { this.evtRankList(null); }
+
+    evtRankList(_: any) {
+        const entry = this.buildSelfRankEntry();
+        this.setRankList([entry]);
     }
 
-    evtRankList(data) {
-        let list: RankData[] = [];
-        // 确保用户名不为空，使用默认值
+    private buildSelfRankEntry(): RankData {
         const userName = App.user.rankData.name || "Summer";
-        console.log('排行榜获取用户名:', userName);
-
-        let rdt: RankData = {
+        return {
             star: GlobalFuncHelper.getGold(),
             id: 0,
             level: LevelConfig.getCurLevel(),
@@ -58,26 +54,23 @@ export class RankCmpt extends BaseViewCmpt {
             name: userName,
             time: "",
             rank: 0,
-        }
-        list.push(rdt);
-        this.setRankList(list);
+        };
     }
 
     setRankList(list?: RankData[]) {
-        let arr = RankConfig.getData(); // 使用新的getData方法，自动执行每日更新
-        if (list) {
-            arr = arr.concat(list);
-        }
-        arr.sort((a, b) => { return -a.level + b.level });
-        for (let i = 0; i < arr.length; i++) {
-            arr[i].rank = i + 1;
-        }
+        let arr = RankConfig.getData();
+        if (list) arr = arr.concat(list);
+        arr.sort((a, b) => b.level - a.level);
+        arr.forEach((it, i) => it.rank = i + 1);
+        this.ensureScrollView();
+        this.scrollView.initData({ list: arr, target: this });
+        this.scrollView.scrollToTop(1);
+    }
 
+    private ensureScrollView() {
         if (!this.scrollView) {
             this.scrollView = this.viewList.get('rankScroll').getComponent(ScrollViewCmpt);
         }
-        this.scrollView.initData({ list: arr, target: this });
-        this.scrollView.scrollToTop(1);
     }
 }
 

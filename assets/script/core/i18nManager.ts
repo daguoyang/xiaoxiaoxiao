@@ -23,33 +23,21 @@ export enum StarlightLanguage {
  * 提供多语言文本、图片资源的统一管理和动态切换
  */
 export class I18nManager extends SingletonClass<I18nManager> {
-    /** 当前选择的语言 */
+    // 当前语言与注册表/缓存
     private _currentLanguage: string = StarlightLanguage.SIMPLIFIED_CHINESE;
-
-    /** 文本组件注册表 */
     private _registeredTextComponents: Set<Component> = new Set();
-
-    /** 图片组件注册表 */
     private _registeredImageComponents: Set<Component> = new Set();
-
-    /** 语言配置缓存 */
     private _languageConfigCache: Map<string, any> = new Map();
 
-    /** 参数替换模板数组 - 星光消除版本 */
-    private _parameterTemplates = [
-        "{param1}", "{param2}", "{param3}", "{param4}",
-        "{param5}", "{param6}", "{param7}", "{param8}"
-    ];
+    // 参数模板
+    private _parameterTemplates = ["{param1}", "{param2}", "{param3}", "{param4}", "{param5}", "{param6}", "{param7}", "{param8}"]; 
 
     protected async onSetup(lang: string) {
         // this.loadLuanguageCfg();
         // this.updateLanguage();
     }
 
-    setLanguage(lan: string) {
-        this.curLang = lan;
-        this.updateLanguage();
-    }
+    setLanguage(lan: string) { this.curLang = lan; this.updateLanguage(); }
 
     /** 多语言测试调通，先留着 */
     async loadLuanguageCfg() {
@@ -82,28 +70,22 @@ export class I18nManager extends SingletonClass<I18nManager> {
     register(target: Component) {
         if (!isValid(target)) return;
         const arr: Component[] = !!target.getComponent(Label) ? this.textComponent : this.imgComponent;
-        arr.indexOf(target) === -1 && arr.push(target);
+        if (arr.indexOf(target) === -1) arr.push(target);
     }
 
     unregister(target: Component) {
         if (!isValid(target)) return;
         const arr: Component[] = target instanceof Label ? this.textComponent : this.imgComponent;
-        let idx = arr.indexOf(target);
-        idx !== -1 && arr.splice(idx, 1);
+        const idx = arr.indexOf(target);
+        if (idx !== -1) arr.splice(idx, 1);
     }
 
     getString(key: string, ...args): string {
         if (!this.textConfig) return '';
-
         const obj = this.textConfig.get(key);
-        if (!obj) {
-            console.warn(`i18nMgr.getString(${key}) is error.`);
-            return '';
-        }
+        if (!obj) { console.warn(`i18nMgr.getString(${key}) is error.`); return ''; }
         let text = obj[this.curLang];
-        args.forEach((param, i) => {
-            text = text.replace(this.replaceArr[i], param);
-        })
+        args.forEach((param, i) => text = text.replace(this.replaceArr[i], param));
         return text;
     }
 

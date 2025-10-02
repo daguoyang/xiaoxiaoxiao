@@ -21,24 +21,31 @@ export class mapCmpt extends ScrollItemCmpt {
     }
 
     initData(i: number) {
-        let curMap: Node = null;
-        this.node.children.forEach(item => {
-            let idx = i % 8;
-            if (idx == 0) idx = 8;
-            item.active = item.name == `map${idx}`;
-            if (item.active) {
-                curMap = item;
-            }
-        });
-        let lv = App.gameLogic.curLevel;
         this.index = i;
+        const curMap = this.pickMapRoot(i);
+        const lv = App.gameLogic.curLevel;
         for (let m = 1; m < 9; m++) {
-            let item = curMap.getChildByName(`${m}`);
-            let idx = (i - 1) * 8 + m;
-            CocosHelper.updateLabelText(item.getChildByName("lv"), (i - 1) * 8 + m);
-            item.getComponent(Sprite).grayscale = idx > lv;
-            this.handleStar(item, idx);
+            const item = curMap.getChildByName(`${m}`);
+            const absIdx = (i - 1) * 8 + m;
+            this.renderLevelItem(item, absIdx, lv);
         }
+    }
+
+    private pickMapRoot(pageIndex: number): Node {
+        const mapIndex = pageIndex % 8 === 0 ? 8 : pageIndex % 8;
+        let chosen: Node = null;
+        this.node.children.forEach(item => {
+            item.active = (item.name === `map${mapIndex}`);
+            if (item.active) chosen = item;
+        });
+        return chosen || this.node;
+    }
+
+    private renderLevelItem(item: Node, absIdx: number, curLevel: number) {
+        if (!item) return;
+        CocosHelper.updateLabelText(item.getChildByName("lv"), absIdx);
+        item.getComponent(Sprite).grayscale = absIdx > curLevel;
+        this.handleStar(item, absIdx);
     }
 
     handleStar(starNode: Node, idx: number) {

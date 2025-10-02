@@ -17,13 +17,11 @@ export class SdkManager {
         return this._instance
     }
 
-    // 激励视频
+    // 激励视频/插屏/横幅配置
     videoId: string = ''
     private videoAd = null
-    // 插屏
     interstitialId: string = ''
     private interstitialAd = null
-    // 横幅
     bannerId: string = ''
     private bannerAd = null
 
