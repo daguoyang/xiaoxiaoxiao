@@ -1,23 +1,7 @@
 {
-  "__version__": "1.0.1", 
-  "information": {
-    "customSplash": {
-      "customSplash": {
-        "complete": false, 
-        "form": "https://creator-api.cocos.com/api/form/show?"
-      }, 
-      "enable": false, 
-      "id": "customSplash", 
-      "label": "customSplash"
-    }, 
-    "removeSplash": {
-      "enable": false, 
-      "id": "removeSplash", 
-      "label": "removeSplash", 
-      "removeSplash": {
-        "complete": false, 
-        "form": "https://creator-api.cocos.com/api/form/show?"
-      }
-    }
-  }
+  "__version__": "1.0.1",
+  "customMeta": {
+    "note": "minimalized information profile"
+  },
+  "information": {}
 }
