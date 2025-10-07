@@ -2,7 +2,7 @@
   "ver": "1.0.27",
   "importer": "image",
   "imported": true,
-  "uuid": "133daf3c-f069-4548-8000-43a219525cff",
+  "uuid": "faef4ad5-dee3-4a47-8ec3-cc27e70df786",
   "files": [
     ".json",
     ".png"
@@ -10,7 +10,7 @@
   "subMetas": {
     "6c48a": {
       "importer": "texture",
-      "uuid": "133daf3c-f069-4548-8000-43a219525cff@6c48a",
+      "uuid": "faef4ad5-dee3-4a47-8ec3-cc27e70df786@6c48a",
       "displayName": "effect_exchange_scroll6",
       "id": "6c48a",
       "name": "texture",
@@ -22,7 +22,7 @@
         "mipfilter": "none",
         "anisotropy": 0,
         "isUuid": true,
-        "imageUuidOrDatabaseUri": "133daf3c-f069-4548-8000-43a219525cff",
+        "imageUuidOrDatabaseUri": "faef4ad5-dee3-4a47-8ec3-cc27e70df786",
         "visible": false
       },
       "ver": "1.0.22",
@@ -34,7 +34,7 @@
     },
     "f9941": {
       "importer": "sprite-frame",
-      "uuid": "133daf3c-f069-4548-8000-43a219525cff@f9941",
+      "uuid": "faef4ad5-dee3-4a47-8ec3-cc27e70df786@f9941",
       "displayName": "effect_exchange_scroll6",
       "id": "f9941",
       "name": "spriteFrame",
@@ -114,7 +114,7 @@
           ]
         },
         "isUuid": true,
-        "imageUuidOrDatabaseUri": "133daf3c-f069-4548-8000-43a219525cff@6c48a",
+        "imageUuidOrDatabaseUri": "faef4ad5-dee3-4a47-8ec3-cc27e70df786@6c48a",
         "atlasUuid": ""
       },
       "ver": "1.0.12",
@@ -129,6 +129,6 @@
     "hasAlpha": true,
     "type": "sprite-frame",
     "fixAlphaTransparencyArtifacts": false,
-    "redirect": "133daf3c-f069-4548-8000-43a219525cff@6c48a"
+    "redirect": "faef4ad5-dee3-4a47-8ec3-cc27e70df786@6c48a"
   }
 }
