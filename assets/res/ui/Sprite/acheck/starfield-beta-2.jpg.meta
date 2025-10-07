@@ -2,7 +2,7 @@
   "ver": "1.0.27",
   "importer": "image",
   "imported": true,
-  "uuid": "dcbbd6b0-c295-43d3-a388-99b629aea602",
+  "uuid": "62800665-9265-49ad-81c3-9db595606e8e",
   "files": [
     ".jpg",
     ".json"
@@ -10,7 +10,7 @@
   "subMetas": {
     "6c48a": {
       "importer": "texture",
-      "uuid": "dcbbd6b0-c295-43d3-a388-99b629aea602@6c48a",
+      "uuid": "62800665-9265-49ad-81c3-9db595606e8e@6c48a",
       "displayName": "starfield-beta-2",
       "id": "6c48a",
       "name": "texture",
@@ -22,7 +22,7 @@
         "mipfilter": "none",
         "anisotropy": 0,
         "isUuid": true,
-        "imageUuidOrDatabaseUri": "dcbbd6b0-c295-43d3-a388-99b629aea602",
+        "imageUuidOrDatabaseUri": "62800665-9265-49ad-81c3-9db595606e8e",
         "visible": false
       },
       "ver": "1.0.22",
@@ -34,7 +34,7 @@
     },
     "f9941": {
       "importer": "sprite-frame",
-      "uuid": "dcbbd6b0-c295-43d3-a388-99b629aea602@f9941",
+      "uuid": "62800665-9265-49ad-81c3-9db595606e8e@f9941",
       "displayName": "starfield-beta-2",
       "id": "f9941",
       "name": "spriteFrame",
@@ -114,7 +114,7 @@
           ]
         },
         "isUuid": true,
-        "imageUuidOrDatabaseUri": "dcbbd6b0-c295-43d3-a388-99b629aea602@6c48a",
+        "imageUuidOrDatabaseUri": "62800665-9265-49ad-81c3-9db595606e8e@6c48a",
         "atlasUuid": ""
       },
       "ver": "1.0.12",
@@ -129,6 +129,6 @@
     "hasAlpha": false,
     "type": "sprite-frame",
     "fixAlphaTransparencyArtifacts": false,
-    "redirect": "dcbbd6b0-c295-43d3-a388-99b629aea602@6c48a"
+    "redirect": "62800665-9265-49ad-81c3-9db595606e8e@6c48a"
   }
 }
