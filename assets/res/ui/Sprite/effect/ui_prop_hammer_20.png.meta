@@ -2,7 +2,7 @@
   "ver": "1.0.27",
   "importer": "image",
   "imported": true,
-  "uuid": "bbb0f23b-5b04-46b5-b319-d2cb1f1d9200",
+  "uuid": "82c46827-8c89-42ad-954e-d95089bec1bc",
   "files": [
     ".json",
     ".png"
@@ -10,7 +10,7 @@
   "subMetas": {
     "6c48a": {
       "importer": "texture",
-      "uuid": "bbb0f23b-5b04-46b5-b319-d2cb1f1d9200@6c48a",
+      "uuid": "82c46827-8c89-42ad-954e-d95089bec1bc@6c48a",
       "displayName": "ui_prop_hammer_20",
       "id": "6c48a",
       "name": "texture",
@@ -22,7 +22,7 @@
         "mipfilter": "none",
         "anisotropy": 0,
         "isUuid": true,
-        "imageUuidOrDatabaseUri": "bbb0f23b-5b04-46b5-b319-d2cb1f1d9200",
+        "imageUuidOrDatabaseUri": "82c46827-8c89-42ad-954e-d95089bec1bc",
         "visible": false
       },
       "ver": "1.0.22",
@@ -34,7 +34,7 @@
     },
     "f9941": {
       "importer": "sprite-frame",
-      "uuid": "bbb0f23b-5b04-46b5-b319-d2cb1f1d9200@f9941",
+      "uuid": "82c46827-8c89-42ad-954e-d95089bec1bc@f9941",
       "displayName": "ui_prop_hammer_20",
       "id": "f9941",
       "name": "spriteFrame",
@@ -114,7 +114,7 @@
           ]
         },
         "isUuid": true,
-        "imageUuidOrDatabaseUri": "bbb0f23b-5b04-46b5-b319-d2cb1f1d9200@6c48a",
+        "imageUuidOrDatabaseUri": "82c46827-8c89-42ad-954e-d95089bec1bc@6c48a",
         "atlasUuid": ""
       },
       "ver": "1.0.12",
@@ -129,6 +129,6 @@
     "hasAlpha": true,
     "type": "sprite-frame",
     "fixAlphaTransparencyArtifacts": false,
-    "redirect": "bbb0f23b-5b04-46b5-b319-d2cb1f1d9200@6c48a"
+    "redirect": "82c46827-8c89-42ad-954e-d95089bec1bc@6c48a"
   }
 }

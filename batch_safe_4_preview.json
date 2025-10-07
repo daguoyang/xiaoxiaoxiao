@@ -1,0 +1,252 @@
+[
+  {
+    "old": "ac944d7c-7515-449e-b077-0798b8dd6901",
+    "type": "ui_resource",
+    "path": "res/ui/Sprite/effect/ui_prop_hammer_17.png.meta"
+  },
+  {
+    "old": "0eef8cf2-1052-4454-9888-5e60f4600e51",
+    "type": "ui_resource",
+    "path": "res/ui/Sprite/effect/ui_prop_hammer_01.png.meta"
+  },
+  {
+    "old": "da7c9aaa-72e5-4ed6-9fd1-d34a79b7c0f2",
+    "type": "ui_resource",
+    "path": "res/ui/Sprite/effect/ui_prop_hammer_06.png.meta"
+  },
+  {
+    "old": "73e35494-9d5f-4b3b-a7fa-4459a4314a32",
+    "type": "ui_resource",
+    "path": "res/ui/Sprite/effect/ui_prop_hammer_07.png.meta"
+  },
+  {
+    "old": "f1594d09-e4b4-4dd2-af44-d49d33079a81",
+    "type": "ui_resource",
+    "path": "res/ui/Sprite/effect/effect_exchange_scroll1.png.meta"
+  },
+  {
+    "old": "10cf1787-694a-4751-b4d2-1f47b1fc7ca2",
+    "type": "ui_resource",
+    "path": "res/ui/Sprite/effect/ui_prop_hammer_11.png.meta"
+  },
+  {
+    "old": "e43516d5-85f7-4323-84cf-448e96b058e2",
+    "type": "ui_resource",
+    "path": "res/ui/Sprite/effect/ui_prop_hammer_10.png.meta"
+  },
+  {
+    "old": "8d0d3b3b-b80b-490c-9e56-32dbb849e91a",
+    "type": "ui_resource",
+    "path": "res/ui/Sprite/effect/effect_ring4.png.meta"
+  },
+  {
+    "old": "d6212ec8-9ab6-451f-b71c-295df0fdeccf",
+    "type": "ui_resource",
+    "path": "res/ui/Sprite/effect/ui_prop_hammer_08.png.meta"
+  },
+  {
+    "old": "0fbf4274-0494-4b5e-8a2b-a92726aa4ee0",
+    "type": "ui_resource",
+    "path": "res/ui/Sprite/effect/ui_prop_hammer_09.png.meta"
+  },
+  {
+    "old": "23ad0534-a272-41b2-bf31-1efba610ca55",
+    "type": "ui_resource",
+    "path": "res/ui/Sprite/effect/ui_prop_hammer_02.png.meta"
+  },
+  {
+    "old": "e3b5460d-bef6-4dff-94c9-ab756f9a9912",
+    "type": "ui_resource",
+    "path": "res/ui/Sprite/effect/ui_prop_hammer_03.png.meta"
+  },
+  {
+    "old": "bbb0f23b-5b04-46b5-b319-d2cb1f1d9200",
+    "type": "ui_resource",
+    "path": "res/ui/Sprite/effect/ui_prop_hammer_20.png.meta"
+  },
+  {
+    "old": "37c33c1f-6b43-4bd6-86b7-fefc06319919",
+    "type": "ui_resource",
+    "path": "res/ui/Sprite/effect/ui_prop_hammer_15.png.meta"
+  },
+  {
+    "old": "6043aeb5-9fc0-4dc7-9f82-29e222109177",
+    "type": "ui_resource",
+    "path": "res/ui/Sprite/effect/ui_prop_hammer_14.png.meta"
+  },
+  {
+    "old": "6627f43b-60b2-4260-b960-ce98393685e7",
+    "type": "ui_resource",
+    "path": "res/ui/Sprite/effect/effect_exchange_scroll4.png.meta"
+  },
+  {
+    "old": "54426955-f679-4a28-ac05-80f90cf4eb85",
+    "type": "ui_resource",
+    "path": "res/ui/Sprite/effect/effect_exchange_scroll5.png.meta"
+  },
+  {
+    "old": "d166809f-c127-4982-967e-770462bc12e2",
+    "type": "ui_resource",
+    "path": "res/ui/Sprite/effect/effect_exchange_scroll8.png.meta"
+  },
+  {
+    "old": "8039ef39-4d77-41d1-b814-3ab62932526d",
+    "type": "ui_resource",
+    "path": "res/ui/Sprite/effect/ui_prop_hammer_18.png.meta"
+  },
+  {
+    "old": "cb881752-fa99-4ae7-b1e6-3b7251359b43",
+    "type": "ui_resource",
+    "path": "res/ui/Sprite/effect/ui_prop_hammer_19.png.meta"
+  },
+  {
+    "old": "1fd54367-e5ac-4ab5-86de-396ca019ce2d",
+    "type": "ui_resource",
+    "path": "res/ui/Sprite/effect/ui_prop_hammer_12.png.meta"
+  },
+  {
+    "old": "a226394a-c0d1-4b9e-81a5-9b63cb763e0e",
+    "type": "ui_resource",
+    "path": "res/ui/Sprite/effect/ui_prop_hammer_13.png.meta"
+  },
+  {
+    "old": "1444ee8e-12a7-4dfe-a77b-d3395cdfb979",
+    "type": "ui_resource",
+    "path": "res/ui/Sprite/effect/effect_exchange_scroll3.png.meta"
+  },
+  {
+    "old": "1f845885-d2a3-46a9-b70f-4101d53aca32",
+    "type": "ui_resource",
+    "path": "res/ui/Sprite/effect/effect_exchange_scroll2.png.meta"
+  },
+  {
+    "old": "4cbdefa6-9fa9-4486-9cea-f743a4d56be3",
+    "type": "ui_resource",
+    "path": "res/ui/Sprite/effect/ui_prop_hammer_05.png.meta"
+  },
+  {
+    "old": "02cce5d4-cb4e-4c68-8dbd-f6951cb4d91c",
+    "type": "ui_resource",
+    "path": "res/ui/Sprite/effect/ui_prop_hammer_04.png.meta"
+  },
+  {
+    "old": "905d8f7a-4c86-4d32-8ebe-8c8acbe41af2",
+    "type": "ui_resource",
+    "path": "res/ui/Sprite/item/match4s.png.meta"
+  },
+  {
+    "old": "6f92f9c3-1925-4034-bbd7-1f88fbffd1f7",
+    "type": "ui_resource",
+    "path": "res/ui/Sprite/item/Match1.png.meta"
+  },
+  {
+    "old": "6727b962-f813-4790-9635-854ea958afd7",
+    "type": "ui_resource",
+    "path": "res/ui/Sprite/item/match2s.png.meta"
+  },
+  {
+    "old": "6fd841cf-58cd-4489-a067-2c4b3f1d1c46",
+    "type": "ui_resource",
+    "path": "res/ui/Sprite/item/match5s.png.meta"
+  },
+  {
+    "old": "ff84083e-e800-48a6-92f6-686fbe372930",
+    "type": "ui_resource",
+    "path": "res/ui/Sprite/item/Match6.png.meta"
+  },
+  {
+    "old": "61b641e0-da2a-4f39-b2ec-798b63609228",
+    "type": "ui_resource",
+    "path": "res/ui/Sprite/item/match3s.png.meta"
+  },
+  {
+    "old": "d1b48680-23e5-42af-af81-2e9d96b3296a",
+    "type": "ui_resource",
+    "path": "res/ui/Sprite/item/match6s.png.meta"
+  },
+  {
+    "old": "9f565796-5ac3-4d84-9683-90a257906351",
+    "type": "ui_resource",
+    "path": "res/ui/Sprite/item/Match3.png.meta"
+  },
+  {
+    "old": "b27586c5-144c-4df2-8af1-acdf57a0814c",
+    "type": "ui_resource",
+    "path": "res/ui/Sprite/item/Match2.png.meta"
+  },
+  {
+    "old": "06349ff6-69bf-4c2a-9ab1-e8090556d11d",
+    "type": "ui_resource",
+    "path": "res/ui/Sprite/item/Match4.png.meta"
+  },
+  {
+    "old": "0166cf37-46a6-4ce3-8ac8-b62534d7ae86",
+    "type": "ui_resource",
+    "path": "res/ui/Sprite/item/match5.png.meta"
+  },
+  {
+    "old": "29f84c4d-00ac-4dfc-8847-d3c92118e1ee",
+    "type": "ui_resource",
+    "path": "res/ui/Sprite/item/match1s.png.meta"
+  },
+  {
+    "old": "624ede47-ab64-4576-8dd3-6aea60bdaadb",
+    "type": "other_resource",
+    "path": "resources/material.meta"
+  },
+  {
+    "old": "5c51c473-76c9-46ad-9fc9-f2dbd57cb18a",
+    "type": "other_resource",
+    "path": "resources/sound.meta"
+  },
+  {
+    "old": "28d1a61b-b6dd-4310-879b-fe36dfd4da5c",
+    "type": "other_resource",
+    "path": "resources/popbg.meta"
+  },
+  {
+    "old": "cd491120-3844-4446-b54b-0e1a099f6263",
+    "type": "other_resource",
+    "path": "resources/head.meta"
+  },
+  {
+    "old": "c3a89f8e-5186-4282-9166-f2e63f62b8bc",
+    "type": "other_resource",
+    "path": "resources/config.meta"
+  },
+  {
+    "old": "c78b3a2d-b43f-4b1e-aa41-26a07a08c48c",
+    "type": "other_resource",
+    "path": "resources/popbg/common.png.meta"
+  },
+  {
+    "old": "994cc305-de2c-447c-976e-dea75490142c",
+    "type": "other_resource",
+    "path": "resources/head/head2.png.meta"
+  },
+  {
+    "old": "8d062249-5de9-431d-9ea8-1aa8e054e437",
+    "type": "other_resource",
+    "path": "resources/head/head3.png.meta"
+  },
+  {
+    "old": "cdb0f122-8493-4282-bbc5-62d9c71e4bed",
+    "type": "other_resource",
+    "path": "resources/head/head8.png.meta"
+  },
+  {
+    "old": "b1fc7492-1741-466e-8335-32df66a97e42",
+    "type": "other_resource",
+    "path": "resources/head/head9.png.meta"
+  },
+  {
+    "old": "5f738535-5260-46a6-a2c0-b03ac822c155",
+    "type": "other_resource",
+    "path": "resources/head/head5.png.meta"
+  },
+  {
+    "old": "acb2d3e4-1254-4e2b-a9fc-2b59803613de",
+    "type": "other_resource",
+    "path": "resources/head/head4.png.meta"
+  }
+]
