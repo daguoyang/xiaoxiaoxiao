@@ -1,0 +1,29 @@
+{
+  "target_meta_files": 8902,
+  "target_uuid_count": 8902,
+  "base_meta_files": 2034,
+  "base_uuid_count": 2034,
+  "overlap_count": 282,
+  "sample_overlap": [
+    "004f1a30-4b6f-4fed-9c2d-b73585b6fa0c",
+    "0138b794-99a5-42df-aef5-4238c3e75db4",
+    "0166cf37-46a6-4ce3-8ac8-b62534d7ae86",
+    "01e99a07-b1cf-4472-9baf-5d51a0136d79",
+    "02cce5d4-cb4e-4c68-8dbd-f6951cb4d91c",
+    "03df949d-cc67-4c71-b406-0d34498411a8",
+    "05799d93-4887-40e7-b976-a7048ecf51ce",
+    "05b109a6-980a-4a76-8d00-807243934ac1",
+    "06349ff6-69bf-4c2a-9ab1-e8090556d11d",
+    "085320d7-ca4b-4248-8a45-353314c0f166",
+    "09675968-0140-4e5b-9aa4-61c8dfa135e3",
+    "0b5ae197-e8cb-4fe8-9bc3-da533c1338ae",
+    "0c812cea-9c33-4fdc-998d-1bfdce5a92a8",
+    "0cb62e16-5a66-4f24-b80a-1694922b8fd5",
+    "0cc8190d-e1c3-462b-b08d-f31fe81a78e0",
+    "0cebfbbe-3001-4e4f-bb60-143911d4ac73",
+    "0d7aebe3-e57e-4a49-bf07-9db2a27021c6",
+    "0def6f22-726f-4d47-8750-608518c572b3",
+    "0ea5f9be-65a2-43ec-b81e-60826ef23a21",
+    "0eef8cf2-1052-4454-9888-5e60f4600e51"
+  ]
+}

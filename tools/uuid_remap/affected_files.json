@@ -1,0 +1,2812 @@
+{
+  "13d654fb-533a-4ccd-9e67-2c9f7b12ad5b": [
+    "library/.assets-info1.0.0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "646e35dc-cf05-4162-ac7c-109b31a0ab8c": [
+    "assets/res/ui/Sprite/tools/Match7.png.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/64/646e35dc-cf05-4162-ac7c-109b31a0ab8c@6c48a.json",
+    "library/64/646e35dc-cf05-4162-ac7c-109b31a0ab8c@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "87bb16a8-64c2-4cba-ba37-ff96a6c7be82": [
+    "assets/res/ui/Sprite/acheck/propsBg.png.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/87/87bb16a8-64c2-4cba-ba37-ff96a6c7be82@6c48a.json",
+    "library/87/87bb16a8-64c2-4cba-ba37-ff96a6c7be82@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "f1594d09-e4b4-4dd2-af44-d49d33079a81": [
+    "assets/res/anim/exchange.anim",
+    "assets/res/ui/Sprite/effect/effect_exchange_scroll1.png.meta",
+    "assets/resources/prefab/pieces/grid.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/a9/a9b824c4-1b8d-47d5-95dc-ecfc0b62dcf0.json",
+    "library/d5/d5b1afc7-be6c-47a2-938a-ffa659197098.cconb",
+    "library/f1/f1594d09-e4b4-4dd2-af44-d49d33079a81@6c48a.json",
+    "library/f1/f1594d09-e4b4-4dd2-af44-d49d33079a81@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "3dca80a8-39a7-4ce1-b829-c7bcfb3dbc8b": [
+    "assets/res/ui/Sprite/acheck/nowaday.png.meta",
+    "assets/resources/prefab/pieces/map.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/3d/3dca80a8-39a7-4ce1-b829-c7bcfb3dbc8b@6c48a.json",
+    "library/3d/3dca80a8-39a7-4ce1-b829-c7bcfb3dbc8b@f9941.json",
+    "library/e6/e648b38d-98c2-4094-a794-f314dd2c4eff.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "dc8279e2-6974-4270-a0be-5a77a2408ae1": [
+    "assets/res/ui/Sprite/acheck/line.png.meta",
+    "assets/resources/prefab/ui/homeView.prefab",
+    "assets/resources/prefab/ui/resultView.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/10/10e6547f-52fe-4058-99fd-3e1b138d2e2a.json",
+    "library/7e/7ec007d5-2bc8-45c0-b84a-a3f08704296c.json",
+    "library/dc/dc8279e2-6974-4270-a0be-5a77a2408ae1@6c48a.json",
+    "library/dc/dc8279e2-6974-4270-a0be-5a77a2408ae1@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "b347487b-841f-4e92-8638-a97561ec6d96": [
+    "assets/script/helpers/platform/webPlatform.ts.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "temp/programming/packer-driver/targets/editor/main-record.json",
+    "temp/programming/packer-driver/targets/preview/main-record.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "5851bf90-9ca4-407e-8e4c-e8a8467dd9d6": [
+    "assets/script/game/ui/settingViewCmpt.ts.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "temp/programming/packer-driver/targets/editor/main-record.json",
+    "temp/programming/packer-driver/targets/preview/main-record.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "19c25c98-cab3-453e-bc46-4b92dc71d90b": [
+    "library/.assets-info1.0.0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "1f845885-d2a3-46a9-b70f-4101d53aca32": [
+    "library/.assets-info1.0.0.json",
+    "library/d5/d5b1afc7-be6c-47a2-938a-ffa659197098.cconb",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "28d1a61b-b6dd-4310-879b-fe36dfd4da5c": [
+    "assets/resources/popbg.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "cf97e8cd-75ba-40dd-856c-1523bef944ab": [
+    "assets/res/ui/Sprite/acheck/homebg.png.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/cf/cf97e8cd-75ba-40dd-856c-1523bef944ab@6c48a.json",
+    "library/cf/cf97e8cd-75ba-40dd-856c-1523bef944ab@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "2dcbf618-4675-4d31-a566-e218a9308b91": [
+    "assets/script/game/ui/item/gridTargetCmpt.ts.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "temp/programming/packer-driver/targets/editor/main-record.json",
+    "temp/programming/packer-driver/targets/preview/main-record.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "9782fb99-1f5d-4b5a-853d-6ae7c347b099": [
+    "assets/script/base/scrollItemCmpt.ts.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "temp/programming/packer-driver/targets/editor/main-record.json",
+    "temp/programming/packer-driver/targets/preview/main-record.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "ff84083e-e800-48a6-92f6-686fbe372930": [
+    "assets/res/ui/Sprite/item/Match6.png.meta",
+    "assets/resources/prefab/pieces/grid.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/a9/a9b824c4-1b8d-47d5-95dc-ecfc0b62dcf0.json",
+    "library/ff/ff84083e-e800-48a6-92f6-686fbe372930@6c48a.json",
+    "library/ff/ff84083e-e800-48a6-92f6-686fbe372930@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "70786227-b958-498d-9941-ba955f10bf7a": [
+    "assets/resources/prefab/pieces/block.prefab.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "85973a1a-33f5-44f3-a528-2d31f620c1fc": [
+    "assets/res/ui/Sprite/acheck/Common2 #52522.png.meta",
+    "assets/resources/prefab/ui/gameView.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/0d/0d7aebe3-e57e-4a49-bf07-9db2a27021c6.json",
+    "library/85/85973a1a-33f5-44f3-a528-2d31f620c1fc@6c48a.json",
+    "library/85/85973a1a-33f5-44f3-a528-2d31f620c1fc@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "29c7e304-24b7-45ef-b05b-094c65e7ea78": [
+    "assets/res/ui/Sprite/rect/grid_fill.png.meta",
+    "assets/resources/prefab/pieces/block.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/29/29c7e304-24b7-45ef-b05b-094c65e7ea78@6c48a.json",
+    "library/29/29c7e304-24b7-45ef-b05b-094c65e7ea78@f9941.json",
+    "library/70/70786227-b958-498d-9941-ba955f10bf7a.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "0c812cea-9c33-4fdc-998d-1bfdce5a92a8": [
+    "library/.assets-info1.0.0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "8d0d3b3b-b80b-490c-9e56-32dbb849e91a": [
+    "assets/res/ui/Sprite/effect/effect_ring4.png.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/8d/8d0d3b3b-b80b-490c-9e56-32dbb849e91a@6c48a.json",
+    "library/8d/8d0d3b3b-b80b-490c-9e56-32dbb849e91a@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "8039ef39-4d77-41d1-b814-3ab62932526d": [
+    "assets/res/ui/Sprite/effect/ui_prop_hammer_18.png.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/80/8039ef39-4d77-41d1-b814-3ab62932526d@6c48a.json",
+    "library/80/8039ef39-4d77-41d1-b814-3ab62932526d@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "05b109a6-980a-4a76-8d00-807243934ac1": [
+    "library/.assets-info1.0.0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "204fc28b-8f44-4ecc-b64d-23dcc8f92f65": [
+    "library/.assets-info1.0.0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "f46da5a1-c18d-4a0e-8467-9dc0af4b34de": [
+    "assets/resources/sound/line_clear_audio.mp3.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "8a587e8e-4ea1-46c4-acd8-bd90210a3042": [
+    "assets/resources/prefab/ui/challengeView.prefab.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "951249e0-9f16-456d-8b85-a6ca954da16b": [
+    "assets/resources/prefab/ui/gameView.prefab",
+    "library/.assets-data.json",
+    "library/.internal-data.json",
+    "library/.internal-info1.0.0.json",
+    "library/0d/0d7aebe3-e57e-4a49-bf07-9db2a27021c6.json",
+    "library/7f/7f4ddeab-efa9-4b76-bf6a-029520f68461.json",
+    "library/90/90bdd2a9-2838-4888-b66c-e94c8b7a5169.json",
+    "library/95/951249e0-9f16-456d-8b85-a6ca954da16b@6c48a.json",
+    "library/95/951249e0-9f16-456d-8b85-a6ca954da16b@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "acb2d3e4-1254-4e2b-a9fc-2b59803613de": [
+    "assets/resources/head/head4.png.meta",
+    "assets/resources/prefab/ui/homeView.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/10/10e6547f-52fe-4058-99fd-3e1b138d2e2a.json",
+    "library/ac/acb2d3e4-1254-4e2b-a9fc-2b59803613de@6c48a.json",
+    "library/ac/acb2d3e4-1254-4e2b-a9fc-2b59803613de@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "ff8f10ed-3f37-4d0c-b938-15f1d8ff09cf": [
+    "assets/resources/prefab/anim.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "2658f0bf-0297-49f9-bf94-7a74361acd2e": [
+    "assets/res/ui/Sprite/acheck/lock.png.meta",
+    "assets/resources/prefab/ui/gameView.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/0d/0d7aebe3-e57e-4a49-bf07-9db2a27021c6.json",
+    "library/26/2658f0bf-0297-49f9-bf94-7a74361acd2e@6c48a.json",
+    "library/26/2658f0bf-0297-49f9-bf94-7a74361acd2e@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "fe766191-6456-49c1-8b6c-0ae40ce38a49": [
+    "assets/res/ui/Sprite/ui/frame1.png.meta",
+    "assets/resources/prefab/ui/homeView.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/10/10e6547f-52fe-4058-99fd-3e1b138d2e2a.json",
+    "library/fe/fe766191-6456-49c1-8b6c-0ae40ce38a49@6c48a.json",
+    "library/fe/fe766191-6456-49c1-8b6c-0ae40ce38a49@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "5a8ba295-13a5-42c2-bb48-972dbca7ff6b": [
+    "rocket_backup_20250925_204239.prefab",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "2bf5b06d-a247-49b8-b57f-5e804f48848a": [
+    "assets/res/ui/Sprite/acheck/Superhardpanel #37122.png.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/2b/2bf5b06d-a247-49b8-b57f-5e804f48848a@6c48a.json",
+    "library/2b/2bf5b06d-a247-49b8-b57f-5e804f48848a@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "4ce7a94e-fbb4-413b-959b-52e275833af6": [
+    "assets/script/core/app.ts.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "temp/programming/packer-driver/targets/editor/main-record.json",
+    "temp/programming/packer-driver/targets/preview/main-record.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "486fff48-f8ad-4128-9a2f-ec80e5e37833": [
+    "assets/res/ui/Sprite/acheck/starbg.png.meta",
+    "assets/resources/prefab/ui/resultView.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/48/486fff48-f8ad-4128-9a2f-ec80e5e37833@6c48a.json",
+    "library/48/486fff48-f8ad-4128-9a2f-ec80e5e37833@f9941.json",
+    "library/7e/7ec007d5-2bc8-45c0-b84a-a3f08704296c.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "148e833d-b2ec-4bec-8409-a39598cac1a6": [
+    "library/.assets-info1.0.0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "b91c46d1-2fa2-496e-ab56-aa0ca29abc31": [
+    "assets/res/ui/Sprite/acheck/headRect1.png.meta",
+    "assets/resources/prefab/ui/homeView.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/10/10e6547f-52fe-4058-99fd-3e1b138d2e2a.json",
+    "library/b9/b91c46d1-2fa2-496e-ab56-aa0ca29abc31@6c48a.json",
+    "library/b9/b91c46d1-2fa2-496e-ab56-aa0ca29abc31@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "54426955-f679-4a28-ac05-80f90cf4eb85": [
+    "assets/res/anim/exchange.anim",
+    "assets/res/ui/Sprite/effect/effect_exchange_scroll5.png.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/54/54426955-f679-4a28-ac05-80f90cf4eb85@6c48a.json",
+    "library/54/54426955-f679-4a28-ac05-80f90cf4eb85@f9941.json",
+    "library/d5/d5b1afc7-be6c-47a2-938a-ffa659197098.cconb",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "e091a3d0-c7d6-4f5a-a251-a3e29e38899c": [
+    "assets/res/ui/Sprite/acheck/starunfinished.png.meta",
+    "assets/resources/prefab/pieces/map.prefab",
+    "assets/resources/prefab/ui/gameView.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/0d/0d7aebe3-e57e-4a49-bf07-9db2a27021c6.json",
+    "library/e0/e091a3d0-c7d6-4f5a-a251-a3e29e38899c@6c48a.json",
+    "library/e0/e091a3d0-c7d6-4f5a-a251-a3e29e38899c@f9941.json",
+    "library/e6/e648b38d-98c2-4094-a794-f314dd2c4eff.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "bb244f81-e083-4c34-8bbf-a032c3ab80f3": [
+    "assets/res/ui/Sprite/acheck/Common4.png.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/bb/bb244f81-e083-4c34-8bbf-a032c3ab80f3@6c48a.json",
+    "library/bb/bb244f81-e083-4c34-8bbf-a032c3ab80f3@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "a9b824c4-1b8d-47d5-95dc-ecfc0b62dcf0": [
+    "assets/resources/prefab/pieces/grid.prefab.meta",
+    "assets/resources/prefab/ui/challengeView.prefab",
+    "assets/resources/prefab/ui/gameView.prefab",
+    "assets/resources/prefab/ui/resultView.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/0d/0d7aebe3-e57e-4a49-bf07-9db2a27021c6.json",
+    "library/7e/7ec007d5-2bc8-45c0-b84a-a3f08704296c.json",
+    "library/8a/8a587e8e-4ea1-46c4-acd8-bd90210a3042.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "affdb9d5-e5cd-4d91-bd87-f0a82c07abf8": [
+    "assets/resources/prefab/pieces/rocket.prefab",
+    "library/.assets-data.json",
+    "library/7a/7ad0e912-b39e-46ce-a42c-29afb52dbced.json",
+    "rocket_backup_20250925_204239.prefab",
+    "temp/asset-db/log/2025-10-7 14-12.log",
+    "temp/builder/log/wechatgame2024-4-16 14-41.log",
+    "temp/logs/project.log",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "4f977973-4b80-40d9-aad8-de81df71fc1d": [
+    "assets/res/ui/Sprite/tools/bomb.png.meta",
+    "assets/resources/prefab/ui/homeView.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/10/10e6547f-52fe-4058-99fd-3e1b138d2e2a.json",
+    "library/4f/4f977973-4b80-40d9-aad8-de81df71fc1d@6c48a.json",
+    "library/4f/4f977973-4b80-40d9-aad8-de81df71fc1d@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "2fd050ea-9473-4f96-b6ea-abd44ca2b93e": [
+    "assets/res/ui/Sprite/acheck/starfield-gamma-1.jpg.meta",
+    "assets/resources/prefab/pieces/map.prefab",
+    "backup_starfield_20250910_093234/starfield-gamma-1.jpg.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/2f/2fd050ea-9473-4f96-b6ea-abd44ca2b93e@6c48a.json",
+    "library/2f/2fd050ea-9473-4f96-b6ea-abd44ca2b93e@f9941.json",
+    "library/e6/e648b38d-98c2-4094-a794-f314dd2c4eff.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "1e17500e-97ff-4a1f-8763-8a915e72f87d": [
+    "library/.assets-info1.0.0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "dcbbd6b0-c295-43d3-a388-99b629aea602": [
+    "assets/res/ui/Sprite/acheck/starfield-beta-2.jpg.meta",
+    "assets/resources/prefab/pieces/map.prefab",
+    "backup_starfield_20250910_093234/starfield-beta-2.jpg.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/dc/dcbbd6b0-c295-43d3-a388-99b629aea602@6c48a.json",
+    "library/dc/dcbbd6b0-c295-43d3-a388-99b629aea602@f9941.json",
+    "library/e6/e648b38d-98c2-4094-a794-f314dd2c4eff.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "ed8eb3aa-c2ab-495d-9c59-572096442384": [
+    "assets/res/ui/Sprite/acheck/normal.png.meta",
+    "assets/resources/prefab/ui/acrossView.prefab",
+    "assets/resources/prefab/ui/gameView.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/0d/0d7aebe3-e57e-4a49-bf07-9db2a27021c6.json",
+    "library/48/485d18c7-adb3-4a85-8b8d-2d7fad60393d.json",
+    "library/ed/ed8eb3aa-c2ab-495d-9c59-572096442384@6c48a.json",
+    "library/ed/ed8eb3aa-c2ab-495d-9c59-572096442384@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "6cd42665-fe93-45ae-adb9-792bb33a98ef": [
+    "assets/res/ui/Sprite/rect/grid_edge_line_right.png.meta",
+    "assets/resources/prefab/pieces/block.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/6c/6cd42665-fe93-45ae-adb9-792bb33a98ef@6c48a.json",
+    "library/6c/6cd42665-fe93-45ae-adb9-792bb33a98ef@f9941.json",
+    "library/70/70786227-b958-498d-9941-ba955f10bf7a.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "ce45a735-ecec-4a49-9fff-0031e1bb67f5": [
+    "assets/script/helpers/toolsHelper.ts.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "temp/programming/packer-driver/targets/editor/main-record.json",
+    "temp/programming/packer-driver/targets/preview/main-record.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "7ec007d5-2bc8-45c0-b84a-a3f08704296c": [
+    "assets/resources/prefab/ui/resultView.prefab.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "f141e252-74d7-4f0d-b9d6-b5bcae340515": [
+    "assets/res/ui/Sprite/ui/Btn2.png.meta",
+    "assets/resources/prefab/ui/homeView.prefab",
+    "assets/resources/prefab/ui/resultView.prefab",
+    "assets/resources/prefab/ui/settingGameView.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/10/10e6547f-52fe-4058-99fd-3e1b138d2e2a.json",
+    "library/7e/7ec007d5-2bc8-45c0-b84a-a3f08704296c.json",
+    "library/8d/8d60e7ff-4a01-4ed5-b539-85df0558b01d.json",
+    "library/f1/f141e252-74d7-4f0d-b9d6-b5bcae340515@6c48a.json",
+    "library/f1/f141e252-74d7-4f0d-b9d6-b5bcae340515@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "76d63c00-b5ef-4a70-ac07-4ddb533ed741": [
+    "assets/script/helpers/cocosHelper.ts.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "temp/programming/packer-driver/targets/editor/main-record.json",
+    "temp/programming/packer-driver/targets/preview/main-record.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "05799d93-4887-40e7-b976-a7048ecf51ce": [
+    "library/.assets-info1.0.0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "c49f0db9-da7c-4cb9-8abf-57747290f382": [
+    "assets/res/ui/Sprite/acheck/ProgressBar.png.meta",
+    "assets/resources/prefab/ui/gameView.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/0d/0d7aebe3-e57e-4a49-bf07-9db2a27021c6.json",
+    "library/c4/c49f0db9-da7c-4cb9-8abf-57747290f382@6c48a.json",
+    "library/c4/c49f0db9-da7c-4cb9-8abf-57747290f382@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "b27586c5-144c-4df2-8af1-acdf57a0814c": [
+    "assets/res/ui/Sprite/item/Match2.png.meta",
+    "assets/resources/prefab/pieces/grid.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/a9/a9b824c4-1b8d-47d5-95dc-ecfc0b62dcf0.json",
+    "library/b2/b27586c5-144c-4df2-8af1-acdf57a0814c@6c48a.json",
+    "library/b2/b27586c5-144c-4df2-8af1-acdf57a0814c@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "cd7d4968-c013-47ab-890c-24b98bf0e6ed": [
+    "assets/resources/prefab/ui/acrossView.prefab",
+    "assets/resources/prefab/ui/loadingView.prefab",
+    "library/.assets-data.json",
+    "library/48/485d18c7-adb3-4a85-8b8d-2d7fad60393d.json",
+    "library/e9/e9adca4f-8e6a-4e03-a681-86431fe5ba16.json",
+    "temp/asset-db/log/2025-10-7 14-12.log",
+    "temp/builder/log/wechatgame2024-4-16 14-41.log",
+    "temp/logs/project.log",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "e5d93832-7f41-40ec-a940-a46acb1ed7b0": [
+    "assets/resources/prefab/anim/exchange.prefab",
+    "assets/resources/prefab/pieces/grid.prefab",
+    "library/.assets-data.json",
+    "library/a9/a9b824c4-1b8d-47d5-95dc-ecfc0b62dcf0.json",
+    "library/e8/e8c9faca-e8db-49e2-8181-73f60a736962.json",
+    "temp/asset-db/log/2025-10-7 14-12.log",
+    "temp/builder/log/wechatgame2024-4-16 14-41.log",
+    "temp/logs/project.log",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "ef3e430e-8bb1-4f9d-a955-33035f325ec2": [
+    "assets/script/dy.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "0b5ae197-e8cb-4fe8-9bc3-da533c1338ae": [
+    "library/.assets-info1.0.0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "b10836ca-2a02-4aa8-bcad-4b5d695f9d73": [
+    "assets/res/ui/Sprite/ui/frame5.png.meta",
+    "assets/resources/prefab/ui/homeView.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/10/10e6547f-52fe-4058-99fd-3e1b138d2e2a.json",
+    "library/b1/b10836ca-2a02-4aa8-bcad-4b5d695f9d73@6c48a.json",
+    "library/b1/b10836ca-2a02-4aa8-bcad-4b5d695f9d73@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "0ea5f9be-65a2-43ec-b81e-60826ef23a21": [
+    "library/.assets-info1.0.0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "0eef8cf2-1052-4454-9888-5e60f4600e51": [
+    "library/.assets-info1.0.0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "98c9448f-7a63-433c-8e9f-c5030897e4d7": [
+    "assets/script/game/ui/rankCmpt.ts.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "temp/programming/packer-driver/targets/editor/main-record.json",
+    "temp/programming/packer-driver/targets/preview/main-record.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "c5570a67-791c-4fd5-aa4b-bba5200bd51a": [
+    "assets/script/game/startCmpt.ts.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "temp/programming/packer-driver/targets/editor/main-record.json",
+    "temp/programming/packer-driver/targets/preview/main-record.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "6f17ef00-6757-4ed0-926f-fdd8d974c691": [
+    "assets/res/ui/Sprite/ui/first.png.meta",
+    "assets/resources/prefab/ui/homeView.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/10/10e6547f-52fe-4058-99fd-3e1b138d2e2a.json",
+    "library/6f/6f17ef00-6757-4ed0-926f-fdd8d974c691@6c48a.json",
+    "library/6f/6f17ef00-6757-4ed0-926f-fdd8d974c691@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "2e5d7ec7-b543-4492-9cca-ff3956091e32": [
+    "assets/script/helpers/storageHelper.ts.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "temp/programming/packer-driver/targets/editor/main-record.json",
+    "temp/programming/packer-driver/targets/preview/main-record.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "f6f556a2-8c5f-494e-b90c-43213d628811": [
+    "assets/script/helpers/platform/basePlatform.ts.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "temp/programming/packer-driver/targets/editor/main-record.json",
+    "temp/programming/packer-driver/targets/preview/main-record.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "0cb62e16-5a66-4f24-b80a-1694922b8fd5": [
+    "library/.assets-info1.0.0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "34638c18-36d8-4978-adb5-4eaf516f4ea8": [
+    "assets/res/ui/Sprite/ui/gou.png.meta",
+    "assets/resources/prefab/pieces/grid.prefab",
+    "assets/resources/prefab/ui/homeView.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/10/10e6547f-52fe-4058-99fd-3e1b138d2e2a.json",
+    "library/34/34638c18-36d8-4978-adb5-4eaf516f4ea8@6c48a.json",
+    "library/34/34638c18-36d8-4978-adb5-4eaf516f4ea8@f9941.json",
+    "library/a9/a9b824c4-1b8d-47d5-95dc-ecfc0b62dcf0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "afc47931-f066-46b0-90be-9fe61f213428": [
+    "assets/resources/prefab/ui/homeView.prefab",
+    "library/.assets-data.json",
+    "library/.internal-data.json",
+    "library/.internal-info1.0.0.json",
+    "library/10/10e6547f-52fe-4058-99fd-3e1b138d2e2a.json",
+    "library/20/20a5d8cb-ccad-4543-a937-fccd98c9f3de.json",
+    "library/af/afc47931-f066-46b0-90be-9fe61f213428@6c48a.json",
+    "library/af/afc47931-f066-46b0-90be-9fe61f213428@f9941.json",
+    "library/c1/c1baa707-78d6-4b89-8d5d-0b7fdf0c39bc.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "0166cf37-46a6-4ce3-8ac8-b62534d7ae86": [
+    "library/.assets-info1.0.0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "6a5af9e1-7e37-46f9-b1a0-4c9a25f48397": [
+    "assets/script/definitions/levelConfig.ts.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "temp/programming/packer-driver/targets/editor/main-record.json",
+    "temp/programming/packer-driver/targets/preview/main-record.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "b1fc7492-1741-466e-8335-32df66a97e42": [
+    "assets/resources/head/head9.png.meta",
+    "assets/resources/prefab/ui/homeView.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/10/10e6547f-52fe-4058-99fd-3e1b138d2e2a.json",
+    "library/b1/b1fc7492-1741-466e-8335-32df66a97e42@6c48a.json",
+    "library/b1/b1fc7492-1741-466e-8335-32df66a97e42@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "6f92f9c3-1925-4034-bbd7-1f88fbffd1f7": [
+    "assets/res/ui/Sprite/item/Match1.png.meta",
+    "assets/resources/prefab/pieces/grid.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/6f/6f92f9c3-1925-4034-bbd7-1f88fbffd1f7@6c48a.json",
+    "library/6f/6f92f9c3-1925-4034-bbd7-1f88fbffd1f7@f9941.json",
+    "library/a9/a9b824c4-1b8d-47d5-95dc-ecfc0b62dcf0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "78fde705-5c06-47cb-a89b-ffc2e4302857": [
+    "assets/script/wx.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "0cebfbbe-3001-4e4f-bb60-143911d4ac73": [
+    "library/.assets-info1.0.0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "9b544b28-a106-4b2e-bdfc-4459ef8ac941": [
+    "assets/res/ui/Sprite/acheck/ProgressBarBG.png.meta",
+    "assets/resources/prefab/ui/gameView.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/0d/0d7aebe3-e57e-4a49-bf07-9db2a27021c6.json",
+    "library/9b/9b544b28-a106-4b2e-bdfc-4459ef8ac941@6c48a.json",
+    "library/9b/9b544b28-a106-4b2e-bdfc-4459ef8ac941@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "dc5a8a99-0d3b-4436-988a-c621eeba2bab": [
+    "assets/res/ui/Sprite/home/voice.png.meta",
+    "assets/resources/prefab/ui/homeView.prefab",
+    "assets/resources/prefab/ui/settingGameView.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/10/10e6547f-52fe-4058-99fd-3e1b138d2e2a.json",
+    "library/8d/8d60e7ff-4a01-4ed5-b539-85df0558b01d.json",
+    "library/dc/dc5a8a99-0d3b-4436-988a-c621eeba2bab@6c48a.json",
+    "library/dc/dc5a8a99-0d3b-4436-988a-c621eeba2bab@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "d74421ea-570c-4d49-bd26-c8dd252e7459": [
+    "assets/script/wx/advertise.ts.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "temp/programming/packer-driver/targets/editor/main-record.json",
+    "temp/programming/packer-driver/targets/preview/main-record.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "c9f275a2-e892-4879-9c34-ef4f5a3f8030": [
+    "assets/resources/head/head7.png.meta",
+    "assets/resources/prefab/ui/homeView.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/10/10e6547f-52fe-4058-99fd-3e1b138d2e2a.json",
+    "library/c9/c9f275a2-e892-4879-9c34-ef4f5a3f8030@6c48a.json",
+    "library/c9/c9f275a2-e892-4879-9c34-ef4f5a3f8030@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "d41688b3-186f-4c49-812a-f70a758094fd": [
+    "assets/resources/sound/perfect_match_sound.mp3.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "74d15f85-593a-40c8-b04d-1a5e73b5406f": [
+    "assets/res/ui/Sprite/tools/unlimitedMissile.png.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/74/74d15f85-593a-40c8-b04d-1a5e73b5406f@6c48a.json",
+    "library/74/74d15f85-593a-40c8-b04d-1a5e73b5406f@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "6043aeb5-9fc0-4dc7-9f82-29e222109177": [
+    "assets/res/ui/Sprite/effect/ui_prop_hammer_14.png.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/60/6043aeb5-9fc0-4dc7-9f82-29e222109177@6c48a.json",
+    "library/60/6043aeb5-9fc0-4dc7-9f82-29e222109177@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "ff4bad51-d7fd-441e-a756-9e049e4111e8": [
+    "assets/res/ui/Sprite/tools/Match8.png.meta",
+    "assets/resources/prefab/pieces/grid.prefab",
+    "assets/resources/prefab/ui/gameView.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/0d/0d7aebe3-e57e-4a49-bf07-9db2a27021c6.json",
+    "library/a9/a9b824c4-1b8d-47d5-95dc-ecfc0b62dcf0.json",
+    "library/ff/ff4bad51-d7fd-441e-a756-9e049e4111e8@6c48a.json",
+    "library/ff/ff4bad51-d7fd-441e-a756-9e049e4111e8@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "2abc830a-b23c-4bf0-95c9-cfe5cdae46bc": [
+    "assets/res/ui/Sprite/acheck/goldbg.png.meta",
+    "assets/resources/prefab/ui/gameView.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/0d/0d7aebe3-e57e-4a49-bf07-9db2a27021c6.json",
+    "library/2a/2abc830a-b23c-4bf0-95c9-cfe5cdae46bc@6c48a.json",
+    "library/2a/2abc830a-b23c-4bf0-95c9-cfe5cdae46bc@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "4cbdefa6-9fa9-4486-9cea-f743a4d56be3": [
+    "assets/res/ui/Sprite/effect/ui_prop_hammer_05.png.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/4c/4cbdefa6-9fa9-4486-9cea-f743a4d56be3@6c48a.json",
+    "library/4c/4cbdefa6-9fa9-4486-9cea-f743a4d56be3@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "360c4193-bc5b-4bb7-8aa5-bcf98cb73097": [
+    "assets/res/ui/Sprite/ui/third.png.meta",
+    "assets/resources/prefab/ui/homeView.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/10/10e6547f-52fe-4058-99fd-3e1b138d2e2a.json",
+    "library/36/360c4193-bc5b-4bb7-8aa5-bcf98cb73097@6c48a.json",
+    "library/36/360c4193-bc5b-4bb7-8aa5-bcf98cb73097@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "1fd54367-e5ac-4ab5-86de-396ca019ce2d": [
+    "library/.assets-info1.0.0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "cd491120-3844-4446-b54b-0e1a099f6263": [
+    "assets/resources/head.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "3f5283fc-5355-4d78-b758-07ed9178148e": [
+    "assets/res/ui/Sprite/home/modify.png.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/3f/3f5283fc-5355-4d78-b758-07ed9178148e@6c48a.json",
+    "library/3f/3f5283fc-5355-4d78-b758-07ed9178148e@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "7620a037-a487-404c-a85c-644e0f5090f6": [
+    "assets/resources/sound/match_elimination.mp3.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "c7c2b758-e550-4408-81d3-d89174628d6f": [
+    "assets/resources/head/head6.png.meta",
+    "assets/resources/prefab/ui/gameView.prefab",
+    "assets/resources/prefab/ui/homeView.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/0d/0d7aebe3-e57e-4a49-bf07-9db2a27021c6.json",
+    "library/10/10e6547f-52fe-4058-99fd-3e1b138d2e2a.json",
+    "library/c7/c7c2b758-e550-4408-81d3-d89174628d6f@6c48a.json",
+    "library/c7/c7c2b758-e550-4408-81d3-d89174628d6f@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "95009c17-5889-457f-89b6-82020d41c6b9": [
+    "assets/script/base/prefabPool.ts.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "temp/programming/packer-driver/targets/editor/main-record.json",
+    "temp/programming/packer-driver/targets/preview/main-record.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "e337648f-0939-4e21-ab87-e672ecf12050": [
+    "assets/script/net/err.ts.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "temp/programming/packer-driver/targets/editor/main-record.json",
+    "temp/programming/packer-driver/targets/preview/main-record.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "3b816f01-a78b-4b88-9396-cb284b429487": [
+    "assets/script/definitions/modleNameConst.ts.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "temp/programming/packer-driver/targets/editor/main-record.json",
+    "temp/programming/packer-driver/targets/preview/main-record.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "5b910cbb-a8e6-4b0c-89a2-cf6594dd8427": [
+    "assets/resources/prefab/ui.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "25a34638-b987-41fe-aef1-6887da211a3f": [
+    "assets/resources/prefab/pieces/map.prefab",
+    "library/.assets-data.json",
+    "library/e6/e648b38d-98c2-4094-a794-f314dd2c4eff.json",
+    "temp/asset-db/log/2025-10-7 14-12.log",
+    "temp/builder/log/wechatgame2024-4-16 14-41.log",
+    "temp/logs/project.log",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "4cb70b2f-1941-4043-910a-5d944743c44f": [
+    "assets/res/ui/Sprite/acheck/setbg.png.meta",
+    "assets/resources/prefab/ui/gameView.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/0d/0d7aebe3-e57e-4a49-bf07-9db2a27021c6.json",
+    "library/4c/4cb70b2f-1941-4043-910a-5d944743c44f@6c48a.json",
+    "library/4c/4cb70b2f-1941-4043-910a-5d944743c44f@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "dce1ecd3-b035-4121-bb6f-92428f9fba09": [
+    "assets/script/game/ui/homeViewCmpt.ts.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "temp/programming/packer-driver/targets/editor/main-record.json",
+    "temp/programming/packer-driver/targets/preview/main-record.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "8496ba28-94f1-4d8c-9228-4aa89a381a9e": [
+    "assets/script/net/dataviewUtils.ts.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "temp/programming/packer-driver/targets/editor/main-record.json",
+    "temp/programming/packer-driver/targets/preview/main-record.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "edcbb4c1-e928-4967-a2ba-5f3d099b4759": [
+    "assets/res/ui/Sprite/acheck/panel.png.meta",
+    "assets/resources/prefab/ui/gameView.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/0d/0d7aebe3-e57e-4a49-bf07-9db2a27021c6.json",
+    "library/ed/edcbb4c1-e928-4967-a2ba-5f3d099b4759@6c48a.json",
+    "library/ed/edcbb4c1-e928-4967-a2ba-5f3d099b4759@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "5f738535-5260-46a6-a2c0-b03ac822c155": [
+    "assets/resources/head/head5.png.meta",
+    "assets/resources/prefab/ui/homeView.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/10/10e6547f-52fe-4058-99fd-3e1b138d2e2a.json",
+    "library/5f/5f738535-5260-46a6-a2c0-b03ac822c155@6c48a.json",
+    "library/5f/5f738535-5260-46a6-a2c0-b03ac822c155@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "974cdb04-ad07-4c70-a7fc-ccb61b181984": [
+    "assets/res/ui/Sprite/ui/frame3.png.meta",
+    "assets/resources/prefab/ui/challengeView.prefab",
+    "assets/resources/prefab/ui/homeView.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/10/10e6547f-52fe-4058-99fd-3e1b138d2e2a.json",
+    "library/8a/8a587e8e-4ea1-46c4-acd8-bd90210a3042.json",
+    "library/97/974cdb04-ad07-4c70-a7fc-ccb61b181984@6c48a.json",
+    "library/97/974cdb04-ad07-4c70-a7fc-ccb61b181984@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "30cc2340-4dcd-4c9b-8f23-6ec3ede0e652": [
+    "assets/script/helpers/globalFuncHelper.ts.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "temp/programming/packer-driver/targets/editor/main-record.json",
+    "temp/programming/packer-driver/targets/preview/main-record.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "ee451a04-6c86-49b1-b486-a6cc32ef05ae": [
+    "assets/resources/prefab/pieces/grid.prefab",
+    "assets/resources/prefab/pieces/map.prefab",
+    "assets/resources/prefab/ui/acrossView.prefab",
+    "assets/resources/prefab/ui/gameView.prefab",
+    "assets/resources/prefab/ui/homeView.prefab",
+    "library/.assets-data.json",
+    "library/0d/0d7aebe3-e57e-4a49-bf07-9db2a27021c6.json",
+    "library/10/10e6547f-52fe-4058-99fd-3e1b138d2e2a.json",
+    "library/48/485d18c7-adb3-4a85-8b8d-2d7fad60393d.json",
+    "library/a9/a9b824c4-1b8d-47d5-95dc-ecfc0b62dcf0.json",
+    "library/e6/e648b38d-98c2-4094-a794-f314dd2c4eff.json",
+    "temp/asset-db/log/2025-10-7 14-12.log",
+    "temp/builder/log/wechatgame2024-4-16 14-41.log",
+    "temp/logs/project.log",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "004f1a30-4b6f-4fed-9c2d-b73585b6fa0c": [
+    "library/.assets-info1.0.0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "585998f9-0007-43d1-8b32-b8e467e2c022": [
+    "assets/res/ui/Sprite/rect/grid_edge_out_left_top.png.meta",
+    "assets/resources/prefab/pieces/block.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/58/585998f9-0007-43d1-8b32-b8e467e2c022@6c48a.json",
+    "library/58/585998f9-0007-43d1-8b32-b8e467e2c022@f9941.json",
+    "library/70/70786227-b958-498d-9941-ba955f10bf7a.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "0ef0db3c-b5ab-401b-bf67-d413b04dc6c5": [
+    "library/.assets-info1.0.0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "8bfd39d9-16ea-4749-81ae-4e7240671083": [
+    "assets/res/ui/Sprite/tools/bummer.png.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/8b/8bfd39d9-16ea-4749-81ae-4e7240671083@6c48a.json",
+    "library/8b/8bfd39d9-16ea-4749-81ae-4e7240671083@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "821e52e5-9199-47de-a8d6-6dd4c38461d1": [
+    "assets/res/ui/Sprite/acheck/event.png.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/82/821e52e5-9199-47de-a8d6-6dd4c38461d1@6c48a.json",
+    "library/82/821e52e5-9199-47de-a8d6-6dd4c38461d1@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "c0b3af20-ceaf-4443-8a02-6fd746aa6620": [
+    "assets/script/game/ui/item/gridCmpt.ts.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "temp/programming/packer-driver/targets/editor/main-record.json",
+    "temp/programming/packer-driver/targets/preview/main-record.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "c2f44f35-f11d-43fe-9b97-ed31e88ff18a": [
+    "assets/res/ui/Sprite/acheck/logo1.png.meta",
+    "assets/resources/prefab/ui/acrossView.prefab",
+    "assets/resources/prefab/ui/loadingView.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/48/485d18c7-adb3-4a85-8b8d-2d7fad60393d.json",
+    "library/c2/c2f44f35-f11d-43fe-9b97-ed31e88ff18a@6c48a.json",
+    "library/c2/c2f44f35-f11d-43fe-9b97-ed31e88ff18a@f9941.json",
+    "library/e9/e9adca4f-8e6a-4e03-a681-86431fe5ba16.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "7e04465e-8352-4d85-b488-c1a904cbdbea": [
+    "assets/script/game/ui/buyViewCmpt.ts.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "temp/programming/packer-driver/targets/editor/main-record.json",
+    "temp/programming/packer-driver/targets/preview/main-record.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "40d8682c-df04-4ad3-94a8-7cf161dd6682": [
+    "assets/res/ui/Sprite/acheck/Common3.png.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/40/40d8682c-df04-4ad3-94a8-7cf161dd6682@6c48a.json",
+    "library/40/40d8682c-df04-4ad3-94a8-7cf161dd6682@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "d9d51e20-9ed5-4615-a588-8e950be1b06f": [
+    "assets/resources/material/material.mtl.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "2b163f4b-67f9-4fd5-a2a2-c32b4df57756": [
+    "assets/res/ui/Sprite/ui/Btn3.png.meta",
+    "assets/resources/prefab/ui/acrossView.prefab",
+    "assets/resources/prefab/ui/challengeView.prefab",
+    "assets/resources/prefab/ui/homeView.prefab",
+    "assets/resources/prefab/ui/resultView.prefab",
+    "assets/resources/prefab/ui/settingGameView.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/10/10e6547f-52fe-4058-99fd-3e1b138d2e2a.json",
+    "library/2b/2b163f4b-67f9-4fd5-a2a2-c32b4df57756@6c48a.json",
+    "library/2b/2b163f4b-67f9-4fd5-a2a2-c32b4df57756@f9941.json",
+    "library/48/485d18c7-adb3-4a85-8b8d-2d7fad60393d.json",
+    "library/7e/7ec007d5-2bc8-45c0-b84a-a3f08704296c.json",
+    "library/8a/8a587e8e-4ea1-46c4-acd8-bd90210a3042.json",
+    "library/8d/8d60e7ff-4a01-4ed5-b539-85df0558b01d.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "03df949d-cc67-4c71-b406-0d34498411a8": [
+    "library/.assets-info1.0.0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "bee55939-1889-48c7-a4a2-37f971e51d93": [
+    "assets/resources/prefab/ui/tipsView.prefab.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "1c7ddfc5-db24-4c52-8d6b-01e45aaf05c2": [
+    "library/.assets-info1.0.0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "92568b48-fdd1-4d58-891b-9ed0e4f7940c": [
+    "assets/script/core/userInfo.ts.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "temp/programming/packer-driver/targets/editor/main-record.json",
+    "temp/programming/packer-driver/targets/preview/main-record.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "06349ff6-69bf-4c2a-9ab1-e8090556d11d": [
+    "library/.assets-info1.0.0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "4e727f5d-7a10-4560-a58c-d5504864b9f0": [
+    "assets/resources/sound/level_complete_music.mp3.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "8d062249-5de9-431d-9ea8-1aa8e054e437": [
+    "assets/resources/head/head3.png.meta",
+    "assets/resources/prefab/ui/homeView.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/10/10e6547f-52fe-4058-99fd-3e1b138d2e2a.json",
+    "library/8d/8d062249-5de9-431d-9ea8-1aa8e054e437@6c48a.json",
+    "library/8d/8d062249-5de9-431d-9ea8-1aa8e054e437@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "544e49d6-3f05-4fa8-9a9e-091f98fc2ce8": [
+    "assets/resources/prefab/ui/gameView.prefab",
+    "library/.assets-data.json",
+    "library/.internal-data.json",
+    "library/.internal-info1.0.0.json",
+    "library/0d/0d7aebe3-e57e-4a49-bf07-9db2a27021c6.json",
+    "library/54/544e49d6-3f05-4fa8-9a9e-091f98fc2ce8@6c48a.json",
+    "library/54/544e49d6-3f05-4fa8-9a9e-091f98fc2ce8@f9941.json",
+    "library/7f/7f4ddeab-efa9-4b76-bf6a-029520f68461.json",
+    "library/90/90bdd2a9-2838-4888-b66c-e94c8b7a5169.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "3debedac-5109-446b-a3b9-0220dc8fb596": [
+    "assets/res/ui/Sprite/acheck/starfield-gamma-2.jpg.meta",
+    "assets/resources/prefab/pieces/map.prefab",
+    "backup_starfield_20250910_093234/starfield-gamma-2.jpg.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/3d/3debedac-5109-446b-a3b9-0220dc8fb596@6c48a.json",
+    "library/3d/3debedac-5109-446b-a3b9-0220dc8fb596@f9941.json",
+    "library/e6/e648b38d-98c2-4094-a794-f314dd2c4eff.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "0f90f004-23fb-4df1-9be0-0d57db30a759": [
+    "library/.assets-info1.0.0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "735c99a7-8abd-4068-9e25-2a4d94f83199": [
+    "assets/script/definitions/enumConst.ts.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "temp/programming/packer-driver/targets/editor/main-record.json",
+    "temp/programming/packer-driver/targets/preview/main-record.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "f5c0e0f5-7432-465e-9e17-a36865edfe03": [
+    "assets/res/ui/Sprite/ui/propbgxz.png.meta",
+    "assets/resources/prefab/ui/challengeView.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/8a/8a587e8e-4ea1-46c4-acd8-bd90210a3042.json",
+    "library/f5/f5c0e0f5-7432-465e-9e17-a36865edfe03@6c48a.json",
+    "library/f5/f5c0e0f5-7432-465e-9e17-a36865edfe03@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "771769c1-bce1-497d-a4a1-4b1fd5af2637": [
+    "assets/res/ui/Sprite/acheck/propbg #34932.png.meta",
+    "assets/resources/prefab/ui/gameView.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/0d/0d7aebe3-e57e-4a49-bf07-9db2a27021c6.json",
+    "library/77/771769c1-bce1-497d-a4a1-4b1fd5af2637@6c48a.json",
+    "library/77/771769c1-bce1-497d-a4a1-4b1fd5af2637@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "f9e38305-93d9-4f5d-93bf-da6bb0717766": [
+    "assets/res/ui/Sprite/acheck/setting.png.meta",
+    "assets/resources/prefab/ui/gameView.prefab",
+    "assets/resources/prefab/ui/homeView.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/0d/0d7aebe3-e57e-4a49-bf07-9db2a27021c6.json",
+    "library/10/10e6547f-52fe-4058-99fd-3e1b138d2e2a.json",
+    "library/f9/f9e38305-93d9-4f5d-93bf-da6bb0717766@6c48a.json",
+    "library/f9/f9e38305-93d9-4f5d-93bf-da6bb0717766@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "1123d79a-274c-4f42-a8d4-9454229c4d06": [
+    "library/.assets-info1.0.0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "624ede47-ab64-4576-8dd3-6aea60bdaadb": [
+    "assets/resources/material.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "c1d626e0-18cf-4791-ab98-86d24b78f58e": [
+    "assets/script/base/baseViewCmpt.ts.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "temp/programming/packer-driver/targets/editor/main-record.json",
+    "temp/programming/packer-driver/targets/preview/main-record.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "ee201578-6c62-4c5a-b9b7-bfbdfa8dc1f0": [
+    "assets/res/ui/Sprite/acheck/a.png.meta",
+    "assets/resources/prefab/ui/homeView.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/10/10e6547f-52fe-4058-99fd-3e1b138d2e2a.json",
+    "library/ee/ee201578-6c62-4c5a-b9b7-bfbdfa8dc1f0@6c48a.json",
+    "library/ee/ee201578-6c62-4c5a-b9b7-bfbdfa8dc1f0@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "61b641e0-da2a-4f39-b2ec-798b63609228": [
+    "assets/res/ui/Sprite/item/match3s.png.meta",
+    "assets/resources/prefab/pieces/grid.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/61/61b641e0-da2a-4f39-b2ec-798b63609228@6c48a.json",
+    "library/61/61b641e0-da2a-4f39-b2ec-798b63609228@f9941.json",
+    "library/a9/a9b824c4-1b8d-47d5-95dc-ecfc0b62dcf0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "5c5bccee-9f7c-4038-9cf6-3cef759580ef": [
+    "assets/res/ui/Sprite/acheck/progressBar1.png.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/5c/5c5bccee-9f7c-4038-9cf6-3cef759580ef@6c48a.json",
+    "library/5c/5c5bccee-9f7c-4038-9cf6-3cef759580ef@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "3f1be18c-4d37-483c-8ee7-49df8d4bfe4f": [
+    "assets/resources/sound/explosive_blast_fx.mp3.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "ac944d7c-7515-449e-b077-0798b8dd6901": [
+    "assets/res/ui/Sprite/effect/ui_prop_hammer_17.png.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/ac/ac944d7c-7515-449e-b077-0798b8dd6901@6c48a.json",
+    "library/ac/ac944d7c-7515-449e-b077-0798b8dd6901@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "0cc8190d-e1c3-462b-b08d-f31fe81a78e0": [
+    "library/.assets-info1.0.0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "29f84c4d-00ac-4dfc-8847-d3c92118e1ee": [
+    "assets/res/ui/Sprite/item/match1s.png.meta",
+    "assets/resources/prefab/pieces/grid.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/29/29f84c4d-00ac-4dfc-8847-d3c92118e1ee@6c48a.json",
+    "library/29/29f84c4d-00ac-4dfc-8847-d3c92118e1ee@f9941.json",
+    "library/a9/a9b824c4-1b8d-47d5-95dc-ecfc0b62dcf0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "fbc38dff-5f07-407d-85d2-851f041e96df": [
+    "assets/resources/sound/chain_reaction_fx.mp3.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "e90276ce-6362-4a3e-9eb2-4c370e294e2c": [
+    "assets/res/ui/Sprite/acheck/NewProgressBar.png.meta",
+    "assets/resources/prefab/ui/loadingView.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/e9/e90276ce-6362-4a3e-9eb2-4c370e294e2c@6c48a.json",
+    "library/e9/e90276ce-6362-4a3e-9eb2-4c370e294e2c@f9941.json",
+    "library/e9/e9adca4f-8e6a-4e03-a681-86431fe5ba16.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "fd94ddc4-e679-4d73-8e9f-2c0cfdfac2a2": [
+    "assets/res/ui/Sprite/acheck/shop.png.meta",
+    "assets/resources/prefab/ui/homeView.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/10/10e6547f-52fe-4058-99fd-3e1b138d2e2a.json",
+    "library/fd/fd94ddc4-e679-4d73-8e9f-2c0cfdfac2a2@6c48a.json",
+    "library/fd/fd94ddc4-e679-4d73-8e9f-2c0cfdfac2a2@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "26798cd1-d35e-4318-b9a2-e16620a19194": [
+    "assets/script/base/rotateSelf.ts.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "temp/programming/packer-driver/targets/editor/main-record.json",
+    "temp/programming/packer-driver/targets/preview/main-record.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "2118b7fa-59ed-4a06-a89b-db39e042c04e": [
+    "assets/resources/prefab/ui/homeView.prefab",
+    "library/.assets-data.json",
+    "library/10/10e6547f-52fe-4058-99fd-3e1b138d2e2a.json",
+    "temp/asset-db/log/2025-10-7 14-12.log",
+    "temp/builder/log/wechatgame2024-4-16 14-41.log",
+    "temp/logs/project.log",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "8d60e7ff-4a01-4ed5-b539-85df0558b01d": [
+    "assets/resources/prefab/ui/settingGameView.prefab.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "1444ee8e-12a7-4dfe-a77b-d3395cdfb979": [
+    "library/.assets-info1.0.0.json",
+    "library/d5/d5b1afc7-be6c-47a2-938a-ffa659197098.cconb",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "ecd18bc3-9bbf-48e5-9558-286fd77bdd53": [
+    "assets/res/ui/Sprite/home/modifyBG.png.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/ec/ecd18bc3-9bbf-48e5-9558-286fd77bdd53@6c48a.json",
+    "library/ec/ecd18bc3-9bbf-48e5-9558-286fd77bdd53@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "7975dfb7-f09e-4b7e-931a-d85783d31939": [
+    "assets/res/ui/Sprite/acheck/proppenal.png.meta",
+    "assets/resources/prefab/ui/gameView.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/0d/0d7aebe3-e57e-4a49-bf07-9db2a27021c6.json",
+    "library/79/7975dfb7-f09e-4b7e-931a-d85783d31939@6c48a.json",
+    "library/79/7975dfb7-f09e-4b7e-931a-d85783d31939@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "d4e1a66b-4fd5-4cb9-9c91-6da7d2993150": [
+    "assets/res/anim/exchange.anim",
+    "assets/res/ui/Sprite/effect/effect_exchange_scroll7.png.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/d4/d4e1a66b-4fd5-4cb9-9c91-6da7d2993150@6c48a.json",
+    "library/d4/d4e1a66b-4fd5-4cb9-9c91-6da7d2993150@f9941.json",
+    "library/d5/d5b1afc7-be6c-47a2-938a-ffa659197098.cconb",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "944082ac-67e5-4274-b88e-b9af48e77a99": [
+    "assets/res/ui/Sprite/acheck/starfield-alpha-1.jpg.meta",
+    "assets/resources/prefab/pieces/map.prefab",
+    "backup_starfield_20250910_093234/starfield-alpha-1.jpg.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/94/944082ac-67e5-4274-b88e-b9af48e77a99@6c48a.json",
+    "library/94/944082ac-67e5-4274-b88e-b9af48e77a99@f9941.json",
+    "library/e6/e648b38d-98c2-4094-a794-f314dd2c4eff.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "435fa5f7-a793-4046-960e-386454c1e93c": [
+    "assets/res/ui/Sprite/acheck/stepsbg.png.meta",
+    "assets/resources/prefab/ui/gameView.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/0d/0d7aebe3-e57e-4a49-bf07-9db2a27021c6.json",
+    "library/43/435fa5f7-a793-4046-960e-386454c1e93c@6c48a.json",
+    "library/43/435fa5f7-a793-4046-960e-386454c1e93c@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "7ad0e912-b39e-46ce-a42c-29afb52dbced": [
+    "assets/resources/prefab/pieces/rocket.prefab.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "905d8f7a-4c86-4d32-8ebe-8c8acbe41af2": [
+    "assets/res/ui/Sprite/item/match4s.png.meta",
+    "assets/resources/prefab/pieces/grid.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/90/905d8f7a-4c86-4d32-8ebe-8c8acbe41af2@6c48a.json",
+    "library/90/905d8f7a-4c86-4d32-8ebe-8c8acbe41af2@f9941.json",
+    "library/a9/a9b824c4-1b8d-47d5-95dc-ecfc0b62dcf0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "ddddb836-867a-4a39-9354-45975c13d804": [
+    "assets/res/ui/Sprite/ui/adv.png.meta",
+    "assets/resources/prefab/ui/gameView.prefab",
+    "assets/resources/prefab/ui/resultView.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/0d/0d7aebe3-e57e-4a49-bf07-9db2a27021c6.json",
+    "library/7e/7ec007d5-2bc8-45c0-b84a-a3f08704296c.json",
+    "library/dd/ddddb836-867a-4a39-9354-45975c13d804@6c48a.json",
+    "library/dd/ddddb836-867a-4a39-9354-45975c13d804@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "f50f2dd7-452d-44be-a034-924ae3999e49": [
+    "assets/script/dy/DyManager.ts.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "temp/programming/packer-driver/targets/editor/main-record.json",
+    "temp/programming/packer-driver/targets/preview/main-record.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "485d18c7-adb3-4a85-8b8d-2d7fad60393d": [
+    "assets/resources/prefab/ui/acrossView.prefab.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "e9adca4f-8e6a-4e03-a681-86431fe5ba16": [
+    "assets/resources/prefab/ui/loadingView.prefab.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "dfa72ae5-611a-4645-861d-74a6edf43d23": [
+    "assets/res/ui/Sprite/acheck/home.png.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/df/dfa72ae5-611a-4645-861d-74a6edf43d23@6c48a.json",
+    "library/df/dfa72ae5-611a-4645-861d-74a6edf43d23@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "dbd62b46-2d36-47e6-8192-0e83534600ae": [
+    "assets/res/ui/Sprite/home/btnbg.png.meta",
+    "assets/resources/prefab/ui/homeView.prefab",
+    "assets/resources/prefab/ui/settingGameView.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/10/10e6547f-52fe-4058-99fd-3e1b138d2e2a.json",
+    "library/8d/8d60e7ff-4a01-4ed5-b539-85df0558b01d.json",
+    "library/db/dbd62b46-2d36-47e6-8192-0e83534600ae@6c48a.json",
+    "library/db/dbd62b46-2d36-47e6-8192-0e83534600ae@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "9f9cf688-893d-40b1-b6e6-64a43c59b730": [
+    "assets/res/ui/Sprite/acheck/oneself.png.meta",
+    "assets/resources/prefab/pieces/map.prefab",
+    "assets/resources/prefab/ui/homeView.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/10/10e6547f-52fe-4058-99fd-3e1b138d2e2a.json",
+    "library/9f/9f9cf688-893d-40b1-b6e6-64a43c59b730@6c48a.json",
+    "library/9f/9f9cf688-893d-40b1-b6e6-64a43c59b730@f9941.json",
+    "library/e6/e648b38d-98c2-4094-a794-f314dd2c4eff.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "6627f43b-60b2-4260-b960-ce98393685e7": [
+    "assets/res/anim/exchange.anim",
+    "assets/res/ui/Sprite/effect/effect_exchange_scroll4.png.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/66/6627f43b-60b2-4260-b960-ce98393685e7@6c48a.json",
+    "library/66/6627f43b-60b2-4260-b960-ce98393685e7@f9941.json",
+    "library/d5/d5b1afc7-be6c-47a2-938a-ffa659197098.cconb",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "e648b38d-98c2-4094-a794-f314dd2c4eff": [
+    "assets/resources/prefab/pieces/map.prefab.meta",
+    "assets/resources/prefab/ui/homeView.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/10/10e6547f-52fe-4058-99fd-3e1b138d2e2a.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "5373b7b0-c5a4-4fd1-b191-cbfccdecdf7e": [
+    "assets/script/game/ui.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "fc9c7f6f-8cca-44eb-bb7f-78e2eecd2bee": [
+    "assets/res/ui/Sprite/acheck/starfield-delta-1.jpg.meta",
+    "assets/resources/prefab/pieces/map.prefab",
+    "backup_starfield_20250910_093234/starfield-delta-1.jpg.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/e6/e648b38d-98c2-4094-a794-f314dd2c4eff.json",
+    "library/fc/fc9c7f6f-8cca-44eb-bb7f-78e2eecd2bee@6c48a.json",
+    "library/fc/fc9c7f6f-8cca-44eb-bb7f-78e2eecd2bee@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "f04f4755-8943-4edb-9e44-fcbf4ac40a8a": [
+    "assets/res/ui/Sprite/acheck/add.png.meta",
+    "assets/resources/prefab/ui/challengeView.prefab",
+    "assets/resources/prefab/ui/gameView.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/0d/0d7aebe3-e57e-4a49-bf07-9db2a27021c6.json",
+    "library/8a/8a587e8e-4ea1-46c4-acd8-bd90210a3042.json",
+    "library/f0/f04f4755-8943-4edb-9e44-fcbf4ac40a8a@6c48a.json",
+    "library/f0/f04f4755-8943-4edb-9e44-fcbf4ac40a8a@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "901d3179-7789-4e07-a8b8-61c493862dcd": [
+    "particle_meta_backup_20250925_205512.meta",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "c898db2c-b0d3-4e81-ba31-7334f9eff01b": [
+    "assets/res/ui/Sprite/acheck/starfield-delta-2.jpg.meta",
+    "assets/resources/prefab/pieces/map.prefab",
+    "backup_starfield_20250910_093234/starfield-delta-2.jpg.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/c8/c898db2c-b0d3-4e81-ba31-7334f9eff01b@6c48a.json",
+    "library/c8/c898db2c-b0d3-4e81-ba31-7334f9eff01b@f9941.json",
+    "library/e6/e648b38d-98c2-4094-a794-f314dd2c4eff.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "e0fd46ef-e599-4732-881b-818af1ec8759": [
+    "assets/resources/sound/ambient_melody.mp3.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "37c33c1f-6b43-4bd6-86b7-fefc06319919": [
+    "assets/res/ui/Sprite/effect/ui_prop_hammer_15.png.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/37/37c33c1f-6b43-4bd6-86b7-fefc06319919@6c48a.json",
+    "library/37/37c33c1f-6b43-4bd6-86b7-fefc06319919@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "c5a0afbc-ba7f-4c28-a3df-5677d5576c0b": [
+    "assets/res/ui/Sprite/acheck/coin0.png.meta",
+    "assets/resources/prefab/ui/homeView.prefab",
+    "assets/resources/prefab/ui/resultView.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/10/10e6547f-52fe-4058-99fd-3e1b138d2e2a.json",
+    "library/7e/7ec007d5-2bc8-45c0-b84a-a3f08704296c.json",
+    "library/c5/c5a0afbc-ba7f-4c28-a3df-5677d5576c0b@6c48a.json",
+    "library/c5/c5a0afbc-ba7f-4c28-a3df-5677d5576c0b@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "0d7aebe3-e57e-4a49-bf07-9db2a27021c6": [
+    "library/.assets-info1.0.0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "23ad0534-a272-41b2-bf31-1efba610ca55": [
+    "assets/res/ui/Sprite/effect/ui_prop_hammer_02.png.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/23/23ad0534-a272-41b2-bf31-1efba610ca55@6c48a.json",
+    "library/23/23ad0534-a272-41b2-bf31-1efba610ca55@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "fa35f861-93c2-4cfb-bf8a-b1f8c35b498a": [
+    "assets/res/ui/Sprite/acheck/NewProgressBarBG.png.meta",
+    "assets/resources/prefab/ui/loadingView.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/e9/e9adca4f-8e6a-4e03-a681-86431fe5ba16.json",
+    "library/fa/fa35f861-93c2-4cfb-bf8a-b1f8c35b498a@6c48a.json",
+    "library/fa/fa35f861-93c2-4cfb-bf8a-b1f8c35b498a@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "af448645-2e91-491e-a17b-29ef78cb24f1": [
+    "assets/script/game/control/screenRayCmpt.ts.meta",
+    "decode_cocos_uuid.py",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "temp/programming/packer-driver/targets/editor/main-record.json",
+    "temp/programming/packer-driver/targets/preview/main-record.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "29a30cbe-8f66-4ce1-98be-073d60a1e9dd": [
+    "assets/res/ui/Sprite/acheck/coins.png.meta",
+    "assets/resources/prefab/ui/homeView.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/10/10e6547f-52fe-4058-99fd-3e1b138d2e2a.json",
+    "library/29/29a30cbe-8f66-4ce1-98be-073d60a1e9dd@6c48a.json",
+    "library/29/29a30cbe-8f66-4ce1-98be-073d60a1e9dd@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "3d939e33-8180-41a7-b379-edb3b7dbfb9b": [
+    "assets/resources/prefab/ui/loadingView.prefab",
+    "library/.assets-data.json",
+    "library/e9/e9adca4f-8e6a-4e03-a681-86431fe5ba16.json",
+    "temp/asset-db/log/2025-10-7 14-12.log",
+    "temp/builder/log/wechatgame2024-4-16 14-41.log",
+    "temp/logs/project.log",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "6abb3e99-0bdd-4376-afe5-0a65d9216804": [
+    "assets/res/ui/Sprite/tools/exchange.png.meta",
+    "assets/resources/prefab/ui/homeView.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/10/10e6547f-52fe-4058-99fd-3e1b138d2e2a.json",
+    "library/6a/6abb3e99-0bdd-4376-afe5-0a65d9216804@6c48a.json",
+    "library/6a/6abb3e99-0bdd-4376-afe5-0a65d9216804@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "22768122-1302-47b1-b520-999df5992c0c": [
+    "assets/res/ui/Sprite/ui/propbg.png.meta",
+    "assets/resources/prefab/ui/challengeView.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/22/22768122-1302-47b1-b520-999df5992c0c@6c48a.json",
+    "library/22/22768122-1302-47b1-b520-999df5992c0c@f9941.json",
+    "library/8a/8a587e8e-4ea1-46c4-acd8-bd90210a3042.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "bb72671f-6aa4-4108-a964-0e6925dd69ce": [
+    "assets/script/core/platformManager.ts.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "temp/programming/packer-driver/targets/editor/main-record.json",
+    "temp/programming/packer-driver/targets/preview/main-record.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "f5e41dd5-47aa-46b9-b4fe-d89792e2a098": [
+    "assets/script/definitions/viewNameConst.ts.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "temp/programming/packer-driver/targets/editor/main-record.json",
+    "temp/programming/packer-driver/targets/preview/main-record.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "e962142b-b2c5-456a-bb70-29a890bc9680": [
+    "assets/res/ui/Sprite/acheck/homebtn.png.meta",
+    "assets/resources/prefab/ui/homeView.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/10/10e6547f-52fe-4058-99fd-3e1b138d2e2a.json",
+    "library/e9/e962142b-b2c5-456a-bb70-29a890bc9680@6c48a.json",
+    "library/e9/e962142b-b2c5-456a-bb70-29a890bc9680@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "1e12a477-2386-45fb-a0a2-2224b2655f34": [
+    "library/.assets-info1.0.0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "47d632d5-c538-4f33-b0f9-58b86d8f4958": [
+    "assets/script/helpers/logHelper.ts.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "temp/programming/packer-driver/targets/editor/main-record.json",
+    "temp/programming/packer-driver/targets/preview/main-record.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "f5f48d18-b237-4a54-9f9a-a5945fd60cd3": [
+    "assets/res/ui/Sprite/rect/grid_edge_out_right_top.png.meta",
+    "assets/resources/prefab/pieces/block.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/70/70786227-b958-498d-9941-ba955f10bf7a.json",
+    "library/f5/f5f48d18-b237-4a54-9f9a-a5945fd60cd3@6c48a.json",
+    "library/f5/f5f48d18-b237-4a54-9f9a-a5945fd60cd3@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "133daf3c-f069-4548-8000-43a219525cff": [
+    "library/.assets-info1.0.0.json",
+    "library/d5/d5b1afc7-be6c-47a2-938a-ffa659197098.cconb",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "0def6f22-726f-4d47-8750-608518c572b3": [
+    "library/.assets-info1.0.0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "1b4020f6-e67d-48f7-8932-7a591ae26794": [
+    "library/.assets-info1.0.0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "ed5b9c91-7fae-4162-b941-632b7ac04c19": [
+    "assets/script/base/i18nSprite.ts.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "temp/programming/packer-driver/targets/editor/main-record.json",
+    "temp/programming/packer-driver/targets/preview/main-record.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "f7e22fc0-f3e3-474a-950f-cf8cbc23b4e9": [
+    "assets/resources/sound/amazing_combo_fx.mp3.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "f5a9cf08-ac98-4492-9b4a-f5b1e6803b55": [
+    "assets/res/ui/Sprite/ui/pull-down.png.meta",
+    "assets/resources/prefab/pieces/grid.prefab",
+    "assets/resources/prefab/ui/challengeView.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/8a/8a587e8e-4ea1-46c4-acd8-bd90210a3042.json",
+    "library/a9/a9b824c4-1b8d-47d5-95dc-ecfc0b62dcf0.json",
+    "library/f5/f5a9cf08-ac98-4492-9b4a-f5b1e6803b55@6c48a.json",
+    "library/f5/f5a9cf08-ac98-4492-9b4a-f5b1e6803b55@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "389f5ff2-8c63-46c4-888d-31fd2984ec0f": [
+    "assets/resources/prefab/pieces/grid.prefab",
+    "assets/resources/prefab/pieces/map.prefab",
+    "assets/resources/prefab/ui/challengeView.prefab",
+    "assets/resources/prefab/ui/gameView.prefab",
+    "assets/resources/prefab/ui/homeView.prefab",
+    "assets/resources/prefab/ui/loadingView.prefab",
+    "assets/resources/prefab/ui/resultView.prefab",
+    "assets/resources/prefab/ui/settingGameView.prefab",
+    "library/.assets-data.json",
+    "library/0d/0d7aebe3-e57e-4a49-bf07-9db2a27021c6.json",
+    "library/10/10e6547f-52fe-4058-99fd-3e1b138d2e2a.json",
+    "library/7e/7ec007d5-2bc8-45c0-b84a-a3f08704296c.json",
+    "library/8a/8a587e8e-4ea1-46c4-acd8-bd90210a3042.json",
+    "library/8d/8d60e7ff-4a01-4ed5-b539-85df0558b01d.json",
+    "library/a9/a9b824c4-1b8d-47d5-95dc-ecfc0b62dcf0.json",
+    "library/e6/e648b38d-98c2-4094-a794-f314dd2c4eff.json",
+    "library/e9/e9adca4f-8e6a-4e03-a681-86431fe5ba16.json",
+    "temp/asset-db/log/2025-10-7 14-12.log",
+    "temp/builder/log/wechatgame2024-4-16 14-41.log",
+    "temp/logs/project.log",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "1a254d44-b8d5-45e6-b97c-f9e70f126fac": [
+    "library/.assets-info1.0.0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "ff2aad2d-7917-458e-8b5c-49f7f71803c7": [
+    "assets/script/game.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "0f80701e-bfd7-4461-93d3-f3a8e34b3e8b": [
+    "library/.assets-info1.0.0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "a82723a1-bdd5-4857-9dce-ff5eb583e155": [
+    "assets/script/core/timeManager.ts.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "temp/programming/packer-driver/targets/editor/main-record.json",
+    "temp/programming/packer-driver/targets/preview/main-record.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "6efa16fc-33db-45ab-9458-2ff4fbdbee66": [
+    "assets/resources/sound/interface_popup_sound.mp3.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "d1b48680-23e5-42af-af81-2e9d96b3296a": [
+    "assets/res/ui/Sprite/item/match6s.png.meta",
+    "assets/resources/prefab/pieces/grid.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/a9/a9b824c4-1b8d-47d5-95dc-ecfc0b62dcf0.json",
+    "library/d1/d1b48680-23e5-42af-af81-2e9d96b3296a@6c48a.json",
+    "library/d1/d1b48680-23e5-42af-af81-2e9d96b3296a@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "ffb88a8f-af62-48f4-8f1d-3cb606443a43": [
+    "assets/resources/prefab/ui/homeView.prefab",
+    "library/.assets-data.json",
+    "library/.internal-data.json",
+    "library/.internal-info1.0.0.json",
+    "library/10/10e6547f-52fe-4058-99fd-3e1b138d2e2a.json",
+    "library/c1/c1baa707-78d6-4b89-8d5d-0b7fdf0c39bc.json",
+    "library/ff/ffb88a8f-af62-48f4-8f1d-3cb606443a43@6c48a.json",
+    "library/ff/ffb88a8f-af62-48f4-8f1d-3cb606443a43@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "84bbebfa-70f5-4444-8675-7065f58cbef0": [
+    "assets/res/ui/Sprite/acheck/namebg.png.meta",
+    "assets/resources/prefab/ui/gameView.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/0d/0d7aebe3-e57e-4a49-bf07-9db2a27021c6.json",
+    "library/84/84bbebfa-70f5-4444-8675-7065f58cbef0@6c48a.json",
+    "library/84/84bbebfa-70f5-4444-8675-7065f58cbef0@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "7d082c03-a08d-4a7f-8229-498c971e8fc2": [
+    "assets/resources/sound/nice_match_audio.mp3.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "bbb0f23b-5b04-46b5-b319-d2cb1f1d9200": [
+    "assets/res/ui/Sprite/effect/ui_prop_hammer_20.png.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/bb/bbb0f23b-5b04-46b5-b319-d2cb1f1d9200@6c48a.json",
+    "library/bb/bbb0f23b-5b04-46b5-b319-d2cb1f1d9200@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "e5123f43-81e3-4bcf-825d-92fc3e9c62ec": [
+    "assets/script/core/i18nManager.ts.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "temp/programming/packer-driver/targets/editor/main-record.json",
+    "temp/programming/packer-driver/targets/preview/main-record.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "d6212ec8-9ab6-451f-b71c-295df0fdeccf": [
+    "assets/res/ui/Sprite/effect/ui_prop_hammer_08.png.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/d6/d6212ec8-9ab6-451f-b71c-295df0fdeccf@6c48a.json",
+    "library/d6/d6212ec8-9ab6-451f-b71c-295df0fdeccf@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "e73c1466-f42c-495d-8374-0a8a99376eb9": [
+    "assets/script/definitions/eventName.ts.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "temp/programming/packer-driver/targets/editor/main-record.json",
+    "temp/programming/packer-driver/targets/preview/main-record.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "dff63e06-6b2f-43b6-8e13-1b70573995f7": [
+    "assets/res/ui/Sprite/tools/unlimitedBomb.png.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/df/dff63e06-6b2f-43b6-8e13-1b70573995f7@6c48a.json",
+    "library/df/dff63e06-6b2f-43b6-8e13-1b70573995f7@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "eae15012-0b95-49a7-971c-bfedc637afae": [
+    "assets/script/core/audioManager.ts.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "temp/programming/packer-driver/targets/editor/main-record.json",
+    "temp/programming/packer-driver/targets/preview/main-record.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "788eccb5-a065-470f-bf16-ab44d25ba379": [
+    "assets/script/game/ui/gameViewCmpt.ts.meta",
+    "decode_cocos_uuid.py",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "temp/programming/packer-driver/targets/editor/main-record.json",
+    "temp/programming/packer-driver/targets/preview/main-record.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "cdb0f122-8493-4282-bbc5-62d9c71e4bed": [
+    "assets/resources/head/head8.png.meta",
+    "assets/resources/prefab/ui/homeView.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/10/10e6547f-52fe-4058-99fd-3e1b138d2e2a.json",
+    "library/cd/cdb0f122-8493-4282-bbc5-62d9c71e4bed@6c48a.json",
+    "library/cd/cdb0f122-8493-4282-bbc5-62d9c71e4bed@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "9f565796-5ac3-4d84-9683-90a257906351": [
+    "assets/res/ui/Sprite/item/Match3.png.meta",
+    "assets/resources/prefab/pieces/grid.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/9f/9f565796-5ac3-4d84-9683-90a257906351@6c48a.json",
+    "library/9f/9f565796-5ac3-4d84-9683-90a257906351@f9941.json",
+    "library/a9/a9b824c4-1b8d-47d5-95dc-ecfc0b62dcf0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "fb0d4790-fb99-4155-b928-85012382ad4b": [
+    "assets/script/game/ui/tipsViewCmpt.ts.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "temp/programming/packer-driver/targets/editor/main-record.json",
+    "temp/programming/packer-driver/targets/preview/main-record.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "dc857ef5-7d61-4bba-9d4f-127815e6763a": [
+    "assets/res/ui/Sprite/acheck/Common5.png.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/dc/dc857ef5-7d61-4bba-9d4f-127815e6763a@6c48a.json",
+    "library/dc/dc857ef5-7d61-4bba-9d4f-127815e6763a@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "c3a89f8e-5186-4282-9166-f2e63f62b8bc": [
+    "assets/resources/config.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "d426da7f-d6b0-40a7-8637-dec90afe0e46": [
+    "assets/script/game/ui/item/mapCmpt.ts.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "temp/programming/packer-driver/targets/editor/main-record.json",
+    "temp/programming/packer-driver/targets/preview/main-record.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "e57409e6-42bc-4982-a9e5-cd4c03a2b8fc": [
+    "assets/res/ui/Sprite/ui/second.png.meta",
+    "assets/resources/prefab/ui/homeView.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/10/10e6547f-52fe-4058-99fd-3e1b138d2e2a.json",
+    "library/e5/e57409e6-42bc-4982-a9e5-cd4c03a2b8fc@6c48a.json",
+    "library/e5/e57409e6-42bc-4982-a9e5-cd4c03a2b8fc@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "09675968-0140-4e5b-9aa4-61c8dfa135e3": [
+    "library/.assets-info1.0.0.json",
+    "temp/asset-db/assets/09/09675968-0140-4e5b-9aa4-61c8dfa135e3/build1.0.1/release.json",
+    "temp/asset-db/log/2025-10-7 14-12.log",
+    "temp/builder/log/wechatgame2024-4-16 14-41.log",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "196ddcc6-e3a7-481a-860d-adb6c704fb3d": [
+    "library/.assets-info1.0.0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "fa301865-1828-4ff6-ae5c-cbce6098150b": [
+    "assets/res/ui/Sprite/ui/Panel1.png.meta",
+    "assets/resources/prefab/ui/challengeView.prefab",
+    "assets/resources/prefab/ui/resultView.prefab",
+    "assets/resources/prefab/ui/settingGameView.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/7e/7ec007d5-2bc8-45c0-b84a-a3f08704296c.json",
+    "library/8a/8a587e8e-4ea1-46c4-acd8-bd90210a3042.json",
+    "library/8d/8d60e7ff-4a01-4ed5-b539-85df0558b01d.json",
+    "library/fa/fa301865-1828-4ff6-ae5c-cbce6098150b@6c48a.json",
+    "library/fa/fa301865-1828-4ff6-ae5c-cbce6098150b@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "de5002e7-1c20-474b-b315-7e8ba1f3e824": [
+    "assets/script/helpers/platform.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "6e08ec29-a7e7-437c-92a2-6734ec3ca877": [
+    "assets/script/game/ui/loadingViewCmpt.ts.meta",
+    "decode_cocos_uuid.py",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "temp/programming/packer-driver/targets/editor/main-record.json",
+    "temp/programming/packer-driver/targets/preview/main-record.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "01e99a07-b1cf-4472-9baf-5d51a0136d79": [
+    "library/.assets-info1.0.0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "7d8f9b89-4fd1-4c9f-a3ab-38ec7cded7ca": [
+    "assets/resources/prefab/ui/homeView.prefab",
+    "assets/resources/prefab/ui/tipsView.prefab",
+    "library/.assets-data.json",
+    "library/.internal-data.json",
+    "library/.internal-info1.0.0.json",
+    "library/10/10e6547f-52fe-4058-99fd-3e1b138d2e2a.json",
+    "library/7d/7d8f9b89-4fd1-4c9f-a3ab-38ec7cded7ca@6c48a.json",
+    "library/7d/7d8f9b89-4fd1-4c9f-a3ab-38ec7cded7ca@f9941.json",
+    "library/be/bee55939-1889-48c7-a4a2-37f971e51d93.json",
+    "library/e5/e5f21aad-3a69-4011-ac62-b74352ac025e.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "5d0f6c17-90f0-402a-80d0-7e1d319b2912": [
+    "assets/resources/prefab/pieces.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "da5eeafe-4450-4cae-9397-76a8f228e7ad": [
+    "assets/script/definitions/rankConfig.ts.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "temp/programming/packer-driver/targets/editor/main-record.json",
+    "temp/programming/packer-driver/targets/preview/main-record.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "d166809f-c127-4982-967e-770462bc12e2": [
+    "assets/res/anim/exchange.anim",
+    "assets/res/ui/Sprite/effect/effect_exchange_scroll8.png.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/d1/d166809f-c127-4982-967e-770462bc12e2@6c48a.json",
+    "library/d1/d166809f-c127-4982-967e-770462bc12e2@f9941.json",
+    "library/d5/d5b1afc7-be6c-47a2-938a-ffa659197098.cconb",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "ebc39fa0-9133-4d25-b65e-41ac944dd68a": [
+    "assets/res/ui/Sprite/acheck/itemBG4 #44641.png.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/eb/ebc39fa0-9133-4d25-b65e-41ac944dd68a@6c48a.json",
+    "library/eb/ebc39fa0-9133-4d25-b65e-41ac944dd68a@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "e8c9faca-e8db-49e2-8181-73f60a736962": [
+    "assets/resources/prefab/anim/exchange.prefab.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "5ded45d0-6a22-4d09-a9bf-e3dafd92e902": [
+    "assets/res/ui/Sprite/tools/cross.png.meta",
+    "assets/resources/prefab/ui/homeView.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/10/10e6547f-52fe-4058-99fd-3e1b138d2e2a.json",
+    "library/5d/5ded45d0-6a22-4d09-a9bf-e3dafd92e902@6c48a.json",
+    "library/5d/5ded45d0-6a22-4d09-a9bf-e3dafd92e902@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "d33e319e-e3a3-4ab9-946b-ddee9d3ea78f": [
+    "assets/script/game/role.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "07f3cfa6-0ace-492a-8bec-a751683709d0": [
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "b82e0d9a-51e4-4ade-895c-6e29031aeaaf": [
+    "assets/script/core/noticeManager.ts.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "temp/programming/packer-driver/targets/editor/main-record.json",
+    "temp/programming/packer-driver/targets/preview/main-record.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "6fd841cf-58cd-4489-a067-2c4b3f1d1c46": [
+    "assets/res/ui/Sprite/item/match5s.png.meta",
+    "assets/resources/prefab/pieces/grid.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/6f/6fd841cf-58cd-4489-a067-2c4b3f1d1c46@6c48a.json",
+    "library/6f/6fd841cf-58cd-4489-a067-2c4b3f1d1c46@f9941.json",
+    "library/a9/a9b824c4-1b8d-47d5-95dc-ecfc0b62dcf0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "294b8622-ba90-42b8-b1f6-a21586ff90e7": [
+    "assets/script/game/ui/item/rocketCmpt.ts.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "temp/programming/packer-driver/targets/editor/main-record.json",
+    "temp/programming/packer-driver/targets/preview/main-record.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "10cf1787-694a-4751-b4d2-1f47b1fc7ca2": [
+    "library/.assets-info1.0.0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "c9855f54-ccd6-4bb5-83d7-932e9a402f1f": [
+    "assets/script/game/ui/item/blockCmpt.ts.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "temp/programming/packer-driver/targets/editor/main-record.json",
+    "temp/programming/packer-driver/targets/preview/main-record.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "c6fe799c-74d8-4266-8654-895009ff78d9": [
+    "assets/resources/prefab/pieces/particle.prefab",
+    "library/.assets-data.json",
+    "library/5e/5ec60ba9-72a1-46dd-be21-623f8daa3a12.json",
+    "temp/asset-db/log/2025-10-7 14-12.log",
+    "temp/builder/log/wechatgame2024-4-16 14-41.log",
+    "temp/logs/project.log",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "a81c94d7-a01e-4cfe-bb6c-8ef2f4bb676e": [
+    "assets/resources/prefab/pieces/particle.prefab",
+    "library/.assets-data.json",
+    "library/5e/5ec60ba9-72a1-46dd-be21-623f8daa3a12.json",
+    "temp/asset-db/log/2025-10-7 14-12.log",
+    "temp/builder/log/wechatgame2024-4-16 14-41.log",
+    "temp/logs/project.log",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "fc9dd04b-4889-4b2f-91bc-16cd99fb50ec": [
+    "assets/script/helpers/platform/androidPlatform.ts.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "temp/programming/packer-driver/targets/editor/main-record.json",
+    "temp/programming/packer-driver/targets/preview/main-record.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "2ada3d27-84d9-4ec3-af8a-88e0d65b5d79": [
+    "assets/script/helpers/platform/nativePlatform.ts.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "temp/programming/packer-driver/targets/editor/main-record.json",
+    "temp/programming/packer-driver/targets/preview/main-record.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "085320d7-ca4b-4248-8a45-353314c0f166": [
+    "library/.assets-info1.0.0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "6727b962-f813-4790-9635-854ea958afd7": [
+    "assets/res/ui/Sprite/item/match2s.png.meta",
+    "assets/resources/prefab/pieces/grid.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/67/6727b962-f813-4790-9635-854ea958afd7@6c48a.json",
+    "library/67/6727b962-f813-4790-9635-854ea958afd7@f9941.json",
+    "library/a9/a9b824c4-1b8d-47d5-95dc-ecfc0b62dcf0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "1635beed-1a6d-40b8-8f20-11af3fc2c8f3": [
+    "library/.assets-info1.0.0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "02cce5d4-cb4e-4c68-8dbd-f6951cb4d91c": [
+    "library/.assets-info1.0.0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "c8e1d00d-16be-4910-8253-897a17dc8883": [
+    "assets/res/ui/Sprite/item.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "994cc305-de2c-447c-976e-dea75490142c": [
+    "assets/resources/head/head2.png.meta",
+    "assets/resources/prefab/ui/homeView.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/10/10e6547f-52fe-4058-99fd-3e1b138d2e2a.json",
+    "library/99/994cc305-de2c-447c-976e-dea75490142c@6c48a.json",
+    "library/99/994cc305-de2c-447c-976e-dea75490142c@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "9675c996-966d-4d80-b89a-c1b91d095ff9": [
+    "assets/script/net/globalUtils.ts.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "temp/programming/packer-driver/targets/editor/main-record.json",
+    "temp/programming/packer-driver/targets/preview/main-record.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "1d82e7f5-44fb-4982-b583-f0579f4577dc": [
+    "library/.assets-info1.0.0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "cd417c49-dcaa-4ed8-abe8-18fcac4f6cb0": [
+    "assets/res/ui/Sprite/ui/dialoguebg.png.meta",
+    "assets/resources/prefab/ui/challengeView.prefab",
+    "assets/resources/prefab/ui/resultView.prefab",
+    "assets/resources/prefab/ui/settingGameView.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/7e/7ec007d5-2bc8-45c0-b84a-a3f08704296c.json",
+    "library/8a/8a587e8e-4ea1-46c4-acd8-bd90210a3042.json",
+    "library/8d/8d60e7ff-4a01-4ed5-b539-85df0558b01d.json",
+    "library/cd/cd417c49-dcaa-4ed8-abe8-18fcac4f6cb0@6c48a.json",
+    "library/cd/cd417c49-dcaa-4ed8-abe8-18fcac4f6cb0@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "5eaf1c7b-a627-456a-8fe5-59ecc4757054": [
+    "assets/res/ui/Sprite/rect/grid_edge_out_right_bottom.png.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/5e/5eaf1c7b-a627-456a-8fe5-59ecc4757054@6c48a.json",
+    "library/5e/5eaf1c7b-a627-456a-8fe5-59ecc4757054@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "c6d4aab9-9271-4259-bfb6-c21fb39f7260": [
+    "assets/res/ui/Sprite/acheck/bg.png.meta",
+    "assets/resources/prefab/ui/loadingView.prefab",
+    "assets/scene/gameArena.scene",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/09/09675968-0140-4e5b-9aa4-61c8dfa135e3.json",
+    "library/c6/c6d4aab9-9271-4259-bfb6-c21fb39f7260@6c48a.json",
+    "library/c6/c6d4aab9-9271-4259-bfb6-c21fb39f7260@f9941.json",
+    "library/e9/e9adca4f-8e6a-4e03-a681-86431fe5ba16.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "20835ba4-6145-4fbc-a58a-051ce700aa3e": [
+    "library/.internal-info1.0.0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "765a1f31-81ce-4aca-bc34-9aba1f79cff2": [
+    "assets/res/ui/Sprite/tools/Match10.png.meta",
+    "assets/resources/prefab/pieces/grid.prefab",
+    "assets/resources/prefab/ui/challengeView.prefab",
+    "assets/resources/prefab/ui/gameView.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/0d/0d7aebe3-e57e-4a49-bf07-9db2a27021c6.json",
+    "library/76/765a1f31-81ce-4aca-bc34-9aba1f79cff2@6c48a.json",
+    "library/76/765a1f31-81ce-4aca-bc34-9aba1f79cff2@f9941.json",
+    "library/8a/8a587e8e-4ea1-46c4-acd8-bd90210a3042.json",
+    "library/a9/a9b824c4-1b8d-47d5-95dc-ecfc0b62dcf0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "648a1776-e7b4-4794-bb8a-abb69acfc750": [
+    "assets/resources/head/head1.png.meta",
+    "assets/resources/prefab/ui/homeView.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/10/10e6547f-52fe-4058-99fd-3e1b138d2e2a.json",
+    "library/64/648a1776-e7b4-4794-bb8a-abb69acfc750@6c48a.json",
+    "library/64/648a1776-e7b4-4794-bb8a-abb69acfc750@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "d9c640cd-2e50-4c4b-929d-88e7a56bd1f6": [
+    "assets/res/ui/Sprite/home/music.png.meta",
+    "assets/resources/prefab/ui/homeView.prefab",
+    "assets/resources/prefab/ui/settingGameView.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/10/10e6547f-52fe-4058-99fd-3e1b138d2e2a.json",
+    "library/8d/8d60e7ff-4a01-4ed5-b539-85df0558b01d.json",
+    "library/d9/d9c640cd-2e50-4c4b-929d-88e7a56bd1f6@6c48a.json",
+    "library/d9/d9c640cd-2e50-4c4b-929d-88e7a56bd1f6@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "e2f1cbec-3512-4208-985c-63527d4c6954": [
+    "assets/resources/sound/banner_dismiss_audio.mp3.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "c78b3a2d-b43f-4b1e-aa41-26a07a08c48c": [
+    "assets/resources/popbg/common.png.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/c7/c78b3a2d-b43f-4b1e-aa41-26a07a08c48c@6c48a.json",
+    "library/c7/c78b3a2d-b43f-4b1e-aa41-26a07a08c48c@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "a392f9d3-06b5-412a-ba9f-bdc1b5051d33": [
+    "assets/script/definitions/cameraCmpt.ts.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "temp/programming/packer-driver/targets/editor/main-record.json",
+    "temp/programming/packer-driver/targets/preview/main-record.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "c8f66d17-351a-48da-a12c-0212d28575c4": [
+    "assets/resources/material/material.mtl",
+    "library/.assets-data.json",
+    "library/.assets-dependency.json",
+    "library/.internal-data.json",
+    "library/.internal-dependency.json",
+    "library/.internal-info1.0.0.json",
+    "library/12/1263d74c-8167-4928-91a6-4e2672411f47@8d883.json",
+    "library/62/620b6bf3-0369-4560-837f-2a2c00b73c26.json",
+    "library/8f/8f8bba83-df9c-4afe-8450-e12d0dbe71b7.json",
+    "library/d9/d9d51e20-9ed5-4615-a588-8e950be1b06f.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "285eb5fa-ad1a-4991-8637-094326a6cb2d": [
+    "assets/res/ui/Sprite/acheck/life.png.meta",
+    "assets/resources/prefab/ui/homeView.prefab",
+    "assets/resources/prefab/ui/settingGameView.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/10/10e6547f-52fe-4058-99fd-3e1b138d2e2a.json",
+    "library/28/285eb5fa-ad1a-4991-8637-094326a6cb2d@6c48a.json",
+    "library/28/285eb5fa-ad1a-4991-8637-094326a6cb2d@f9941.json",
+    "library/8d/8d60e7ff-4a01-4ed5-b539-85df0558b01d.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "ff3e9cd7-aaa8-41da-8219-c13e4af16347": [
+    "assets/res/ui/Sprite/home/ic.png.meta",
+    "assets/resources/prefab/ui/homeView.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/10/10e6547f-52fe-4058-99fd-3e1b138d2e2a.json",
+    "library/ff/ff3e9cd7-aaa8-41da-8219-c13e4af16347@6c48a.json",
+    "library/ff/ff3e9cd7-aaa8-41da-8219-c13e4af16347@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "eccc1b2d-8bd4-467f-9bf7-bbac7089ebf9": [
+    "assets/res/ui/Sprite/rect/grid_edge_line_bottom.png.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/ec/eccc1b2d-8bd4-467f-9bf7-bbac7089ebf9@6c48a.json",
+    "library/ec/eccc1b2d-8bd4-467f-9bf7-bbac7089ebf9@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "fe4cb033-1e80-4937-95e5-303dc62dbe47": [
+    "assets/res/ui/Sprite/acheck/team.png.meta",
+    "assets/resources/prefab/ui/homeView.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/10/10e6547f-52fe-4058-99fd-3e1b138d2e2a.json",
+    "library/fe/fe4cb033-1e80-4937-95e5-303dc62dbe47@6c48a.json",
+    "library/fe/fe4cb033-1e80-4937-95e5-303dc62dbe47@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "c99c8ae8-1466-4553-af20-9609e7a8165b": [
+    "assets/script/net.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "e43516d5-85f7-4323-84cf-448e96b058e2": [
+    "assets/res/ui/Sprite/effect/ui_prop_hammer_10.png.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/e4/e43516d5-85f7-4323-84cf-448e96b058e2@6c48a.json",
+    "library/e4/e43516d5-85f7-4323-84cf-448e96b058e2@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "4a34a459-9827-4e24-acfc-372b1889466c": [
+    "assets/script/game/ui/item.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "50900521-ed07-4654-8b2a-cc1d17bfa0f2": [
+    "assets/res/ui/Sprite/ui/close2.png.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/50/50900521-ed07-4654-8b2a-cc1d17bfa0f2@6c48a.json",
+    "library/50/50900521-ed07-4654-8b2a-cc1d17bfa0f2@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "1679bd46-7db5-4589-8792-2c04e0df26f2": [
+    "library/.assets-info1.0.0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "ff1ccaa7-1288-496c-8f50-ceb033cc0c1c": [
+    "assets/res/ui/Sprite/rect/grid_edge_line_left.png.meta",
+    "assets/resources/prefab/pieces/block.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/70/70786227-b958-498d-9941-ba955f10bf7a.json",
+    "library/ff/ff1ccaa7-1288-496c-8f50-ceb033cc0c1c@6c48a.json",
+    "library/ff/ff1ccaa7-1288-496c-8f50-ceb033cc0c1c@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "9df71b9c-d250-4ffe-b6df-db550a7b4a8c": [
+    "assets/script/wx/wxManager.ts.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "temp/programming/packer-driver/targets/editor/main-record.json",
+    "temp/programming/packer-driver/targets/preview/main-record.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "a226394a-c0d1-4b9e-81a5-9b63cb763e0e": [
+    "assets/res/ui/Sprite/effect/ui_prop_hammer_13.png.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/a2/a226394a-c0d1-4b9e-81a5-9b63cb763e0e@6c48a.json",
+    "library/a2/a226394a-c0d1-4b9e-81a5-9b63cb763e0e@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "5c51c473-76c9-46ad-9fc9-f2dbd57cb18a": [
+    "assets/resources/sound.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "87dba244-5386-44e4-ac7e-0955b75f09cd": [
+    "assets/resources/prefab/pieces/score.prefab.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "0f9bdd86-fc68-4cb1-b0c0-a26db7f46c1b": [
+    "library/.assets-info1.0.0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "da7c9aaa-72e5-4ed6-9fd1-d34a79b7c0f2": [
+    "assets/res/ui/Sprite/effect/ui_prop_hammer_06.png.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/da/da7c9aaa-72e5-4ed6-9fd1-d34a79b7c0f2@6c48a.json",
+    "library/da/da7c9aaa-72e5-4ed6-9fd1-d34a79b7c0f2@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "e3b5460d-bef6-4dff-94c9-ab756f9a9912": [
+    "assets/res/ui/Sprite/effect/ui_prop_hammer_03.png.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/e3/e3b5460d-bef6-4dff-94c9-ab756f9a9912@6c48a.json",
+    "library/e3/e3b5460d-bef6-4dff-94c9-ab756f9a9912@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "a228c818-ca48-4edd-879d-e05e0b1af7c5": [
+    "assets/res/ui/Sprite/rect/grid_edge_line_top.png.meta",
+    "assets/resources/prefab/pieces/block.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/70/70786227-b958-498d-9941-ba955f10bf7a.json",
+    "library/a2/a228c818-ca48-4edd-879d-e05e0b1af7c5@6c48a.json",
+    "library/a2/a228c818-ca48-4edd-879d-e05e0b1af7c5@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "1e307157-9e97-47f2-b3e3-bf85f1eb6aae": [
+    "library/.assets-info1.0.0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "29cbfdba-8f7c-458a-b31e-ff3e614fcbda": [
+    "rocket_backup_20250925_204239.prefab",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "10e6547f-52fe-4058-99fd-3e1b138d2e2a": [
+    "library/.assets-info1.0.0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "81f83cc5-0192-4314-9300-459ab4dddf14": [
+    "assets/res/ui/Sprite/home/role.png.meta",
+    "assets/resources/prefab/ui/homeView.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/10/10e6547f-52fe-4058-99fd-3e1b138d2e2a.json",
+    "library/81/81f83cc5-0192-4314-9300-459ab4dddf14@6c48a.json",
+    "library/81/81f83cc5-0192-4314-9300-459ab4dddf14@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "c99b4dc7-2295-41bd-9d91-7ed1e3e9a886": [
+    "assets/res/ui/Sprite/acheck/set_half.png.meta",
+    "assets/resources/prefab/ui/gameView.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/0d/0d7aebe3-e57e-4a49-bf07-9db2a27021c6.json",
+    "library/c9/c99b4dc7-2295-41bd-9d91-7ed1e3e9a886@6c48a.json",
+    "library/c9/c99b4dc7-2295-41bd-9d91-7ed1e3e9a886@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "73e35494-9d5f-4b3b-a7fa-4459a4314a32": [
+    "assets/res/ui/Sprite/effect/ui_prop_hammer_07.png.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/73/73e35494-9d5f-4b3b-a7fa-4459a4314a32@6c48a.json",
+    "library/73/73e35494-9d5f-4b3b-a7fa-4459a4314a32@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "b730527c-3233-41c2-aaf7-7cdab58f9749": [
+    "assets/resources/prefab/ui/homeView.prefab",
+    "library/.assets-data.json",
+    "library/.internal-data.json",
+    "library/.internal-info1.0.0.json",
+    "library/10/10e6547f-52fe-4058-99fd-3e1b138d2e2a.json",
+    "library/20/20a5d8cb-ccad-4543-a937-fccd98c9f3de.json",
+    "library/b7/b730527c-3233-41c2-aaf7-7cdab58f9749@6c48a.json",
+    "library/b7/b730527c-3233-41c2-aaf7-7cdab58f9749@f9941.json",
+    "library/c1/c1baa707-78d6-4b89-8d5d-0b7fdf0c39bc.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "1af62a1a-aa0f-4f8d-adc9-15b4fbb36db7": [
+    "library/.assets-info1.0.0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "1b014956-6642-4be1-82c9-13662751fd02": [
+    "library/.assets-info1.0.0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "cb881752-fa99-4ae7-b1e6-3b7251359b43": [
+    "assets/res/ui/Sprite/effect/ui_prop_hammer_19.png.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/cb/cb881752-fa99-4ae7-b1e6-3b7251359b43@6c48a.json",
+    "library/cb/cb881752-fa99-4ae7-b1e6-3b7251359b43@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "0138b794-99a5-42df-aef5-4238c3e75db4": [
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "f46876e4-e81b-4931-b493-6d367be385e7": [
+    "profiles/v2/packages/scene.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "30704525-7656-47dc-af93-5fdba953e5b4": [
+    "assets/resources/prefab/ui/loadingView.prefab",
+    "library/.assets-data.json",
+    "library/e9/e9adca4f-8e6a-4e03-a681-86431fe5ba16.json",
+    "temp/asset-db/log/2025-10-7 14-12.log",
+    "temp/builder/log/wechatgame2024-4-16 14-41.log",
+    "temp/logs/project.log",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "9c4b92a4-a64a-4de4-99d6-59d4e7321389": [
+    "assets/res/ui/Sprite/tools/Match9.png.meta",
+    "assets/resources/prefab/pieces/grid.prefab",
+    "assets/resources/prefab/ui/gameView.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/0d/0d7aebe3-e57e-4a49-bf07-9db2a27021c6.json",
+    "library/9c/9c4b92a4-a64a-4de4-99d6-59d4e7321389@6c48a.json",
+    "library/9c/9c4b92a4-a64a-4de4-99d6-59d4e7321389@f9941.json",
+    "library/a9/a9b824c4-1b8d-47d5-95dc-ecfc0b62dcf0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "d73d1d6e-fff1-4f7c-953e-c66b477a6970": [
+    "assets/res/ui/Sprite/acheck/starfield-alpha-2.jpg.meta",
+    "assets/resources/prefab/pieces/map.prefab",
+    "backup_starfield_20250910_093234/starfield-alpha-2.jpg.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/d7/d73d1d6e-fff1-4f7c-953e-c66b477a6970@6c48a.json",
+    "library/d7/d73d1d6e-fff1-4f7c-953e-c66b477a6970@f9941.json",
+    "library/e6/e648b38d-98c2-4094-a794-f314dd2c4eff.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "6f121fb3-52d6-4051-a94d-25495346c819": [
+    "assets/res/ui/Sprite/tools/unlimitedExchange.png.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/6f/6f121fb3-52d6-4051-a94d-25495346c819@6c48a.json",
+    "library/6f/6f121fb3-52d6-4051-a94d-25495346c819@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "72823408-beb5-4c75-b9c6-d6c3f994dd45": [
+    "assets/script/base/i18nLabel.ts.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "temp/programming/packer-driver/targets/editor/main-record.json",
+    "temp/programming/packer-driver/targets/preview/main-record.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "9151876d-db53-4480-9a05-3a185b6ea569": [
+    "assets/res/ui/Sprite/home/_0004_item.png.meta",
+    "assets/resources/prefab/ui/homeView.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/10/10e6547f-52fe-4058-99fd-3e1b138d2e2a.json",
+    "library/91/9151876d-db53-4480-9a05-3a185b6ea569@6c48a.json",
+    "library/91/9151876d-db53-4480-9a05-3a185b6ea569@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "ca4182e8-160e-4367-9302-2331cc941ad3": [
+    "assets/res/ui/Sprite/rect/grid_edge_out_left_bottom.png.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/ca/ca4182e8-160e-4367-9302-2331cc941ad3@6c48a.json",
+    "library/ca/ca4182e8-160e-4367-9302-2331cc941ad3@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "3783593a-7e81-4084-af82-6505cfe1a84a": [
+    "assets/res/ui/Sprite/acheck/Steps.png.meta",
+    "assets/resources/prefab/ui/resultView.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/37/3783593a-7e81-4084-af82-6505cfe1a84a@6c48a.json",
+    "library/37/3783593a-7e81-4084-af82-6505cfe1a84a@f9941.json",
+    "library/7e/7ec007d5-2bc8-45c0-b84a-a3f08704296c.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "60f374da-ef20-46fb-a9e4-6ea6b748f065": [
+    "assets/res/ui/Sprite/acheck/progressBox1.png.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/60/60f374da-ef20-46fb-a9e4-6ea6b748f065@6c48a.json",
+    "library/60/60f374da-ef20-46fb-a9e4-6ea6b748f065@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "badf9f9d-3a03-496f-9e13-c00b32969028": [
+    "assets/res/ui/Sprite/acheck/leaderboard.png.meta",
+    "assets/resources/prefab/ui/homeView.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/10/10e6547f-52fe-4058-99fd-3e1b138d2e2a.json",
+    "library/ba/badf9f9d-3a03-496f-9e13-c00b32969028@6c48a.json",
+    "library/ba/badf9f9d-3a03-496f-9e13-c00b32969028@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "287f2345-3b6c-49d7-94b9-d6ff1e939e0d": [
+    "assets/res/ui/Sprite/acheck/star.png.meta",
+    "assets/resources/prefab/ui/resultView.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/28/287f2345-3b6c-49d7-94b9-d6ff1e939e0d@6c48a.json",
+    "library/28/287f2345-3b6c-49d7-94b9-d6ff1e939e0d@f9941.json",
+    "library/7e/7ec007d5-2bc8-45c0-b84a-a3f08704296c.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "740f2ae9-0de1-4b08-a030-d7cf816306cf": [
+    "assets/res/ui/Sprite/ui/contentbg.png.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/74/740f2ae9-0de1-4b08-a030-d7cf816306cf@6c48a.json",
+    "library/74/740f2ae9-0de1-4b08-a030-d7cf816306cf@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "eb22ce72-cfa9-4cac-9ae8-85ae891af61a": [
+    "assets/script/game/ui/gridManagerCmpt.ts.meta",
+    "decode_cocos_uuid.py",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "temp/programming/packer-driver/targets/editor/main-record.json",
+    "temp/programming/packer-driver/targets/preview/main-record.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "9009489d-a8fc-404c-a23f-154a5eccf37c": [
+    "assets/script/base/baseNodeCmpt.ts.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "temp/programming/packer-driver/targets/editor/main-record.json",
+    "temp/programming/packer-driver/targets/preview/main-record.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "93f5c77f-f43b-4a4e-ac71-1b1fdfd58a17": [
+    "assets/res/ui/Sprite/acheck/headRect2.png.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/93/93f5c77f-f43b-4a4e-ac71-1b1fdfd58a17@6c48a.json",
+    "library/93/93f5c77f-f43b-4a4e-ac71-1b1fdfd58a17@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "3bc4e3ee-cfbe-491a-b638-839732c156c6": [
+    "assets/resources/sound/ui_touch_feedback.mp3.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "954becb2-303e-4283-a2fb-5dd949d95caf": [
+    "assets/res/ui/Sprite/acheck/functionbg.png.meta",
+    "assets/resources/prefab/ui/homeView.prefab",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/10/10e6547f-52fe-4058-99fd-3e1b138d2e2a.json",
+    "library/95/954becb2-303e-4283-a2fb-5dd949d95caf@6c48a.json",
+    "library/95/954becb2-303e-4283-a2fb-5dd949d95caf@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "0fbf4274-0494-4b5e-8a2b-a92726aa4ee0": [
+    "library/.assets-info1.0.0.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ],
+  "eff9954f-3b85-4a36-9000-acb57fcb7195": [
+    "assets/res/ui/Sprite/ui/video.png.meta",
+    "library/.assets-data.json",
+    "library/.assets-info1.0.0.json",
+    "library/ef/eff9954f-3b85-4a36-9000-acb57fcb7195@6c48a.json",
+    "library/ef/eff9954f-3b85-4a36-9000-acb57fcb7195@f9941.json",
+    "tools/uuid_remap/affected_files.json",
+    "tools/uuid_remap/mapping_dry_run.json"
+  ]
+}
