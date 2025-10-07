@@ -1,0 +1,16 @@
+{
+  "mapping": {
+    "648a1776-e7b4-4794-bb8a-abb69acfc750": "566f6c17-44bd-4b14-a277-321019fdd682",
+    "c7c2b758-e550-4408-81d3-d89174628d6f": "7593fb2c-3e81-4122-8e15-d2cdb4ce1932",
+    "c9f275a2-e892-4879-9c34-ef4f5a3f8030": "77ff5dfd-cd83-4755-a745-a6b355417bc5"
+  },
+  "files_changed": 5,
+  "total_replacements": 22,
+  "details": {
+    "assets/resources/head/head1.png.meta": 5,
+    "assets/resources/head/head6.png.meta": 5,
+    "assets/resources/head/head7.png.meta": 5,
+    "assets/resources/prefab/ui/gameView.prefab": 1,
+    "assets/resources/prefab/ui/homeView.prefab": 6
+  }
+}
