@@ -29,14 +29,19 @@ class ResLoadHelperCompat {
     }
     /** 预加载文件 */
     preloadPath(url: string[], onProgress: (finish: number, total: number, item: AssetManager.RequestItem) => void, call: (items: AssetManager.RequestItem[]) => void, faild: Function) {
+        console.log('[ResLoad] preload list:', url);
         this.resBundle.preload(url, (finish: number, total: number, item: AssetManager.RequestItem) => {
             onProgress && onProgress(finish, total, item);
+            if (total > 0 && finish % 5 === 0) {
+                console.log('[ResLoad] progress', finish, '/', total, item?.uuid || item?.url || '');
+            }
         }, (err: Error, items: AssetManager.RequestItem[]) => {
             if (err) {
                 faild && faild(err);
                 error(`preload 加载asset失败, url:${url}, err: ${err}`);
                 return null;
             }
+            console.log('[ResLoad] preload complete items:', items?.length || 0);
             call && call(items);
         });
     }

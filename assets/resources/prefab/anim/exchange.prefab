@@ -105,12 +105,12 @@
     "playOnLoad": true,
     "_clips": [
       {
-        "__uuid__": "e5d93832-7f41-40ec-a940-a46acb1ed7b0",
+        "__uuid__": "d5b1afc7-be6c-47a2-938a-ffa659197098",
         "__expectedType__": "cc.AnimationClip"
       }
     ],
     "_defaultClip": {
-      "__uuid__": "e5d93832-7f41-40ec-a940-a46acb1ed7b0",
+      "__uuid__": "d5b1afc7-be6c-47a2-938a-ffa659197098",
       "__expectedType__": "cc.AnimationClip"
     },
     "_id": ""

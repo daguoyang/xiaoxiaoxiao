@@ -2,7 +2,7 @@
   "ver": "1.0.27",
   "importer": "image",
   "imported": true,
-  "uuid": "dbd62b46-2d36-47e6-8192-0e83534600ae",
+  "uuid": "f6c5adc5-d649-4d50-bc14-fcda0253e46c",
   "files": [
     ".json",
     ".png"
@@ -10,7 +10,7 @@
   "subMetas": {
     "6c48a": {
       "importer": "texture",
-      "uuid": "dbd62b46-2d36-47e6-8192-0e83534600ae@6c48a",
+      "uuid": "f6c5adc5-d649-4d50-bc14-fcda0253e46c@6c48a",
       "displayName": "btnbg",
       "id": "6c48a",
       "name": "texture",
@@ -22,7 +22,7 @@
         "mipfilter": "none",
         "anisotropy": 0,
         "isUuid": true,
-        "imageUuidOrDatabaseUri": "dbd62b46-2d36-47e6-8192-0e83534600ae",
+        "imageUuidOrDatabaseUri": "f6c5adc5-d649-4d50-bc14-fcda0253e46c",
         "visible": false
       },
       "ver": "1.0.22",
@@ -34,7 +34,7 @@
     },
     "f9941": {
       "importer": "sprite-frame",
-      "uuid": "dbd62b46-2d36-47e6-8192-0e83534600ae@f9941",
+      "uuid": "f6c5adc5-d649-4d50-bc14-fcda0253e46c@f9941",
       "displayName": "btnbg",
       "id": "f9941",
       "name": "spriteFrame",
@@ -114,7 +114,7 @@
           ]
         },
         "isUuid": true,
-        "imageUuidOrDatabaseUri": "dbd62b46-2d36-47e6-8192-0e83534600ae@6c48a",
+        "imageUuidOrDatabaseUri": "f6c5adc5-d649-4d50-bc14-fcda0253e46c@6c48a",
         "atlasUuid": ""
       },
       "ver": "1.0.12",
@@ -129,6 +129,6 @@
     "hasAlpha": true,
     "type": "sprite-frame",
     "fixAlphaTransparencyArtifacts": false,
-    "redirect": "dbd62b46-2d36-47e6-8192-0e83534600ae@6c48a"
+    "redirect": "f6c5adc5-d649-4d50-bc14-fcda0253e46c@6c48a"
   }
 }

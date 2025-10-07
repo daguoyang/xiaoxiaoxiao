@@ -9,9 +9,15 @@ from typing import Dict
 from datetime import datetime
 
 class UUIDMappingGenerator:
-    def __init__(self):
-        self.current_project = "assets/"
-        self.source_project = "糖果消消乐-经典三消3.8 5/assets/"
+    def __init__(self, current_project: str = "assets/", source_project: str = None):
+        """current_project: 目标项目 assets 目录
+        source_project: 基线工程 assets 目录（可传入绝对路径，或用 env BASE_SOURCE_ASSETS）
+        """
+        self.current_project = current_project
+        if source_project:
+            self.source_project = source_project
+        else:
+            self.source_project = os.environ.get('BASE_SOURCE_ASSETS', "糖果消消乐-经典三消3.8 5/assets/")
 
     def extract_uuid_from_meta(self, file_path: str) -> str:
         try:
@@ -146,7 +152,10 @@ class UUIDMappingGenerator:
         return mapping_file, detail_file, stats_file
 
 def main():
-    generator = UUIDMappingGenerator()
+    import sys
+    # 用法：python3 generate_uuid_mapping.py [<source_assets_abs_path>]
+    source_arg = sys.argv[1] if len(sys.argv) >= 2 else None
+    generator = UUIDMappingGenerator(source_project=source_arg)
 
     print("🎯 UUID映射表生成器")
     print("=" * 60)

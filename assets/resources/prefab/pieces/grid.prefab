@@ -2463,12 +2463,12 @@
     "playOnLoad": true,
     "_clips": [
       {
-        "__uuid__": "e5d93832-7f41-40ec-a940-a46acb1ed7b0",
+        "__uuid__": "d5b1afc7-be6c-47a2-938a-ffa659197098",
         "__expectedType__": "cc.AnimationClip"
       }
     ],
     "_defaultClip": {
-      "__uuid__": "e5d93832-7f41-40ec-a940-a46acb1ed7b0",
+      "__uuid__": "d5b1afc7-be6c-47a2-938a-ffa659197098",
       "__expectedType__": "cc.AnimationClip"
     },
     "_id": ""
@@ -2954,7 +2954,7 @@
       "a": 255
     },
     "_spriteFrame": {
-      "__uuid__": "f5a9cf08-ac98-4492-9b4a-f5b1e6803b55@f9941",
+      "__uuid__": "5d1f5968-15b1-4e0d-9df6-44304d679baf@f9941",
       "__expectedType__": "cc.SpriteFrame"
     },
     "_type": 0,
@@ -3090,7 +3090,7 @@
       "a": 255
     },
     "_spriteFrame": {
-      "__uuid__": "34638c18-36d8-4978-adb5-4eaf516f4ea8@f9941",
+      "__uuid__": "e726d775-3a0c-4512-9173-f52c5ae114b4@f9941",
       "__expectedType__": "cc.SpriteFrame"
     },
     "_type": 0,

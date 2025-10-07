@@ -15,11 +15,19 @@ export class LoadingScene extends BaseViewCmpt {
 
   onLoad() {
     super.onLoad();
+    console.log('[LoadingView] onLoad');
     this.lbPro = this.viewList.get('lbPro');
     this.spPro = this.viewList.get('spPro');
+    console.log('[LoadingView] nodes:', {
+      hasLbPro: !!this.lbPro,
+      hasSpPro: !!this.spPro,
+      keys: Array.from(this['viewList']?.keys?.() || [])
+        .filter((k:string)=>k==='lbPro'||k==='spPro'||k==='loadingView')
+    });
     this.barMaxWidth = this.spPro.getComponent(UITransform).width;
     this.spPro.getComponent(UITransform).width = 0;
     CocosHelper.updateLabelText(this.lbPro, 'Loading... 0.00%', false);
+    console.log('[LoadingView] start preload');
     this._startPreload();
     App.audio.play('game_theme_music', SoundType.Music, true);
   }
@@ -40,6 +48,7 @@ export class LoadingScene extends BaseViewCmpt {
 
   private _onProgress(finish: number, total: number) {
     const ratio = total > 0 ? finish / total : 0;
+    console.log('[LoadingView] progress', finish, '/', total, 'ratio', ratio);
     const per = `${(ratio * 100).toFixed(2)}%`;
     if (this.spPro) {
       this.spPro.getComponent(UITransform).width = ratio * this.barMaxWidth;
@@ -48,6 +57,7 @@ export class LoadingScene extends BaseViewCmpt {
   }
 
   private _onComplete() {
+    console.log('[LoadingView] preload complete');
     this.scheduleOnce(() => {
       // App.view.openView(ViewName.Single.eHomeView);
       App.view.openView(ViewName.Single.eAcrossView);

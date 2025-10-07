@@ -1,0 +1,152 @@
+[
+  {
+    "old": "c8e1d00d-16be-4910-8253-897a17dc8883",
+    "type": "ui_resource",
+    "path": "res/ui/Sprite/item.meta"
+  },
+  {
+    "old": "34638c18-36d8-4978-adb5-4eaf516f4ea8",
+    "type": "ui_resource",
+    "path": "res/ui/Sprite/ui/gou.png.meta"
+  },
+  {
+    "old": "f5c0e0f5-7432-465e-9e17-a36865edfe03",
+    "type": "ui_resource",
+    "path": "res/ui/Sprite/ui/propbgxz.png.meta"
+  },
+  {
+    "old": "740f2ae9-0de1-4b08-a030-d7cf816306cf",
+    "type": "ui_resource",
+    "path": "res/ui/Sprite/ui/contentbg.png.meta"
+  },
+  {
+    "old": "2b163f4b-67f9-4fd5-a2a2-c32b4df57756",
+    "type": "ui_resource",
+    "path": "res/ui/Sprite/ui/Btn3.png.meta"
+  },
+  {
+    "old": "f141e252-74d7-4f0d-b9d6-b5bcae340515",
+    "type": "ui_resource",
+    "path": "res/ui/Sprite/ui/Btn2.png.meta"
+  },
+  {
+    "old": "360c4193-bc5b-4bb7-8aa5-bcf98cb73097",
+    "type": "ui_resource",
+    "path": "res/ui/Sprite/ui/third.png.meta"
+  },
+  {
+    "old": "fe766191-6456-49c1-8b6c-0ae40ce38a49",
+    "type": "ui_resource",
+    "path": "res/ui/Sprite/ui/frame1.png.meta"
+  },
+  {
+    "old": "ddddb836-867a-4a39-9354-45975c13d804",
+    "type": "ui_resource",
+    "path": "res/ui/Sprite/ui/adv.png.meta"
+  },
+  {
+    "old": "6f17ef00-6757-4ed0-926f-fdd8d974c691",
+    "type": "ui_resource",
+    "path": "res/ui/Sprite/ui/first.png.meta"
+  },
+  {
+    "old": "e57409e6-42bc-4982-a9e5-cd4c03a2b8fc",
+    "type": "ui_resource",
+    "path": "res/ui/Sprite/ui/second.png.meta"
+  },
+  {
+    "old": "f5a9cf08-ac98-4492-9b4a-f5b1e6803b55",
+    "type": "ui_resource",
+    "path": "res/ui/Sprite/ui/pull-down.png.meta"
+  },
+  {
+    "old": "1e17500e-97ff-4a1f-8763-8a915e72f87d",
+    "type": "ui_resource",
+    "path": "res/ui/Sprite/ui/prompt.png.meta"
+  },
+  {
+    "old": "b10836ca-2a02-4aa8-bcad-4b5d695f9d73",
+    "type": "ui_resource",
+    "path": "res/ui/Sprite/ui/frame5.png.meta"
+  },
+  {
+    "old": "0cb62e16-5a66-4f24-b80a-1694922b8fd5",
+    "type": "ui_resource",
+    "path": "res/ui/Sprite/ui/close.png.meta"
+  },
+  {
+    "old": "22768122-1302-47b1-b520-999df5992c0c",
+    "type": "ui_resource",
+    "path": "res/ui/Sprite/ui/propbg.png.meta"
+  },
+  {
+    "old": "50900521-ed07-4654-8b2a-cc1d17bfa0f2",
+    "type": "ui_resource",
+    "path": "res/ui/Sprite/ui/close2.png.meta"
+  },
+  {
+    "old": "cd417c49-dcaa-4ed8-abe8-18fcac4f6cb0",
+    "type": "ui_resource",
+    "path": "res/ui/Sprite/ui/dialoguebg.png.meta"
+  },
+  {
+    "old": "eff9954f-3b85-4a36-9000-acb57fcb7195",
+    "type": "ui_resource",
+    "path": "res/ui/Sprite/ui/video.png.meta"
+  },
+  {
+    "old": "fa301865-1828-4ff6-ae5c-cbce6098150b",
+    "type": "ui_resource",
+    "path": "res/ui/Sprite/ui/Panel1.png.meta"
+  },
+  {
+    "old": "974cdb04-ad07-4c70-a7fc-ccb61b181984",
+    "type": "ui_resource",
+    "path": "res/ui/Sprite/ui/frame3.png.meta"
+  },
+  {
+    "old": "ff3e9cd7-aaa8-41da-8219-c13e4af16347",
+    "type": "ui_resource",
+    "path": "res/ui/Sprite/home/ic.png.meta"
+  },
+  {
+    "old": "0cc8190d-e1c3-462b-b08d-f31fe81a78e0",
+    "type": "ui_resource",
+    "path": "res/ui/Sprite/home/Entrance.png.meta"
+  },
+  {
+    "old": "81f83cc5-0192-4314-9300-459ab4dddf14",
+    "type": "ui_resource",
+    "path": "res/ui/Sprite/home/role.png.meta"
+  },
+  {
+    "old": "01e99a07-b1cf-4472-9baf-5d51a0136d79",
+    "type": "ui_resource",
+    "path": "res/ui/Sprite/home/BG2.png.meta"
+  },
+  {
+    "old": "dc5a8a99-0d3b-4436-988a-c621eeba2bab",
+    "type": "ui_resource",
+    "path": "res/ui/Sprite/home/voice.png.meta"
+  },
+  {
+    "old": "9151876d-db53-4480-9a05-3a185b6ea569",
+    "type": "ui_resource",
+    "path": "res/ui/Sprite/home/_0004_item.png.meta"
+  },
+  {
+    "old": "dbd62b46-2d36-47e6-8192-0e83534600ae",
+    "type": "ui_resource",
+    "path": "res/ui/Sprite/home/btnbg.png.meta"
+  },
+  {
+    "old": "3f5283fc-5355-4d78-b758-07ed9178148e",
+    "type": "ui_resource",
+    "path": "res/ui/Sprite/home/modify.png.meta"
+  },
+  {
+    "old": "1af62a1a-aa0f-4f8d-adc9-15b4fbb36db7",
+    "type": "ui_resource",
+    "path": "res/ui/Sprite/home/BtnBg1.png.meta"
+  }
+]

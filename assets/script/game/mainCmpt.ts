@@ -38,6 +38,7 @@ export class mainCmpt extends BaseNodeCmpt {
 
     initView() {
         App.gameLogic.curLevel = LevelConfig.getCurLevel();
+        console.log('[Main] initView -> open loading');
         App.view.openView(ViewName.Single.eLoadingView);
     }
 

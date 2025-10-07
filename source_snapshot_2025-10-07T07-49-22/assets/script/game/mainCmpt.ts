@@ -1,0 +1,60 @@
+import { EventKeyboard, Input, Node, input, _decorator } from 'cc';
+import { BaseNodeCmpt } from '../base/baseNodeCmpt';
+import { Direction } from '../definitions/enumConst';
+import { EventName } from '../definitions/eventName';
+import { LevelConfig } from '../definitions/levelConfig';
+import { ViewName } from '../definitions/viewNameConst';
+import { App } from '../core/app';
+const { ccclass, property } = _decorator;
+
+@ccclass('mainCmpt')
+export class mainCmpt extends BaseNodeCmpt {
+    @property(Node)
+    canvase: Node = null;
+    
+    onLoad() {
+        super.onLoad();
+        const canvas = this.getCanvasNode();
+        App.setup(canvas);
+        this.initView();
+        this.connectServer();
+    }
+
+    /**
+     * 获取Canvas节点
+     */
+    private getCanvasNode(): Node {
+        // 优先使用绑定节点，其次回退到场景根节点
+        if (this.canvase) return this.canvase;
+        let current = this.node;
+        while (current.parent) current = current.parent;
+        return current;
+    }
+
+    addEvent() {
+        input.on(Input.EventType.KEY_DOWN, this.evtKeyDown, this);
+        input.on(Input.EventType.KEY_UP, this.evtKeyUp, this);
+    }
+
+    initView() {
+        App.gameLogic.curLevel = LevelConfig.getCurLevel();
+        App.view.openView(ViewName.Single.eLoadingView);
+    }
+
+    evtKeyDown(key: EventKeyboard) {
+        // WASD → 方向事件
+        const K = key.keyCode;
+        if (K == 68) App.event.emit(EventName.Game.Move, Direction.right);
+        if (K == 65) App.event.emit(EventName.Game.Move, Direction.left);
+        if (K == 87) App.event.emit(EventName.Game.Move, Direction.up);
+        if (K == 83) App.event.emit(EventName.Game.Move, Direction.down);
+    }
+
+    evtKeyUp(key: EventKeyboard) {
+        App.event.emit(EventName.Game.EndMove);
+    }
+
+    connectServer() {
+        // 网络连接逻辑（可选）
+    }
+}

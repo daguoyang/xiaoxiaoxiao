@@ -88,6 +88,7 @@ export class UIFlowController extends SingletonClass<UIFlowController> {
 
     /** 打开窗口 */
     async openView(viewName: string, ...args) {
+        console.log('[UI] openView request:', viewName);
         // 防止连续打开多个Single窗口
         if (this.isViewOpening) {
             this.waitOpenViewList.push({ name: viewName, data: args });
@@ -98,6 +99,7 @@ export class UIFlowController extends SingletonClass<UIFlowController> {
         let viewCmpt: BaseViewCmpt = this.getViewByName(viewName);
         if (!viewCmpt) {
             viewCmpt = await this._loadViewComponent(viewName);
+            console.log('[UI] loaded view component:', viewName, !!viewCmpt);
             if (!viewCmpt) return;
         }
 
@@ -122,6 +124,7 @@ export class UIFlowController extends SingletonClass<UIFlowController> {
             this.setMultiView(viewCmpt, ...args);
         }
         PrintLog(` openView = ${viewName}`);
+        console.log('[UI] openView done:', viewName);
 
         this.isViewOpening = false;
         this.openWaitView();

@@ -2,7 +2,7 @@
   "ver": "1.0.27",
   "importer": "image",
   "imported": true,
-  "uuid": "0cc8190d-e1c3-462b-b08d-f31fe81a78e0",
+  "uuid": "239a34d2-3c14-48ae-b6fa-cd4862fd8733",
   "files": [
     ".json",
     ".png"
@@ -10,7 +10,7 @@
   "subMetas": {
     "6c48a": {
       "importer": "texture",
-      "uuid": "0cc8190d-e1c3-462b-b08d-f31fe81a78e0@6c48a",
+      "uuid": "239a34d2-3c14-48ae-b6fa-cd4862fd8733@6c48a",
       "displayName": "Entrance",
       "id": "6c48a",
       "name": "texture",
@@ -22,7 +22,7 @@
         "mipfilter": "none",
         "anisotropy": 0,
         "isUuid": true,
-        "imageUuidOrDatabaseUri": "0cc8190d-e1c3-462b-b08d-f31fe81a78e0",
+        "imageUuidOrDatabaseUri": "239a34d2-3c14-48ae-b6fa-cd4862fd8733",
         "visible": false
       },
       "ver": "1.0.22",
@@ -34,7 +34,7 @@
     },
     "f9941": {
       "importer": "sprite-frame",
-      "uuid": "0cc8190d-e1c3-462b-b08d-f31fe81a78e0@f9941",
+      "uuid": "239a34d2-3c14-48ae-b6fa-cd4862fd8733@f9941",
       "displayName": "Entrance",
       "id": "f9941",
       "name": "spriteFrame",
@@ -114,7 +114,7 @@
           ]
         },
         "isUuid": true,
-        "imageUuidOrDatabaseUri": "0cc8190d-e1c3-462b-b08d-f31fe81a78e0@6c48a",
+        "imageUuidOrDatabaseUri": "239a34d2-3c14-48ae-b6fa-cd4862fd8733@6c48a",
         "atlasUuid": ""
       },
       "ver": "1.0.12",
@@ -129,6 +129,6 @@
     "hasAlpha": true,
     "type": "sprite-frame",
     "fixAlphaTransparencyArtifacts": false,
-    "redirect": "0cc8190d-e1c3-462b-b08d-f31fe81a78e0@6c48a"
+    "redirect": "239a34d2-3c14-48ae-b6fa-cd4862fd8733@6c48a"
   }
 }
