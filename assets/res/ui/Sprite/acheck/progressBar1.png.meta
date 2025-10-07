@@ -2,7 +2,7 @@
   "ver": "1.0.27",
   "importer": "image",
   "imported": true,
-  "uuid": "5c5bccee-9f7c-4038-9cf6-3cef759580ef",
+  "uuid": "618527a4-404c-4087-b7f1-cc4ea76b34fb",
   "files": [
     ".json",
     ".png"
@@ -10,7 +10,7 @@
   "subMetas": {
     "6c48a": {
       "importer": "texture",
-      "uuid": "5c5bccee-9f7c-4038-9cf6-3cef759580ef@6c48a",
+      "uuid": "618527a4-404c-4087-b7f1-cc4ea76b34fb@6c48a",
       "displayName": "progressBar1",
       "id": "6c48a",
       "name": "texture",
@@ -22,7 +22,7 @@
         "mipfilter": "none",
         "anisotropy": 0,
         "isUuid": true,
-        "imageUuidOrDatabaseUri": "5c5bccee-9f7c-4038-9cf6-3cef759580ef",
+        "imageUuidOrDatabaseUri": "618527a4-404c-4087-b7f1-cc4ea76b34fb",
         "visible": false
       },
       "ver": "1.0.22",
@@ -34,7 +34,7 @@
     },
     "f9941": {
       "importer": "sprite-frame",
-      "uuid": "5c5bccee-9f7c-4038-9cf6-3cef759580ef@f9941",
+      "uuid": "618527a4-404c-4087-b7f1-cc4ea76b34fb@f9941",
       "displayName": "progressBar1",
       "id": "f9941",
       "name": "spriteFrame",
@@ -114,7 +114,7 @@
           ]
         },
         "isUuid": true,
-        "imageUuidOrDatabaseUri": "5c5bccee-9f7c-4038-9cf6-3cef759580ef@6c48a",
+        "imageUuidOrDatabaseUri": "618527a4-404c-4087-b7f1-cc4ea76b34fb@6c48a",
         "atlasUuid": ""
       },
       "ver": "1.0.12",
@@ -129,6 +129,6 @@
     "hasAlpha": true,
     "type": "sprite-frame",
     "fixAlphaTransparencyArtifacts": false,
-    "redirect": "5c5bccee-9f7c-4038-9cf6-3cef759580ef@6c48a"
+    "redirect": "618527a4-404c-4087-b7f1-cc4ea76b34fb@6c48a"
   }
 }

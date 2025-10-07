@@ -2,7 +2,7 @@
   "ver": "1.0.27",
   "importer": "image",
   "imported": true,
-  "uuid": "e091a3d0-c7d6-4f5a-a251-a3e29e38899c",
+  "uuid": "5ad6b9bb-10ee-4474-af7a-9017bb9560c0",
   "files": [
     ".json",
     ".png"
@@ -10,7 +10,7 @@
   "subMetas": {
     "6c48a": {
       "importer": "texture",
-      "uuid": "e091a3d0-c7d6-4f5a-a251-a3e29e38899c@6c48a",
+      "uuid": "5ad6b9bb-10ee-4474-af7a-9017bb9560c0@6c48a",
       "displayName": "starunfinished",
       "id": "6c48a",
       "name": "texture",
@@ -22,7 +22,7 @@
         "mipfilter": "none",
         "anisotropy": 0,
         "isUuid": true,
-        "imageUuidOrDatabaseUri": "e091a3d0-c7d6-4f5a-a251-a3e29e38899c",
+        "imageUuidOrDatabaseUri": "5ad6b9bb-10ee-4474-af7a-9017bb9560c0",
         "visible": false
       },
       "ver": "1.0.22",
@@ -34,7 +34,7 @@
     },
     "f9941": {
       "importer": "sprite-frame",
-      "uuid": "e091a3d0-c7d6-4f5a-a251-a3e29e38899c@f9941",
+      "uuid": "5ad6b9bb-10ee-4474-af7a-9017bb9560c0@f9941",
       "displayName": "starunfinished",
       "id": "f9941",
       "name": "spriteFrame",
@@ -114,7 +114,7 @@
           ]
         },
         "isUuid": true,
-        "imageUuidOrDatabaseUri": "e091a3d0-c7d6-4f5a-a251-a3e29e38899c@6c48a",
+        "imageUuidOrDatabaseUri": "5ad6b9bb-10ee-4474-af7a-9017bb9560c0@6c48a",
         "atlasUuid": ""
       },
       "ver": "1.0.12",
@@ -129,6 +129,6 @@
     "hasAlpha": true,
     "type": "sprite-frame",
     "fixAlphaTransparencyArtifacts": false,
-    "redirect": "e091a3d0-c7d6-4f5a-a251-a3e29e38899c@6c48a"
+    "redirect": "5ad6b9bb-10ee-4474-af7a-9017bb9560c0@6c48a"
   }
 }

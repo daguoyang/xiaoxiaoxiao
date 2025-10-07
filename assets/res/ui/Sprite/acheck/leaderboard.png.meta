@@ -2,7 +2,7 @@
   "ver": "1.0.27",
   "importer": "image",
   "imported": true,
-  "uuid": "badf9f9d-3a03-496f-9e13-c00b32969028",
+  "uuid": "d58209c9-fa2c-40ba-a589-c252de04446a",
   "files": [
     ".json",
     ".png"
@@ -10,7 +10,7 @@
   "subMetas": {
     "6c48a": {
       "importer": "texture",
-      "uuid": "badf9f9d-3a03-496f-9e13-c00b32969028@6c48a",
+      "uuid": "d58209c9-fa2c-40ba-a589-c252de04446a@6c48a",
       "displayName": "leaderboard",
       "id": "6c48a",
       "name": "texture",
@@ -22,7 +22,7 @@
         "mipfilter": "none",
         "anisotropy": 0,
         "isUuid": true,
-        "imageUuidOrDatabaseUri": "badf9f9d-3a03-496f-9e13-c00b32969028",
+        "imageUuidOrDatabaseUri": "d58209c9-fa2c-40ba-a589-c252de04446a",
         "visible": false
       },
       "ver": "1.0.22",
@@ -34,7 +34,7 @@
     },
     "f9941": {
       "importer": "sprite-frame",
-      "uuid": "badf9f9d-3a03-496f-9e13-c00b32969028@f9941",
+      "uuid": "d58209c9-fa2c-40ba-a589-c252de04446a@f9941",
       "displayName": "leaderboard",
       "id": "f9941",
       "name": "spriteFrame",
@@ -114,7 +114,7 @@
           ]
         },
         "isUuid": true,
-        "imageUuidOrDatabaseUri": "badf9f9d-3a03-496f-9e13-c00b32969028@6c48a",
+        "imageUuidOrDatabaseUri": "d58209c9-fa2c-40ba-a589-c252de04446a@6c48a",
         "atlasUuid": ""
       },
       "ver": "1.0.12",
@@ -129,6 +129,6 @@
     "hasAlpha": true,
     "type": "sprite-frame",
     "fixAlphaTransparencyArtifacts": false,
-    "redirect": "badf9f9d-3a03-496f-9e13-c00b32969028@6c48a"
+    "redirect": "d58209c9-fa2c-40ba-a589-c252de04446a@6c48a"
   }
 }

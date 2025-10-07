@@ -2,7 +2,7 @@
   "ver": "1.0.27",
   "importer": "image",
   "imported": true,
-  "uuid": "29a30cbe-8f66-4ce1-98be-073d60a1e9dd",
+  "uuid": "c4e22405-aa41-47f0-84fb-261affca673a",
   "files": [
     ".json",
     ".png"
@@ -10,7 +10,7 @@
   "subMetas": {
     "6c48a": {
       "importer": "texture",
-      "uuid": "29a30cbe-8f66-4ce1-98be-073d60a1e9dd@6c48a",
+      "uuid": "c4e22405-aa41-47f0-84fb-261affca673a@6c48a",
       "displayName": "coins",
       "id": "6c48a",
       "name": "texture",
@@ -22,7 +22,7 @@
         "mipfilter": "none",
         "anisotropy": 0,
         "isUuid": true,
-        "imageUuidOrDatabaseUri": "29a30cbe-8f66-4ce1-98be-073d60a1e9dd",
+        "imageUuidOrDatabaseUri": "c4e22405-aa41-47f0-84fb-261affca673a",
         "visible": false
       },
       "ver": "1.0.22",
@@ -34,7 +34,7 @@
     },
     "f9941": {
       "importer": "sprite-frame",
-      "uuid": "29a30cbe-8f66-4ce1-98be-073d60a1e9dd@f9941",
+      "uuid": "c4e22405-aa41-47f0-84fb-261affca673a@f9941",
       "displayName": "coins",
       "id": "f9941",
       "name": "spriteFrame",
@@ -114,7 +114,7 @@
           ]
         },
         "isUuid": true,
-        "imageUuidOrDatabaseUri": "29a30cbe-8f66-4ce1-98be-073d60a1e9dd@6c48a",
+        "imageUuidOrDatabaseUri": "c4e22405-aa41-47f0-84fb-261affca673a@6c48a",
         "atlasUuid": ""
       },
       "ver": "1.0.12",
@@ -129,6 +129,6 @@
     "hasAlpha": true,
     "type": "sprite-frame",
     "fixAlphaTransparencyArtifacts": false,
-    "redirect": "29a30cbe-8f66-4ce1-98be-073d60a1e9dd@6c48a"
+    "redirect": "c4e22405-aa41-47f0-84fb-261affca673a@6c48a"
   }
 }

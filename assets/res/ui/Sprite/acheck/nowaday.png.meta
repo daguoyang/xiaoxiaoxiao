@@ -2,7 +2,7 @@
   "ver": "1.0.27",
   "importer": "image",
   "imported": true,
-  "uuid": "3dca80a8-39a7-4ce1-b829-c7bcfb3dbc8b",
+  "uuid": "442e67ef-1b2d-41fd-9ef9-8657e43f925b",
   "files": [
     ".json",
     ".png"
@@ -10,7 +10,7 @@
   "subMetas": {
     "6c48a": {
       "importer": "texture",
-      "uuid": "3dca80a8-39a7-4ce1-b829-c7bcfb3dbc8b@6c48a",
+      "uuid": "442e67ef-1b2d-41fd-9ef9-8657e43f925b@6c48a",
       "displayName": "nowaday",
       "id": "6c48a",
       "name": "texture",
@@ -22,7 +22,7 @@
         "mipfilter": "none",
         "anisotropy": 0,
         "isUuid": true,
-        "imageUuidOrDatabaseUri": "3dca80a8-39a7-4ce1-b829-c7bcfb3dbc8b",
+        "imageUuidOrDatabaseUri": "442e67ef-1b2d-41fd-9ef9-8657e43f925b",
         "visible": false
       },
       "ver": "1.0.22",
@@ -34,7 +34,7 @@
     },
     "f9941": {
       "importer": "sprite-frame",
-      "uuid": "3dca80a8-39a7-4ce1-b829-c7bcfb3dbc8b@f9941",
+      "uuid": "442e67ef-1b2d-41fd-9ef9-8657e43f925b@f9941",
       "displayName": "nowaday",
       "id": "f9941",
       "name": "spriteFrame",
@@ -114,7 +114,7 @@
           ]
         },
         "isUuid": true,
-        "imageUuidOrDatabaseUri": "3dca80a8-39a7-4ce1-b829-c7bcfb3dbc8b@6c48a",
+        "imageUuidOrDatabaseUri": "442e67ef-1b2d-41fd-9ef9-8657e43f925b@6c48a",
         "atlasUuid": ""
       },
       "ver": "1.0.12",
@@ -129,6 +129,6 @@
     "hasAlpha": true,
     "type": "sprite-frame",
     "fixAlphaTransparencyArtifacts": false,
-    "redirect": "3dca80a8-39a7-4ce1-b829-c7bcfb3dbc8b@6c48a"
+    "redirect": "442e67ef-1b2d-41fd-9ef9-8657e43f925b@6c48a"
   }
 }

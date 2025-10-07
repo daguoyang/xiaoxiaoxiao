@@ -2,7 +2,7 @@
   "ver": "1.0.27",
   "importer": "image",
   "imported": true,
-  "uuid": "435fa5f7-a793-4046-960e-386454c1e93c",
+  "uuid": "5862df99-965e-4268-9c99-606980b136ee",
   "files": [
     ".json",
     ".png"
@@ -10,7 +10,7 @@
   "subMetas": {
     "6c48a": {
       "importer": "texture",
-      "uuid": "435fa5f7-a793-4046-960e-386454c1e93c@6c48a",
+      "uuid": "5862df99-965e-4268-9c99-606980b136ee@6c48a",
       "displayName": "stepsbg",
       "id": "6c48a",
       "name": "texture",
@@ -22,7 +22,7 @@
         "mipfilter": "none",
         "anisotropy": 0,
         "isUuid": true,
-        "imageUuidOrDatabaseUri": "435fa5f7-a793-4046-960e-386454c1e93c",
+        "imageUuidOrDatabaseUri": "5862df99-965e-4268-9c99-606980b136ee",
         "visible": false
       },
       "ver": "1.0.22",
@@ -34,7 +34,7 @@
     },
     "f9941": {
       "importer": "sprite-frame",
-      "uuid": "435fa5f7-a793-4046-960e-386454c1e93c@f9941",
+      "uuid": "5862df99-965e-4268-9c99-606980b136ee@f9941",
       "displayName": "stepsbg",
       "id": "f9941",
       "name": "spriteFrame",
@@ -114,7 +114,7 @@
           ]
         },
         "isUuid": true,
-        "imageUuidOrDatabaseUri": "435fa5f7-a793-4046-960e-386454c1e93c@6c48a",
+        "imageUuidOrDatabaseUri": "5862df99-965e-4268-9c99-606980b136ee@6c48a",
         "atlasUuid": ""
       },
       "ver": "1.0.12",
@@ -129,6 +129,6 @@
     "hasAlpha": true,
     "type": "sprite-frame",
     "fixAlphaTransparencyArtifacts": false,
-    "redirect": "435fa5f7-a793-4046-960e-386454c1e93c@6c48a"
+    "redirect": "5862df99-965e-4268-9c99-606980b136ee@6c48a"
   }
 }
