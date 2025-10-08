@@ -36,7 +36,6 @@ export class LoadingScene extends BaseViewCmpt {
     const urls = [
       'prefab/ui/acrossView',
       'prefab/ui/homeView',
-      'prefab/ui/gameView',
     ];
     ResLoadHelper.preloadPath(
       urls,

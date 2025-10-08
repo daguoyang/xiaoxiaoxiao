@@ -28,12 +28,13 @@ export class NotificationWidget extends BaseViewCmpt {
                 label.setPosition(this.originalLabelPos);
             }
             
-            // 检查是否是体力相关的提示，如果是则向下偏移到牌子区域
-            if (str.includes('+') || str.includes('体力') || str.includes('心') || str.includes('获得')) {
+            // 仅在体力奖励类提示时做位置微调，避免道具/炸弹类提示被误偏移出提示框
+            const isHeartTip = /体力|心/.test(str);
+            if (isHeartTip) {
                 const currentPos = label.position;
-                // 向下偏移60像素，让文字显示在牌子区域而不是小猫身上
+                // 向下偏移到牌子区域（仅体力提示适用）
                 label.setPosition(currentPos.x, currentPos.y - 60, currentPos.z);
-                console.log(`💖 调整体力奖励文字位置: "${str}" 向下偏移60像素`);
+                console.log(`💖 体力奖励提示位置微调: "${str}" 向下偏移60px`);
             }
         }
     }

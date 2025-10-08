@@ -10,7 +10,7 @@ import { CocosHelper } from '../../helpers/cocosHelper';
 import { GlobalFuncHelper } from '../../helpers/globalFuncHelper';
 import { ResLoadHelper } from '../../helpers/resLoadHelper';
 import { ToolsHelper } from '../../helpers/toolsHelper';
-import { Advertise } from '../../wx/advertise';
+// Advertise is loaded lazily to avoid bloating the first screen bundle
 import { GameGridManager } from './gridManagerCmpt';
 import { gridCmpt } from './item/gridCmpt';
 import { rocketCmpt } from './item/rocketCmpt';
@@ -110,7 +110,12 @@ export class SweetMatchGameView extends BaseViewCmpt {
     /** 初始化 */
     async loadExtraData(lv: number) {
         App.view.closeView(ViewName.Single.eHomeView);
-        Advertise.showInterstitialAds();
+        try {
+            const { Advertise } = await import('../../wx/advertise');
+            Advertise.showInterstitialAds();
+        } catch (e) {
+            console.warn('lazy load advertise failed:', e);
+        }
         this.level = lv;
         this.data = await LevelConfig.getLevelData(lv);
         App.gameLogic.blockCount = this.data.blockCount;
@@ -1761,7 +1766,10 @@ export class SweetMatchGameView extends BaseViewCmpt {
                 break;
         }
         // 显示广告获取道具
-        Advertise.showVideoAdsForTool(
+        (async () => {
+            try {
+                const { Advertise } = await import('../../wx/advertise');
+                Advertise.showVideoAdsForTool(
             type,
             () => {
                 // 广告播放成功，获得道具
@@ -1776,7 +1784,11 @@ export class SweetMatchGameView extends BaseViewCmpt {
                 console.log("广告播放失败或用户取消");
                 App.view.showMsgTips("未获得道具");
             }
-        );
+                );
+            } catch (e) {
+                console.warn('lazy load advertise failed:', e);
+            }
+        })();
     }
     private isUsingBomb: boolean = false;
     /** 道具 */
@@ -1832,7 +1844,10 @@ export class SweetMatchGameView extends BaseViewCmpt {
         console.log(`游戏中道具${toolType}不足，直接跳转观看广告`);
         
         // 直接观看广告
-        Advertise.showVideoAdsForTool(
+        (async () => {
+            try {
+                const { Advertise } = await import('../../wx/advertise');
+                Advertise.showVideoAdsForTool(
             toolType,
             () => {
                 // 广告播放成功，获得道具
@@ -1855,7 +1870,11 @@ export class SweetMatchGameView extends BaseViewCmpt {
                 console.log("广告播放失败或用户取消");
                 App.view.showMsgTips("未获得道具");
             }
-        );
+                );
+            } catch (e) {
+                console.warn('lazy load advertise failed:', e);
+            }
+        })();
     }
 
     /**

@@ -2,32 +2,8 @@
   "__version__": "1.0.9",
   "modules": {
     "cache": {
-      "2d": {
-        "_value": true
-      },
-      "3d": {
-        "_value": false
-      },
-      "animation": {
-        "_value": true
-      },
-      "audio": {
-        "_value": true
-      },
       "base": {
         "_value": true
-      },
-      "custom-pipeline": {
-        "_value": false
-      },
-      "debug-renderer": {
-        "_value": false
-      },
-      "dragon-bones": {
-        "_value": false
-      },
-      "geometry-renderer": {
-        "_value": false
       },
       "gfx-webgl": {
         "_value": true
@@ -35,48 +11,35 @@
       "gfx-webgl2": {
         "_value": true
       },
-      "graphcis": {
+      "animation": {
         "_value": true
       },
-      "graphics": {
+      "skeletal-animation": {
+        "_value": false
+      },
+      "3d": {
+        "_value": false
+      },
+      "meshopt": {
         "_value": true
       },
-      "intersection-2d": {
-        "_value": false
-      },
-      "light-probe": {
-        "_value": false
-      },
-      "marionette": {
+      "2d": {
         "_value": true
       },
-      "occlusion-query": {
+      "xr": {
         "_value": false
+      },
+      "ui": {
+        "_value": true
       },
       "particle": {
-        "_value": true
-      },
-      "particle-2d": {
-        "_value": true
+        "_value": false
       },
       "physics": {
-        "_option": "physics-cannon",
-        "_value": false
-      },
-      "physics-2d": {
-        "_option": "physics-2d-box2d",
-        "_value": false
-      },
-      "physics-2d-box2d": {
-        "_value": true
-      },
-      "physics-2d-builtin": {
-        "_value": true
+        "_value": false,
+        "_option": "physics-cannon"
       },
       "physics-ammo": {
-        "_value": true
-      },
-      "physics-builtin": {
         "_value": true
       },
       "physics-cannon": {
@@ -85,35 +48,51 @@
       "physics-physx": {
         "_value": true
       },
-      "primitive": {
+      "physics-builtin": {
+        "_value": true
+      },
+      "physics-2d": {
+        "_value": false,
+        "_option": "physics-2d-box2d"
+      },
+      "physics-2d-box2d": {
+        "_value": true
+      },
+      "physics-2d-builtin": {
+        "_value": true
+      },
+      "intersection-2d": {
         "_value": false
       },
-      "procedural-animation": {
-        "_value": true
+      "primitive": {
+        "_value": false
       },
       "profiler": {
         "_value": true
       },
-      "skeletal-animation": {
+      "occlusion-query": {
         "_value": false
       },
-      "spine": {
+      "geometry-renderer": {
         "_value": false
       },
-      "terrain": {
+      "debug-renderer": {
         "_value": false
       },
-      "tiled-map": {
-        "_value": false
-      },
-      "tween": {
+      "particle-2d": {
         "_value": true
       },
-      "ui": {
+      "audio": {
         "_value": true
       },
       "video": {
         "_value": false
+      },
+      "webview": {
+        "_value": false
+      },
+      "tween": {
+        "_value": true
       },
       "websocket": {
         "_value": false
@@ -121,11 +100,35 @@
       "websocket-server": {
         "_value": false
       },
-      "webview": {
+      "terrain": {
         "_value": false
       },
-      "xr": {
+      "light-probe": {
         "_value": false
+      },
+      "tiled-map": {
+        "_value": false
+      },
+      "spine": {
+        "_value": false
+      },
+      "dragon-bones": {
+        "_value": false
+      },
+      "marionette": {
+        "_value": true
+      },
+      "procedural-animation": {
+        "_value": false
+      },
+      "custom-pipeline": {
+        "_value": false
+      },
+      "graphcis": {
+        "_value": true
+      },
+      "graphics": {
+        "_value": true
       }
     },
     "custom_features": {
@@ -143,9 +146,7 @@
       "gfx-webgl2",
       "marionette",
       "meshopt",
-      "particle",
       "particle-2d",
-      "procedural-animation",
       "profiler",
       "tween",
       "ui"

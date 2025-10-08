@@ -15,6 +15,7 @@
     "fix:dry-run": "python3 audit_and_fix.py --fix --dry-run",
     "fix:identifiers": "python3 tools/defingerprint/identifier_renamer.py --project . --generate && python3 tools/defingerprint/identifier_renamer.py --project . --apply --dry-run",
     "fix:assets": "python3 tools/defingerprint/asset_defingerprinter.py --project . --dry-run",
-    "ci:check": "npm run audit:similarity && npm run audit:assets && npm run audit:uuid"
+    "ci:check": "npm run audit:similarity && npm run audit:assets && npm run audit:uuid",
+    "postbuild:wechat": "node tools/post_build_finalize.js build/wechatgame --uuid-map uuid_remaining_map_20251008_035957.json --logo ./custom/logo.png --slogan ./custom/slogan.png"
   }
 }

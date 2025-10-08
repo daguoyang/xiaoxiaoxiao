@@ -7,7 +7,7 @@ import { ViewName } from '../../definitions/viewNameConst';
 import { App } from '../../core/app';
 import { CocosHelper } from '../../helpers/cocosHelper';
 import { GlobalFuncHelper } from '../../helpers/globalFuncHelper';
-import { Advertise } from '../../wx/advertise';
+// Advertise is loaded lazily on demand to keep first screen bundle smaller
 import { gridCmpt } from './item/gridCmpt';
 const { ccclass, property } = _decorator;
 
@@ -120,10 +120,12 @@ export class LevelSelectController extends BaseViewCmpt {
     }
 
     /** 体力不足直接看广告 */
-    showHeartInsufficientDialog() {
+    async showHeartInsufficientDialog() {
         console.log("体力不足，直接跳转观看广告");
         // 直接观看广告
-        Advertise.showVideoAdsForHeart(
+        try {
+            const { Advertise } = await import('../../wx/advertise');
+            Advertise.showVideoAdsForHeart(
             () => {
                 // 广告播放成功，获得体力，直接开始游戏
                 console.log("广告播放完成，获得体力，开始游戏");
@@ -138,18 +140,23 @@ export class LevelSelectController extends BaseViewCmpt {
                 console.log("广告播放失败或用户取消");
                 App.view.showMsgTips("未获得体力，无法开始游戏");
             }
-        );
+            );
+        } catch (e) {
+            console.warn('lazy load advertise failed:', e);
+        }
     }
 
     /** 道具不足直接看广告 */
-    showToolInsufficientDialog(toolIndex: number) {
+    async showToolInsufficientDialog(toolIndex: number) {
         const toolNames = ["", "横向导弹", "炸弹", "五消道具"];
         const toolTypes = [null, Bomb.hor, Bomb.bomb, Bomb.allSame];
         
         console.log(`道具${toolIndex}不足，直接跳转观看广告`);
         
         // 直接观看广告
-        Advertise.showVideoAdsForTool(
+        try {
+            const { Advertise } = await import('../../wx/advertise');
+            Advertise.showVideoAdsForTool(
             toolTypes[toolIndex],
             () => {
                 // 广告播放成功，获得道具
@@ -171,7 +178,10 @@ export class LevelSelectController extends BaseViewCmpt {
                 console.log("广告播放失败或用户取消");
                 App.view.showMsgTips("未获得道具");
             }
-        );
+            );
+        } catch (e) {
+            console.warn('lazy load advertise failed:', e);
+        }
     }
 
     /** 开始游戏的逻辑 */

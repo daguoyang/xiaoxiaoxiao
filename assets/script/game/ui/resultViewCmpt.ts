@@ -5,7 +5,6 @@ import { LevelConfig } from '../../definitions/levelConfig';
 import { ViewName } from '../../definitions/viewNameConst';
 import { App } from '../../core/app';
 import { GlobalFuncHelper } from '../../helpers/globalFuncHelper';
-import { Advertise } from '../../wx/advertise';
 import { gridCmpt } from './item/gridCmpt';
 const { ccclass, property } = _decorator;
 
@@ -122,7 +121,14 @@ export class GameResultController extends BaseViewCmpt {
         App.audio.play('ui_touch_feedback');
         
         // 直接播放广告，不触发微信分享
-        Advertise.showVideoAds();
+        (async () => {
+            try {
+                const { Advertise } = await import('../../wx/advertise');
+                Advertise.showVideoAds();
+            } catch (e) {
+                console.warn('lazy load advertise failed:', e);
+            }
+        })();
     }
     /** 继续游戏按钮 */
     async handleContinueGame() {
@@ -158,7 +164,14 @@ export class GameResultController extends BaseViewCmpt {
             let count = +GlobalFuncHelper.getGold();
             if (count < 200) {
                 App.view.showMsgTips("金币不足")
-                Advertise.showVideoAds();
+                ;(async () => {
+                    try {
+                        const { Advertise } = await import('../../wx/advertise');
+                        Advertise.showVideoAds();
+                    } catch (e) {
+                        console.warn('lazy load advertise failed:', e);
+                    }
+                })();
                 return;
             }
             

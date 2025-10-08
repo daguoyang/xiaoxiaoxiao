@@ -7,7 +7,6 @@ import { PowerUpType, Bomb } from '../definitions/enumConst';
 import { EventName } from '../definitions/eventName';
 import { App } from '../core/app';
 import { GlobalFuncHelper } from '../helpers/globalFuncHelper';
-import { Advertise } from './advertise';
 
 export var IsGetInfo = false;
 
@@ -254,7 +253,10 @@ export class WxManager {
       App.user.rankData.name = info.nickName;
       App.event.emit(EventName.User.InfoUpdate, data);
     }
-    Advertise.init();
+    // Lazy load advertise to avoid bundling it into the first screen
+    import('./advertise').then(({ Advertise }) => {
+      try { Advertise.init(); } catch (e) { console.warn('Advertise.init failed', e); }
+    });
   }
 
   /** 云存储关卡数据 */

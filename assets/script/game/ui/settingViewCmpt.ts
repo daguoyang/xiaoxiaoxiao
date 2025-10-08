@@ -8,8 +8,6 @@ import { App } from '../../core/app';
 import { CocosHelper } from '../../helpers/cocosHelper';
 import { GlobalFuncHelper } from '../../helpers/globalFuncHelper';
 import { StorageHelper, StorageHelperKey } from '../../helpers/storageHelper';
-import { WxManager, WxMgr } from '../../wx/wxManager';
-import { Advertise } from '../../wx/advertise';
 const { ccclass, property } = _decorator;
 
 @ccclass('settingViewCmpt')
@@ -145,26 +143,31 @@ export class GameConfigController extends BaseViewCmpt {
     }
 
     /** 重新开始体力不足直接看广告 */
-    showRestartHeartInsufficientDialog() {
+    async showRestartHeartInsufficientDialog() {
         console.log("重新开始体力不足，直接跳转观看广告");
         
         // 直接观看广告
-        Advertise.showVideoAdsForHeart(
-            () => {
-                // 广告播放成功，获得体力，直接重新开始
-                console.log("广告播放完成，获得体力，重新开始游戏");
-                App.view.showMsgTips("获得1点体力！");
-                // 延迟一下再重新开始游戏
-                setTimeout(() => {
-                    this.restartGame();
-                }, 1000);
-            },
-            () => {
-                // 广告播放失败或用户取消
-                console.log("广告播放失败或用户取消");
-                App.view.showMsgTips("未获得体力，无法重新开始");
-            }
-        );
+        try {
+            const { Advertise } = await import('../../wx/advertise');
+            Advertise.showVideoAdsForHeart(
+                () => {
+                    // 广告播放成功，获得体力，直接重新开始
+                    console.log("广告播放完成，获得体力，重新开始游戏");
+                    App.view.showMsgTips("获得1点体力！");
+                    // 延迟一下再重新开始游戏
+                    setTimeout(() => {
+                        this.restartGame();
+                    }, 1000);
+                },
+                () => {
+                    // 广告播放失败或用户取消
+                    console.log("广告播放失败或用户取消");
+                    App.view.showMsgTips("未获得体力，无法重新开始");
+                }
+            );
+        } catch (e) {
+            console.warn('lazy load advertise failed:', e);
+        }
     }
 
     /** 重新开始游戏的逻辑 */

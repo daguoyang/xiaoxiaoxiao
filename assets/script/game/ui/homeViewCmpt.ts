@@ -11,7 +11,6 @@ import { GlobalFuncHelper } from '../../helpers/globalFuncHelper';
 import { ResLoadHelper } from '../../helpers/resLoadHelper';
 import { StorageHelper, StorageHelperKey } from '../../helpers/storageHelper';
 import { ToolsHelper } from '../../helpers/toolsHelper';
-import { Advertise } from '../../wx/advertise';
 import { SoundType } from '../../core/audioManager';
 const { ccclass, property } = _decorator;
 
@@ -104,7 +103,12 @@ export class MainMenuController extends BaseViewCmpt {
         console.log("this.PagesName[`${pageIndex}`]   " + this.PagesName[`${pageIndex}`])
         this.showSelectedBtn(this.PagesName[`${pageIndex}`]);
         this.initData();//shetting里面初始化事件触发
-        Advertise.showBannerAds();
+        try {
+            const { Advertise } = await import('../../wx/advertise');
+            Advertise.showBannerAds();
+        } catch (e) {
+            console.warn('lazy load advertise failed:', e);
+        }
     }
 
     async initData() {
@@ -260,7 +264,14 @@ export class MainMenuController extends BaseViewCmpt {
     evtGotoShop() {
         // 跳转商店逻辑改为显示广告
         console.log("显示广告");
-        Advertise.showVideoAds();
+        (async () => {
+            try {
+                const { Advertise } = await import('../../wx/advertise');
+                Advertise.showVideoAds();
+            } catch (e) {
+                console.warn('lazy load advertise failed:', e);
+            }
+        })();
     }
 
     openSettingsPanel(node: Node) {
@@ -352,7 +363,14 @@ export class MainMenuController extends BaseViewCmpt {
     activateSharePage() {
         this.playClick();
         console.log("显示广告");
-        Advertise.showVideoAds();
+        (async () => {
+            try {
+                const { Advertise } = await import('../../wx/advertise');
+                Advertise.showVideoAds();
+            } catch (e) {
+                console.warn('lazy load advertise failed:', e);
+            }
+        })();
     }
 
     /**

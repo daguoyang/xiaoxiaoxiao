@@ -5,7 +5,6 @@ import { ViewName } from '../../definitions/viewNameConst';
 import { App } from '../../core/app';
 import { CocosHelper } from '../../helpers/cocosHelper';
 import { GlobalFuncHelper } from '../../helpers/globalFuncHelper';
-import { Advertise } from '../../wx/advertise';
 const { ccclass, property } = _decorator;
 
 /**
@@ -45,7 +44,14 @@ export class ShopController extends BaseViewCmpt {
         
         // 显示广告
         console.log("显示广告");
-        Advertise.showVideoAds();
+        (async () => {
+            try {
+                const { Advertise } = await import('../../wx/advertise');
+                Advertise.showVideoAds();
+            } catch (e) {
+                console.warn('lazy load advertise failed:', e);
+            }
+        })();
         
         // 根据按钮类型给予不同奖励
         switch (btn.name) {
