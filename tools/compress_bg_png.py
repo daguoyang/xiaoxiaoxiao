@@ -9,7 +9,8 @@ from PIL import Image
 
 SRC = 'assets/res/ui/Sprite/acheck/bg.png'
 BACKUP = 'tools/backup_images/bg_original.png'
-TARGET_BYTES = 600 * 1024  # 600KB
+# Target ~220KB; adjust as needed to get < 4MB main pack
+TARGET_BYTES = 240 * 1024
 
 def ensure_backup():
     os.makedirs(os.path.dirname(BACKUP), exist_ok=True)
@@ -20,8 +21,7 @@ def ensure_backup():
 def size_of(path):
     return os.path.getsize(path)
 
-def try_quantize(colors):
-    img = Image.open(SRC).convert('RGBA')
+def try_quantize(img, colors):
     # Use adaptive palette (MEDIANCUT). Disable dithering for cleaner UI gradients.
     pal = img.convert('P', palette=Image.ADAPTIVE, colors=colors, dither=Image.NONE)
     # Convert back to RGBA using the palette to preserve alpha, then save as PNG
@@ -35,15 +35,27 @@ def main():
         print(f'❌ 未找到 {SRC}')
         return
     ensure_backup()
-    # Try decreasing palette sizes until under target
-    for c in [256, 192, 160, 128, 96, 64]:
-        sz = try_quantize(c)
-        print(f'  尝试 {c} 色 -> {sz/1024:.1f}KB')
-        if sz <= TARGET_BYTES:
-            print(f'✅ 成功：使用 {c} 色，文件大小 {sz/1024:.1f}KB')
-            return
-    print('⚠️ 未能达到目标大小，已使用最小调色板保存（64色）。')
+    if not os.path.exists(SRC):
+        print('源文件不存在')
+        return
+    base = Image.open(SRC).convert('RGBA')
+    # Multi-pass: try palette levels and optional downscale steps
+    scales = [1.0, 0.9, 0.85, 0.8, 0.75]
+    palettes = [256, 192, 160, 144, 128, 112, 96, 80, 64, 48, 40, 32]
+    for s in scales:
+        if s != 1.0:
+            w, h = base.size
+            img = base.resize((int(w*s), int(h*s)), Image.LANCZOS)
+            print(f'  ⬇️ 缩放到 {int(w*s)}x{int(h*s)}')
+        else:
+            img = base
+        for c in palettes:
+            sz = try_quantize(img, c)
+            print(f'  尝试 {c} 色 -> {sz/1024:.1f}KB')
+            if sz <= TARGET_BYTES:
+                print(f'✅ 成功：缩放 {s*100:.0f}% + {c} 色，文件大小 {sz/1024:.1f}KB')
+                return
+    print('⚠️ 未能达到目标大小，已使用最小设置保存。')
 
 if __name__ == '__main__':
     main()
-

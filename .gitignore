@@ -31,7 +31,18 @@ node_modules/
 
 # Backup directories and backup UI assets
 uuid_backup_*/
+uuid_backup/
 assets/.backup_original_ui/
+assets/.backup_original_audio/
+source_snapshot_*/
+backup_starfield_*/
+prefab_fix_backup_*/
+surgical_fix_backup_*/
+.to_delete_backups/
+*_backup_original.*
+*_original.*
+config_backup*/
+tools/backup_images/
 
 # Editor profiles/settings packages (to be generated or templated)
 profiles/v2/packages/

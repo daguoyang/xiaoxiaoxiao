@@ -1,0 +1,14 @@
+{
+  "name": "auto-drop-console",
+  "version": "1.0.0",
+  "description": "Auto remove console.* from non-engine JS after build (WeChat and others).",
+  "author": "local",
+  "engines": { "cocos": ">=3.6.0" },
+  "main": "main.js",
+  "contributions": {
+    "builder": {
+      "hooks": "./hooks"
+    }
+  }
+}
+

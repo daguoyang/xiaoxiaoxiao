@@ -149,6 +149,32 @@
           }
         }, 
         "displayName": "resources"
+      },
+      "custom_start_scene_bundle": {
+        "configs": {
+          "miniGame": {
+            "configMode": "overwrite",
+            "overwriteSettings": {
+              "wechatgame": {
+                "compressionType": "subpackage",
+                "isRemote": false
+              }
+            }
+          },
+          "native": {
+            "preferredOptions": {
+              "compressionType": "merge_dep",
+              "isRemote": false
+            }
+          },
+          "web": {
+            "preferredOptions": {
+              "compressionType": "merge_dep",
+              "isRemote": false
+            }
+          }
+        },
+        "displayName": "start-scene"
       }
     }
   }, 

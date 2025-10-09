@@ -9,7 +9,7 @@
         "_value": true
       },
       "gfx-webgl2": {
-        "_value": true
+        "_value": false
       },
       "animation": {
         "_value": true
@@ -21,7 +21,7 @@
         "_value": false
       },
       "meshopt": {
-        "_value": true
+        "_value": false
       },
       "2d": {
         "_value": true
@@ -68,7 +68,7 @@
         "_value": false
       },
       "profiler": {
-        "_value": true
+        "_value": false
       },
       "occlusion-query": {
         "_value": false
@@ -143,11 +143,8 @@
       "audio",
       "base",
       "gfx-webgl",
-      "gfx-webgl2",
       "marionette",
-      "meshopt",
       "particle-2d",
-      "profiler",
       "tween",
       "ui"
     ],

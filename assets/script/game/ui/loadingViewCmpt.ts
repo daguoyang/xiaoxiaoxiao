@@ -1,4 +1,4 @@
-import { _decorator, Node, UITransform, AssetManager } from 'cc';
+import { _decorator, Node, UITransform, AssetManager, assetManager } from 'cc';
 import { BaseViewCmpt } from '../../base/baseViewCmpt';
 import { ViewName } from '../../definitions/viewNameConst';
 import { App } from '../../core/app';
@@ -12,6 +12,7 @@ export class LoadingScene extends BaseViewCmpt {
   private spPro: Node = null;
   private barMaxWidth = 0;
   private lbPro: Node = null;
+  private _bundleReady = false;
 
   onLoad() {
     super.onLoad();
@@ -35,8 +36,18 @@ export class LoadingScene extends BaseViewCmpt {
   private _startPreload() {
     const urls = [
       'prefab/ui/acrossView',
-      'prefab/ui/homeView',
+      // homeView moved to on-demand loading to reduce main package size
+      // 'prefab/ui/homeView',
     ];
+    // Ensure start-scene bundle is loaded when packaged as subpackage
+    assetManager.loadBundle('start-scene', (err, bundle) => {
+      if (err) {
+        console.warn('[LoadingView] loadBundle start-scene failed:', err);
+      } else {
+        console.log('[LoadingView] start-scene bundle loaded');
+        this._bundleReady = true;
+      }
+    });
     ResLoadHelper.preloadPath(
       urls,
       (finish: number, total: number, _item: AssetManager.RequestItem) => this._onProgress(finish, total),
@@ -58,6 +69,13 @@ export class LoadingScene extends BaseViewCmpt {
   private _onComplete() {
     console.log('[LoadingView] preload complete');
     this.scheduleOnce(() => {
+      if (!this._bundleReady) {
+        // In case bundle callback comes slightly later, try to wait a short while
+        setTimeout(() => {
+          App.view.openView(ViewName.Single.eAcrossView);
+        }, 100);
+        return;
+      }
       // App.view.openView(ViewName.Single.eHomeView);
       App.view.openView(ViewName.Single.eAcrossView);
     }, 1);
