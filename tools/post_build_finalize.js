@@ -5,7 +5,11 @@
  * - 可选：将自定义 logo.png / slogan.png 覆盖到构建目录根（替换 Cocos 默认图）
  *
  * 用法：
- *   node tools/post_build_finalize.js <build_dir> [--uuid-map <file>] [--logo <file>] [--slogan <file>]
+ *   node tools/post_build_finalize.js <build_dir>
+ *       [--uuid-map <file>] [--logo <file>] [--slogan <file>]
+ *       [--no-drop-console]
+ *       [--no-engine-plugin] [--lib-version <v>] [--appid <id>]
+ *       [--sig <string>]
  *
  * 说明：
  * - 若未提供 --uuid-map，将自动寻找 uuid_remaining_map_*.json 的最新文件；找不到则跳过
@@ -22,13 +26,27 @@ function parseArgs() {
     console.log('用法: node tools/post_build_finalize.js <build_dir> [--uuid-map <file>] [--logo <file>] [--slogan <file>]');
     process.exit(1);
   }
-  const opts = { buildDir: args[0], uuidMap: null, logo: null, slogan: null, dropConsole: true };
+  const opts = {
+    buildDir: args[0],
+    uuidMap: null,
+    logo: null,
+    slogan: null,
+    dropConsole: true,
+    noEnginePlugin: false,
+    libVersion: null,
+    appid: null,
+    sig: null,
+  };
   for (let i = 1; i < args.length; i++) {
     const a = args[i];
     if (a === '--uuid-map') opts.uuidMap = args[++i];
     else if (a === '--logo') opts.logo = args[++i];
     else if (a === '--slogan') opts.slogan = args[++i];
     else if (a === '--no-drop-console') opts.dropConsole = false;
+    else if (a === '--no-engine-plugin') opts.noEnginePlugin = true;
+    else if (a === '--lib-version') opts.libVersion = args[++i];
+    else if (a === '--appid') opts.appid = args[++i];
+    else if (a === '--sig') opts.sig = args[++i];
   }
   return opts;
 }
@@ -50,7 +68,7 @@ function walk(dir, filterJs = true, excludes = []) {
   const out = [];
   for (const e of fs.readdirSync(dir)) {
     const p = path.join(dir, e);
-    const rel = p.replace(/^\\?\.\\//, '');
+    const rel = p.replace(/\\/g, '/').replace(/^\.\//, '');
     if (excludes.some(ex => rel.includes(ex))) continue;
     const st = fs.statSync(p);
     if (st.isDirectory()) out.push(...walk(p, filterJs, excludes));
@@ -73,8 +91,74 @@ function dropConsoleInFile(file) {
   return 0;
 }
 
+function patchJsonFile(file, mutator) {
+  if (!fs.existsSync(file)) return { changed: false, reason: 'missing' };
+  try {
+    const raw = fs.readFileSync(file, 'utf8');
+    const obj = JSON.parse(raw);
+    const before = JSON.stringify(obj);
+    const afterObj = mutator(obj) || obj;
+    const after = JSON.stringify(afterObj);
+    if (after !== before) {
+      fs.writeFileSync(file, JSON.stringify(afterObj, null, 2));
+      return { changed: true };
+    }
+    return { changed: false };
+  } catch (e) {
+    return { changed: false, error: e.message };
+  }
+}
+
+function disableEnginePlugin(buildDir) {
+  const gameJson = path.join(buildDir, 'game.json');
+  const importMapJs = path.join(buildDir, 'src', 'import-map.js');
+  const res1 = patchJsonFile(gameJson, (cfg) => {
+    if (cfg && cfg.plugins && cfg.plugins.cocos) {
+      delete cfg.plugins;
+    }
+    return cfg;
+  });
+  let res2 = { changed: false };
+  if (fs.existsSync(importMapJs)) {
+    const src = fs.readFileSync(importMapJs, 'utf8');
+    const replaced = src.replace(/"plugin:cocos\//g, '"../cocos-js/');
+    if (replaced !== src) {
+      fs.writeFileSync(importMapJs, replaced);
+      res2.changed = true;
+    }
+  }
+  return { game: res1, importMap: res2 };
+}
+
+function setWechatProjectConfig(buildDir, libVersion, appid) {
+  const proj = path.join(buildDir, 'project.config.json');
+  const res = patchJsonFile(proj, (cfg) => {
+    if (!cfg || typeof cfg !== 'object') return cfg;
+    if (libVersion) cfg.libVersion = libVersion;
+    if (appid) cfg.appid = appid;
+    return cfg;
+  });
+  return res;
+}
+
+function injectBuildSig(buildDir, sig) {
+  const gameJs = path.join(buildDir, 'game.js');
+  if (!fs.existsSync(gameJs)) return { injected: false, reason: 'missing game.js' };
+  const stamp = new Date().toISOString();
+  const defaultSig = `definger-d3-${stamp}`;
+  const payload = {
+    sig: sig || defaultSig,
+    ts: stamp,
+  };
+  const snippet = `;try{globalThis.BUILD_SIG=${JSON.stringify(payload)};globalThis.__BUILD_SIG=globalThis.BUILD_SIG;}catch(e){}`;
+  const raw = fs.readFileSync(gameJs, 'utf8');
+  if (raw.includes('globalThis.BUILD_SIG')) return { injected: false, reason: 'exists' };
+  fs.writeFileSync(gameJs, snippet + '\n' + raw);
+  return { injected: true };
+}
+
 async function main() {
-  const { buildDir, uuidMap, logo, slogan, dropConsole } = parseArgs();
+  const { buildDir, uuidMap, logo, slogan, dropConsole, noEnginePlugin, libVersion, appid, sig } = parseArgs();
   if (!fs.existsSync(buildDir)) {
     console.error(`构建目录不存在: ${buildDir}`);
     process.exit(1);
@@ -92,7 +176,7 @@ async function main() {
   }
 
   // 2) 覆盖 logo/slogan（可选）
-  console.log(`\n[2/3] 覆盖构建图标（可选）`);
+  console.log(`\n[2/5] 覆盖构建图标（可选）`);
   const logoRes = copyIfProvided(logo, path.join(buildDir, 'logo.png'));
   if (logo) console.log(logoRes.copied ? '  ✅ logo.png 已覆盖' : `  ⚠️ logo.png 未覆盖: ${logoRes.error || '未知原因'}`);
   const sloganRes = copyIfProvided(slogan, path.join(buildDir, 'slogan.png'));
@@ -100,15 +184,35 @@ async function main() {
 
   // 3) 去除 console 输出（默认启用，可用 --no-drop-console 关闭）
   if (dropConsole) {
-    console.log(`\n[3/3] 去除 console 输出（非引擎代码）`);
+    console.log(`\n[3/5] 去除 console 输出（非引擎代码）`);
     const excludes = ['cocos/', 'cocos-js/'];
     const jsFiles = walk(buildDir, true, excludes);
     let totalSaved = 0;
     for (const f of jsFiles) totalSaved += dropConsoleInFile(f);
     console.log(`  ✅ 已处理 ${jsFiles.length} 个 JS 文件，减少 ${Math.round(totalSaved/1024)}KB`);
   } else {
-    console.log(`\n[3/3] 去除 console 输出：已跳过`);
+    console.log(`\n[3/5] 去除 console 输出：已跳过`);
   }
+
+  // 4) 关闭引擎插件模式 / 设置 libVersion / appid（可选）
+  if (noEnginePlugin || libVersion || appid) {
+    console.log(`\n[4/5] WeChat 配置兜底（引擎插件/版本号/AppID）`);
+    if (noEnginePlugin) {
+      const res = disableEnginePlugin(buildDir);
+      const im = res.importMap.changed ? 'import-map.js 已改写' : 'import-map.js 未改写';
+      const gj = res.game.changed ? 'game.json 已去除 plugins' : 'game.json 无需修改或缺失';
+      console.log(`  ✅ 关闭引擎插件: ${gj}；${im}`);
+    }
+    if (libVersion || appid) {
+      const res = setWechatProjectConfig(buildDir, libVersion, appid);
+      console.log(res.changed ? '  ✅ project.config.json 已写入' : '  ℹ️ project.config.json 无需修改或缺失');
+    }
+  }
+
+  // 5) 注入构建签名（可选；默认生成）
+  const sigRes = injectBuildSig(buildDir, sig);
+  if (sigRes.injected) console.log(`\n[5/5] 已注入 BUILD_SIG`);
+  else console.log(`\n[5/5] BUILD_SIG: ${sigRes.reason === 'exists' ? '已存在，跳过' : '注入失败，缺少入口脚本'}`);
 
   console.log('\n🎉 构建收尾完成');
 }

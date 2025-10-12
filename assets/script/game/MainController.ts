@@ -5,6 +5,7 @@ import { EventName } from '../definitions/eventName';
 import { LevelConfig } from '../definitions/levelConfig';
 import { ViewName } from '../definitions/viewNameConst';
 import { App } from '../core/app';
+import { Kernel } from '../core/kernel';
 const { ccclass, property } = _decorator;
 
 @ccclass('MainController')
@@ -14,7 +15,7 @@ export class MainController extends BaseNodeCmpt {
 
     onLoad() {
         super.onLoad();
-        App.setup(this.canvase);
+        Kernel.boot(this.canvase);
         this.initView();
         this.connectServer();
     }

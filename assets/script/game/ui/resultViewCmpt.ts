@@ -1,4 +1,4 @@
-import { _decorator, Node, tween, v3 } from 'cc';
+import { _decorator, Node, tween, v3, UITransform, view } from 'cc';
 import { BaseViewCmpt } from '../../base/baseViewCmpt';
 import { EventName } from '../../definitions/eventName';
 import { LevelConfig } from '../../definitions/levelConfig';
@@ -18,6 +18,8 @@ export class GameResultController extends BaseViewCmpt {
     onLoad() {
         super.onLoad();
         this.star = this.viewList.get('animNode/win/star');
+        // 兜底一次，避免极端情况下未触发动画时仍能适配
+        this.applyResponsiveMargin();
     }
 
     async loadExtraData(lv: number, isWin: boolean, coutArr: any[], starCount: number) {
@@ -34,6 +36,8 @@ export class GameResultController extends BaseViewCmpt {
         this.isWin = isWin;
         this.viewList.get('animNode/win').active = isWin;
         this.viewList.get('animNode/lose').active = !isWin;
+        // 状态切换后再做一次适配（等待一帧让布局完成）
+        this.scheduleOnce(() => this.applyResponsiveMargin(), 0);
         
         // 检查各种可能的按钮路径
         let continueBtnWin = this.viewList.get('animNode/win/continueBtn');
@@ -62,6 +66,85 @@ export class GameResultController extends BaseViewCmpt {
 
     handleLose() {
 
+    }
+
+    /**
+     * 让结果弹窗在横向留出边距，避免贴边/溢出
+     * - 不改 UITransform 尺寸与父子关系，仅对容器做等比缩放
+     */
+    private applyResponsiveMargin() {
+        const container = this.viewList.get('animNode') || this.node;
+        const screenW = view.getVisibleSize().width;
+        const wantPadding = 72; // 总留白（左右各约36px），更大显示
+
+        // 计算当前内容宽度：优先取 lose/win 的 bg 节点宽度；若无，则遍历子树最大 UITransform 宽度
+        const tryPaths = ['animNode/lose/bg', 'animNode/win/bg'];
+        let curWidth = 0;
+        for (const p of tryPaths) {
+            const n = this.viewList.get(p);
+            if (n) {
+                const t = n.getComponent(UITransform);
+                if (t) {
+                    curWidth = Math.max(curWidth, t.width * n.scale.x);
+                }
+            }
+        }
+        if (curWidth <= 0) {
+            // 回退：遍历 animNode 子树的最大宽度
+            const stack: Node[] = [container];
+            while (stack.length) {
+                const n = stack.pop();
+                if (!n) break;
+                const t = n.getComponent(UITransform);
+                if (t) curWidth = Math.max(curWidth, t.width * n.scale.x);
+                for (const c of n.children) stack.push(c);
+            }
+        }
+        if (curWidth <= 0) return;
+
+        const maxWidth = Math.max(1, screenW - wantPadding);
+        const scale = Math.min(1, maxWidth / curWidth);
+        const s = Math.min(1, Math.max(0.88, scale)); // 约束 [0.88,1]，更大显示
+        container.setScale(s, s, 1);
+
+        // 再次延迟一帧稳态确认（处理某些异步换图/字体布局）
+        this.scheduleOnce(() => {
+            const again = Math.min(1, Math.max(0.88, (Math.max(1, screenW - wantPadding)) / Math.max(1, this.estimateWidth(container))));
+            container.setScale(again, again, 1);
+        }, 0);
+    }
+
+    private estimateWidth(root: Node): number {
+        let w = 0;
+        const stack: Node[] = [root];
+        while (stack.length) {
+            const n = stack.pop();
+            if (!n) break;
+            const t = n.getComponent(UITransform);
+            if (t) w = Math.max(w, t.width * n.scale.x);
+            for (const c of n.children) stack.push(c);
+        }
+        return w;
+    }
+
+    // 覆盖基础打开动画：将目标缩放收敛到自适应比例，避免动画把比例拉回 1
+    protected openAnim(cb?: Function) {
+        const animNode = this.viewList.get('animNode');
+        if (animNode) {
+            const screenW = view.getVisibleSize().width;
+            const wantPadding = 72;
+            const curWidth = Math.max(1, this.estimateWidth(animNode));
+            const scale = Math.min(1, (screenW - wantPadding) / curWidth);
+            const target = Math.min(1, Math.max(0.88, scale));
+            animNode.setScale(0, 0, 1);
+            tween(animNode)
+                .to(0.2, { scale: v3(target, target, 1) }, { easing: 'backOut' })
+                .call(() => { cb && cb(); })
+                .start();
+        } else {
+            // 兜底：没有 animNode，直接回调
+            cb && cb();
+        }
     }
 
     handleWin(coutArr: any[]) {
