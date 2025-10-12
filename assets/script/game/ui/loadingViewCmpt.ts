@@ -35,9 +35,9 @@ export class LoadingScene extends BaseViewCmpt {
 
   private _startPreload() {
     const urls = [
-      'prefab/ui/acrossView',
+      'prefab/ui/crossPromo',
       // homeView moved to on-demand loading to reduce main package size
-      // 'prefab/ui/homeView',
+      // 'prefab/ui/mainMenu',
     ];
     // Ensure start-scene bundle is loaded when packaged as subpackage
     assetManager.loadBundle('start-scene', (err, bundle) => {
@@ -81,5 +81,4 @@ export class LoadingScene extends BaseViewCmpt {
     }, 1);
   }
 }
-
 

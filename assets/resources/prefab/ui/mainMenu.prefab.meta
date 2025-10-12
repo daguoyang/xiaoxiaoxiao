@@ -2,12 +2,12 @@
   "ver": "1.1.50",
   "importer": "prefab",
   "imported": true,
-  "uuid": "485d18c7-adb3-4a85-8b8d-2d7fad60393d",
+  "uuid": "10e6547f-52fe-4058-99fd-3e1b138d2e2a",
   "files": [
     ".json"
   ],
   "subMetas": {},
   "userData": {
-    "syncNodeName": "acrossView"
+    "syncNodeName": "mainMenu"
   }
 }

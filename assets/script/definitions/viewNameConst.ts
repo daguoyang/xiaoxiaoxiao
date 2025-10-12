@@ -7,11 +7,11 @@ export namespace ViewName {
         /** 跑马灯 */
         eMarquee = 'ui/marquee/marqueeView',
         /** 主界面 */
-        eHomeView = 'ui/homeView',
+        eHomeView = 'ui/mainMenu',
         /** 游戏界面 */
-        eGameView = 'ui/gameView',
+        eGameView = 'ui/gameplayHud',
         /** 结算界面 */
-        eResultView = 'ui/resultView',
+        eResultView = 'ui/resultBoard',
         /** 胜利界面 */
         eWinView = 'ui/winView',
         /** 设置界面 */
@@ -19,7 +19,7 @@ export namespace ViewName {
         /** 暂停界面 */
         ePaurseView = 'ui/paurseView',
         /** 加载界面 */
-        eLoadingView = 'ui/loadingView',
+        eLoadingView = 'ui/startLoading',
         /** 领取奖励界面 */
         eGoldRewrdView = 'ui/goldRewrdView',
         /** 分享界面 */
@@ -31,12 +31,12 @@ export namespace ViewName {
         /** 目标提示 */
         eLevelTargetView = 'ui/levelTargetView',
         /** 游戏中的设置 */
-        esettingGameView = 'ui/settingGameView',
+        esettingGameView = 'ui/inGameOptions',
         /**  模式选择 */
         eChallengeView = 'ui/challengeView',
         /** 新手引导 */
         eGuideView = 'ui/guideView',
-        eAcrossView = 'ui/acrossView',
+        eAcrossView = 'ui/crossPromo',
     }
 
     /** 可以多个同时存在 */

@@ -60,22 +60,22 @@ export class ResourcePreloader {
     private setupDefaultPreloadRules() {
         // 高优先级：核心UI资源
         const highPriorityAssets = [
-            'ui/homeView',          // 主页
-            'ui/gameView',          // 游戏界面
-            'ui/resultView',        // 结算界面
-            'ui/loadingView'        // 加载界面
+            'ui/mainMenu',          // 主页
+            'ui/gameplayHud',       // 游戏界面
+            'ui/resultBoard',       // 结算界面
+            'ui/startLoading'       // 加载界面
         ];
         
         // 中优先级：常用UI资源
         const mediumPriorityAssets = [
             'ui/challengeView',     // 挑战界面
-            'ui/settingGameView'    // 设置界面
+            'ui/inGameOptions'      // 设置界面
         ];
         
         // 低优先级：偶尔使用的资源
         const lowPriorityAssets = [
             'ui/tipsView',          // 提示界面
-            'ui/acrossView'         // 其他界面
+            'ui/crossPromo'         // 其他界面
         ];
         
         const enqueue = (list: string[], pri: 'high'|'medium'|'low') => list.forEach(a => this.addToQueue(a, pri));
@@ -287,10 +287,10 @@ export class ResourcePreloader {
      */
     private predictNextViews(currentView: string) {
         const predictions: { [key: string]: string[] } = {
-            'ui/homeView': ['ui/challengeView', 'ui/settingGameView'],
-            'ui/challengeView': ['ui/gameView'],
-            'ui/gameView': ['ui/resultView', 'ui/settingGameView'],
-            'ui/resultView': ['ui/homeView', 'ui/gameView', 'ui/challengeView']
+            'ui/mainMenu': ['ui/challengeView', 'ui/inGameOptions'],
+            'ui/challengeView': ['ui/gameplayHud'],
+            'ui/gameplayHud': ['ui/resultBoard', 'ui/inGameOptions'],
+            'ui/resultBoard': ['ui/mainMenu', 'ui/gameplayHud', 'ui/challengeView']
         };
         
         const nextViews = predictions[currentView];

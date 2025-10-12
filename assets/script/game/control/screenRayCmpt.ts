@@ -26,13 +26,14 @@ export class screenRayCmpt extends BaseNodeCmpt {
     const p = evt.getUILocation();
     switch (which) {
       case 'start':
-        App.event.emit(EventName.Game.TouchStart, p);
+        // 对外使用新名，EventBridge 会归一到旧名
+        App.event.emit('PointerBegin', p);
         break;
       case 'move':
-        App.event.emit(EventName.Game.TouchMove, p);
+        App.event.emit('PointerDrag', p);
         break;
       case 'end':
-        App.event.emit(EventName.Game.TouchEnd, p);
+        App.event.emit('PointerEnd', p);
         break;
     }
   }

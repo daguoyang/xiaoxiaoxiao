@@ -254,9 +254,10 @@ export class WxManager {
       App.event.emit(EventName.User.InfoUpdate, data);
     }
     // Lazy load advertise to avoid bundling it into the first screen
-    import('./advertise').then(({ Advertise }) => {
-      try { Advertise.init(); } catch (e) { console.warn('Advertise.init failed', e); }
-    });
+    (async () => {
+      try { const { Advertise } = await import('./advertise'); Advertise.init(); }
+      catch (e) { console.warn('Advertise.init failed', e); }
+    })();
   }
 
   /** 云存储关卡数据 */

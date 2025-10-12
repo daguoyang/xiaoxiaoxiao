@@ -2,12 +2,12 @@
   "ver": "1.1.50",
   "importer": "prefab",
   "imported": true,
-  "uuid": "8d60e7ff-4a01-4ed5-b539-85df0558b01d",
+  "uuid": "7ec007d5-2bc8-45c0-b84a-a3f08704296c",
   "files": [
     ".json"
   ],
   "subMetas": {},
   "userData": {
-    "syncNodeName": "settingGameView"
+    "syncNodeName": "resultBoard"
   }
 }

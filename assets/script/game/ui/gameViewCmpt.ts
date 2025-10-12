@@ -14,6 +14,7 @@ import { ToolsHelper } from '../../helpers/toolsHelper';
 import { GameGridManager } from './gridManagerCmpt';
 import { gridCmpt } from './item/gridCmpt';
 import { rocketCmpt } from './item/rocketCmpt';
+import { SelfRotatingComponent } from '../../base/rotateSelf';
 const { ccclass, property } = _decorator;
 
 @ccclass('gameViewCmpt')
@@ -674,9 +675,9 @@ export class SweetMatchGameView extends BaseViewCmpt {
                                 aNode.active = true;
                             }
                             // 停止五消元素的旋转动画
-                            let rotateComponent = node.getComponent('rotateSelf');
+                            let rotateComponent = node.getComponent(SelfRotatingComponent);
                             if (rotateComponent) {
-                                node.removeComponent('rotateSelf');
+                                node.removeComponent(SelfRotatingComponent);
                             }
                             // 重置角度为0，确保不再旋转
                             node.angle = 0;
@@ -2635,9 +2636,9 @@ export class SweetMatchGameView extends BaseViewCmpt {
                     aNode.active = true;
                 }
                 // 停止五消元素的旋转动画
-                let rotateComponent = node.getComponent('rotateSelf');
+                let rotateComponent = node.getComponent(SelfRotatingComponent);
                 if (rotateComponent) {
-                    node.removeComponent('rotateSelf');
+                    node.removeComponent(SelfRotatingComponent);
                     console.log("移除五消元素旋转组件");
                 }
                 // 重置角度为0，确保不再旋转

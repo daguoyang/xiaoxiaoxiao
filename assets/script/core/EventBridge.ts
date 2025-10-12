@@ -9,12 +9,28 @@ interface Subscription {
 
 export class EventBridge extends SingletonClass<EventBridge> {
     private channels = new Map<string, Subscription[]>();
+    // 事件别名映射（对外暴露新名，内部归一旧名）
+    private alias: Record<string, string> = {
+        // pointer 系
+        'PointerBegin': 'TouchStart',
+        'PointerDrag': 'TouchMove',
+        'PointerEnd': 'TouchEnd',
+        // 操作语义
+        'GoOn': 'ContinueGame',
+        'Replay': 'Restart',
+        'ReturnLobby': 'BackHome',
+    };
+
+    private normalize(topic: string): string {
+        return this.alias[topic] || topic;
+    }
 
     protected onDestroy() {
         this.channels.clear();
     }
 
     subscribe(topic: string, fn: Function, ctx: any, priority: number = 0): () => void {
+        topic = this.normalize(topic);
         if (this.isInvalid(ctx)) return () => {};
 
         const subs = this.channels.get(topic) || [];
@@ -26,6 +42,7 @@ export class EventBridge extends SingletonClass<EventBridge> {
     }
 
     async broadcast(topic: string, ...args: any[]): Promise<void> {
+        topic = this.normalize(topic);
         const subs = this.channels.get(topic) || [];
         if (subs.length < 1) return;
 
@@ -47,6 +64,7 @@ export class EventBridge extends SingletonClass<EventBridge> {
     }
 
     emit(topic: string, ...args: any[]): void {
+        topic = this.normalize(topic);
         const subs = this.channels.get(topic) || [];
         if (subs.length < 1) return;
 
