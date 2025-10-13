@@ -9,7 +9,6 @@ import { App } from '../../core/app';
 import { CocosHelper } from '../../helpers/cocosHelper';
 import { GlobalFuncHelper } from '../../helpers/globalFuncHelper';
 import { ResLoadHelper } from '../../helpers/resLoadHelper';
-import { StorageHelper, StorageHelperKey } from '../../helpers/storageHelper';
 import { ToolsHelper } from '../../helpers/toolsHelper';
 import { SoundType } from '../../core/audioManager';
 const { ccclass, property } = _decorator;

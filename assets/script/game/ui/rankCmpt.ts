@@ -9,7 +9,6 @@ import { App } from '../../core/app';
 import { Net } from '../../net/net';
 import { Router } from '../../net/routers';
 import { GlobalFuncHelper } from '../../helpers/globalFuncHelper';
-import { StorageHelper, StorageHelperKey } from '../../helpers/storageHelper';
 import { rankItemCmpt } from './item/rankItemCmpt';
 const { ccclass, property } = _decorator;
 

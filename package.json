@@ -19,6 +19,6 @@
     "preflight": "npm run audit:similarity",
     "audit:build": "node tools/audit_build.js build/wechatgame",
     "postbuild:wechat": "node tools/post_build_finalize.js build/wechatgame --logo ./custom/logo.png --slogan ./custom/slogan.png",
-    "release:phase-d": "node tools/post_build_finalize.js build/wechatgame --no-engine-plugin --lib-version 2.32.3"
+    "release:phase-d": "node tools/post_build_finalize.js build/wechatgame --no-engine-plugin --lib-version 2.32.3 --disturb d3"
   }
 }

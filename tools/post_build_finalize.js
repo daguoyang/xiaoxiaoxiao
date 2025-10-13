@@ -10,6 +10,7 @@
  *       [--no-drop-console]
  *       [--no-engine-plugin] [--lib-version <v>] [--appid <id>]
  *       [--sig <string>]
+ *       [--disturb <tag>]   // e.g. d3
  *
  * 说明：
  * - 若未提供 --uuid-map，将自动寻找 uuid_remaining_map_*.json 的最新文件；找不到则跳过
@@ -36,6 +37,7 @@ function parseArgs() {
     libVersion: null,
     appid: null,
     sig: null,
+    disturb: null,
   };
   for (let i = 1; i < args.length; i++) {
     const a = args[i];
@@ -47,6 +49,7 @@ function parseArgs() {
     else if (a === '--lib-version') opts.libVersion = args[++i];
     else if (a === '--appid') opts.appid = args[++i];
     else if (a === '--sig') opts.sig = args[++i];
+    else if (a === '--disturb') opts.disturb = args[++i] || 'd3';
   }
   return opts;
 }
@@ -157,8 +160,56 @@ function injectBuildSig(buildDir, sig) {
   return { injected: true };
 }
 
+function readJson(file) {
+  try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch { return null; }
+}
+
+function writeJson(file, obj) {
+  try { fs.writeFileSync(file, JSON.stringify(obj, null, 2)); return true; } catch { return false; }
+}
+
+function rotateArray(arr, tag = 'd3') {
+  if (!Array.isArray(arr) || arr.length < 2) return arr;
+  const sum = Array.from(tag).reduce((a, c) => a + c.charCodeAt(0), 0);
+  const k = sum % arr.length;
+  if (k === 0) return arr;
+  return arr.slice(k).concat(arr.slice(0, k));
+}
+
+function disturbSubpackagesAndPreloads(buildDir, tag = 'd3') {
+  const gameJsonPath = path.join(buildDir, 'game.json');
+  const settingsPath = path.join(buildDir, 'src', 'settings.json');
+  const res = { game: false, settings: false };
+
+  const g = readJson(gameJsonPath);
+  if (g) {
+    if (Array.isArray(g.subpackages)) {
+      g.subpackages = rotateArray(g.subpackages, tag);
+    }
+    g.disturb = tag;
+    res.game = writeJson(gameJsonPath, g);
+  }
+
+  const s = readJson(settingsPath);
+  if (s && s.assets) {
+    if (Array.isArray(s.assets.subpackages)) {
+      s.assets.subpackages = rotateArray(s.assets.subpackages, tag);
+    }
+    if (Array.isArray(s.assets.preloadBundles)) {
+      // 兼容对象/字符串两种形式
+      const arr = s.assets.preloadBundles;
+      const mapped = arr.map(it => it && typeof it === 'object' ? it : { bundle: it });
+      const rotated = rotateArray(mapped, tag);
+      s.assets.preloadBundles = rotated;
+    }
+    s.disturb = tag;
+    res.settings = writeJson(settingsPath, s);
+  }
+  return res;
+}
+
 async function main() {
-  const { buildDir, uuidMap, logo, slogan, dropConsole, noEnginePlugin, libVersion, appid, sig } = parseArgs();
+  const { buildDir, uuidMap, logo, slogan, dropConsole, noEnginePlugin, libVersion, appid, sig, disturb } = parseArgs();
   if (!fs.existsSync(buildDir)) {
     console.error(`构建目录不存在: ${buildDir}`);
     process.exit(1);
@@ -176,7 +227,7 @@ async function main() {
   }
 
   // 2) 覆盖 logo/slogan（可选）
-  console.log(`\n[2/5] 覆盖构建图标（可选）`);
+  console.log(`\n[2/6] 覆盖构建图标（可选）`);
   const logoRes = copyIfProvided(logo, path.join(buildDir, 'logo.png'));
   if (logo) console.log(logoRes.copied ? '  ✅ logo.png 已覆盖' : `  ⚠️ logo.png 未覆盖: ${logoRes.error || '未知原因'}`);
   const sloganRes = copyIfProvided(slogan, path.join(buildDir, 'slogan.png'));
@@ -184,19 +235,19 @@ async function main() {
 
   // 3) 去除 console 输出（默认启用，可用 --no-drop-console 关闭）
   if (dropConsole) {
-    console.log(`\n[3/5] 去除 console 输出（非引擎代码）`);
+    console.log(`\n[3/6] 去除 console 输出（非引擎代码）`);
     const excludes = ['cocos/', 'cocos-js/'];
     const jsFiles = walk(buildDir, true, excludes);
     let totalSaved = 0;
     for (const f of jsFiles) totalSaved += dropConsoleInFile(f);
     console.log(`  ✅ 已处理 ${jsFiles.length} 个 JS 文件，减少 ${Math.round(totalSaved/1024)}KB`);
   } else {
-    console.log(`\n[3/5] 去除 console 输出：已跳过`);
+    console.log(`\n[3/6] 去除 console 输出：已跳过`);
   }
 
   // 4) 关闭引擎插件模式 / 设置 libVersion / appid（可选）
   if (noEnginePlugin || libVersion || appid) {
-    console.log(`\n[4/5] WeChat 配置兜底（引擎插件/版本号/AppID）`);
+    console.log(`\n[4/6] WeChat 配置兜底（引擎插件/版本号/AppID）`);
     if (noEnginePlugin) {
       const res = disableEnginePlugin(buildDir);
       const im = res.importMap.changed ? 'import-map.js 已改写' : 'import-map.js 未改写';
@@ -211,8 +262,16 @@ async function main() {
 
   // 5) 注入构建签名（可选；默认生成）
   const sigRes = injectBuildSig(buildDir, sig);
-  if (sigRes.injected) console.log(`\n[5/5] 已注入 BUILD_SIG`);
-  else console.log(`\n[5/5] BUILD_SIG: ${sigRes.reason === 'exists' ? '已存在，跳过' : '注入失败，缺少入口脚本'}`);
+  if (sigRes.injected) console.log(`\n[5/6] 已注入 BUILD_SIG`);
+  else console.log(`\n[5/6] BUILD_SIG: ${sigRes.reason === 'exists' ? '已存在，跳过' : '注入失败，缺少入口脚本'}`);
+
+  // 6) 分包与首屏扰动（可选）
+  if (disturb) {
+    console.log(`\n[6/6] 分包与首屏扰动: 标记 ${disturb}`);
+    const dr = disturbSubpackagesAndPreloads(buildDir, disturb);
+    console.log(`  game.json: ${dr.game ? '✅ 已写入' : '⚠️ 未修改或缺失'}`);
+    console.log(`  src/settings.json: ${dr.settings ? '✅ 已写入' : '⚠️ 未修改或缺失'}`);
+  }
 
   console.log('\n🎉 构建收尾完成');
 }
