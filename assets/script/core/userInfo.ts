@@ -3,7 +3,7 @@ import { RankData } from "../definitions/enumConst";
 import { EventName } from "../definitions/eventName";
 import { Router } from "../net/routers";
 import { GlobalFuncHelper } from "../helpers/globalFuncHelper";
-import { StorageHelper, StorageHelperKey } from "../helpers/storageHelper";
+import { DataStore as StorageHelper, DataKey as StorageHelperKey } from "../helpers/dataStore";
 import { App } from "./app";
 import { SingletonClass } from "./InstanceManager";
 

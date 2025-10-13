@@ -49,9 +49,9 @@ export class gridTargetCmpt extends Component {
 
     /** 初始化星光消除事件系统 */
     private _initializeStarlightEvents(): void {
-        App.event.on(EventName.Game.TouchStart, this.handleStarlightTouchStart, this);
-        App.event.on(EventName.Game.TouchMove, this.handleStarlightTouchMove, this);
-        App.event.on(EventName.Game.TouchEnd, this.handleStarlightTouchEnd, this);
+        App.event.on('PointerBegin', this.handleStarlightTouchStart, this);
+        App.event.on('PointerDrag', this.handleStarlightTouchMove, this);
+        App.event.on('PointerEnd', this.handleStarlightTouchEnd, this);
     }
 
     /** 星光消除触摸开始处理 */

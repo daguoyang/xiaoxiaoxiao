@@ -1,4 +1,4 @@
-import { StorageHelper, StorageHelperKey } from "../helpers/storageHelper";
+import { DataStore as StorageHelper, DataKey as StorageHelperKey } from "../helpers/dataStore";
 import { LevelCfgData, RankData } from "./enumConst";
 
 class config {

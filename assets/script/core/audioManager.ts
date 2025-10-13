@@ -6,7 +6,7 @@
 import { AudioClip, AudioSource, game, js, JsonAsset, Node } from "cc";
 import { PrintError, PrintLog } from "../helpers/logHelper";
 import { ResLoadHelper } from "../helpers/resLoadHelper";
-import { StorageHelper, StorageHelperKey } from "../helpers/storageHelper";
+import { DataStore as StorageHelper, DataKey as StorageHelperKey } from "../helpers/dataStore";
 import { App } from "./app";
 import { SingletonClass } from "./InstanceManager";
 

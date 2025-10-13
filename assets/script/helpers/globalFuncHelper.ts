@@ -1,7 +1,7 @@
 import { PowerUpType, Bomb } from "../definitions/enumConst";
 import { ViewName } from "../definitions/viewNameConst";
 import { App } from "../core/app";
-import { StorageHelper, StorageHelperKey } from "./storageHelper";
+import { DataStore as StorageHelper, DataKey as StorageHelperKey } from "./dataStore";
 
 /**
  * 全局函数，复用多的功能函数独立出来

@@ -220,7 +220,7 @@ export class WxManager {
   /** 分享奖励（只发放金币） */
   public addReward() {
     // 立即关闭弹窗，让用户能够继续游戏
-    App.event.emit(EventName.Game.ContinueGame);
+    App.event.emit('GoOn');
     // 延迟发放奖励，保持游戏体验
     setTimeout(() => {
       GlobalFuncHelper.setGold(App.gameLogic.rewardGold);

@@ -7,7 +7,7 @@ import { SubGameManager } from "./subGameManager";
 import { PlatformManager } from "./platformManager";
 import { UserInfo } from "./userInfo";
 import { NoticeManager } from "./noticeManager";
-import { StorageHelper } from "../helpers/storageHelper";
+import { DataStore } from "../helpers/dataStore";
 import TimeManager from "./timeManager";
 import { SimpleHeartManager } from './simpleHeartManager';
 import { PlayfieldEngine } from "../game/engine/PlayfieldEngine";
@@ -21,7 +21,7 @@ class GameApplication extends SingletonClass<GameApplication> {
         this._registerCoreServices();
         const { timerToken, heartToken } = this._registerAuxServices();
         this._setupSubsystems(canvas, timerToken, heartToken);
-        StorageHelper.initData();
+        DataStore.initData();
         WxMgr.init();
     }
 

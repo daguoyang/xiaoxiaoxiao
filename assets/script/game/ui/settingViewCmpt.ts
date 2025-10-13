@@ -7,7 +7,7 @@ import { ViewName } from '../../definitions/viewNameConst';
 import { App } from '../../core/app';
 import { CocosHelper } from '../../helpers/cocosHelper';
 import { GlobalFuncHelper } from '../../helpers/globalFuncHelper';
-import { StorageHelper, StorageHelperKey } from '../../helpers/storageHelper';
+import { DataStore as StorageHelper, DataKey as StorageHelperKey } from '../../helpers/dataStore';
 const { ccclass, property } = _decorator;
 
 @ccclass('settingViewCmpt')
@@ -182,7 +182,7 @@ export class GameConfigController extends BaseViewCmpt {
         App.event.emit(EventName.Game.HeartUpdate);
         
         this.handleClosePanel();
-        App.event.emit(EventName.Game.Restart);
+        App.event.emit('Replay');
     }
 
     onReturnHome() {

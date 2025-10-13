@@ -1,7 +1,7 @@
 import { SingletonClass } from './singletonClass';
 import { EventName } from '../definitions/eventName';
 import { GlobalFuncHelper } from '../helpers/globalFuncHelper';
-import { StorageHelper, StorageHelperKey } from '../helpers/storageHelper';
+import { DataStore as StorageHelper, DataKey as StorageHelperKey } from '../helpers/dataStore';
 
 /**
  * 体力管理器 - 完整的体力系统

@@ -107,7 +107,7 @@ export class StarlightBoardView extends BaseViewCmpt {
         App.event.on('PointerDrag', this.evtTouchMove, this);
         App.event.on('PointerEnd', this.evtTouchEnd, this);
         App.event.on('GoOn', this.evtContinueGame, this);
-        App.event.on(EventName.Game.Restart, this.evtRestart, this);
+        App.event.on('Replay', this.evtRestart, this);
     }
     /** 初始化 */
     async loadExtraData(lv: number) {

@@ -13,7 +13,7 @@ import { ToolsHelper } from "../helpers/toolsHelper";
 import { App } from "./app";
 import { PlatFormType, ShareInfo } from "../definitions/enumConst";
 import { AssetManager, Material, Node, sys } from "cc";
-import { StorageHelper } from "../helpers/storageHelper";
+import { DataStore as StorageHelper } from "../helpers/dataStore";
 
 /** 星光消除支持的平台类型 */
 export enum StarlightPlatformType {

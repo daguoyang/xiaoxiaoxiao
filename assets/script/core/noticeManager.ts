@@ -6,7 +6,7 @@
 import { SingletonClass } from "./InstanceManager";
 import { App } from "./app";
 import { EventName } from "../definitions/eventName";
-import { StorageHelper, StorageHelperKey } from "../helpers/storageHelper";
+import { DataStore as StorageHelper, DataKey as StorageHelperKey } from "../helpers/dataStore";
 
 /** 星光消除通知类型枚举 */
 export enum StarlightNoticeType {

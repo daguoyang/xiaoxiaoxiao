@@ -1,6 +1,6 @@
 import { SingletonClass } from './InstanceManager';
 import { GlobalFuncHelper } from '../helpers/globalFuncHelper';
-import { StorageHelper, StorageHelperKey } from '../helpers/storageHelper';
+import { DataStore as StorageHelper, DataKey as StorageHelperKey } from '../helpers/dataStore';
 import { EventName } from '../definitions/eventName';
 
 /**

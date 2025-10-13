@@ -1,7 +1,7 @@
 import { js, JsonAsset } from "cc";
 import { App } from "../core/app";
 import { ResLoadHelper } from "../helpers/resLoadHelper";
-import { StorageHelper, StorageHelperKey } from "../helpers/storageHelper";
+import { DataStore as StorageHelper, DataKey as StorageHelperKey } from "../helpers/dataStore";
 import { LevelData } from "./enumConst";
 
 class config {
