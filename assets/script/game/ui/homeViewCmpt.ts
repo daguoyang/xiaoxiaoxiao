@@ -11,6 +11,7 @@ import { GlobalFuncHelper } from '../../helpers/globalFuncHelper';
 import { ResLoadHelper } from '../../helpers/resLoadHelper';
 import { ToolsHelper } from '../../helpers/toolsHelper';
 import { SoundType } from '../../core/audioManager';
+import ThemeManager from '../../core/themeManager';
 const { ccclass, property } = _decorator;
 
 enum Pages {
@@ -44,6 +45,8 @@ export class MainMenuController extends BaseViewCmpt {
     }
     onLoad() {
         super.onLoad();
+        // 应用主题：mainMenu（仅在 B 变体时生效，不改层级/尺寸/UUID）
+        ThemeManager.apply('mainMenu', this.node);
         
         // 播放主页面背景音乐
         App.audio.play('game_theme_music', SoundType.Music, true);

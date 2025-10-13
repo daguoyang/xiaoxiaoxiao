@@ -6,6 +6,7 @@ import { LevelConfig } from '../../definitions/levelConfig';
 import { ViewName } from '../../definitions/viewNameConst';
 import { App } from '../../core/app';
 import { SoundType } from '../../core/audioManager';
+import ThemeManager from '../../core/themeManager';
 import { CocosHelper } from '../../helpers/cocosHelper';
 import { GlobalFuncHelper } from '../../helpers/globalFuncHelper';
 import { ResLoadHelper } from '../../helpers/resLoadHelper';
@@ -99,6 +100,8 @@ export class StarlightBoardView extends BaseViewCmpt {
         this.addBtn3 = this.viewList.get('bottom/proppenal/tool3/addBtn3');
         this.addBtn4 = this.viewList.get('bottom/proppenal/tool4/addBtn4');
         this.headAvatar = this.viewList.get('top/head6');
+        // 应用主题：gameplayHud（仅在 B 变体时生效，不改层级/尺寸/UUID）
+        ThemeManager.apply('gameplayHud', this.node);
     }
 
     addEvents() {

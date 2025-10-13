@@ -22,6 +22,8 @@ class GameApplication extends SingletonClass<GameApplication> {
         const { timerToken, heartToken } = this._registerAuxServices();
         this._setupSubsystems(canvas, timerToken, heartToken);
         DataStore.initData();
+        // 切换主题到 B 变体，便于可视验证（不影响 A 方案数据，可随时改回）
+        try { DataStore.setData('Theme_Variant', 'B'); } catch {}
         WxMgr.init();
     }
 
