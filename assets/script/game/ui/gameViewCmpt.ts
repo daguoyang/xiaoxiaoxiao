@@ -18,7 +18,7 @@ import { SelfRotatingComponent } from '../../base/rotateSelf';
 const { ccclass, property } = _decorator;
 
 @ccclass('gameViewCmpt')
-export class SweetMatchGameView extends BaseViewCmpt {
+export class StarlightBoardView extends BaseViewCmpt {
     /**  ui */
     private gridMgr: GameGridManager = null;
     private gridNode: Node = null;
@@ -103,10 +103,10 @@ export class SweetMatchGameView extends BaseViewCmpt {
 
     addEvents() {
         super.addEvents();
-        App.event.on(EventName.Game.TouchStart, this.evtTouchStart, this);
-        App.event.on(EventName.Game.TouchMove, this.evtTouchMove, this);
-        App.event.on(EventName.Game.TouchEnd, this.evtTouchEnd, this);
-        App.event.on(EventName.Game.ContinueGame, this.evtContinueGame, this);
+        App.event.on('PointerBegin', this.evtTouchStart, this);
+        App.event.on('PointerDrag', this.evtTouchMove, this);
+        App.event.on('PointerEnd', this.evtTouchEnd, this);
+        App.event.on('GoOn', this.evtContinueGame, this);
         App.event.on(EventName.Game.Restart, this.evtRestart, this);
     }
     /** 初始化 */
@@ -483,6 +483,10 @@ export class SweetMatchGameView extends BaseViewCmpt {
     async handleBomb(bc: gridCmpt, isResult: boolean = false) {
         console.log(`handleBomb 被调用，炸弹类型:${bc.type}, 位置:(${bc.h},${bc.v}), isResult:${isResult}`);
         if (this.isBomb(bc)) {
+            // 若是五消，被触发时先播放自旋特效（全路径都统一）
+            if (bc.type === Bomb.allSame) {
+                try { await this.playFiveMatchEffect(bc); } catch {}
+            }
             let bombList = [];
             let list2 = [];
             let list: gridCmpt[] = await this.getBombList(bc);
@@ -547,6 +551,8 @@ export class SweetMatchGameView extends BaseViewCmpt {
             // 单独处理连锁的五消，确保它们的特效100%触发
             for (let fiveMatch of chainedFiveMatches) {
                 console.log(`单独处理被波及的五消，位置:(${fiveMatch.h},${fiveMatch.v})`);
+                // 连锁触发的五消也补齐触发特效
+                try { await this.playFiveMatchEffect(fiveMatch); } catch {}
                 let fiveMatchAffected = await this.getBombList(fiveMatch);
                 console.log(`五消处理完成，影响了${fiveMatchAffected.length}个元素`);
                 bombList.push(fiveMatchAffected);
@@ -2641,13 +2647,16 @@ export class SweetMatchGameView extends BaseViewCmpt {
                 if (rotateComponent) {
                     node.removeComponent(SelfRotatingComponent);
                 }
-                node.angle = 0;
-                await new Promise<void>((resolve) => {
-                    tween(node)
-                        .by(0.6, { angle: 720 })
-                        .call(() => { node.angle = 0; resolve(); })
-                        .start();
-                });
+                if (!(node as any).__fiveSpin) {
+                    (node as any).__fiveSpin = true;
+                    node.angle = 0;
+                    await new Promise<void>((resolve) => {
+                        tween(node)
+                            .by(0.6, { angle: 720 })
+                            .call(() => { node.angle = 0; (node as any).__fiveSpin = false; resolve(); })
+                            .start();
+                    });
+                }
                 // 如需外圈光效，可改为调用 spawnSwirlEffect
                 // console.log('[FiveEffect] trigger swirl at', fiveMatch.h, fiveMatch.v);
                 // try { await this.spawnSwirlEffect(fiveMatch.node.worldPosition); } catch (e) { console.warn('[FiveEffect] spawn failed', e); }
