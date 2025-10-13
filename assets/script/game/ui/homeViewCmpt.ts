@@ -35,6 +35,8 @@ export class MainMenuController extends BaseViewCmpt {
     private head: Node = null;
     private lbCoin: Node = null;
     private lbLife: Node = null;
+    private lifeGroup: Node = null;
+    private coinGroup: Node = null;
     private heartUpdateTimer: any = null; // 体力倒计时更新定时器
     private PagesName = {
         "0": "shopBtn",      // 商店按钮，但功能重定向到广告
@@ -56,7 +58,15 @@ export class MainMenuController extends BaseViewCmpt {
         this.home = this.viewList.get("page/view/content/home");
         this.lbLife = this.viewList.get("page/view/content/home/top/life/lbLife");
         this.lbCoin = this.viewList.get("page/view/content/home/top/coin/lbCoin");
+        this.lifeGroup = this.viewList.get("page/view/content/home/top/life");
+        this.coinGroup = this.viewList.get("page/view/content/home/top/coin");
         this.head = this.viewList.get("page/view/content/home/top/head");
+        // 在 Theme_B 下隐藏左上角头像，仅显示体力与金币（不改结构/尺寸/UUID）
+        try {
+            if (ThemeManager.getVariant && ThemeManager.getVariant() === 'B' && this.head) {
+                this.head.active = false;
+            }
+        } catch {}
         this.localBtn = this.viewList.get("page/view/content/home/localBtn");
         this.localBtn.active = false;
         this.scrollview = this.viewList.get('page/view/content/home/scrollview').getComponent(ScrollViewCmpt);
@@ -79,6 +89,43 @@ export class MainMenuController extends BaseViewCmpt {
         
         // 延迟再次强制清理，确保所有元素都被处理
         this.scheduleOnce(() => this.forceCleanupUI(), 0.5);
+
+        // Theme_B 下：调换体力与金币位置，并整体缩放到 0.8（不改层级/尺寸/UUID）
+        try {
+            if (ThemeManager.getVariant && ThemeManager.getVariant() === 'B') {
+                if (this.lifeGroup && this.coinGroup) {
+                    // 统一缩放
+                    const lifeScale = 0.8;
+                    const coinScale = 0.8;
+                    this.lifeGroup.setScale(lifeScale, lifeScale);
+                    this.coinGroup.setScale(coinScale, coinScale);
+
+                    // 读取宽度以计算间距（按缩放后尺寸）
+                    const lw = (this.lifeGroup.getComponent(UITransform)?.width || 0) * lifeScale;
+                    const cw = (this.coinGroup.getComponent(UITransform)?.width || 0) * coinScale;
+                    const gap = 50; // 增大两者间距
+
+                    const lp = this.lifeGroup.position;
+                    const cp = this.coinGroup.position;
+                    const leftX = Math.min(lp.x, cp.x);
+
+                    // 体力放左侧，金币放右侧，按宽度+gap 排布，避免重叠
+                    this.lifeGroup.setPosition(leftX, lp.y);
+                    const coinX = leftX + (lw / 2) + (cw / 2) + gap;
+                    this.coinGroup.setPosition(coinX, cp.y);
+
+                    // 整体左移一个“头像”的宽度（头像即左上角 head，其已隐藏，仅用于确定偏移距离）
+                    const avatarW = (this.head?.getComponent(UITransform)?.width || 0);
+                    if (avatarW > 0) {
+                        const shift = -avatarW; // 向左移动
+                        const lp2 = this.lifeGroup.position;
+                        const cp2 = this.coinGroup.position;
+                        this.lifeGroup.setPosition(lp2.x + shift, lp2.y);
+                        this.coinGroup.setPosition(cp2.x + shift, cp2.y);
+                    }
+                }
+            }
+        } catch {}
     }
 
     onDestroy() {
@@ -130,7 +177,9 @@ export class MainMenuController extends BaseViewCmpt {
     }
 
     setHomeInfo() {
-        CocosHelper.updateUserHeadSpriteAsync(this.head, App.user.rankData.icon);
+        if (this.head && this.head.active) {
+            CocosHelper.updateUserHeadSpriteAsync(this.head, App.user.rankData.icon);
+        }
         this.updateLocalBtnAvatar();
         CocosHelper.updateLabelText(this.lbCoin, GlobalFuncHelper.getGold());
         this.updateHeartInfo();
