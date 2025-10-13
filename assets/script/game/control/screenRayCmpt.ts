@@ -1,6 +1,7 @@
 import { _decorator, input, Input, EventTouch } from 'cc';
 import { BaseNodeCmpt } from '../../base/baseNodeCmpt';
 import { EventName } from '../../definitions/eventName';
+import { EventAlias } from '../../definitions/eventAlias';
 import { App } from '../../core/app';
 const { ccclass, property } = _decorator;
 /**
@@ -27,13 +28,13 @@ export class screenRayCmpt extends BaseNodeCmpt {
     switch (which) {
       case 'start':
         // 对外使用新名，EventBridge 会归一到旧名
-        App.event.emit('PointerBegin', p);
+        App.event.emit(EventAlias.PointerBegin, p);
         break;
       case 'move':
-        App.event.emit('PointerDrag', p);
+        App.event.emit(EventAlias.PointerDrag, p);
         break;
       case 'end':
-        App.event.emit('PointerEnd', p);
+        App.event.emit(EventAlias.PointerEnd, p);
         break;
     }
   }

@@ -1,5 +1,6 @@
 import { Node } from 'cc';
 import { App } from './app';
+import { ThemeManager } from './themeManager';
 
 /**
  * Kernel: 入口包装器
@@ -22,9 +23,11 @@ export class Kernel {
                 };
                 (globalThis as any).__BUILD_SIG = (globalThis as any).BUILD_SIG;
             }
+            // 读取全局开关 VARIATION_ON，控制二风格
+            const v = (globalThis as any).VARIATION_ON;
+            if (typeof v === 'boolean') ThemeManager.enableSecondStyle(v);
         } catch {}
         // 委托 App 执行原有初始化
         App.setup(canvas);
     }
 }
-

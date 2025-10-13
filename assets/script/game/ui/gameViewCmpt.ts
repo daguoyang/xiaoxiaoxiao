@@ -1,4 +1,4 @@
-import { _decorator, Node, v3, UITransform, instantiate, Vec3, tween, Prefab, Vec2, Sprite, isValid } from 'cc';
+import { _decorator, Node, v3, UITransform, instantiate, Vec3, tween, Prefab, Vec2, Sprite, isValid, SpriteFrame, assetManager, Color } from 'cc';
 import { BaseViewCmpt } from '../../base/baseViewCmpt';
 import { PowerUpType, Bomb, Constant, LevelData, NavigationIndex, PageIndex } from '../../definitions/enumConst';
 import { EventName } from '../../definitions/eventName';
@@ -42,6 +42,7 @@ export class SweetMatchGameView extends BaseViewCmpt {
     private gridPre: Prefab = null;
     private particlePre: Prefab = null;
     private rocketPre: Prefab = null;
+    private swirlFrames: SpriteFrame[] | null = null; // 五消触发旋转帧序列缓存
     private blockArr: Node[][] = []
     private blockPosArr: Vec3[][] = [];
     private hideList = [];
@@ -2630,21 +2631,80 @@ export class SweetMatchGameView extends BaseViewCmpt {
         if (iconNode) {
             let node = iconNode.getChildByName('Match11');
             if (node) {
-                node.getComponent(Sprite).enabled = false;
+                // 使用自身做快速旋转 0.6s
+                const spComp = node.getComponent(Sprite);
+                if (spComp) spComp.enabled = true;
                 let aNode = node.getChildByName('a');
-                if (aNode) {
-                    aNode.active = true;
-                }
+                if (aNode) { aNode.active = true; }
                 // 停止五消元素的旋转动画
                 let rotateComponent = node.getComponent(SelfRotatingComponent);
                 if (rotateComponent) {
                     node.removeComponent(SelfRotatingComponent);
-                    console.log("移除五消元素旋转组件");
                 }
-                // 重置角度为0，确保不再旋转
                 node.angle = 0;
+                await new Promise<void>((resolve) => {
+                    tween(node)
+                        .by(0.6, { angle: 720 })
+                        .call(() => { node.angle = 0; resolve(); })
+                        .start();
+                });
+                // 如需外圈光效，可改为调用 spawnSwirlEffect
+                // console.log('[FiveEffect] trigger swirl at', fiveMatch.h, fiveMatch.v);
+                // try { await this.spawnSwirlEffect(fiveMatch.node.worldPosition); } catch (e) { console.warn('[FiveEffect] spawn failed', e); }
             }
         }
+    }
+
+    /** 载入并缓存五消旋转效果帧 */
+    private async loadSwirlFrames(): Promise<SpriteFrame[]> {
+        if (this.swirlFrames && this.swirlFrames.length) return this.swirlFrames;
+        return new Promise<SpriteFrame[]>((resolve) => {
+            assetManager.loadBundle('res', (err, bundle) => {
+                if (err || !bundle) { console.warn('[FiveEffect] loadBundle res failed:', err); resolve([]); return; }
+                const names = [1,2,3,4,5,6,7,8].map(n => `ui/Sprite/effect/effect_exchange_scroll${n}`);
+                const out: SpriteFrame[] = [];
+                let left = names.length;
+                names.forEach((p, idx) => {
+                    const try1 = (done: (sf: SpriteFrame|null) => void) => bundle.load(p + '/spriteFrame', SpriteFrame, (e, sf) => done(e ? null : sf));
+                    const try2 = (done: (sf: SpriteFrame|null) => void) => bundle.load(p, SpriteFrame, (e, sf) => done(e ? null : sf));
+                    try1((sf1) => {
+                        if (sf1) { out[idx] = sf1; if (--left===0){ this.swirlFrames = out.filter(Boolean); console.log('[FiveEffect] frames:', this.swirlFrames.length); resolve(this.swirlFrames);} }
+                        else {
+                            try2((sf2)=>{ out[idx]=sf2; if (--left===0){ this.swirlFrames = out.filter(Boolean); console.log('[FiveEffect] frames(fallback):', this.swirlFrames.length); resolve(this.swirlFrames);} });
+                        }
+                    });
+                });
+            });
+        });
+    }
+
+    /** 在特效层生成一段旋转序列，自动销毁 */
+    private async spawnSwirlEffect(worldPos: Vec3) {
+        const frames = await this.loadSwirlFrames();
+        if (!frames || frames.length === 0) return;
+        const n = new Node('five-swirl');
+        const sp = n.addComponent(Sprite);
+        sp.color = new Color(255,255,255,255);
+        if (!this.effNode) { console.warn('[FiveEffect] effNode missing'); return; }
+        n.layer = this.effNode.layer;
+        this.effNode.addChild(n);
+        // 放到对应位置
+        const local = new Vec3();
+        const effTrans = this.effNode.getComponent(UITransform);
+        if (!effTrans) { console.warn('[FiveEffect] effNode UITransform missing'); }
+        effTrans?.convertToNodeSpaceAR(worldPos, local);
+        n.setPosition(local);
+        n.setScale(1.2, 1.2, 1);
+        // 以 schedule 驱动帧播放（更稳）
+        let i = 0;
+        const updateFrame = () => { if (n.isValid) sp.spriteFrame = frames[(i++) % frames.length]; };
+        updateFrame();
+        // 0.6s 共12帧（20fps）
+        this.schedule(updateFrame, 0.05, 11, 0);
+        this.scheduleOnce(() => {
+            if (!n.isValid) return;
+            tween(n).to(0.2, { scale: v3(0.8, 0.8, 1) }).call(() => n.destroy()).start();
+        }, 0.6);
     }
 
     /** 检查并显示胜利弹窗 */
