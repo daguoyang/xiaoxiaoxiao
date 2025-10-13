@@ -116,13 +116,12 @@ export class MainMenuController extends BaseViewCmpt {
 
                     // 整体左移一个“头像”的宽度（头像即左上角 head，其已隐藏，仅用于确定偏移距离）
                     const avatarW = (this.head?.getComponent(UITransform)?.width || 0);
-                    if (avatarW > 0) {
-                        const shift = -avatarW; // 向左移动
-                        const lp2 = this.lifeGroup.position;
-                        const cp2 = this.coinGroup.position;
-                        this.lifeGroup.setPosition(lp2.x + shift, lp2.y);
-                        this.coinGroup.setPosition(cp2.x + shift, cp2.y);
-                    }
+                    // 向左整体移动：一个头像宽度 + 20 像素
+                    const shift = -avatarW - 20;
+                    const lp2 = this.lifeGroup.position;
+                    const cp2 = this.coinGroup.position;
+                    this.lifeGroup.setPosition(lp2.x + shift, lp2.y);
+                    this.coinGroup.setPosition(cp2.x + shift, cp2.y);
                 }
             }
         } catch {}
