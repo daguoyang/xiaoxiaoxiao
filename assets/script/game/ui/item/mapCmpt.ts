@@ -45,21 +45,38 @@ export class mapCmpt extends ScrollItemCmpt {
         if (!item) return;
         CocosHelper.updateLabelText(item.getChildByName("lv"), absIdx);
         item.getComponent(Sprite).grayscale = absIdx > curLevel;
+        // 将关卡按钮缩放到 0.9 倍
+        if (!item['_scaleSet']) {
+            item.setScale(0.9, 0.9, 1);
+            item['_scaleSet'] = true;
+        }
         this.handleStar(item, absIdx);
     }
 
     handleStar(starNode: Node, idx: number) {
         let lv = App.gameLogic.curLevel;
         let starNum = +LevelConfig.getLevelStar(idx) || 0;
-        let bool = idx <= lv && starNum > 0;
+
+        // 核心修复：只要关卡已玩过（idx < lv）就显示星星，不管星数多少
+        let shouldShowStars = idx < lv;
+
+        // 添加防御性检查
         for (let n = 1; n < 4; n++) {
-            starNode.getChildByName(`star${n}`).active = bool;
-        }
-        if (bool) {
-            for (let n = 1; n < 4; n++) {
-                starNode.getChildByName(`star${n}`).getChildByName('s').active = n <= starNum;
+            const starNodeChild = starNode.getChildByName(`star${n}`);
+            if (starNodeChild) {
+                starNodeChild.active = shouldShowStars;
+
+                // 设置星星的显示状态（亮星/暗星）
+                if (shouldShowStars) {
+                    const sNode = starNodeChild.getChildByName('s');
+                    if (sNode) {
+                        sNode.active = n <= starNum;
+                    }
+                }
             }
         }
+
+        // 当前关卡显示头像
         if (idx == lv) {
             let pos = this.node.getComponent(UITransform).convertToNodeSpaceAR(starNode.worldPosition);
             this.local.active = true;
