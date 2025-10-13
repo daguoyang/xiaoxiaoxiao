@@ -1,7 +1,7 @@
 import { PowerUpType, Bomb } from "../definitions/enumConst";
 import { ViewName } from "../definitions/viewNameConst";
 import { App } from "../core/app";
-import { DataStore as StorageHelper, DataKey as StorageHelperKey } from "./dataStore";
+import { DataStore, DataKey } from "./dataStore";
 
 /**
  * 全局函数，复用多的功能函数独立出来
@@ -34,24 +34,24 @@ class Helper {
 
     /** 获取指定等级的星数 */
     getStarScore(lv?: number) {
-        return +StorageHelper.getData(StorageHelperKey.StarScore, 0);
+        return +DataStore.getData(DataKey.StarScore, 0);
     }
 
     /** 设置指定等级的星数 */
     setStarScore(lv: number, score: number) {
         const cur = this.getStarScore();
-        return StorageHelper.setData(StorageHelperKey.StarScore, cur + score);
+        return DataStore.setData(DataKey.StarScore, cur + score);
     }
 
     /** 是否已领星级宝箱 */
     getStarReward(lv: number): boolean {
-        return StorageHelper.getBooleanData(StorageHelperKey.StarReward + lv, false);
+        return DataStore.getBooleanData(DataKey.StarReward + lv, false);
 
     }
 
     /** 设置已领取星级宝箱 */
     setStarReward(lv: number) {
-        return StorageHelper.setBooleanData(StorageHelperKey.StarReward + lv, true);
+        return DataStore.setBooleanData(DataKey.StarReward + lv, true);
     }
 
     /** 是否已领等级宝箱 */
@@ -64,42 +64,42 @@ class Helper {
     }
 
     getGold() {
-        return +StorageHelper.getData(StorageHelperKey.Gold);
+        return +DataStore.getData(DataKey.Gold);
     }
 
     setGold(gold: number) {
         let curent = +this.getGold();
-        StorageHelper.setData(StorageHelperKey.Gold, (gold + curent) + "");
+        DataStore.setData(DataKey.Gold, (gold + curent) + "");
     }
 
     getIcon() {
-        return +StorageHelper.getData(StorageHelperKey.Icon, 1);
+        return +DataStore.getData(DataKey.Icon, 1);
     }
 
     setIcon(icon: number) {
-        StorageHelper.setData(StorageHelperKey.Icon, String(icon));
+        DataStore.setData(DataKey.Icon, String(icon));
     }
     getHeart() {
-        let hert = +StorageHelper.getData(StorageHelperKey.Heart, 1);
+        let hert = +DataStore.getData(DataKey.Heart, 1);
         if (hert < 0) hert = 0;
         return hert;
     }
 
     setHeart(heart: number) {
         const num = this.getHeart() + heart;
-        StorageHelper.setData(StorageHelperKey.Heart, String(num));
+        DataStore.setData(DataKey.Heart, String(num));
     }
 
     getBomb(type: Bomb) {
         switch (type) {
             case Bomb.hor:
-                return +StorageHelper.getData(StorageHelperKey.BombHor, 3);
+                return +DataStore.getData(DataKey.BombHor, 3);
             case Bomb.ver:
-                return +StorageHelper.getData(StorageHelperKey.BombVer, 3);
+                return +DataStore.getData(DataKey.BombVer, 3);
             case Bomb.bomb:
-                return +StorageHelper.getData(StorageHelperKey.BombBomb, 3);
+                return +DataStore.getData(DataKey.BombBomb, 3);
             case Bomb.allSame:
-                return +StorageHelper.getData(StorageHelperKey.BombAllSame, 3);
+                return +DataStore.getData(DataKey.BombAllSame, 3);
         }
     }
 
@@ -107,13 +107,13 @@ class Helper {
         const base = this.getBomb(type);
         const next = Math.max(0, base + count);
         const keyMap = {
-            [Bomb.hor]: StorageHelperKey.BombHor,
-            [Bomb.ver]: StorageHelperKey.BombVer,
-            [Bomb.bomb]: StorageHelperKey.BombBomb,
-            [Bomb.allSame]: StorageHelperKey.BombAllSame,
+            [Bomb.hor]: DataKey.BombHor,
+            [Bomb.ver]: DataKey.BombVer,
+            [Bomb.bomb]: DataKey.BombBomb,
+            [Bomb.allSame]: DataKey.BombAllSame,
         } as const;
         const k = keyMap[type];
-        if (k != null) StorageHelper.setData(k, String(next));
+        if (k != null) DataStore.setData(k, String(next));
     }
 
     /** 显示失败界面 */

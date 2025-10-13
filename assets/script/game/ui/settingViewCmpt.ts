@@ -7,7 +7,7 @@ import { ViewName } from '../../definitions/viewNameConst';
 import { App } from '../../core/app';
 import { CocosHelper } from '../../helpers/cocosHelper';
 import { GlobalFuncHelper } from '../../helpers/globalFuncHelper';
-import { DataStore as StorageHelper, DataKey as StorageHelperKey } from '../../helpers/dataStore';
+import { DataStore, DataKey } from '../../helpers/dataStore';
 const { ccclass, property } = _decorator;
 
 @ccclass('settingViewCmpt')
@@ -38,11 +38,11 @@ export class GameConfigController extends BaseViewCmpt {
 
     updateOperateStatus() {
         if (this.viewList.get('bg/btnSound/off')) {
-            this.viewList.get('bg/btnSound/off').active = !StorageHelper.getBooleanData(StorageHelperKey.Music_Eff_Status);
-            this.viewList.get('bg/btnMusic/off').active = !StorageHelper.getBooleanData(StorageHelperKey.Music_Status);
+            this.viewList.get('bg/btnSound/off').active = !DataStore.getBooleanData(DataKey.Music_Eff_Status);
+            this.viewList.get('bg/btnMusic/off').active = !DataStore.getBooleanData(DataKey.Music_Status);
         } else {
-            this.viewList.get('animNode/content/btnSound/off').active = !StorageHelper.getBooleanData(StorageHelperKey.Music_Eff_Status);
-            this.viewList.get('animNode/content/btnMusic/off').active = !StorageHelper.getBooleanData(StorageHelperKey.Music_Status);
+            this.viewList.get('animNode/content/btnSound/off').active = !DataStore.getBooleanData(DataKey.Music_Eff_Status);
+            this.viewList.get('animNode/content/btnMusic/off').active = !DataStore.getBooleanData(DataKey.Music_Status);
         }
         this.updateHeartInfo();
         this.updateUserDisplayName();
@@ -60,12 +60,12 @@ export class GameConfigController extends BaseViewCmpt {
         }
     }
 
-    onToggleSound() { this.toggleSetting(StorageHelperKey.Music_Eff_Status); }
-    onToggleMusic() { this.toggleSetting(StorageHelperKey.Music_Status); }
+    onToggleSound() { this.toggleSetting(DataKey.Music_Eff_Status); }
+    onToggleMusic() { this.toggleSetting(DataKey.Music_Status); }
 
     private toggleSetting(key: string) {
         App.audio.play('ui_touch_feedback');
-        StorageHelper.setBooleanData(key, !StorageHelper.getBooleanData(key));
+        DataStore.setBooleanData(key, !DataStore.getBooleanData(key));
         this.updateOperateStatus();
     }
 

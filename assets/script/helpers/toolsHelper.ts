@@ -1,6 +1,6 @@
 import { js, Node, Sprite, sys } from "cc";
 import { App } from "../core/app";
-import { DataStore as StorageHelper, DataKey as StorageHelperKey } from "./dataStore";
+import { DataStore, DataKey } from "./dataStore";
 
 class ToolsHelperCompat {
     /** 数组内随机一个 */

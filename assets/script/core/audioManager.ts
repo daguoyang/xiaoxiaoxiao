@@ -6,7 +6,7 @@
 import { AudioClip, AudioSource, game, js, JsonAsset, Node } from "cc";
 import { PrintError, PrintLog } from "../helpers/logHelper";
 import { ResLoadHelper } from "../helpers/resLoadHelper";
-import { DataStore as StorageHelper, DataKey as StorageHelperKey } from "../helpers/dataStore";
+import { DataStore, DataKey } from "../helpers/dataStore";
 import { App } from "./app";
 import { SingletonClass } from "./InstanceManager";
 
@@ -67,7 +67,7 @@ export class AudioManager extends SingletonClass<AudioManager> {
     private _isHide: boolean = false;
 
     protected onSetup(bindNode: Node) {
-        this._audioVol = StorageHelper.getData(StorageHelperKey.Audio_Volume, 1.0);
+        this._audioVol = DataStore.getData(DataKey.Audio_Volume, 1.0);
         this._isHide = !this._audioVol;
 
         this._bgAudio = (bindNode.getComponent(AudioSource) || bindNode.addComponent(AudioSource));
@@ -117,8 +117,8 @@ export class AudioManager extends SingletonClass<AudioManager> {
         if (isLoop) this._setupBgm(clip);
 
         // 音乐开关
-        if ((type === SoundType.Music && !StorageHelper.getBooleanData(StorageHelperKey.Music_Status)) ||
-            (type === SoundType.Effect && !StorageHelper.getBooleanData(StorageHelperKey.Music_Eff_Status))) {
+        if ((type === SoundType.Music && !DataStore.getBooleanData(DataKey.Music_Status)) ||
+            (type === SoundType.Effect && !DataStore.getBooleanData(DataKey.Music_Eff_Status))) {
             return;
         }
 
@@ -184,7 +184,7 @@ export class AudioManager extends SingletonClass<AudioManager> {
     public setVolume(vol: number): void {
         this._bgAudio.volume = vol;
         this._audioVol = vol;
-        StorageHelper.setData(StorageHelperKey.Audio_Volume, this._audioVol);
+        DataStore.setData(DataKey.Audio_Volume, this._audioVol);
     };
 
     /**

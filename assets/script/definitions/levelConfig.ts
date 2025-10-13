@@ -1,19 +1,19 @@
 import { js, JsonAsset } from "cc";
 import { App } from "../core/app";
 import { ResLoadHelper } from "../helpers/resLoadHelper";
-import { DataStore as StorageHelper, DataKey as StorageHelperKey } from "../helpers/dataStore";
+import { DataStore, DataKey } from "../helpers/dataStore";
 import { LevelData } from "./enumConst";
 
 class config {
     /** 下一关，并本地缓存已通过关卡 */
     nextLevel() {
         let lv = +this.getCurLevel();
-        StorageHelper.setData(StorageHelperKey.Level, lv + 1);
+        DataStore.setData(DataKey.Level, lv + 1);
         App.gameLogic.curLevel = lv + 1;
     }
 
     getCurLevel() {
-        return +StorageHelper.getData(StorageHelperKey.Level, 1);
+        return +DataStore.getData(DataKey.Level, 1);
     }
 
     async getLevelData(id: number | string): Promise<LevelData> {
@@ -100,10 +100,10 @@ class config {
     }
 
     setLevelStar(lv: number, num: number) {
-        StorageHelper.setData(StorageHelperKey.Star + lv, num)
+        DataStore.setData(DataKey.Star + lv, num)
     }
     getLevelStar(lv: number) {
-        return +StorageHelper.getData(StorageHelperKey.Star + lv)
+        return +DataStore.getData(DataKey.Star + lv)
     }
 }
 

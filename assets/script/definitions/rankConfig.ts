@@ -1,4 +1,4 @@
-import { DataStore as StorageHelper, DataKey as StorageHelperKey } from "../helpers/dataStore";
+import { DataStore } from "../helpers/dataStore";
 import { LevelCfgData, RankData } from "./enumConst";
 
 class config {
@@ -112,7 +112,7 @@ class config {
      */
     public performDailyUpdate(): void {
         const today = new Date().toDateString();
-        const lastUpdate = StorageHelper.getData("RankLastUpdate", "");
+        const lastUpdate = DataStore.getData("RankLastUpdate", "");
         
         // 检查是否需要更新
         if (lastUpdate === today) {
@@ -171,7 +171,7 @@ class config {
         }
         
         // 保存更新时间
-        StorageHelper.setData("RankLastUpdate", today);
+        DataStore.setData("RankLastUpdate", today);
         
         console.log(`排行榜更新完成，共更新 ${updateCount} 名玩家`);
     }

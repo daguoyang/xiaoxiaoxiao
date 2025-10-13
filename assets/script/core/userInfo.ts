@@ -3,7 +3,7 @@ import { RankData } from "../definitions/enumConst";
 import { EventName } from "../definitions/eventName";
 import { Router } from "../net/routers";
 import { GlobalFuncHelper } from "../helpers/globalFuncHelper";
-import { DataStore as StorageHelper, DataKey as StorageHelperKey } from "../helpers/dataStore";
+import { DataStore, DataKey } from "../helpers/dataStore";
 import { App } from "./app";
 import { SingletonClass } from "./InstanceManager";
 
@@ -34,7 +34,7 @@ export class UserInfo extends SingletonClass<UserInfo> implements UserInfo {
         this.rankData.name = "Summer";
 
         // 尝试从本地存储获取用户名
-        const savedName = StorageHelper.getItem(StorageHelperKey.USER_NAME);
+        const savedName = DataStore.getData(DataKey.USER_NAME);
         if (savedName && savedName !== "") {
             this.rankData.name = savedName;
         }
@@ -59,7 +59,7 @@ export class UserInfo extends SingletonClass<UserInfo> implements UserInfo {
         if (data && data.name) {
             this.rankData.name = data.name;
             // 保存到本地存储
-            StorageHelper.setItem(StorageHelperKey.USER_NAME, data.name);
+            DataStore.setData(DataKey.USER_NAME, data.name);
             console.log('用户名已更新:', data.name);
         }
     }

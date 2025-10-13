@@ -13,7 +13,7 @@ import { ToolsHelper } from "../helpers/toolsHelper";
 import { App } from "./app";
 import { PlatFormType, ShareInfo } from "../definitions/enumConst";
 import { AssetManager, Material, Node, sys } from "cc";
-import { DataStore as StorageHelper } from "../helpers/dataStore";
+import { DataStore } from "../helpers/dataStore";
 
 /** 星光消除支持的平台类型 */
 export enum StarlightPlatformType {
@@ -181,7 +181,7 @@ export class StarlightPlatformManager extends SingletonClass<StarlightPlatformMa
         };
 
         // 从本地存储加载自定义配置
-        const savedConfig = StorageHelper.getData('starlight_platform_config', '{}');
+        const savedConfig = DataStore.getData('starlight_platform_config', '{}');
         this._mergeCustomConfig(savedConfig);
     }
 
@@ -467,7 +467,7 @@ export class StarlightPlatformManager extends SingletonClass<StarlightPlatformMa
     /** 保存平台配置 */
     public saveStarlightPlatformConfig(): void {
         if (this._platformConfig?.customSettings) {
-            StorageHelper.setData('starlight_platform_config',
+            DataStore.setData('starlight_platform_config',
                 JSON.stringify(this._platformConfig.customSettings));
         }
     }

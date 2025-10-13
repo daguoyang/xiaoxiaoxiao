@@ -17,6 +17,7 @@
     "fix:assets": "python3 tools/defingerprint/asset_defingerprinter.py --project . --dry-run",
     "ci:check": "npm run audit:similarity && npm run audit:assets && npm run audit:uuid",
     "preflight": "npm run audit:similarity",
+    "preflight:forbidden": "node tools/preflight_forbidden.js assets/script",
     "audit:build": "node tools/audit_build.js build/wechatgame",
     "postbuild:wechat": "node tools/post_build_finalize.js build/wechatgame --logo ./custom/logo.png --slogan ./custom/slogan.png",
     "release:phase-d": "node tools/post_build_finalize.js build/wechatgame --no-engine-plugin --lib-version 2.32.3 --disturb d3"

@@ -1,6 +1,6 @@
 import { SingletonClass } from './InstanceManager';
 import { GlobalFuncHelper } from '../helpers/globalFuncHelper';
-import { DataStore as StorageHelper, DataKey as StorageHelperKey } from '../helpers/dataStore';
+import { DataStore, DataKey } from '../helpers/dataStore';
 import { EventName } from '../definitions/eventName';
 
 /**
@@ -19,8 +19,8 @@ export class SimpleHeartManager extends SingletonClass<SimpleHeartManager> {
         console.log('SimpleHeartManager system initialized');
         
         // 初始化体力恢复时间戳
-        if (!StorageHelper.getData(StorageHelperKey.HeartRecoverTime)) {
-            StorageHelper.setData(StorageHelperKey.HeartRecoverTime, Date.now().toString());
+        if (!DataStore.getData(DataKey.HeartRecoverTime)) {
+            DataStore.setData(DataKey.HeartRecoverTime, Date.now().toString());
         }
         
         // 启动时检查一次体力恢复
@@ -49,7 +49,7 @@ export class SimpleHeartManager extends SingletonClass<SimpleHeartManager> {
             return; // 体力已满，无需恢复
         }
         
-        const lastRecoverTime = +StorageHelper.getData(StorageHelperKey.HeartRecoverTime, Date.now().toString());
+        const lastRecoverTime = +DataStore.getData(DataKey.HeartRecoverTime, Date.now().toString());
         const currentTime = Date.now();
         const timeDiff = currentTime - lastRecoverTime;
         
@@ -62,7 +62,7 @@ export class SimpleHeartManager extends SingletonClass<SimpleHeartManager> {
             
             // 更新恢复时间戳
             const newRecoverTime = lastRecoverTime + (recoverCount * SimpleHeartManager.HEART_RECOVER_INTERVAL);
-            StorageHelper.setData(StorageHelperKey.HeartRecoverTime, newRecoverTime.toString());
+            DataStore.setData(DataKey.HeartRecoverTime, newRecoverTime.toString());
             
             console.log(`体力恢复：${currentHeart} -> ${newHeart}`);
             
@@ -96,7 +96,7 @@ export class SimpleHeartManager extends SingletonClass<SimpleHeartManager> {
         
         // 如果当前是满体力，开始计时
         if (currentHeart === SimpleHeartManager.MAX_HEART) {
-            StorageHelper.setData(StorageHelperKey.HeartRecoverTime, Date.now().toString());
+        DataStore.setData(DataKey.HeartRecoverTime, Date.now().toString());
         }
         
         GlobalFuncHelper.setHeart(-count);
@@ -143,7 +143,7 @@ export class SimpleHeartManager extends SingletonClass<SimpleHeartManager> {
             return 0; // 体力已满
         }
         
-        const lastRecoverTime = +StorageHelper.getData(StorageHelperKey.HeartRecoverTime, Date.now().toString());
+        const lastRecoverTime = +DataStore.getData(DataKey.HeartRecoverTime, Date.now().toString());
         const currentTime = Date.now();
         const timeSinceLastRecover = currentTime - lastRecoverTime;
         

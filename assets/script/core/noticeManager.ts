@@ -6,7 +6,7 @@
 import { SingletonClass } from "./InstanceManager";
 import { App } from "./app";
 import { EventName } from "../definitions/eventName";
-import { DataStore as StorageHelper, DataKey as StorageHelperKey } from "../helpers/dataStore";
+import { DataStore } from "../helpers/dataStore";
 
 /** 星光消除通知类型枚举 */
 export enum StarlightNoticeType {
@@ -95,7 +95,7 @@ export class NoticeManager extends SingletonClass<NoticeManager> {
 
     /** 从本地存储加载通知 */
     private _loadStoredNotices(): void {
-        const storedNotices = StorageHelper.getData('starlight_notices', '[]');
+        const storedNotices = DataStore.getData('starlight_notices', '[]');
         try {
             const notices: IStarlightNoticeData[] = JSON.parse(storedNotices);
             notices.forEach(notice => {
@@ -366,7 +366,7 @@ export class NoticeManager extends SingletonClass<NoticeManager> {
     /** 保存通知到本地存储 */
     private _saveNoticesToStorage(): void {
         const notices = Array.from(this._starlightNoticePool.values());
-        StorageHelper.setData('starlight_notices', JSON.stringify(notices));
+        DataStore.setData('starlight_notices', JSON.stringify(notices));
     }
 
     /** 销毁时清理资源 */

@@ -1,5 +1,5 @@
 import { BaseSystem } from './baseSystem';
-import { StorageHelper, StorageHelperKey } from '../helpers/storageHelper';
+import { DataStore, DataKey } from '../helpers/dataStore';
 
 /**
  * 用户档案 - 全新的用户数据管理系统
@@ -20,36 +20,36 @@ export class UserProfile extends BaseSystem {
      * 加载用户档案
      */
     private loadProfile(): void {
-        this.profileData.playerName = StorageHelper.getData('playerName', 'Player');
-        this.profileData.playerIcon = StorageHelper.getData('playerIcon', '');
-        this.profileData.currentLevel = StorageHelper.getData(StorageHelperKey.Level, 1);
-        this.profileData.totalScore = StorageHelper.getData('totalScore', 0);
-        this.profileData.highScore = StorageHelper.getData('highScore', 0);
-        this.profileData.coinsCount = StorageHelper.getData('coinsCount', 0);
-        this.profileData.starsCount = StorageHelper.getData('starsCount', 0);
+        this.profileData.playerName = DataStore.getData('playerName', 'Player');
+        this.profileData.playerIcon = DataStore.getData('playerIcon', '');
+        this.profileData.currentLevel = DataStore.getData(DataKey.Level, 1);
+        this.profileData.totalScore = DataStore.getData('totalScore', 0);
+        this.profileData.highScore = DataStore.getData('highScore', 0);
+        this.profileData.coinsCount = DataStore.getData('coinsCount', 0);
+        this.profileData.starsCount = DataStore.getData('starsCount', 0);
         
         // 加载物品数量
         this.profileData.powerUps = {
-            bomb: StorageHelper.getData('powerUp_bomb', 0),
-            horizontal: StorageHelper.getData('powerUp_horizontal', 0),
-            vertical: StorageHelper.getData('powerUp_vertical', 0),
-            rainbow: StorageHelper.getData('powerUp_rainbow', 0)
+            bomb: DataStore.getData('powerUp_bomb', 0),
+            horizontal: DataStore.getData('powerUp_horizontal', 0),
+            vertical: DataStore.getData('powerUp_vertical', 0),
+            rainbow: DataStore.getData('powerUp_rainbow', 0)
         };
 
         // 加载设置
         this.profileData.settings = {
-            musicEnabled: StorageHelper.getData('setting_music', true),
-            soundEnabled: StorageHelper.getData('setting_sound', true),
-            vibrationEnabled: StorageHelper.getData('setting_vibration', true)
+            musicEnabled: DataStore.getData('setting_music', true),
+            soundEnabled: DataStore.getData('setting_sound', true),
+            vibrationEnabled: DataStore.getData('setting_vibration', true)
         };
 
         // 加载统计数据
         this.profileData.statistics = {
-            totalGamesPlayed: StorageHelper.getData('stat_gamesPlayed', 0),
-            totalMovesUsed: StorageHelper.getData('stat_movesUsed', 0),
-            totalItemsMatched: StorageHelper.getData('stat_itemsMatched', 0),
-            averageScore: StorageHelper.getData('stat_averageScore', 0),
-            bestCombo: StorageHelper.getData('stat_bestCombo', 0)
+            totalGamesPlayed: DataStore.getData('stat_gamesPlayed', 0),
+            totalMovesUsed: DataStore.getData('stat_movesUsed', 0),
+            totalItemsMatched: DataStore.getData('stat_itemsMatched', 0),
+            averageScore: DataStore.getData('stat_averageScore', 0),
+            bestCombo: DataStore.getData('stat_bestCombo', 0)
         };
     }
 
@@ -57,31 +57,31 @@ export class UserProfile extends BaseSystem {
      * 保存用户档案
      */
     private saveProfile(): void {
-        StorageHelper.setData('playerName', this.profileData.playerName);
-        StorageHelper.setData('playerIcon', this.profileData.playerIcon);
-        StorageHelper.setData(StorageHelperKey.Level, this.profileData.currentLevel);
-        StorageHelper.setData('totalScore', this.profileData.totalScore);
-        StorageHelper.setData('highScore', this.profileData.highScore);
-        StorageHelper.setData('coinsCount', this.profileData.coinsCount);
-        StorageHelper.setData('starsCount', this.profileData.starsCount);
+        DataStore.setData('playerName', this.profileData.playerName);
+        DataStore.setData('playerIcon', this.profileData.playerIcon);
+        DataStore.setData(DataKey.Level, this.profileData.currentLevel);
+        DataStore.setData('totalScore', this.profileData.totalScore);
+        DataStore.setData('highScore', this.profileData.highScore);
+        DataStore.setData('coinsCount', this.profileData.coinsCount);
+        DataStore.setData('starsCount', this.profileData.starsCount);
 
         // 保存物品数量
-        StorageHelper.setData('powerUp_bomb', this.profileData.powerUps.bomb);
-        StorageHelper.setData('powerUp_horizontal', this.profileData.powerUps.horizontal);
-        StorageHelper.setData('powerUp_vertical', this.profileData.powerUps.vertical);
-        StorageHelper.setData('powerUp_rainbow', this.profileData.powerUps.rainbow);
+        DataStore.setData('powerUp_bomb', this.profileData.powerUps.bomb);
+        DataStore.setData('powerUp_horizontal', this.profileData.powerUps.horizontal);
+        DataStore.setData('powerUp_vertical', this.profileData.powerUps.vertical);
+        DataStore.setData('powerUp_rainbow', this.profileData.powerUps.rainbow);
 
         // 保存设置
-        StorageHelper.setData('setting_music', this.profileData.settings.musicEnabled);
-        StorageHelper.setData('setting_sound', this.profileData.settings.soundEnabled);
-        StorageHelper.setData('setting_vibration', this.profileData.settings.vibrationEnabled);
+        DataStore.setData('setting_music', this.profileData.settings.musicEnabled);
+        DataStore.setData('setting_sound', this.profileData.settings.soundEnabled);
+        DataStore.setData('setting_vibration', this.profileData.settings.vibrationEnabled);
 
         // 保存统计数据
-        StorageHelper.setData('stat_gamesPlayed', this.profileData.statistics.totalGamesPlayed);
-        StorageHelper.setData('stat_movesUsed', this.profileData.statistics.totalMovesUsed);
-        StorageHelper.setData('stat_itemsMatched', this.profileData.statistics.totalItemsMatched);
-        StorageHelper.setData('stat_averageScore', this.profileData.statistics.averageScore);
-        StorageHelper.setData('stat_bestCombo', this.profileData.statistics.bestCombo);
+        DataStore.setData('stat_gamesPlayed', this.profileData.statistics.totalGamesPlayed);
+        DataStore.setData('stat_movesUsed', this.profileData.statistics.totalMovesUsed);
+        DataStore.setData('stat_itemsMatched', this.profileData.statistics.totalItemsMatched);
+        DataStore.setData('stat_averageScore', this.profileData.statistics.averageScore);
+        DataStore.setData('stat_bestCombo', this.profileData.statistics.bestCombo);
     }
 
     // 玩家信息操作
