@@ -218,7 +218,7 @@ export class GameResultController extends BaseViewCmpt {
         })();
     }
     /** 继续游戏按钮 */
-    async handleContinueGame() {
+    async handleGoOn() {
         App.audio.play('ui_touch_feedback');
         
         // 取消自动关闭定时器
@@ -333,7 +333,7 @@ export class GameResultController extends BaseViewCmpt {
     // 兼容旧的按钮绑定系统
     async onClick_nextBtn() { await this.handleNextLevel(); }
     onClick_shareBtn() { this.handleShareResult(); }
-    async onClick_continueBtn() { await this.handleContinueGame(); }
+    async onClick_continueBtn() { await this.handleGoOn(); }
     async onClick_guanbiBtn() { await this.handleCloseDialog(); }
     onClick_closeBtn() { 
         // 通过视图管理器正确关闭，确保从allView Map中删除

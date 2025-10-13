@@ -49,13 +49,13 @@ export class gridTargetCmpt extends Component {
 
     /** 初始化星光消除事件系统 */
     private _initializeStarlightEvents(): void {
-        App.event.on('PointerBegin', this.handleStarlightTouchStart, this);
-        App.event.on('PointerDrag', this.handleStarlightTouchMove, this);
-        App.event.on('PointerEnd', this.handleStarlightTouchEnd, this);
+        App.event.on('PointerBegin', this.handleStarlightPointerBegin, this);
+        App.event.on('PointerDrag', this.handleStarlightPointerDrag, this);
+        App.event.on('PointerEnd', this.handleStarlightPointerEnd, this);
     }
 
     /** 星光消除触摸开始处理 */
-    handleStarlightTouchStart(touchPoint: Vec2) {
+    handleStarlightPointerBegin(touchPoint: Vec2) {
         if (this._starlightDragActive) return;
 
         const worldPos = this.node.parent.getComponent(UITransform)
@@ -89,7 +89,7 @@ export class gridTargetCmpt extends Component {
     }
 
     /** 星光消除触摸移动处理 */
-    handleStarlightTouchMove(touchPoint: Vec2) {
+    handleStarlightPointerDrag(touchPoint: Vec2) {
         if (!this._starlightDragActive) return;
 
         const worldPos = this.node.parent.getComponent(UITransform)
@@ -99,7 +99,7 @@ export class gridTargetCmpt extends Component {
     }
 
     /** 星光消除触摸结束处理 */
-    handleStarlightTouchEnd(touchPoint: Vec2) {
+    handleStarlightPointerEnd(touchPoint: Vec2) {
         if (!this._starlightDragActive) return;
 
         App.event.emit(EventName.Game.GuildEvent,

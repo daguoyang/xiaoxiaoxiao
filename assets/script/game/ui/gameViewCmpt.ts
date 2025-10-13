@@ -103,11 +103,11 @@ export class StarlightBoardView extends BaseViewCmpt {
 
     addEvents() {
         super.addEvents();
-        App.event.on('PointerBegin', this.evtTouchStart, this);
-        App.event.on('PointerDrag', this.evtTouchMove, this);
-        App.event.on('PointerEnd', this.evtTouchEnd, this);
-        App.event.on('GoOn', this.evtContinueGame, this);
-        App.event.on('Replay', this.evtRestart, this);
+        App.event.on('PointerBegin', this.evtPointerBegin, this);
+        App.event.on('PointerDrag', this.evtPointerDrag, this);
+        App.event.on('PointerEnd', this.evtPointerEnd, this);
+        App.event.on('GoOn', this.evtGoOn, this);
+        App.event.on('Replay', this.evtReplay, this);
     }
     /** 初始化 */
     async loadExtraData(lv: number) {
@@ -386,7 +386,7 @@ export class StarlightBoardView extends BaseViewCmpt {
         }
     }
 
-    evtContinueGame() {
+    evtGoOn() {
         this.stepCount += 5;
         this.shouldStartChange = false;
         this.hasStartedTouch = false;
@@ -399,7 +399,7 @@ export class StarlightBoardView extends BaseViewCmpt {
     /*********************************************  gameLogic *********************************************/
     /*********************************************  gameLogic *********************************************/
     /** 触控事件（开始） */
-    async evtTouchStart(p: Vec2) {
+    async evtPointerBegin(p: Vec2) {
         console.log(this.hasStartedTouch, this.shouldStartChange)
         this.handleProtected();
         if (this.shouldStartChange) return;
@@ -426,7 +426,7 @@ export class StarlightBoardView extends BaseViewCmpt {
         // await this.checkMoveDown();
     }
     /** 触控事件（滑动） */
-    evtTouchMove(p: Vec2) {
+    evtPointerDrag(p: Vec2) {
         if (this.shouldStartChange) return;
         if (!this.hasStartedTouch) return;
         let pos = this.gridNode.getComponent(UITransform).convertToNodeSpaceAR(new Vec3(p.x, p.y, 1));
@@ -442,7 +442,7 @@ export class StarlightBoardView extends BaseViewCmpt {
         }
     }
     /** 触控事件（结束 ） */
-    async evtTouchEnd(p: Vec2) {
+    async evtPointerEnd(p: Vec2) {
         if (this.shouldStartChange) return;
         if (!this.hasStartedTouch) return;
         let pos = this.gridNode.getComponent(UITransform).convertToNodeSpaceAR(new Vec3(p.x, p.y, 1));
@@ -1730,7 +1730,7 @@ export class StarlightBoardView extends BaseViewCmpt {
     /*********************************************  btn *********************************************/
     /*********************************************  btn *********************************************/
     /*********************************************  btn *********************************************/
-    evtRestart() {
+    evtReplay() {
         this.loadExtraData(this.level);
     }
     executeDebugAction() {

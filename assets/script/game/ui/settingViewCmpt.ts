@@ -128,13 +128,13 @@ export class GameConfigController extends BaseViewCmpt {
         });
     }
 
-    onRestartGame() {
+    onReplayGame() {
         App.audio.play('ui_touch_feedback');
         
         // 检查体力是否足够
         if (!App.heartManager.hasEnoughHeart(1)) {
             // 体力不足，显示广告获取体力
-            this.showRestartHeartInsufficientDialog();
+            this.showReplayHeartInsufficientDialog();
             return;
         }
         
@@ -143,7 +143,7 @@ export class GameConfigController extends BaseViewCmpt {
     }
 
     /** 重新开始体力不足直接看广告 */
-    async showRestartHeartInsufficientDialog() {
+    async showReplayHeartInsufficientDialog() {
         console.log("重新开始体力不足，直接跳转观看广告");
         
         // 直接观看广告
@@ -194,7 +194,7 @@ export class GameConfigController extends BaseViewCmpt {
     // 兼容旧的按钮绑定系统
     onClick_btnSound() { this.onToggleSound(); }
     onClick_btnMusic() { this.onToggleMusic(); }
-    onClick_replayBtn() { this.onRestartGame(); }
+    onClick_replayBtn() { this.onReplayGame(); }
     onClick_homeBtn() { this.onReturnHome(); }
     onClick_closeBtn() { 
         // 通过视图管理器正确关闭，确保从allView Map中删除

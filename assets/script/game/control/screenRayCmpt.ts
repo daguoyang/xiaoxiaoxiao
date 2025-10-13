@@ -17,10 +17,10 @@ export class screenRayCmpt extends BaseNodeCmpt {
   }
 
   start() {
-    input.on(Input.EventType.TOUCH_START, this.onTouchStart, this);
-    input.on(Input.EventType.TOUCH_MOVE, this.onTouchMove, this);
-    input.on(Input.EventType.TOUCH_END, this.onTouchEnd, this);
-    input.on(Input.EventType.TOUCH_CANCEL, this.onTouchEnd, this);
+    input.on(Input.EventType.TOUCH_START, this.onPointerBegin, this);
+    input.on(Input.EventType.TOUCH_MOVE, this.onPointerDrag, this);
+    input.on(Input.EventType.TOUCH_END, this.onPointerEnd, this);
+    input.on(Input.EventType.TOUCH_CANCEL, this.onPointerEnd, this);
   }
 
   private emitPoint(evt: EventTouch, which: 'start' | 'move' | 'end') {
@@ -39,13 +39,13 @@ export class screenRayCmpt extends BaseNodeCmpt {
     }
   }
 
-  onTouchStart(event: EventTouch) {
+  onPointerBegin(event: EventTouch) {
     if (this.active) return; // 已在一次触摸周期
     this.active = true;
     this.emitPoint(event, 'start');
   }
 
-  onTouchMove(event: EventTouch) {
+  onPointerDrag(event: EventTouch) {
     if (!this.active) {
       // 与原逻辑一致：首次 move 若未激活，则仅激活但不派发 move
       this.active = true;
@@ -54,7 +54,7 @@ export class screenRayCmpt extends BaseNodeCmpt {
     this.emitPoint(event, 'move');
   }
 
-  onTouchEnd(event: EventTouch) {
+  onPointerEnd(event: EventTouch) {
     this.active = false;
     this.emitPoint(event, 'end');
   }
