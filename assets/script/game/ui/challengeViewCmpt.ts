@@ -7,6 +7,7 @@ import { ViewName } from '../../definitions/viewNameConst';
 import { App } from '../../core/app';
 import { CocosHelper } from '../../helpers/cocosHelper';
 import { GlobalFuncHelper } from '../../helpers/globalFuncHelper';
+import { ThemeManager } from '../../core/themeManager';
 // Advertise is loaded lazily on demand to keep first screen bundle smaller
 import { gridCmpt } from './item/gridCmpt';
 const { ccclass, property } = _decorator;
@@ -37,6 +38,8 @@ export class LevelSelectController extends BaseViewCmpt {
         this.tCount1 = GlobalFuncHelper.getBomb(Bomb.hor) //+ GlobalFuncHelper.getBomb(Bomb.ver);
         this.tCount2 = GlobalFuncHelper.getBomb(Bomb.bomb);
         this.tCount3 = GlobalFuncHelper.getBomb(Bomb.allSame);
+        // 应用二风格（仅当开关打开）
+        ThemeManager.apply('ui/challengeView', this.node);
     }
 
     async loadExtraData(lv: number) {

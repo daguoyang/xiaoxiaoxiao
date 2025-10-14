@@ -8,6 +8,7 @@ import { App } from '../../core/app';
 import { CocosHelper } from '../../helpers/cocosHelper';
 import { GlobalFuncHelper } from '../../helpers/globalFuncHelper';
 import { DataStore, DataKey } from '../../helpers/dataStore';
+import { ThemeManager } from '../../core/themeManager';
 const { ccclass, property } = _decorator;
 
 @ccclass('settingViewCmpt')
@@ -28,6 +29,9 @@ export class GameConfigController extends BaseViewCmpt {
         this.content = this.viewList.get('scrollview/view/content');
         this.head = this.viewList.get('bg/head');
         this.updateOperateStatus();
+
+        // 应用二风格（仅当开关打开）
+        ThemeManager.apply('ui/inGameOptions', this.node);
 
         // 监听体力更新事件
         App.event.on(EventName.Game.HeartUpdate, this.updateHeartInfo, this);
