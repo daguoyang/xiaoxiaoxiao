@@ -128,6 +128,10 @@ export class ThemeManager {
           { path: 'page/view/content/share/sharePageBtn', color: '#E8FFE8', scale: [1.02, 1.02] },
         ],
         gameplayHud: [
+          // 顶部莫兰迪淡粉色圆角矩形面板
+          { path: 'top/content', color: '#EAD5DC' },  // 莫兰迪淡粉
+          { path: 'top/content/bg_otherbox-001', color: '#EAD5DC' },  // 莫兰迪淡粉
+
           // 道具按钮颜色调整（与源码相同的节点）
           { path: 'bottom/proppenal/tool1/toolBtn1', color: '#FFE8D6' },  // 暖色调
           { path: 'bottom/proppenal/tool2/toolBtn2', color: '#E8F4FF' },  // 冷色调
