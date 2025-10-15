@@ -9,7 +9,7 @@ export namespace ViewName {
         /** 主界面 */
         eHomeView = 'ui/mainMenu',
         /** 游戏界面 */
-        eGameView = 'ui/gameplayHud',
+        eGameView = 'ui/gameplayHud_v2',
         /** 结算界面 */
         eResultView = 'ui/resultBoard',
         /** 胜利界面 */
