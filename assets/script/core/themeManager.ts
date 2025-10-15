@@ -33,18 +33,30 @@ export class ThemeManager {
    * 对指定视图应用主题（仅当变体为 B 时才生效）
    */
   static async apply(viewId: string, root: Node) {
-    if (this.getVariant() !== 'B') return; // 默认 A：不做任何视觉改动
+    const variant = this.getVariant();
+    console.log(`[ThemeManager] apply() called for ${viewId}, variant: ${variant}`);
+
+    if (variant !== 'B') {
+      console.log(`[ThemeManager] Skipping (variant is not B)`);
+      return; // 默认 A：不做任何视觉改动
+    }
 
     await this.ensureConfig();
     const rules = this._config?.views?.[viewId];
+    console.log(`[ThemeManager] Found ${rules?.length || 0} rules for ${viewId}`);
+
     if (!rules || rules.length === 0) return;
 
     for (const r of rules) this.applyRule(root, r);
+    console.log(`[ThemeManager] Applied ${rules.length} rules for ${viewId}`);
   }
 
   private static applyRule(root: Node, r: ThemeNodeRule) {
     const target = root.getChildByPath(r.path);
-    if (!target) return;
+    if (!target) {
+      console.log(`[ThemeManager] ⚠️  Node not found: ${r.path}`);
+      return;
+    }
 
     // 颜色：Sprite/Label 的统一 color 属性
     if (r.color) {
@@ -54,9 +66,20 @@ export class ThemeManager {
         // 直接设置节点可渲染组件的颜色（若存在）
         const sprite: any = (anyComp && anyComp.call(target, 'cc.Sprite')) || null;
         const label: any = (anyComp && anyComp.call(target, 'cc.Label')) || null;
-        if (sprite) sprite.color = c;
-        if (label) label.color = c;
-      } catch {}
+        if (sprite) {
+          sprite.color = c;
+          console.log(`[ThemeManager] ✓ Applied color ${r.color} to Sprite at ${r.path}`);
+        }
+        if (label) {
+          label.color = c;
+          console.log(`[ThemeManager] ✓ Applied color ${r.color} to Label at ${r.path}`);
+        }
+        if (!sprite && !label) {
+          console.log(`[ThemeManager] ⚠️  No Sprite/Label at ${r.path}`);
+        }
+      } catch (e) {
+        console.log(`[ThemeManager] ❌ Error applying color to ${r.path}:`, e);
+      }
     }
 
     // 透明度
@@ -84,11 +107,14 @@ export class ThemeManager {
       variant: 'A',
       views: {
         mainMenu: [
-          // 背景
-          { path: 'bg', color: '#FFF8F5', opacity: 248 },
+          // 背景 - 莫兰迪粉色
+          { path: 'bg', color: '#EAD5DC' },
 
-          // 底部按钮栏（与源码相同的节点）
-          { path: 'bottom/functionbg', color: '#FFFAF5' },
+          // 主页滚动视图背景 - 莫兰迪粉色（这个覆盖了整个中间区域）
+          { path: 'page/view/content/home/scrollview', color: '#EAD5DC' },
+
+          // 底部按钮栏 - 莫兰迪淡蓝（与排行榜相同）
+          { path: 'bottom/functionbg', color: '#B8D4E6' },
           { path: 'bottom/btn/homeBtn', scale: [1.02, 1.02] },
           { path: 'bottom/btn/homeBtn/s/Label', color: '#FFFAF0' },
           { path: 'bottom/btn/rankBtn', scale: [1.02, 1.02] },
@@ -107,23 +133,23 @@ export class ThemeManager {
           { path: 'page/view/content/home/top/life/lbLife', color: '#444444' },  // 黑灰色，更清晰
           { path: 'page/view/content/home/top/head', scale: [1.02, 1.02] },
 
-          // 商店页面
-          { path: 'page/view/content/buy/functionbg-001', color: '#FFFAF5' },
+          // 商店页面 - 莫兰迪淡紫
+          { path: 'page/view/content/buy/functionbg-001', color: '#C9B8D4' },
           { path: 'page/view/content/buy/Label', color: '#FFD700' },
           { path: 'page/view/content/buy/top/lbGold', color: '#FFFAF0' },
 
-          // 排行榜页面
-          { path: 'page/view/content/rank/functionbg-002', color: '#F8F8FF' },
+          // 排行榜页面 - 莫兰迪淡蓝
+          { path: 'page/view/content/rank/functionbg-002', color: '#B8D4E6' },
           { path: 'page/view/content/rank/Label', color: '#FFD700' },
 
-          // 设置页面
-          { path: 'page/view/content/setting/functionbg-004', color: '#FFF8F5' },
+          // 设置页面 - 莫兰迪蓝（与底部按钮栏一致）
+          { path: 'page/view/content/setting/functionbg-004', color: '#B8D4E6' },
           { path: 'page/view/content/setting/Label', color: '#FFD700' },
           { path: 'page/view/content/setting/bg/btnMusic', scale: [1.02, 1.02] },
           { path: 'page/view/content/setting/bg/btnSound', scale: [1.02, 1.02] },
 
-          // 分享页面
-          { path: 'page/view/content/share/functionbg-003', color: '#FFFAF5' },
+          // 分享页面 - 莫兰迪淡粉
+          { path: 'page/view/content/share/functionbg-003', color: '#EAD5DC' },
           { path: 'page/view/content/share/Label', color: '#FFD700' },
           { path: 'page/view/content/share/sharePageBtn', color: '#E8FFE8', scale: [1.02, 1.02] },
         ],

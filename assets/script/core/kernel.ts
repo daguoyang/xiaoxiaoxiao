@@ -25,8 +25,13 @@ export class Kernel {
             }
             // 读取全局开关 VARIATION_ON，控制二风格
             const v = (globalThis as any).VARIATION_ON;
-            if (typeof v === 'boolean') ThemeManager.enableSecondStyle(v);
+            if (typeof v === 'boolean' && v) ThemeManager.setVariant('B');
         } catch {}
+
+        // 默认启用 Theme B（莫兰迪配色）
+        ThemeManager.setVariant('B');
+        console.log('[Kernel] Theme variant set to B (Morandi colors enabled)');
+
         // 委托 App 执行原有初始化
         App.setup(canvas);
     }
