@@ -287,7 +287,8 @@ export class MainMenuController extends BaseViewCmpt {
         let lv = App.gameLogic.curLevel;
         let off2 = offsetY - Math.floor(lv / 8) * 1024;
         let gap = Math.abs(off1 - off2);
-        this.localBtn.active = gap > 1300;
+        // 禁用底部快速返回按钮 - 始终隐藏
+        this.localBtn.active = false;
     }
 
     /** 滚动到顶端了，给个解锁更多的提示 */
