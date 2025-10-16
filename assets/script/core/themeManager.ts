@@ -142,11 +142,19 @@ export class ThemeManager {
           { path: 'page/view/content/rank/functionbg-002', color: '#B8D4E6' },
           { path: 'page/view/content/rank/Label', color: '#FFD700' },
 
-          // 设置页面 - 莫兰迪蓝（与底部按钮栏一致）
-          { path: 'page/view/content/setting/functionbg-004', color: '#B8D4E6' },
-          { path: 'page/view/content/setting/Label', color: '#FFD700' },
+          // 设置页面 - 莫兰迪配色完整方案
+          { path: 'page/view/content/setting/functionbg-004', color: '#B8D4E6' },  // 顶部条
+          { path: 'page/view/content/setting/Label', color: '#FFD700' },  // 标题"设置"
+
+          // 用户信息卡片 - 已通过图片替换为 #F5F1F3，这里不需要额外颜色覆盖
           { path: 'page/view/content/setting/bg/btnMusic', scale: [1.02, 1.02] },
           { path: 'page/view/content/setting/bg/btnSound', scale: [1.02, 1.02] },
+
+          // 头像网格背景 - 莫兰迪近白粉灰
+          { path: 'page/view/content/setting/scrollview', color: '#F5F1F3', opacity: 245 },
+
+          // 用户名文字
+          { path: 'page/view/content/setting/lbName', color: '#4A4750' },
 
           // 分享页面 - 莫兰迪淡粉
           { path: 'page/view/content/share/functionbg-003', color: '#EAD5DC' },
