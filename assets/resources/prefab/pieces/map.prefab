@@ -79787,7 +79787,7 @@
     "_lpos": {
       "__type__": "cc.Vec3",
       "x": 0,
-      "y": 48.383,
+      "y": 53.166,
       "z": 0
     },
     "_lrot": {
@@ -79827,7 +79827,7 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 1300,
+      "width": 1100,
       "height": 1100
     },
     "_anchorPoint": {
@@ -79858,9 +79858,9 @@
     "_dstBlendFactor": 4,
     "_color": {
       "__type__": "cc.Color",
-      "r": 255,
-      "g": 255,
-      "b": 255,
+      "r": 248,
+      "g": 213,
+      "b": 190,
       "a": 255
     },
     "_spriteFrame": {
@@ -79895,6 +79895,8 @@
       "__id__": 0
     },
     "fileId": "map_catframe_node",
+    "instance": null,
+    "targetOverrides": null,
     "nestedPrefabInstanceRoots": null
   },
   {
