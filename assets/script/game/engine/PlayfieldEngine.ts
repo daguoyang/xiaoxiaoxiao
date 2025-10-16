@@ -41,7 +41,7 @@ export interface GameConfiguration {
     boardHeight: number;
     maxMoves: number;
     targetScore: number;
-    candyTypes: number;
+    tileKinds: number;
     specialEffects: boolean;
     chainReactionDepth: number;
     difficultyMultiplier: number;
@@ -72,14 +72,14 @@ export interface GameMetrics {
     totalMoves: number;
     currentScore: number;
     longestChain: number;
-    specialCandiesCreated: number;
+    specialTilesCreated: number;
     powerUpsActivated: number;
     timeElapsed: number;
 }
 
 class BoardStateManager {
     private gridData: CellType[][];
-    private tileColors: number[][];
+    private tileKinds: number[][];
     private width: number;
     private height: number;
 
@@ -93,7 +93,7 @@ class BoardStateManager {
         this.gridData = Array(this.height).fill(null).map(() =>
             Array(this.width).fill(CellType.Normal)
         );
-        this.tileColors = Array(this.height).fill(null).map(() =>
+        this.tileKinds = Array(this.height).fill(null).map(() =>
             Array(this.width).fill(0)
         );
     }
@@ -111,16 +111,16 @@ class BoardStateManager {
         }
     }
 
-    public getCandyType(pos: CellPosition): number {
+    public getTileKind(pos: CellPosition): number {
         if (this.isValidPosition(pos)) {
-            return this.tileColors[pos.row][pos.col];
+            return this.tileKinds[pos.row][pos.col];
         }
         return 0;
     }
 
-    public setCandyType(pos: CellPosition, type: number): void {
+    public setTileKind(pos: CellPosition, type: number): void {
         if (this.isValidPosition(pos)) {
-            this.tileColors[pos.row][pos.col] = type;
+            this.tileKinds[pos.row][pos.col] = type;
         }
     }
 
@@ -165,7 +165,7 @@ class MatchDetectionEngine {
             boardManager['width'],
             boardManager['height'],
             (pos) => this.boardManager.getCellType(pos),
-            (pos) => this.boardManager.getCandyType(pos),
+            (pos) => this.boardManager.getTileKind(pos),
             (pos) => this.boardManager.isValidPosition(pos)
         );
     }
@@ -178,7 +178,7 @@ class MatchDetectionEngine {
     }
 
 
-    private createMatchGroup(cells: CellPosition[], pattern: MatchPattern, candyType?: number): MatchGroup {
+    private createMatchGroup(cells: CellPosition[], pattern: MatchPattern, tileKind?: number): MatchGroup {
         const centerCell = this.findCenterCell(cells);
         const strength = cells.length;
 
@@ -225,7 +225,7 @@ class MatchDetectionEngine {
 
     private consolidateMatches(matches: any[]): MatchGroup[] {
         return matches.map(match => {
-            return this.createMatchGroup(match.cells, match.pattern, match.candyType);
+            return this.createMatchGroup(match.cells, match.pattern, match.tileKind);
         });
     }
 
@@ -465,7 +465,7 @@ export class PlayfieldEngine extends SingletonClass<PlayfieldEngine> {
             boardHeight: 9,
             maxMoves: 30,
             targetScore: 10000,
-            candyTypes: 6,
+            tileKinds: 6,
             specialEffects: true,
             chainReactionDepth: 10,
             difficultyMultiplier: 1.0
@@ -483,9 +483,9 @@ export class PlayfieldEngine extends SingletonClass<PlayfieldEngine> {
             this.configuration.boardWidth,
             this.configuration.boardHeight,
             (pos) => this.boardManager.getCellType(pos),
-            (pos) => this.boardManager.getCandyType(pos),
+            (pos) => this.boardManager.getTileKind(pos),
             (pos, type) => this.boardManager.setCellType(pos, type),
-            (pos, type) => this.boardManager.setCandyType(pos, type)
+            (pos, type) => this.boardManager.setTileKind(pos, type)
         );
     }
 
@@ -494,7 +494,7 @@ export class PlayfieldEngine extends SingletonClass<PlayfieldEngine> {
             totalMoves: 0,
             currentScore: 0,
             longestChain: 0,
-            specialCandiesCreated: 0,
+            specialTilesCreated: 0,
             powerUpsActivated: 0,
             timeElapsed: 0
         };
@@ -508,19 +508,19 @@ export class PlayfieldEngine extends SingletonClass<PlayfieldEngine> {
         this.hideList = obstacles;
         this.boardManager.applyObstacles(obstacles);
 
-        await this.initializeBoardCandies();
+        await this.initializeBoardTiles();
         this.playState = GameState.PlayerInput;
 
         console.log(`🎯 关卡${levelNumber}开始 - ${obstacles.length}个障碍物`);
     }
 
-    private async initializeBoardCandies(): Promise<void> {
+    private async initializeBoardTiles(): Promise<void> {
         for (let row = 0; row < this.configuration.boardHeight; row++) {
             for (let col = 0; col < this.configuration.boardWidth; col++) {
                 const pos = { row, col };
                 if (this.boardManager.getCellType(pos) === CellType.Normal) {
-                    const candyType = this.createRandomTile();
-                    this.boardManager.setCandyType(pos, candyType);
+                    const tileKind = this.createRandomTile();
+                    this.boardManager.setTileKind(pos, tileKind);
                 }
             }
         }
@@ -529,7 +529,7 @@ export class PlayfieldEngine extends SingletonClass<PlayfieldEngine> {
     }
 
     private createRandomTile(): number {
-        return Math.floor(Math.random() * this.configuration.candyTypes) + 1;
+        return Math.floor(Math.random() * this.configuration.tileKinds) + 1;
     }
 
     private async removeInitialMatches(): Promise<void> {
@@ -543,7 +543,7 @@ export class PlayfieldEngine extends SingletonClass<PlayfieldEngine> {
             for (const match of matches) {
                 for (const cell of match.cells) {
                     const newType = this.createRandomTile();
-                    this.boardManager.setCandyType(cell, newType);
+                    this.boardManager.setTileKind(cell, newType);
                 }
             }
             attempts++;
@@ -600,11 +600,11 @@ export class PlayfieldEngine extends SingletonClass<PlayfieldEngine> {
     }
 
     private async performSwap(from: CellPosition, to: CellPosition): Promise<void> {
-        const fromType = this.boardManager.getCandyType(from);
-        const toType = this.boardManager.getCandyType(to);
+        const fromType = this.boardManager.getTileKind(from);
+        const toType = this.boardManager.getTileKind(to);
 
-        this.boardManager.setCandyType(from, toType);
-        this.boardManager.setCandyType(to, fromType);
+        this.boardManager.setTileKind(from, toType);
+        this.boardManager.setTileKind(to, fromType);
 
         await this.animateSwap(from, to);
     }
@@ -641,13 +641,13 @@ export class PlayfieldEngine extends SingletonClass<PlayfieldEngine> {
         for (const match of matches) {
             for (const cell of match.cells) {
                 this.boardManager.setCellType(cell, CellType.Empty);
-                this.boardManager.setCandyType(cell, 0);
+                this.boardManager.setTileKind(cell, 0);
             }
 
             if (match.generatedPowerUp) {
-                this.boardManager.setCandyType(match.centerCell, match.generatedPowerUp);
+                this.boardManager.setTileKind(match.centerCell, match.generatedPowerUp);
                 this.boardManager.setCellType(match.centerCell, CellType.Special);
-                this.gameMetrics.specialCandiesCreated++;
+                (this.gameMetrics as any).specialTilesCreated++;
             }
 
             await this.animateMatchExplosion(match);
@@ -663,8 +663,8 @@ export class PlayfieldEngine extends SingletonClass<PlayfieldEngine> {
             for (let row = this.configuration.boardHeight - 1; row >= 0; row--) {
                 const pos = { row, col };
                 if (this.boardManager.getCellType(pos) === CellType.Empty) {
-                    const candyType = this.createRandomTile();
-                    this.boardManager.setCandyType(pos, candyType);
+                    const tileKind = this.createRandomTile();
+                    this.boardManager.setTileKind(pos, tileKind);
                     this.boardManager.setCellType(pos, CellType.Normal);
                 }
             }

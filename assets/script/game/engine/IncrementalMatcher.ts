@@ -4,7 +4,7 @@ import { gridCmpt } from "../ui/item/gridCmpt";
 export interface MatchGroup {
     cells: CellPosition[];
     pattern: MatchPattern;
-    candyType: number;
+    tileKind: number;
 }
 
 export class IncrementalMatcher {
@@ -12,20 +12,20 @@ export class IncrementalMatcher {
     private boardWidth: number;
     private boardHeight: number;
     private getCellTypeCallback: (pos: CellPosition) => CellType;
-    private getCandyTypeCallback: (pos: CellPosition) => number;
+    private getTileKindCallback: (pos: CellPosition) => number;
     private isValidPosCallback: (pos: CellPosition) => boolean;
 
     constructor(
         width: number,
         height: number,
         getCellType: (pos: CellPosition) => CellType,
-        getCandyType: (pos: CellPosition) => number,
+        getTileKind: (pos: CellPosition) => number,
         isValidPos: (pos: CellPosition) => boolean
     ) {
         this.boardWidth = width;
         this.boardHeight = height;
         this.getCellTypeCallback = getCellType;
-        this.getCandyTypeCallback = getCandyType;
+        this.getTileKindCallback = getTileKind;
         this.isValidPosCallback = isValidPos;
     }
 
@@ -68,11 +68,11 @@ export class IncrementalMatcher {
 
             if (cluster.length >= 3) {
                 const pattern = this.determinePattern(cluster);
-                const candyType = this.getCandyTypeCallback(startPos);
+                const tileKind = this.getTileKindCallback(startPos);
                 results.push({
                     cells: cluster,
                     pattern: pattern,
-                    candyType: candyType
+                    tileKind: tileKind
                 });
             }
         }
@@ -84,7 +84,7 @@ export class IncrementalMatcher {
     private floodFill(start: CellPosition, visited: Map<string, boolean>): CellPosition[] {
         const stack = [start];
         const cluster: CellPosition[] = [];
-        const targetType = this.getCandyTypeCallback(start);
+        const targetType = this.getTileKindCallback(start);
 
         while (stack.length > 0) {
             const pos = stack.pop()!;
@@ -95,7 +95,7 @@ export class IncrementalMatcher {
 
             if (!this.isValidPosCallback(pos)) continue;
             if (this.getCellTypeCallback(pos) !== CellType.Normal) continue;
-            if (this.getCandyTypeCallback(pos) !== targetType) continue;
+            if (this.getTileKindCallback(pos) !== targetType) continue;
 
             cluster.push(pos);
 
@@ -147,7 +147,7 @@ export class IncrementalMatcher {
         return this.getCellTypeCallback(pos);
     }
 
-    getCandyType(pos: CellPosition): number {
-        return this.getCandyTypeCallback(pos);
+    getTileKind(pos: CellPosition): number {
+        return this.getTileKindCallback(pos);
     }
 }

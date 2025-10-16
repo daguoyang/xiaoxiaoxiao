@@ -23,7 +23,7 @@ class config {
         { "id": 18, "name": "Q仔", "level": 749, "gold": 7490, "star": 749, "icon": 9 },
         { "id": 19, "name": "脑袋空空~", "level": 746, "gold": 7460, "star": 746, "icon": 1 },
         { "id": 20, "name": "轩辕霸气哥", "level": 743, "gold": 7430, "star": 743, "icon": 2 },
-        { "id": 21, "name": "Miss丶Candy", "level": 740, "gold": 7400, "star": 740, "icon": 3 },
+        { "id": 21, "name": "Miss丶Sunny", "level": 740, "gold": 7400, "star": 740, "icon": 3 },
         { "id": 22, "name": "无敌小笼包", "level": 737, "gold": 7370, "star": 737, "icon": 4 },
         { "id": 23, "name": "烟雨江南℡", "level": 734, "gold": 7340, "star": 734, "icon": 5 },
         { "id": 24, "name": "忘川秋水", "level": 731, "gold": 7310, "star": 731, "icon": 6 },

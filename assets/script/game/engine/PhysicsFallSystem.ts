@@ -5,7 +5,7 @@ interface DropTask {
     to: CellPosition;
     distance: number;
     speed: number;
-    candyType: number;
+    tileKind: number;
     cellType: CellType;
 }
 
@@ -14,24 +14,24 @@ export class PhysicsFallSystem {
     private width: number;
     private height: number;
     private getCellTypeCallback: (pos: CellPosition) => CellType;
-    private getCandyTypeCallback: (pos: CellPosition) => number;
+    private getTileKindCallback: (pos: CellPosition) => number;
     private setCellTypeCallback: (pos: CellPosition, type: CellType) => void;
-    private setCandyTypeCallback: (pos: CellPosition, type: number) => void;
+    private setTileKindCallback: (pos: CellPosition, type: number) => void;
 
     constructor(
         width: number,
         height: number,
         getCellType: (pos: CellPosition) => CellType,
-        getCandyType: (pos: CellPosition) => number,
+        getTileKind: (pos: CellPosition) => number,
         setCellType: (pos: CellPosition, type: CellType) => void,
-        setCandyType: (pos: CellPosition, type: number) => void
+        setTileKind: (pos: CellPosition, type: number) => void
     ) {
         this.width = width;
         this.height = height;
         this.getCellTypeCallback = getCellType;
-        this.getCandyTypeCallback = getCandyType;
+        this.getTileKindCallback = getTileKind;
         this.setCellTypeCallback = setCellType;
-        this.setCandyTypeCallback = setCandyType;
+        this.setTileKindCallback = setTileKind;
     }
 
     async executeFalling(): Promise<void> {
@@ -86,7 +86,7 @@ export class PhysicsFallSystem {
                         to: destPos,
                         distance: nearVoid - srcRow,
                         speed: 0,
-                        candyType: this.getCandyTypeCallback(srcPos),
+                        tileKind: this.getTileKindCallback(srcPos),
                         cellType: this.getCellTypeCallback(srcPos)
                     });
                 }
@@ -113,10 +113,10 @@ export class PhysicsFallSystem {
 
     private async animateDrops(): Promise<void> {
         this.dropQueue.forEach(drop => {
-            this.setCandyTypeCallback(drop.to, drop.candyType);
+            this.setTileKindCallback(drop.to, drop.tileKind);
             this.setCellTypeCallback(drop.to, drop.cellType);
 
-            this.setCandyTypeCallback(drop.from, 0);
+            this.setTileKindCallback(drop.from, 0);
             this.setCellTypeCallback(drop.from, CellType.Empty);
         });
 
