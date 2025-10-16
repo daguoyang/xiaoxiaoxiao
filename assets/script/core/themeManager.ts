@@ -158,11 +158,11 @@ export class ThemeManager {
           { path: 'top/content', color: '#EAD5DC' },  // 莫兰迪淡粉
           { path: 'top/content/bg_otherbox-001', color: '#EAD5DC' },  // 莫兰迪淡粉
 
-          // 道具按钮颜色调整（与源码相同的节点）
-          { path: 'bottom/proppenal/tool1/toolBtn1', color: '#FFE8D6' },  // 暖色调
-          { path: 'bottom/proppenal/tool2/toolBtn2', color: '#E8F4FF' },  // 冷色调
-          { path: 'bottom/proppenal/tool3/toolBtn3', color: '#FFF0E8' },  // 暖色调
-          { path: 'bottom/proppenal/tool4/toolBtn4', color: '#F0FFE8' },  // 绿色调
+          // 道具按钮颜色调整 - 添加莫兰迪蓝色调
+          { path: 'bottom/proppenal/tool1/toolBtn1', color: '#D2E6F2' },  // 浅莫兰迪蓝
+          { path: 'bottom/proppenal/tool2/toolBtn2', color: '#D2E6F2' },  // 浅莫兰迪蓝
+          { path: 'bottom/proppenal/tool3/toolBtn3', color: '#D2E6F2' },  // 浅莫兰迪蓝
+          { path: 'bottom/proppenal/tool4/toolBtn4', color: '#D2E6F2' },  // 浅莫兰迪蓝
 
           // 道具面板透明度调整（增加层次感）
           { path: 'bottom/proppenal', opacity: 240 },

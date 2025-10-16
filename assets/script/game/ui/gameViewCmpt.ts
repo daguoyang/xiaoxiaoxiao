@@ -1668,16 +1668,20 @@ export class StarlightBoardView extends BaseViewCmpt {
             console.log(`元素类型${type}不是目标，跳过统计`);
             return;
         }
-        
+
         // 验证目标数组状态
         console.log(`flyItem前目标状态:`, this.coutArr.map((item, index) => `目标${index}[类型${item[0]}]:${item[1]}`));
-        
+
         let item = instantiate(this.gridPre);
         let tempPos = new Vec3();
         let targetPos = new Vec3();
         /** 空间坐标转节点坐标 */
         this.node.getComponent(UITransform).convertToNodeSpaceAR(pos, tempPos)
-        this.node.getComponent(UITransform).convertToNodeSpaceAR(this.targetBg.worldPosition, targetPos)
+
+        // 根据目标数量选择正确的目标容器
+        let targetContainer = this.coutArr.length <= 2 ? this.target1 : this.target2;
+        this.node.getComponent(UITransform).convertToNodeSpaceAR(targetContainer.worldPosition, targetPos)
+
         item.setPosition(tempPos);
         this.node.addChild(item);
         item.getComponent(gridCmpt).setType(type);

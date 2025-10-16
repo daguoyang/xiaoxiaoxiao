@@ -108,7 +108,7 @@ export class SceneManager extends BaseSystem {
             await this.playSceneExitAnimation(sceneInfo);
 
             // 销毁场景
-            await sceneInfo.controller.destroy();
+            sceneInfo.controller.destroy();
             sceneInfo.node.destroy();
 
             // 从栈中移除
