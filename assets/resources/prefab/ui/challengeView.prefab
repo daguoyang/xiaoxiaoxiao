@@ -7237,7 +7237,7 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 100,
+      "width": 300,
       "height": 600
     },
     "_anchorPoint": {
@@ -7278,7 +7278,7 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 100,
+      "width": 300,
       "height": 900
     },
     "_anchorPoint": {
@@ -7319,7 +7319,7 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 100,
+      "width": 300,
       "height": 900
     },
     "_anchorPoint": {

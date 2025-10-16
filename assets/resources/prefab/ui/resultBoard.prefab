@@ -145,7 +145,7 @@
         "__id__": 211
       }
     ],
-    "_active": true,
+    "_active": false,
     "_components": [
       {
         "__id__": 251
@@ -635,7 +635,7 @@
     "_isUnderline": false,
     "_underlineHeight": 2,
     "_cacheMode": 2,
-    "_enableOutline": true,
+    "_enableOutline": false,
     "_outlineColor": {
       "__type__": "cc.Color",
       "r": 201,
@@ -1245,7 +1245,7 @@
     "_isUnderline": false,
     "_underlineHeight": 2,
     "_cacheMode": 1,
-    "_enableOutline": true,
+    "_enableOutline": false,
     "_outlineColor": {
       "__type__": "cc.Color",
       "r": 94,
@@ -4670,7 +4670,7 @@
         "__id__": 309
       }
     ],
-    "_active": false,
+    "_active": true,
     "_components": [
       {
         "__id__": 367
@@ -4835,7 +4835,7 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 650,
+      "width": 630,
       "height": 328.96900000000005
     },
     "_anchorPoint": {
@@ -4903,8 +4903,6 @@
       "__id__": 0
     },
     "fileId": "ceG7x5nWpNa4D5vh/v7UOH",
-    "instance": null,
-    "targetOverrides": null,
     "nestedPrefabInstanceRoots": null
   },
   {
@@ -5027,7 +5025,7 @@
     "_isUnderline": false,
     "_underlineHeight": 2,
     "_cacheMode": 2,
-    "_enableOutline": false,
+    "_enableOutline": true,
     "_outlineColor": {
       "__type__": "cc.Color",
       "r": 201,
@@ -5154,7 +5152,7 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 493.27197265625,
+      "width": 357.27197265625,
       "height": 63
     },
     "_anchorPoint": {
@@ -5447,7 +5445,7 @@
     "_isUnderline": false,
     "_underlineHeight": 2,
     "_cacheMode": 0,
-    "_enableOutline": false,
+    "_enableOutline": true,
     "_outlineColor": {
       "__type__": "cc.Color",
       "r": 0,
@@ -6150,7 +6148,7 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 104,
+      "width": 154,
       "height": 67
     },
     "_anchorPoint": {
@@ -6203,7 +6201,7 @@
     "_isUnderline": false,
     "_underlineHeight": 2,
     "_cacheMode": 1,
-    "_enableOutline": false,
+    "_enableOutline": true,
     "_outlineColor": {
       "__type__": "cc.Color",
       "r": 173,
@@ -6724,7 +6722,7 @@
     "_isUnderline": false,
     "_underlineHeight": 2,
     "_cacheMode": 1,
-    "_enableOutline": false,
+    "_enableOutline": true,
     "_outlineColor": {
       "__type__": "cc.Color",
       "r": 94,
@@ -7040,7 +7038,7 @@
     "_isUnderline": false,
     "_underlineHeight": 2,
     "_cacheMode": 1,
-    "_enableOutline": false,
+    "_enableOutline": true,
     "_outlineColor": {
       "__type__": "cc.Color",
       "r": 94,
@@ -7417,8 +7415,8 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 720,
-      "height": 1334
+      "width": 782.6086956521739,
+      "height": 1450
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -7482,11 +7480,11 @@
     "isSelectNode": true,
     "viewType": 2,
     "viewOpenType": 1,
-    "isAddFullWidget": true,
-    "isMask": true,
-    "isTouchSpaceClose": false,
-    "isPlayOpenAnim": true,
-    "isScreeShoot": false,
+    "shouldAddFullWidget": false,
+    "hasMask": false,
+    "canTouchSpaceClose": false,
+    "shouldPlayOpenAnim": false,
+    "hasScreenShot": false,
     "_id": ""
   },
   {

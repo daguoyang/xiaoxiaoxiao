@@ -245,8 +245,8 @@ export class ThemeManager {
 
           // 标题文字
           { path: 'animNode/content/lb/title', color: '#FFD700' },  // 金色调
-          { path: 'animNode/content/lb/title-001', color: '#FFFAF0' },
-          { path: 'animNode/content/lb/title-002', color: '#FFF5E8' },
+          { path: 'animNode/content/lb/title-001', color: '#8B1616' },  // 深红色，在粉色背景上清晰可见
+          { path: 'animNode/content/lb/title-002', color: '#8B1616' },  // 深红色，"道具选择"
 
           // 目标区域
           { path: 'animNode/content/target', opacity: 245 },
