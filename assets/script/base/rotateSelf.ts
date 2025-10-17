@@ -6,7 +6,7 @@ export class SelfRotatingComponent extends Component {
     start() {}
 
     update(deltaTime: number) {
-        this.node.angle -= 1;
+        this.node.angle -= 1.5;
     }
 }
 
