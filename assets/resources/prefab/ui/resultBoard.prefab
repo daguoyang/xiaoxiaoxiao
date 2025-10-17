@@ -4903,6 +4903,8 @@
       "__id__": 0
     },
     "fileId": "ceG7x5nWpNa4D5vh/v7UOH",
+    "instance": null,
+    "targetOverrides": null,
     "nestedPrefabInstanceRoots": null
   },
   {
@@ -5420,9 +5422,9 @@
     "_dstBlendFactor": 4,
     "_color": {
       "__type__": "cc.Color",
-      "r": 255,
-      "g": 235,
-      "b": 0,
+      "r": 113,
+      "g": 224,
+      "b": 91,
       "a": 255
     },
     "_string": "+5",
@@ -5520,7 +5522,7 @@
     "_contentSize": {
       "__type__": "cc.Size",
       "width": 190,
-      "height": 190
+      "height": 170
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -5556,7 +5558,7 @@
       "a": 255
     },
     "_spriteFrame": {
-      "__uuid__": "efbb4e22-dea1-48b8-b737-ea87664f8bfb@f9941",
+      "__uuid__": "e16950b1-41d2-4723-a921-012bcf1ecb2d@f9941",
       "__expectedType__": "cc.SpriteFrame"
     },
     "_type": 0,
@@ -7415,8 +7417,8 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 782.6086956521739,
-      "height": 1450
+      "width": 850.6616260869565,
+      "height": 1713.1379962192814
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -7443,10 +7445,10 @@
     },
     "_alignFlags": 45,
     "_target": null,
-    "_left": 0,
-    "_right": 0,
-    "_top": 0,
-    "_bottom": 0,
+    "_left": -31.304348000000005,
+    "_right": -31.304348000000005,
+    "_top": -121.0434782608695,
+    "_bottom": -121.0434782608695,
     "_horizontalCenter": 0,
     "_verticalCenter": 0,
     "_isAbsLeft": true,

@@ -47,13 +47,13 @@ export class StarlightBoardView extends BaseViewCmpt {
     private blockArr: Node[][] = []
     private blockPosArr: Vec3[][] = [];
     private hideList = [];
-    /** 行列数 - 固定9x9棋盘 */
+    /** Row and column count - fixed 9x9 board */
     private H: number = 9;
     private V: number = 9;
     private hasStartedTouch: boolean = false;
     private curTwo: gridCmpt[] = [];
     private shouldStartChange: boolean = false;
-    /** 关卡数据 */
+    /** Level data */
     private level: number = 0;
     private stepCount: number = 0;
     private data: LevelData = null;
@@ -64,19 +64,19 @@ export class StarlightBoardView extends BaseViewCmpt {
     private resultShown: boolean = false; // 标记结果弹窗是否已经显示并处理过
     private flyingAnimationCount: number = 0; // 正在飞行的动画数量
     private needCheckAfterAnimation: boolean = false; // Check game state after animation completes
-    
-    // 提示系统相关变量
+
+    // Hint system related variables
     private idleTimer: any = null;
     private hintTimer: any = null;
     private shouldShowHint: boolean = false;
     private hintElements: {pos1: {h: number, v: number}, pos2: {h: number, v: number}} | null = null;
-    private readonly IDLE_TIME = 30000; // 30秒无操作
-    private readonly HINT_INTERVAL = 1500; // 提示间隔1.5秒
+    private readonly IDLE_TIME = 30000; // 30 seconds idle time
+    private readonly HINT_INTERVAL = 1500; // Hint interval 1.5 seconds
     onLoad() {
         for (let i = 1; i < 5; i++) {
             this[`onAddTool${i}`] = this.onClickAddButton.bind(this);
             this[`onUseTool${i}`] = this.onClickToolButton.bind(this);
-            // 兼容按钮绑定系统
+            // Button binding system compatibility
             this[`onClick_addBtn${i}`] = this.onClickAddButton.bind(this);
             this[`onClick_toolBtn${i}`] = this.onClickToolButton.bind(this);
         }
@@ -100,7 +100,7 @@ export class StarlightBoardView extends BaseViewCmpt {
         this.addBtn3 = this.viewList.get('bottom/proppenal/tool3/addBtn3');
         this.addBtn4 = this.viewList.get('bottom/proppenal/tool4/addBtn4');
         this.headAvatar = this.viewList.get('top/head6');
-        // 应用主题：gameplayHud（仅在 B 变体时生效，不改层级/尺寸/UUID）
+        // Apply theme: gameplayHud (only active in variant B, doesn't change hierarchy/size/UUID)
         ThemeManager.apply('gameplayHud', this.node);
     }
 
@@ -112,7 +112,7 @@ export class StarlightBoardView extends BaseViewCmpt {
         App.event.on('GoOn', this.evtGoOn, this);
         App.event.on('Replay', this.evtReplay, this);
     }
-    /** 初始化 */
+    /** Initialize */
     async loadExtraData(lv: number) {
         App.view.closeView(ViewName.Single.eHomeView);
         try {
@@ -127,8 +127,8 @@ export class StarlightBoardView extends BaseViewCmpt {
         this.flyingAnimationCount = 0; // 重置飞行动画计数器
         this.needCheckAfterAnimation = false; // 重置检查标记
         this.resultShown = false; // 重置结果弹窗显示标记
-        
-        // 初始化提示系统
+
+        // Initialize hint system
         this.initHintSystem();
         this.setLevelInfo();
         this.updateHeadAvatar();
@@ -142,7 +142,7 @@ export class StarlightBoardView extends BaseViewCmpt {
     /*********************************************  UI information *********************************************/
     /*********************************************  UI information *********************************************/
     /*********************************************  UI information *********************************************/
-    /** 设置关卡信息 */
+    /** Set level information */
     setLevelInfo() {
         let data = this.data;
         let idArr = data.mapData[0].m_id;
@@ -168,22 +168,22 @@ export class StarlightBoardView extends BaseViewCmpt {
         this.updateScorePercent();
         this.updateToolsInfo();
     }
-    /** 道具信息 */
+    /** Tool/Power-up information */
     updateToolsInfo() {
         if (!this.viewList || !isValid(this.node)) {
             console.warn('游戏组件已销毁，跳过 updateToolsInfo');
             return;
         }
-        
-        // 正式模式 - 正常道具管理
-        const isTestMode = false; // 正式版本设为 false
+
+        // Production mode - normal tool management
+        const isTestMode = false; // Set to false in production version
         
         let bombCount = GlobalFuncHelper.getBomb(Bomb.bomb);
         let horCount = GlobalFuncHelper.getBomb(Bomb.hor);
         let verCount = GlobalFuncHelper.getBomb(Bomb.ver);
         let allCount = GlobalFuncHelper.getBomb(Bomb.allSame);
-        
-        // 显示具体道具数量
+
+        // Display specific tool counts
         CocosHelper.updateLabelText(this.lbTool1, bombCount);
         CocosHelper.updateLabelText(this.lbTool2, horCount);
         CocosHelper.updateLabelText(this.lbTool3, verCount);
@@ -216,7 +216,7 @@ export class StarlightBoardView extends BaseViewCmpt {
         });
         this.checkResult();
     }
-    /** 更新星级进度和积分 */
+    /** Update star progress and score */
     updateScorePercent() {
         if (!this.viewList || !isValid(this.node)) return;
         const scores = this.data.scores;
@@ -240,14 +240,14 @@ export class StarlightBoardView extends BaseViewCmpt {
         });
     }
 
-    /** 更新头像 */
+    /** Update avatar */
     updateHeadAvatar() {
         if (this.headAvatar && App.user && App.user.rankData) {
             CocosHelper.updateUserHeadSpriteAsync(this.headAvatar, App.user.rankData.icon);
         }
     }
 
-    /** 更新步数 */
+    /** Update step count */
     updateStep() {
         if (!this.viewList || !isValid(this.node)) {
             console.warn('游戏组件已销毁，跳过 updateStep');
@@ -257,7 +257,7 @@ export class StarlightBoardView extends BaseViewCmpt {
         if (this.stepCount < 0) this.stepCount = 0;
         CocosHelper.updateLabelText(this.lbStep, this.stepCount);
     }
-    /** 结束检测 */
+    /** Check end game result */
     checkResult() {
         console.log(`🔍 checkResult调用 - 关卡${this.level}, 已胜利:${this.hasWon}, 剩余步数:${this.stepCount}, 飞行动画:${this.flyingAnimationCount}`);
         if (this.hasWon) return;
@@ -304,7 +304,7 @@ export class StarlightBoardView extends BaseViewCmpt {
         }
     }
 
-    /** 过关，处理剩余步数 */
+    /** Handle remaining steps after winning */
     async handleLastSteps() {
         let step = this.stepCount;
         
@@ -319,10 +319,10 @@ export class StarlightBoardView extends BaseViewCmpt {
     }
     
     /**
-     * 计算剩余步数的总奖励分数
+     * Calculate total bonus score for remaining steps
      */
     private calculateTotalStepBonus(remainingSteps: number): number {
-        // 基于当前关卡的分数配置计算总奖励
+        // Calculate total bonus based on current level score configuration
         const maxRatio = Math.max(...this.data.blockRatio);
         const bonusPerStep = Math.floor(maxRatio * 2); // 每步奖励倍数
         const totalBonus = bonusPerStep * remainingSteps;
@@ -330,7 +330,7 @@ export class StarlightBoardView extends BaseViewCmpt {
         return totalBonus;
     }
 
-    /** 检测网格中是否还有炸弹 */
+    /** Check if there are any bombs remaining in grid */
     async checkAllBomb() {
         if (!isValid(this)) return;
         let isHaveBomb: boolean = false;
@@ -401,21 +401,21 @@ export class StarlightBoardView extends BaseViewCmpt {
     /*********************************************  gameLogic *********************************************/
     /*********************************************  gameLogic *********************************************/
     /*********************************************  gameLogic *********************************************/
-    /** 触控事件（开始） */
+    /** Touch event (begin) */
     async evtPointerBegin(p: Vec2) {
         console.log(this.hasStartedTouch, this.shouldStartChange)
         this.handleProtected();
         if (this.shouldStartChange) return;
         if (this.hasStartedTouch) return;
-        // 如果已经胜利，不允许再操作
+        // If already won, no more operations allowed
         if (this.hasWon) return;
         if (this.stepCount <= 0) {
             App.view.showMsgTips("步数不足");
             App.view.openView(ViewName.Single.eResultView, this.level, false);
             return;
         }
-        
-        // 用户操作，重置提示计时器
+
+        // User action, reset hint timer
         this.resetHintTimer();
         let pos = this.gridNode.getComponent(UITransform).convertToNodeSpaceAR(new Vec3(p.x, p.y, 1));
         let bc = this.checkClickOnBlock(pos);
@@ -428,7 +428,7 @@ export class StarlightBoardView extends BaseViewCmpt {
         }
         // await this.checkMoveDown();
     }
-    /** 触控事件（滑动） */
+    /** Touch event (drag) */
     evtPointerDrag(p: Vec2) {
         if (this.shouldStartChange) return;
         if (!this.hasStartedTouch) return;
@@ -444,16 +444,16 @@ export class StarlightBoardView extends BaseViewCmpt {
             }
         }
     }
-    /** 触控事件（结束 ） */
+    /** Touch event (end) */
     async evtPointerEnd(p: Vec2) {
         if (this.shouldStartChange) return;
         if (!this.hasStartedTouch) return;
         let pos = this.gridNode.getComponent(UITransform).convertToNodeSpaceAR(new Vec3(p.x, p.y, 1));
         let bc = this.checkClickOnBlock(pos);
-        /** 点到炸弹 */
+        /** Clicked on bomb */
         if (bc && (this.isBomb(bc)) && this.curTwo.length == 1) {
             console.log("直接点击炸弹，类型:", bc.type, "位置:", bc.h, bc.v, "curTwo:", this.curTwo.map(item => item ? item.type : 'null'));
-            // 点击特效元素触发，扣减步数
+            // Click power-up element to trigger, reduce step count
             this.stepCount--;
             this.updateStep();
             await this.handleBomb(bc);
@@ -477,12 +477,12 @@ export class StarlightBoardView extends BaseViewCmpt {
             }, 5)
         }
     }
-    /** 是否是炸弹 */
+    /** Check if it's a bomb */
     isBomb(bc: gridCmpt) {
         return bc.type >= 8 && bc.type <= 11
     }
 
-    /** 是否是炸弹 */
+    /** Handle bomb trigger */
     async handleBomb(bc: gridCmpt, isResult: boolean = false) {
         console.log(`handleBomb 被调用，炸弹类型:${bc.type}, 位置:(${bc.h},${bc.v}), isResult:${isResult}`);
         if (this.isBomb(bc)) {
@@ -585,7 +585,7 @@ export class StarlightBoardView extends BaseViewCmpt {
         return false;
     }
 
-    /** 获取特效影响的元素列表 */
+    /** Get list of elements affected by power-up */
     async getBombList(bc: gridCmpt): Promise<gridCmpt[]> {
         let list: gridCmpt[] = [];
         switch (bc.type) {
@@ -731,7 +731,7 @@ export class StarlightBoardView extends BaseViewCmpt {
         return list;
     }
 
-    /** 获取特效影响的元素列表，但只播放特效不销毁特效本身 */
+    /** Get affected element list but only play effect without destroying power-up itself */
     async getBombListWithoutDestroy(bc: gridCmpt): Promise<gridCmpt[]> {
         let list: gridCmpt[] = [];
         switch (bc.type) {
@@ -777,7 +777,7 @@ export class StarlightBoardView extends BaseViewCmpt {
         return list;
     }
 
-    /** 只播放炸弹特效，不返回影响列表 */
+    /** Only play bomb effect, don't return affected list */
     async playBombEffect(bc: gridCmpt): Promise<void> {
         if (!bc || !bc.node) return;
         
@@ -796,7 +796,7 @@ export class StarlightBoardView extends BaseViewCmpt {
         }
     }
 
-    /** 计算炸弹影响的元素，不依赖节点状态 */
+    /** Calculate bomb affected elements, independent of node state */
     calculateBombAffectedElements(bc: gridCmpt): gridCmpt[] {
         let list: gridCmpt[] = [];
         
@@ -820,7 +820,7 @@ export class StarlightBoardView extends BaseViewCmpt {
                 }
                 break;
             case Bomb.bomb:
-                // 周围区域消除
+                // Surrounding area elimination
                 for (let i = bc.h - 2; i < bc.h + 2 && i < this.V; i++) {
                     for (let j = bc.v - 2; j < bc.v + 2 && j < this.V; j++) {
                         if (i < 0 || j < 0) continue;
@@ -836,7 +836,7 @@ export class StarlightBoardView extends BaseViewCmpt {
         return list;
     }
 
-    /** 选中状态还原 */
+    /** Reset selection state */
     resetSelected() {
         if (!this.isValid) {
             return;
@@ -848,7 +848,7 @@ export class StarlightBoardView extends BaseViewCmpt {
         })
     }
 
-    /** 开始交换连个选中的方块 */
+    /** Start swapping two selected blocks */
     async startChangeCurTwoPos(isBack: boolean = false) {
         let time = Constant.changeTime;
         let one = this.curTwo[0], two = this.curTwo[1];
@@ -973,7 +973,7 @@ export class StarlightBoardView extends BaseViewCmpt {
         }
         return false;
     }
-    /** 反复检查 */
+    /** Recursively check for matches */
     async checkAgain(isResult: boolean = false) {
         let bool = await this.startCheckThree();
         if (bool) {
@@ -1097,7 +1097,7 @@ export class StarlightBoardView extends BaseViewCmpt {
         });
     }
 
-    /** 炸弹消除 */
+    /** Bomb elimination */
     private async handleSamelistBomb(samelist: any[]) {
         return new Promise(async resolve => {
             if (samelist.length < 1) {
@@ -1136,9 +1136,9 @@ export class StarlightBoardView extends BaseViewCmpt {
             resolve("");
         });
     }
-    /** 合成炸弹 */
+    /** Synthesize bomb */
     synthesisBomb(item: gridCmpt[]) {
-        /** 先找当前item中是否包含curTwo,包含就以curTwo为中心合成 */
+        /** First check if item contains curTwo, if yes synthesize centered on curTwo */
         let center: gridCmpt = null;
         for (let j = 0; j < item.length; j++) {
             for (let m = 0; m < this.curTwo.length; m++) {
@@ -1193,7 +1193,7 @@ export class StarlightBoardView extends BaseViewCmpt {
         center.setType(bombType);
     }
 
-    /** 检测匹配形状信息 */
+    /** Detect match shape information */
     private detectMatchShapeInfo(item: gridCmpt[]): { isHorizontal?: boolean, isVertical?: boolean, isLT?: boolean } {
         if (item.length < 3) return {};
 
@@ -1358,14 +1358,14 @@ export class StarlightBoardView extends BaseViewCmpt {
         }
     }
     /**
-     * 以当前滑块为中心沿水平方向检查
-     * @param {gridCmpt} item 
+     * Check horizontal matches centered on current tile
+     * @param {gridCmpt} item
      */
     private _checkHorizontal(item: gridCmpt): gridCmpt[] {
         let arr: gridCmpt[] = [item];
         let startX = item.data.h;
         let startY = item.data.v;
-        // 右边
+        // Right side
         for (let i = startX + 1; i < this.H; i++) {
             if (!this.blockArr[i][startY]) break;
             let ele = this.blockArr[i][startY].getComponent(gridCmpt);
@@ -1377,7 +1377,7 @@ export class StarlightBoardView extends BaseViewCmpt {
                 break;
             }
         }
-        // 左边
+        // Left side
         for (let i = startX - 1; i >= 0; i--) {
             if (i < 0) break;
             if (!this.blockArr[i][startY]) break;
@@ -1395,14 +1395,14 @@ export class StarlightBoardView extends BaseViewCmpt {
     }
 
     /**
-     * 以当前滑块为中心沿竖直方向检查
-     * @param {gridCmpt} item 
+     * Check vertical matches centered on current tile
+     * @param {gridCmpt} item
      */
     private _checkVertical(item: gridCmpt): gridCmpt[] {
         let arr: gridCmpt[] = [item];
         let startX = item.data.h;
         let startY = item.data.v;
-        // 上边
+        // Upper side
         for (let i = startY + 1; i < this.V; i++) {
             if (!this.blockArr[startX][i]) break;
             let ele = this.blockArr[startX][i].getComponent(gridCmpt);
@@ -1414,7 +1414,7 @@ export class StarlightBoardView extends BaseViewCmpt {
                 break;
             }
         }
-        // 下边
+        // Lower side
         for (let i = startY - 1; i >= 0; i--) {
             if (i < 0) break;
             if (!this.blockArr[startX][i]) break;
@@ -1431,14 +1431,14 @@ export class StarlightBoardView extends BaseViewCmpt {
         return arr;
     }
 
-    /** 数据交换，网格位置交换 */
+    /** Data swap and grid position swap */
     changeData(item1: gridCmpt, item2: gridCmpt) {
-        /** 数据交换 */
+        /** Data swap */
         let temp = item1.data;
         item1.data = item2.data;
         item2.data = temp;
 
-        /** 位置交换 */
+        /** Position swap */
         let x1 = item1.data.h;
         let y1 = item1.data.v;
         let x2 = item2.data.h;
@@ -1450,7 +1450,7 @@ export class StarlightBoardView extends BaseViewCmpt {
         this.blockArr[x2][y2].getComponent(gridCmpt).initData(this.blockArr[x2][y2].getComponent(gridCmpt).data.h, this.blockArr[x2][y2].getComponent(gridCmpt).data.v);
     }
 
-    /** 是否点击在方块上 */
+    /** Check if clicked on a block */
     checkClickOnBlock(pos: Vec3): gridCmpt {
         if (!isValid(this)) return;
         if (this.blockArr.length < 1) return;
@@ -1467,7 +1467,7 @@ export class StarlightBoardView extends BaseViewCmpt {
         return null;
     }
 
-    /** 消除后向下滑动 */
+    /** Slide down after elimination */
     async checkMoveDown() {
         return new Promise(async resolve => {
             for (let i = 0; i < this.H; i++) {
@@ -1506,7 +1506,7 @@ export class StarlightBoardView extends BaseViewCmpt {
         });
     }
 
-    /** 获取最终下落的格子数 */
+    /** Get final fall grid count */
     async getDownLastCount(i, j, count): Promise<number> {
         return new Promise(resolve => {
             let tempCount = 0;
@@ -1522,7 +1522,7 @@ export class StarlightBoardView extends BaseViewCmpt {
         })
     }
 
-    /** 补充新方块填补空缺 */
+    /** Replenish new blocks to fill gaps */
     async checkReplenishBlock() {
         return new Promise(async resolve => {
             let replenishCount = 0;
@@ -1597,9 +1597,9 @@ export class StarlightBoardView extends BaseViewCmpt {
             }
         }
         await ToolsHelper.delayTime(0.8);
-        // 自动检测并消除可消除的元素
+        // Auto detect and eliminate matched elements
         this.autoEliminateLoop();
-        /** 进入游戏选择的道具炸弹 */
+        /** Tool bombs selected when entering game */
         let list = App.gameLogic.toolsArr;
         for (let i = 0; i < list.length; i++) {
             this.throwTools(list[i]);
@@ -1651,7 +1651,7 @@ export class StarlightBoardView extends BaseViewCmpt {
         this.curScore = 0;
         this.hasWon = false;
     }
-    /** 加积分 */
+    /** Add score */
     addScoreByType(type: number) {
         if (type > this.data.blockRatio.length - 1) {
             type = this.data.blockRatio.length - 1;
@@ -1660,7 +1660,7 @@ export class StarlightBoardView extends BaseViewCmpt {
         this.curScore += score;
         this.updateScorePercent();
     }
-    /** 飞舞动画 */
+    /** Flying animation */
     async flyItem(type: number, pos: Vec3) {
         let idx = this.data.mapData[0].m_id.indexOf(type);
         console.log(`flyItem: 元素类型${type}, 在目标中的索引=${idx}, 目标列表=`, this.data.mapData[0].m_id);
@@ -1675,7 +1675,7 @@ export class StarlightBoardView extends BaseViewCmpt {
         let item = instantiate(this.gridPre);
         let tempPos = new Vec3();
         let targetPos = new Vec3();
-        /** 空间坐标转节点坐标 */
+        /** Convert world space to node space */
         this.node.getComponent(UITransform).convertToNodeSpaceAR(pos, tempPos)
 
         // 根据目标数量选择正确的目标容器
@@ -1745,24 +1745,24 @@ export class StarlightBoardView extends BaseViewCmpt {
         // this.handleLastSteps();
     }
 
-    /** 设置 */
+    /** Settings */
     openGameSettings() {
         App.view.openView(ViewName.Single.esettingGameView);
     }
 
-    /** 购买金币 */
+    /** Buy coins */
     enterShopMode() {
         App.audio.play('ui_touch_feedback');
         App.view.openView(ViewName.Single.eBuyView);
     }
 
-    /** 暂停 */
+    /** Pause */
     async pauseGameplay() {
         App.audio.play('ui_touch_feedback');
         App.view.openView(ViewName.Single.esettingGameView);
     }
 
-    /** 添加道具，广告位 */
+    /** Add tool, ad slot */
     onClickAddButton(btnNode: Node) {
         App.audio.play('ui_touch_feedback');
         let type: number = -1;
@@ -1806,12 +1806,12 @@ export class StarlightBoardView extends BaseViewCmpt {
         })();
     }
     private isUsingBomb: boolean = false;
-    /** 道具 */
+    /** Tool/Power-up */
     onClickToolButton(btnNode: Node) {
         App.audio.play('ui_touch_feedback');
         if (this.isUsingBomb) return;
-        
-        // 用户操作，重置提示计时器
+
+        // User action, reset hint timer
         this.resetHintTimer();
         
         this.isUsingBomb = true;
@@ -1847,7 +1847,7 @@ export class StarlightBoardView extends BaseViewCmpt {
         this.updateToolsInfo();
     }
 
-    /** 游戏中道具不足直接看广告 */
+    /** Watch ad when tool is insufficient during gameplay */
     showGameToolInsufficientDialog(toolType: any, btnNode: Node) {
         const toolNames = {
             [Bomb.hor]: "横向导弹",
@@ -2236,29 +2236,29 @@ export class StarlightBoardView extends BaseViewCmpt {
         });
     }
 
-    /** 初始化提示系统 */
+    /** Initialize hint system */
     initHintSystem() {
         this.clearAllHintTimers();
         this.startIdleTimer();
     }
 
-    /** 重置提示计时器 */
+    /** Reset hint timer */
     resetHintTimer() {
-        // 清除所有提示相关的计时器
+        // Clear all hint-related timers
         this.clearAllHintTimers();
         this.stopHintAnimation();
-        // 重新开始空闲计时器
+        // Restart idle timer
         this.startIdleTimer();
     }
 
-    /** 开始空闲计时器（30秒） */
+    /** Start idle timer (30 seconds) */
     startIdleTimer() {
         this.idleTimer = setTimeout(() => {
             this.showHintForPossibleMove();
         }, this.IDLE_TIME);
     }
 
-    /** 清除所有提示计时器 */
+    /** Clear all hint timers */
     clearAllHintTimers() {
         if (this.idleTimer) {
             clearTimeout(this.idleTimer);
@@ -2270,17 +2270,17 @@ export class StarlightBoardView extends BaseViewCmpt {
         }
     }
 
-    /** 停止提示动画 */
+    /** Stop hint animation */
     stopHintAnimation() {
         if (this.shouldShowHint && this.hintElements) {
             this.shouldShowHint = false;
-            // 恢复被提示元素的正常状态
+            // Restore normal state of hinted elements
             this.resetHintElementsScale();
             this.hintElements = null;
         }
     }
 
-    /** 显示可移动元素的提示 */
+    /** Show hint for possible move */
     async showHintForPossibleMove() {
         console.log("30秒无操作，开始寻找可提示的移动");
         
@@ -2295,7 +2295,7 @@ export class StarlightBoardView extends BaseViewCmpt {
         }
     }
 
-    /** 查找第一个可移动的组合 */
+    /** Find first possible move combination */
     async findFirstPossibleMove(): Promise<{pos1: {h: number, v: number}, pos2: {h: number, v: number}} | null> {
         return new Promise(resolve => {
             // 遍历所有格子，寻找第一个可移动的组合
@@ -2334,7 +2334,7 @@ export class StarlightBoardView extends BaseViewCmpt {
         });
     }
 
-    /** 开始提示动画 */
+    /** Start hint animation */
     startHintAnimation() {
         if (!this.hintElements) return;
         
@@ -2350,7 +2350,7 @@ export class StarlightBoardView extends BaseViewCmpt {
         this.playHintBounce();
     }
 
-    /** 播放提示跳动动画 */
+    /** Play hint bounce animation */
     playHintBounce() {
         if (!this.hintElements) return;
 
@@ -2372,7 +2372,7 @@ export class StarlightBoardView extends BaseViewCmpt {
         }
     }
 
-    /** 重置提示元素的缩放 */
+    /** Reset hint elements scale */
     resetHintElementsScale() {
         if (!this.hintElements) return;
 
@@ -2387,7 +2387,7 @@ export class StarlightBoardView extends BaseViewCmpt {
         }
     }
 
-    /** 处理特效元素交换的特殊逻辑 */
+    /** Handle special logic for power-up element exchange */
     async handleSpecialExchange(one: gridCmpt, two: gridCmpt): Promise<boolean> {
         const isBomb1 = this.isBomb(one);
         const isBomb2 = this.isBomb(two);
@@ -2429,19 +2429,19 @@ export class StarlightBoardView extends BaseViewCmpt {
         return false;
     }
 
-    /** 判断是否为四消炸弹（横向、竖向、炸弹） */
+    /** Check if it's a four-match bomb (horizontal, vertical, area) */
     isFourMatchBomb(grid: gridCmpt): boolean {
         return grid.type === Bomb.hor || grid.type === Bomb.ver || grid.type === Bomb.bomb;
     }
 
-    /** 判断是否为五消炸弹 */
+    /** Check if it's a five-match bomb */
     isFiveMatchBomb(grid: gridCmpt): boolean {
         return grid.type === Bomb.allSame;
     }
 
-    /** 处理四消与五消交换 */
+    /** Handle four-match and five-match exchange */
     async handleFourFiveExchange(one: gridCmpt, two: gridCmpt) {
-        // 确定哪个是四消，哪个是五消
+        // Determine which is four-match and which is five-match
         const fourMatch = this.isFourMatchBomb(one) ? one : two;
         const fiveMatch = this.isFiveMatchBomb(one) ? one : two;
         
