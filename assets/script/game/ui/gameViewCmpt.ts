@@ -1362,36 +1362,49 @@ export class StarlightBoardView extends BaseViewCmpt {
      * @param {gridCmpt} item
      */
     private _checkHorizontal(item: gridCmpt): gridCmpt[] {
-        let arr: gridCmpt[] = [item];
-        let startX = item.data.h;
-        let startY = item.data.v;
-        // Right side
-        for (let i = startX + 1; i < this.H; i++) {
-            if (!this.blockArr[i][startY]) break;
-            let ele = this.blockArr[i][startY].getComponent(gridCmpt);
-            if (!ele || item.getMoveState()) break;
-            if (ele.type == item.type) {
-                arr.push(ele);
-            }
-            else {
-                break;
-            }
+        const matchSet: gridCmpt[] = [];
+        const centerH = item.data.h;
+        const centerV = item.data.v;
+        const targetType = item.type;
+
+        // Collect matching tiles from center position
+        matchSet.push(item);
+
+        // Scan towards increasing h direction
+        let posH = centerH + 1;
+        while (posH < this.H) {
+            const cellNode = this.blockArr[posH][centerV];
+            if (!cellNode) break;
+
+            const cellCmpt = cellNode.getComponent(gridCmpt);
+            if (!cellCmpt || item.getMoveState()) break;
+
+            const isMatching = cellCmpt.type === targetType;
+            if (!isMatching) break;
+
+            matchSet.push(cellCmpt);
+            posH++;
         }
-        // Left side
-        for (let i = startX - 1; i >= 0; i--) {
-            if (i < 0) break;
-            if (!this.blockArr[i][startY]) break;
-            let ele = this.blockArr[i][startY].getComponent(gridCmpt);
-            if (!ele || item.getMoveState()) break;
-            if (ele.type == item.type) {
-                arr.push(ele);
-            }
-            else {
-                break;
-            }
+
+        // Scan towards decreasing h direction
+        let negH = centerH - 1;
+        while (negH >= 0) {
+            const cellNode = this.blockArr[negH][centerV];
+            if (!cellNode) break;
+
+            const cellCmpt = cellNode.getComponent(gridCmpt);
+            if (!cellCmpt || item.getMoveState()) break;
+
+            const isMatching = cellCmpt.type === targetType;
+            if (!isMatching) break;
+
+            matchSet.push(cellCmpt);
+            negH--;
         }
-        if (arr.length < 3) return [];
-        return arr;
+
+        // Validate minimum match requirement
+        const meetsThreshold = matchSet.length >= 3;
+        return meetsThreshold ? matchSet : [];
     }
 
     /**
@@ -1399,36 +1412,49 @@ export class StarlightBoardView extends BaseViewCmpt {
      * @param {gridCmpt} item
      */
     private _checkVertical(item: gridCmpt): gridCmpt[] {
-        let arr: gridCmpt[] = [item];
-        let startX = item.data.h;
-        let startY = item.data.v;
-        // Upper side
-        for (let i = startY + 1; i < this.V; i++) {
-            if (!this.blockArr[startX][i]) break;
-            let ele = this.blockArr[startX][i].getComponent(gridCmpt);
-            if (!ele || item.getMoveState()) break;
-            if (ele.type == item.type) {
-                arr.push(ele);
-            }
-            else {
-                break;
-            }
+        const matchSet: gridCmpt[] = [];
+        const centerH = item.data.h;
+        const centerV = item.data.v;
+        const targetType = item.type;
+
+        // Collect matching tiles from center position
+        matchSet.push(item);
+
+        // Scan towards increasing v direction
+        let posV = centerV + 1;
+        while (posV < this.V) {
+            const cellNode = this.blockArr[centerH][posV];
+            if (!cellNode) break;
+
+            const cellCmpt = cellNode.getComponent(gridCmpt);
+            if (!cellCmpt || item.getMoveState()) break;
+
+            const isMatching = cellCmpt.type === targetType;
+            if (!isMatching) break;
+
+            matchSet.push(cellCmpt);
+            posV++;
         }
-        // Lower side
-        for (let i = startY - 1; i >= 0; i--) {
-            if (i < 0) break;
-            if (!this.blockArr[startX][i]) break;
-            let ele = this.blockArr[startX][i].getComponent(gridCmpt);
-            if (!ele || item.getMoveState()) break;
-            if (ele.type == item.type) {
-                arr.push(ele);
-            }
-            else {
-                break;
-            }
+
+        // Scan towards decreasing v direction
+        let negV = centerV - 1;
+        while (negV >= 0) {
+            const cellNode = this.blockArr[centerH][negV];
+            if (!cellNode) break;
+
+            const cellCmpt = cellNode.getComponent(gridCmpt);
+            if (!cellCmpt || item.getMoveState()) break;
+
+            const isMatching = cellCmpt.type === targetType;
+            if (!isMatching) break;
+
+            matchSet.push(cellCmpt);
+            negV--;
         }
-        if (arr.length < 3) return [];
-        return arr;
+
+        // Validate minimum match requirement
+        const meetsThreshold = matchSet.length >= 3;
+        return meetsThreshold ? matchSet : [];
     }
 
     /** Data swap and grid position swap */
