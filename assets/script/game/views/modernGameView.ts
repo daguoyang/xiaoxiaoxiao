@@ -80,10 +80,10 @@ export class ModernGameView extends BaseViewCmpt {
         this.eventSystem.addEventListener(GameEventType.GAME_START, this.onGameStart.bind(this));
         this.eventSystem.addEventListener(GameEventType.GAME_END, this.onGameEnd.bind(this));
 
-        // 输入事件
-        this.eventSystem.addEventListener(GameEventType.TOUCH_START, this.onTouchStart.bind(this));
-        this.eventSystem.addEventListener(GameEventType.TOUCH_MOVE, this.onTouchMove.bind(this));
-        this.eventSystem.addEventListener(GameEventType.TOUCH_END, this.onTouchEnd.bind(this));
+        // 输入事件（方法命名差异化）
+        this.eventSystem.addEventListener(GameEventType.TOUCH_START, this.onPointerBegin.bind(this));
+        this.eventSystem.addEventListener(GameEventType.TOUCH_MOVE, this.onPointerDrag.bind(this));
+        this.eventSystem.addEventListener(GameEventType.TOUCH_END, this.onPointerEnd.bind(this));
 
         // 游戏逻辑事件
         this.eventSystem.addEventListener(GameEventType.MATCH_DETECTED, this.onMatchDetected.bind(this));
@@ -421,16 +421,16 @@ export class ModernGameView extends BaseViewCmpt {
         this.handleGameEnd(event.data);
     }
 
-    private onTouchStart(event: any): void {
-        this.inputManager.handleTouchStart(event.data);
+    private onPointerBegin(event: any): void {
+        this.inputManager.handlePointerBegin(event.data);
     }
 
-    private onTouchMove(event: any): void {
-        this.inputManager.handleTouchMove(event.data);
+    private onPointerDrag(event: any): void {
+        this.inputManager.handlePointerDrag(event.data);
     }
 
-    private onTouchEnd(event: any): void {
-        this.inputManager.handleTouchEnd(event.data, this.gridSystemData.gridMap);
+    private onPointerEnd(event: any): void {
+        this.inputManager.handlePointerEnd(event.data, this.gridSystemData.gridMap);
     }
 
     private onMatchDetected(event: any): void {
@@ -568,29 +568,29 @@ class GameAnimationManager {
  * 游戏输入管理器
  */
 class GameInputManager {
-    private touchStartPos: Vec2;
+    private pointerStartPos: Vec2;
     private isDragging: boolean = false;
 
-    handleTouchStart(data: any): void {
-        this.touchStartPos = data.worldPosition;
+    handlePointerBegin(data: any): void {
+        this.pointerStartPos = data.worldPosition;
         this.isDragging = false;
-        console.log('处理触摸开始');
+        console.log('处理指针开始');
     }
 
-    handleTouchMove(data: any): void {
-        if (this.touchStartPos) {
+    handlePointerDrag(data: any): void {
+        if (this.pointerStartPos) {
             this.isDragging = true;
-            console.log('处理触摸移动');
+            console.log('处理指针拖动');
         }
     }
 
-    handleTouchEnd(data: any, gridMap: gridCmpt[][]): void {
-        if (this.isDragging && this.touchStartPos) {
+    handlePointerEnd(data: any, gridMap: gridCmpt[][]): void {
+        if (this.isDragging && this.pointerStartPos) {
             // 处理交换逻辑
-            console.log('处理触摸结束 - 交换方块');
+            console.log('处理指针结束 - 交换方块');
         }
 
         this.isDragging = false;
-        this.touchStartPos = null;
+        this.pointerStartPos = null;
     }
 }
