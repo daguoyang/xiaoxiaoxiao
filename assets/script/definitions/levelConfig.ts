@@ -71,6 +71,8 @@ class config {
                 loadData.mapData = [];
             }
         }
+        // 轻量键名别名映射：仅修改内存对象，不改文件与逻辑
+        this._normalizeKeys(loadData);
         return loadData;
     }
 
@@ -97,6 +99,18 @@ class config {
         } catch {
             return str;
         }
+    }
+
+    private _normalizeKeys(data: any) {
+        if (!data || typeof data !== 'object') return;
+        // 新→旧：仅在旧键缺失时映射
+        if (data.maxMoves != null && data.moveCount == null) data.moveCount = data.maxMoves;
+        if (Array.isArray(data.scoreThresholds) && !Array.isArray(data.scores)) data.scores = data.scoreThresholds;
+        if (Array.isArray(data.tileDistribution) && !Array.isArray(data.blockRatio)) data.blockRatio = data.tileDistribution;
+        if (data.tileKinds != null && data.blockCount == null) data.blockCount = data.tileKinds;
+        if (data.tilesB64 && !data.mapDataB64) data.mapDataB64 = data.tilesB64;
+        // 关卡主体
+        if (data.layout && !data.mapData) data.mapData = data.layout;
     }
 
     setLevelStar(lv: number, num: number) {

@@ -863,7 +863,7 @@ export class StarlightBoardView extends BaseViewCmpt {
         tween(one.node).to(time, { position: this.blockPosArr[two.h][two.v] }).start();
         tween(two.node).to(time, { position: this.blockPosArr[one.h][one.v] }).call(async () => {
             if (!isBack) {
-                this.changeData(one, two);
+                this.swapPositionsAndSync(one, two);
                 console.log("交换位置触发炸弹，one:", one ? one.type : 'null', "two:", two ? two.type : 'null', "curTwo:", this.curTwo.map(item => item ? item.type : 'null'));
                 
                 // 检查是否有特效元素参与交换
@@ -907,7 +907,7 @@ export class StarlightBoardView extends BaseViewCmpt {
                     } else {
                         // 其他情况：按原逻辑处理
                         // 有特效元素参与交换，先检查能否生成新的特效元素
-                        matchResult = await this.startCheckThree();
+                        matchResult = await this.scanAndEliminateCombos();
                         
                         // 生成特效元素后，再处理原来的特效元素交换逻辑
                         if (matchResult) {
@@ -931,7 +931,7 @@ export class StarlightBoardView extends BaseViewCmpt {
                     }
                 } else {
                     // 没有特效元素参与，按原逻辑处理
-                    matchResult = await this.startCheckThree();
+                    matchResult = await this.scanAndEliminateCombos();
                 }
                 // 只有成功的操作才扣减步数
                 if ((matchResult || (isbomb1 || isbomb2) || specialExchangeHandled)) {
@@ -952,7 +952,7 @@ export class StarlightBoardView extends BaseViewCmpt {
                 }
             }
             else {
-                this.changeData(one, two);
+                this.swapPositionsAndSync(one, two);
                 this.shouldStartChange = false;
                 this.hasStartedTouch = false;
                 this.resetSelected();
@@ -976,7 +976,7 @@ export class StarlightBoardView extends BaseViewCmpt {
     }
     /** Recursively check for matches */
     async checkAgain(isResult: boolean = false) {
-        let bool = await this.startCheckThree();
+        let bool = await this.scanAndEliminateCombos();
         if (bool) {
             this.checkAgain(isResult);
         }
@@ -1004,7 +1004,7 @@ export class StarlightBoardView extends BaseViewCmpt {
      * 开始检测是否有满足消除条件的存在
      * @returns bool
      */
-    async startCheckThree(cb: Function = null): Promise<boolean> {
+    async scanAndEliminateCombos(cb: Function = null): Promise<boolean> {
         return new Promise(async resolve => {
             let samelist = [];
             for (let i = 0; i < this.H; i++) {
@@ -1194,10 +1194,7 @@ export class StarlightBoardView extends BaseViewCmpt {
         const shapeDesc = shapeInfo.isHorizontal ? "横向" :
                          shapeInfo.isVertical ? "竖向" :
                          shapeInfo.isLT ? "T/L形状" : "未知";
-        const bombDesc = bombType === 8 ? "竖向导弹" :
-                        bombType === 9 ? "横向导弹" :
-                        bombType === 10 ? "炸弹" :
-                        bombType === 11 ? "彩色炸弹" : "普通";
+        const bombDesc = describeSpecial(bombType);
         console.log(`🎯 ${item.length}消${shapeDesc} → ${bombDesc}(类型${bombType})`);
 
         App.audio.play("banner_dismiss_audio");
@@ -1442,7 +1439,7 @@ export class StarlightBoardView extends BaseViewCmpt {
     }
 
     /** Data swap and grid position swap */
-    changeData(item1: gridCmpt, item2: gridCmpt) {
+    swapPositionsAndSync(item1: gridCmpt, item2: gridCmpt) {
         /** Data swap */
         let temp = item1.data;
         item1.data = item2.data;
@@ -2104,7 +2101,7 @@ export class StarlightBoardView extends BaseViewCmpt {
             if (hasMatchesAfterShuffle) {
                 console.log("洗牌后发现可消除元素，开始自动消除");
                 // 自动消除洗牌后产生的匹配
-                let matchResult = await this.startCheckThree();
+                let matchResult = await this.scanAndEliminateCombos();
                 if (matchResult) {
                     // 如果有消除，继续检查是否有连锁消除
                     this.checkAgain();
@@ -2121,7 +2118,7 @@ export class StarlightBoardView extends BaseViewCmpt {
                     let hasMatchesAfterSecondShuffle = await this.detectMatches();
                     if (hasMatchesAfterSecondShuffle) {
                         console.log("二次洗牌后发现可消除元素，开始自动消除");
-                        let matchResult = await this.startCheckThree();
+                        let matchResult = await this.scanAndEliminateCombos();
                         if (matchResult) {
                             this.checkAgain();
                         }
