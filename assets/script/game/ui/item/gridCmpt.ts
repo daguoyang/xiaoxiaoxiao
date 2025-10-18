@@ -1,5 +1,6 @@
 import { _decorator, Component, Node, Vec3, UITransform, Label, isValid } from 'cc';
 import { App } from '../../../core/app';
+import { isSpecialTile } from '../../../definitions/powerUpHelper';
 const { ccclass, property } = _decorator;
 
 @ccclass('gridCmpt')
@@ -77,7 +78,7 @@ export class gridCmpt extends Component {
         const iconNode = this.node.getChildByName('icon');
         const toolsNode = this.node.getChildByName('tools');
 
-        if (this.type >= 8 && this.type <= 11) {
+        if (isSpecialTile(this.type)) {
             // 特效元素：优先使用tools节点，如果不存在则在icon节点中查找
             let found = false;
 

@@ -13,6 +13,7 @@ import { ResLoadHelper } from '../../helpers/resLoadHelper';
 import { ToolsHelper } from '../../helpers/toolsHelper';
 // Advertise is loaded lazily to avoid bloating the first screen bundle
 import { GameGridManager } from './gridManagerCmpt';
+import { isSpecialTile, describeSpecial } from '../../definitions/powerUpHelper';
 import { gridCmpt } from './item/gridCmpt';
 import { rocketCmpt } from './item/rocketCmpt';
 import { SelfRotatingComponent } from '../../base/rotateSelf';
@@ -479,7 +480,7 @@ export class StarlightBoardView extends BaseViewCmpt {
     }
     /** Check if it's a bomb */
     isBomb(bc: gridCmpt) {
-        return bc.type >= 8 && bc.type <= 11
+        return isSpecialTile(bc.type);
     }
 
     /** Handle bomb trigger */
@@ -1015,12 +1016,21 @@ export class StarlightBoardView extends BaseViewCmpt {
                     let item = this.blockArr[i][j];
                     if (!item || item.getComponent(gridCmpt).getMoveState()) continue;
                     if (this.checkExist(item.getComponent(gridCmpt), samelist)) continue;
-                    let hor: gridCmpt[] = this._checkHorizontal(item.getComponent(gridCmpt));
-                    let ver: gridCmpt[] = this._checkVertical(item.getComponent(gridCmpt));
+                    const hor: gridCmpt[] = this._checkHorizontal(item.getComponent(gridCmpt));
+                    const ver: gridCmpt[] = this._checkVertical(item.getComponent(gridCmpt));
                     if (hor.length >= 3 && ver.length >= 3) {
-                        hor = hor.slice(1, hor.length);//将自己去掉一个（重复）
-                        hor = hor.concat(ver);
-                        samelist.push(hor);
+                        // 合并横竖两段，基于坐标去重，避免误删中心或首元素
+                        const merged: gridCmpt[] = [];
+                        const seen = new Set<string>();
+                        const pushUnique = (arr: gridCmpt[]) => {
+                            for (const e of arr) {
+                                const key = `${e.h},${e.v}`;
+                                if (!seen.has(key)) { seen.add(key); merged.push(e); }
+                            }
+                        };
+                        pushUnique(hor);
+                        pushUnique(ver);
+                        samelist.push(merged);
                     }
                 }
             }
@@ -1029,12 +1039,23 @@ export class StarlightBoardView extends BaseViewCmpt {
                     let item = this.blockArr[i][j];
                     if (!item || item.getComponent(gridCmpt).getMoveState()) continue;
                     if (this.checkExist(item.getComponent(gridCmpt), samelist)) continue;
-                    let hor: gridCmpt[] = this._checkHorizontal(item.getComponent(gridCmpt));
-                    let ver: gridCmpt[] = this._checkVertical(item.getComponent(gridCmpt));
-                    if (hor.length >= 3) {
+                    const hor: gridCmpt[] = this._checkHorizontal(item.getComponent(gridCmpt));
+                    const ver: gridCmpt[] = this._checkVertical(item.getComponent(gridCmpt));
+                    if (hor.length >= 3 && ver.length >= 3) {
+                        const merged: gridCmpt[] = [];
+                        const seen = new Set<string>();
+                        const pushUnique = (arr: gridCmpt[]) => {
+                            for (const e of arr) {
+                                const key = `${e.h},${e.v}`;
+                                if (!seen.has(key)) { seen.add(key); merged.push(e); }
+                            }
+                        };
+                        pushUnique(hor);
+                        pushUnique(ver);
+                        samelist.push(merged);
+                    } else if (hor.length >= 3) {
                         samelist.push(hor);
-                    }
-                    else if (ver.length >= 3) {
+                    } else if (ver.length >= 3) {
                         samelist.push(ver);
                     }
                 }
@@ -1149,7 +1170,20 @@ export class StarlightBoardView extends BaseViewCmpt {
             }
         }
         if (!center) {
-            center = item[Math.floor(item.length / 2)];
+            // 选择拐点（L/T 形的“肘部”）：在组内同时具有同列和同行邻接的元素优先
+            const hasAdjacency = (g: gridCmpt) => {
+                let hasRow = false, hasCol = false;
+                for (const other of item) {
+                    if (other === g) continue;
+                    if (other.h === g.h && Math.abs(other.v - g.v) === 1) hasRow = true;
+                    if (other.v === g.v && Math.abs(other.h - g.h) === 1) hasCol = true;
+                    if (hasRow && hasCol) return true;
+                }
+                return false;
+            };
+            let elbow: gridCmpt | null = null;
+            for (const g of item) { if (hasAdjacency(g)) { elbow = g; break; } }
+            center = elbow || item[Math.floor(item.length / 2)];
         }
 
         // 检测匹配形状
@@ -1339,22 +1373,18 @@ export class StarlightBoardView extends BaseViewCmpt {
      */
     private _deleteDuplicates(samelist: any[]) {
         for (let i = 0; i < samelist.length; i++) {
-            let itemlist = samelist[i];
-            let bool = true;
-            do {
-                let count = 0;
-                for (let m = 0; m < itemlist.length - 1; m++) {
-                    for (let n = m + 1; n < itemlist.length; n++) {
-                        if (itemlist[m].data.h == itemlist[n].data.h && itemlist[m].data.v == itemlist[n].data.v) {
-                            samelist[i].splice(i, 1);
-                            count++;
-                            console.log('------------repeat----------');
-                            break;
-                        }
-                    }
+            const itemlist = samelist[i];
+            const seen = new Set<string>();
+            const uniq: any[] = [];
+            for (let k = 0; k < itemlist.length; k++) {
+                const ele = itemlist[k];
+                const key = `${ele.data.h},${ele.data.v}`;
+                if (!seen.has(key)) {
+                    seen.add(key);
+                    uniq.push(ele);
                 }
-                bool = count > 0 ? true : false;
-            } while (bool);
+            }
+            samelist[i] = uniq;
         }
     }
     /**
@@ -1362,49 +1392,26 @@ export class StarlightBoardView extends BaseViewCmpt {
      * @param {gridCmpt} item
      */
     private _checkHorizontal(item: gridCmpt): gridCmpt[] {
-        const matchSet: gridCmpt[] = [];
-        const centerH = item.data.h;
-        const centerV = item.data.v;
+        // 正确的水平检测：固定行(h)，在列方向(v)做 RLE，取包含中心的段
+        const h = item.data.h;
         const targetType = item.type;
-
-        // Collect matching tiles from center position
-        matchSet.push(item);
-
-        // Scan towards increasing h direction
-        let posH = centerH + 1;
-        while (posH < this.H) {
-            const cellNode = this.blockArr[posH][centerV];
-            if (!cellNode) break;
-
-            const cellCmpt = cellNode.getComponent(gridCmpt);
-            if (!cellCmpt || item.getMoveState()) break;
-
-            const isMatching = cellCmpt.type === targetType;
-            if (!isMatching) break;
-
-            matchSet.push(cellCmpt);
-            posH++;
+        const seq: (gridCmpt | null)[] = new Array(this.V).fill(null);
+        for (let v = 0; v < this.V; v++) {
+            const node = this.blockArr[h][v];
+            if (!node) { seq[v] = null; continue; }
+            const cmpt = node.getComponent(gridCmpt);
+            seq[v] = (!cmpt || cmpt.getMoveState()) ? null : cmpt;
         }
-
-        // Scan towards decreasing h direction
-        let negH = centerH - 1;
-        while (negH >= 0) {
-            const cellNode = this.blockArr[negH][centerV];
-            if (!cellNode) break;
-
-            const cellCmpt = cellNode.getComponent(gridCmpt);
-            if (!cellCmpt || item.getMoveState()) break;
-
-            const isMatching = cellCmpt.type === targetType;
-            if (!isMatching) break;
-
-            matchSet.push(cellCmpt);
-            negH--;
-        }
-
-        // Validate minimum match requirement
-        const meetsThreshold = matchSet.length >= 3;
-        return meetsThreshold ? matchSet : [];
+        const center = item.data.v;
+        let start = center;
+        while (start - 1 >= 0 && seq[start - 1] && seq[start - 1]!.type === targetType) start--;
+        let end = center;
+        while (end + 1 < this.V && seq[end + 1] && seq[end + 1]!.type === targetType) end++;
+        const length = end - start + 1;
+        if (length < 3) return [];
+        const res: gridCmpt[] = [];
+        for (let v = start; v <= end; v++) res.push(seq[v]!);
+        return res;
     }
 
     /**
@@ -1412,49 +1419,26 @@ export class StarlightBoardView extends BaseViewCmpt {
      * @param {gridCmpt} item
      */
     private _checkVertical(item: gridCmpt): gridCmpt[] {
-        const matchSet: gridCmpt[] = [];
-        const centerH = item.data.h;
-        const centerV = item.data.v;
+        // 正确的垂直检测：固定列(v)，在行方向(h)做 RLE，取包含中心的段
+        const v = item.data.v;
         const targetType = item.type;
-
-        // Collect matching tiles from center position
-        matchSet.push(item);
-
-        // Scan towards increasing v direction
-        let posV = centerV + 1;
-        while (posV < this.V) {
-            const cellNode = this.blockArr[centerH][posV];
-            if (!cellNode) break;
-
-            const cellCmpt = cellNode.getComponent(gridCmpt);
-            if (!cellCmpt || item.getMoveState()) break;
-
-            const isMatching = cellCmpt.type === targetType;
-            if (!isMatching) break;
-
-            matchSet.push(cellCmpt);
-            posV++;
+        const seq: (gridCmpt | null)[] = new Array(this.H).fill(null);
+        for (let h = 0; h < this.H; h++) {
+            const node = this.blockArr[h][v];
+            if (!node) { seq[h] = null; continue; }
+            const cmpt = node.getComponent(gridCmpt);
+            seq[h] = (!cmpt || cmpt.getMoveState()) ? null : cmpt;
         }
-
-        // Scan towards decreasing v direction
-        let negV = centerV - 1;
-        while (negV >= 0) {
-            const cellNode = this.blockArr[centerH][negV];
-            if (!cellNode) break;
-
-            const cellCmpt = cellNode.getComponent(gridCmpt);
-            if (!cellCmpt || item.getMoveState()) break;
-
-            const isMatching = cellCmpt.type === targetType;
-            if (!isMatching) break;
-
-            matchSet.push(cellCmpt);
-            negV--;
-        }
-
-        // Validate minimum match requirement
-        const meetsThreshold = matchSet.length >= 3;
-        return meetsThreshold ? matchSet : [];
+        const center = item.data.h;
+        let start = center;
+        while (start - 1 >= 0 && seq[start - 1] && seq[start - 1]!.type === targetType) start--;
+        let end = center;
+        while (end + 1 < this.H && seq[end + 1] && seq[end + 1]!.type === targetType) end++;
+        const length = end - start + 1;
+        if (length < 3) return [];
+        const res: gridCmpt[] = [];
+        for (let h = start; h <= end; h++) res.push(seq[h]!);
+        return res;
     }
 
     /** Data swap and grid position swap */
@@ -1966,80 +1950,23 @@ export class StarlightBoardView extends BaseViewCmpt {
      * 检测两个元素交换后是否能形成消除
      */
     canMakeMatch(grid1: gridCmpt, grid2: gridCmpt): boolean {
-        // 如果任一是特效元素，可以移动
-        if (this.isBomb(grid1) || this.isBomb(grid2)) {
-            return true;
-        }
-        
-        // 模拟交换
-        let temp = grid1.type;
-        grid1.type = grid2.type;
-        grid2.type = temp;
-        
-        // 检查是否能形成3连
-        let canMatch = this.checkPotentialMatch(grid1) || this.checkPotentialMatch(grid2);
-        
-        // 恢复原状
-        temp = grid1.type;
-        grid1.type = grid2.type;
-        grid2.type = temp;
-        
-        return canMatch;
+        // 任一特效则可移动
+        if (this.isBomb(grid1) || this.isBomb(grid2)) return true;
+        // 差异化实现：模拟交换后，使用行/列 RLE 判断三个及以上连段
+        const swap = (a: gridCmpt, b: gridCmpt) => { const t = a.type; a.type = b.type; b.type = t; };
+        swap(grid1, grid2);
+        const ok = this._checkHorizontal(grid1).length >= 3 || this._checkVertical(grid1).length >= 3
+                || this._checkHorizontal(grid2).length >= 3 || this._checkVertical(grid2).length >= 3;
+        swap(grid1, grid2);
+        return ok;
     }
 
     /**
      * 检测指定位置是否能形成3连消除
      */
     checkPotentialMatch(grid: gridCmpt): boolean {
-        let type = grid.type;
-        let h = grid.h;
-        let v = grid.v;
-        
-        // 检查横向3连
-        let horizontalCount = 1;
-        // 向左检查
-        for (let i = h - 1; i >= 0 && this.blockArr[i] && this.blockArr[i][v]; i--) {
-            let neighborGrid = this.blockArr[i][v].getComponent(gridCmpt);
-            if (neighborGrid && neighborGrid.type === type) {
-                horizontalCount++;
-            } else {
-                break;
-            }
-        }
-        // 向右检查
-        for (let i = h + 1; i < this.H && this.blockArr[i] && this.blockArr[i][v]; i++) {
-            let neighborGrid = this.blockArr[i][v].getComponent(gridCmpt);
-            if (neighborGrid && neighborGrid.type === type) {
-                horizontalCount++;
-            } else {
-                break;
-            }
-        }
-        if (horizontalCount >= 3) return true;
-        
-        // 检查纵向3连
-        let verticalCount = 1;
-        // 向上检查
-        for (let i = v - 1; i >= 0 && this.blockArr[h] && this.blockArr[h][i]; i--) {
-            let neighborGrid = this.blockArr[h][i].getComponent(gridCmpt);
-            if (neighborGrid && neighborGrid.type === type) {
-                verticalCount++;
-            } else {
-                break;
-            }
-        }
-        // 向下检查
-        for (let i = v + 1; i < this.V && this.blockArr[h] && this.blockArr[h][i]; i++) {
-            let neighborGrid = this.blockArr[h][i].getComponent(gridCmpt);
-            if (neighborGrid && neighborGrid.type === type) {
-                verticalCount++;
-            } else {
-                break;
-            }
-        }
-        if (verticalCount >= 3) return true;
-        
-        return false;
+        // 使用 RLE 风格的水平/垂直检测
+        return this._checkHorizontal(grid).length >= 3 || this._checkVertical(grid).length >= 3;
     }
 
     /**

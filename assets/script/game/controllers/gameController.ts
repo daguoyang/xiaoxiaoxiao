@@ -313,16 +313,33 @@ class BoardStabilizer {
  */
 class InteractionHandler {
     validateSwap(startPos: Vec2, endPos: Vec2, gridData: gridCmpt[][]): boolean {
-        // 使用新的交换验证算法
-        const startGrid = gridData[startPos.x][startPos.y];
-        const endGrid = gridData[endPos.x][endPos.y];
+        // 差异化实现：模拟交换后，使用行/列 RLE 检测
+        const a = gridData[startPos.x] && gridData[startPos.x][startPos.y];
+        const b = gridData[endPos.x] && gridData[endPos.x][endPos.y];
+        if (!a || !b) return false;
+        // 特效任一参与视为可交换
+        const special = (g: gridCmpt) => (g.type >= 8 && g.type <= 11);
+        if (special(a.getComponent(gridCmpt)) || special(b.getComponent(gridCmpt))) return true;
 
-        if (!startGrid || !endGrid) {
-            return false;
-        }
+        const swap = () => { const ta = a.getComponent(gridCmpt).type; a.getComponent(gridCmpt).type = b.getComponent(gridCmpt).type; b.getComponent(gridCmpt).type = ta; };
+        swap();
+        const ok = this.checkRLE(gridData, startPos) || this.checkRLE(gridData, endPos);
+        swap();
+        return ok;
+    }
 
-        // 预测交换结果
-        return this.predictSwapOutcome(startPos, endPos, gridData);
+    private checkRLE(board: gridCmpt[][], pos: Vec2): boolean {
+        const H = board.length; const V = board[0]?.length || 0;
+        const cmpt = board[pos.x][pos.y].getComponent(gridCmpt);
+        const t = cmpt.type;
+        // 列方向（固定 v）
+        let s = pos.x; while (s-1>=0 && board[s-1][pos.y] && board[s-1][pos.y].getComponent(gridCmpt).type===t) s--; 
+        let e = pos.x; while (e+1<H && board[e+1][pos.y] && board[e+1][pos.y].getComponent(gridCmpt).type===t) e++;
+        if (e - s + 1 >= 3) return true;
+        // 行方向（固定 h）
+        s = pos.y; while (s-1>=0 && board[pos.x][s-1] && board[pos.x][s-1].getComponent(gridCmpt).type===t) s--;
+        e = pos.y; while (e+1<V && board[pos.x][e+1] && board[pos.x][e+1].getComponent(gridCmpt).type===t) e++;
+        return e - s + 1 >= 3;
     }
 
     private predictSwapOutcome(pos1: Vec2, pos2: Vec2, gridData: gridCmpt[][]): boolean {
