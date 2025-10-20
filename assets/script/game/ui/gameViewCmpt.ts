@@ -1759,10 +1759,18 @@ export class StarlightBoardView extends BaseViewCmpt {
         App.view.openView(ViewName.Single.esettingGameView);
     }
 
-    /** Buy coins */
+    /** Buy coins (shop disabled → show ad) */
     enterShopMode() {
         App.audio.play('ui_touch_feedback');
-        App.view.openView(ViewName.Single.eBuyView);
+        (async () => {
+            try {
+                const { Advertise } = await import('../../wx/advertise');
+                Advertise.showVideoAds();
+            } catch (e) {
+                console.warn('lazy load advertise failed:', e);
+                App.view.showMsgTips('商店已停用');
+            }
+        })();
     }
 
     /** Pause */

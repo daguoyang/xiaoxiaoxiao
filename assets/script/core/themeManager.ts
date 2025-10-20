@@ -134,10 +134,7 @@ export class ThemeManager {
           { path: 'page/view/content/home/top/life/lbLife', color: '#444444' },  // 黑灰色，更清晰
           { path: 'page/view/content/home/top/head', scale: [1.02, 1.02] },
 
-          // 商店页面 - 莫兰迪淡紫
-          { path: 'page/view/content/buy/functionbg-001', color: '#C9B8D4' },
-          { path: 'page/view/content/buy/Label', color: '#FFD700' },
-          { path: 'page/view/content/buy/top/lbGold', color: '#FFFAF0' },
+          // 商店页面（已停用）规则移除
 
           // 排行榜页面 - 莫兰迪淡蓝
           { path: 'page/view/content/rank/functionbg-002', color: '#B8D4E6' },
@@ -157,10 +154,7 @@ export class ThemeManager {
           // 用户名文字
           { path: 'page/view/content/setting/lbName', color: '#4A4750' },
 
-          // 分享页面 - 莫兰迪淡粉
-          { path: 'page/view/content/share/functionbg-003', color: '#EAD5DC' },
-          { path: 'page/view/content/share/Label', color: '#FFD700' },
-          { path: 'page/view/content/share/sharePageBtn', color: '#E8FFE8', scale: [1.02, 1.02] },
+          // 分享页面（已停用）规则移除
         ],
         gameplayHud: [
           // 顶部莫兰迪淡粉色圆角矩形面板

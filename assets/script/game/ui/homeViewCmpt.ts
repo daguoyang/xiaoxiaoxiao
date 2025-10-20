@@ -333,9 +333,10 @@ export class MainMenuController extends BaseViewCmpt {
         this.gotoPage(Pages.setting);
     }
     openShopPanel(node: Node) {
+        // 商店页面已停用：改为展示广告奖励或提示
         this.playClick();
         this.showSelectedBtn(node.name);
-        this.gotoPage(Pages.shop);
+        this.evtGotoShop();
     }
     returnToHome(node: Node) {
         this.playClick();
@@ -351,12 +352,18 @@ export class MainMenuController extends BaseViewCmpt {
         this.gotoPage(Pages.rank);
     }
     shareGameResult(node: Node) {
+        // 分享页面已停用：改为展示广告或轻提示
         App.audio.play('ui_touch_feedback');
         this.showSelectedBtn(node.name);
-        this.pageView.getPages().forEach((item, idx) => {
-            item.active = idx == Pages.share;
-        });
-        this.pageView.scrollToPage(Pages.share, this.pageTime);
+        (async () => {
+            try {
+                const { Advertise } = await import('../../wx/advertise');
+                Advertise.showVideoAds();
+            } catch (e) {
+                console.warn('lazy load advertise failed:', e);
+                App.view.showMsgTips('感谢支持，分享功能已移除');
+            }
+        })();
     }
 
     showSelectedBtn(n: string) {
