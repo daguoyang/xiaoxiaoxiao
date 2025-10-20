@@ -22,10 +22,10 @@ export namespace ViewName {
         eLoadingView = 'ui/startLoading',
         /** 领取奖励界面 */
         eGoldRewrdView = 'ui/goldRewrdView',
-        /** 分享界面 */
-        eShareView = 'ui/shareView',
-        /** 购买界面 */
-        eBuyView = 'ui/buyView',
+        /** 分享界面（已停用，改为广告） */
+        eShareView = 'ui/deprecated/shareView',
+        /** 购买界面（已停用，改为广告） */
+        eBuyView = 'ui/deprecated/buyView',
         /** 输了败北 */
         eloseView = 'ui/loseView',
         /** 目标提示 */

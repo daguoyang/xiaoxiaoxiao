@@ -22,10 +22,10 @@ export namespace SceneName {
         LoadingScene = 'ui/loadingScene',
         /** 金币奖励场景 */
         GoldRewardScene = 'ui/goldRewardScene',
-        /** 分享场景 */
-        ShareScene = 'ui/shareScene',
-        /** 购买场景 */
-        BuyScene = 'ui/buyScene',
+        /** 分享场景（已停用） */
+        ShareScene = 'ui/deprecated/shareScene',
+        /** 购买场景（已停用） */
+        BuyScene = 'ui/deprecated/buyScene',
         /** 失败场景 */
         LoseScene = 'ui/loseScene',
         /** 目标提示场景 */
