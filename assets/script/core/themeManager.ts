@@ -206,29 +206,29 @@ export class ThemeManager {
         ],
         'ui/resultBoard': [
           // Win场景差异化（与源码相同的节点）
-          { path: 'animNode/win/bg', color: '#FFF8F0', opacity: 245 },
-          { path: 'animNode/win/bg/dialoguebg', color: '#FFFAF5' },
-          { path: 'animNode/win/bg/lbWin', color: '#FFD700' },  // 金色调
-          { path: 'animNode/win/bg/line', color: '#FFE8CC' },
+          { path: PathMap.result.winBg, color: '#FFF8F0', opacity: 245 },
+          { path: `${PathMap.result.winBg}/dialoguebg`, color: '#FFFAF5' },
+          { path: `${PathMap.result.winBg}/lbWin`, color: '#FFD700' },  // 金色调
+          { path: `${PathMap.result.winBg}/line`, color: '#FFE8CC' },
 
           // Win场景按钮
-          { path: 'animNode/win/guanbiBtn', scale: [1.02, 1.02] },
-          { path: 'animNode/win/nextBtn', color: '#E8F4FF', scale: [1.03, 1.03] },
-          { path: 'animNode/win/nextBtn/Label', color: '#FFFAF0' },
+          { path: PathMap.result.winCloseBtn, scale: [1.02, 1.02] },
+          { path: PathMap.result.winNextBtn, color: '#E8F4FF', scale: [1.03, 1.03] },
+          { path: `${PathMap.result.winNextBtn}/Label`, color: '#FFFAF0' },
 
           // 星星差异化
-          { path: 'animNode/win/star', scale: [1.05, 1.05] },
-          { path: 'animNode/win/star/1', pos: [-2, 1] },
-          { path: 'animNode/win/star/2', pos: [0, 2] },
-          { path: 'animNode/win/star/3', pos: [2, 1] },
+          { path: PathMap.result.star, scale: [1.05, 1.05] },
+          { path: `${PathMap.result.star}/1`, pos: [-2, 1] },
+          { path: `${PathMap.result.star}/2`, pos: [0, 2] },
+          { path: `${PathMap.result.star}/3`, pos: [2, 1] },
 
           // 目标区域
-          { path: 'animNode/win/target', opacity: 245 },
+          { path: PathMap.result.winTarget, opacity: 245 },
 
           // Lose场景差异化（与源码相同的节点）
-          { path: 'animNode/lose/bg', color: '#F5F5FF', opacity: 240 },
-          { path: 'animNode/lose/bg/dialoguebg', color: '#F8F8FF' },
-          { path: 'animNode/lose/bg/lbLose', color: '#E8E8FF' },
+          { path: PathMap.result.loseBg, color: '#F5F5FF', opacity: 240 },
+          { path: `${PathMap.result.loseBg}/dialoguebg`, color: '#F8F8FF' },
+          { path: `${PathMap.result.loseBg}/lbLose`, color: '#E8E8FF' },
 
           // Lose场景按钮
           { path: `${PathMap.result.loseBtnRoot}/continueBtn`, color: '#FFE8D6', scale: [1.02, 1.02] },
@@ -236,7 +236,7 @@ export class ThemeManager {
           { path: `${PathMap.result.loseBtnRoot}/continueBtn/coin0`, scale: [1.05, 1.05] },
           { path: `${PathMap.result.loseBtnRoot}/shareBtn`, color: '#E8FFE8', scale: [1.02, 1.02] },
           { path: `${PathMap.result.loseBtnRoot}/shareBtn/Label`, color: '#F0FFF0' },
-          { path: 'animNode/lose/guanbiBtn', scale: [1.02, 1.02] },
+          { path: PathMap.result.loseCloseBtn, scale: [1.02, 1.02] },
         ],
         'ui/challengeView': [
           // 背景差异化（与源码相同的节点）
