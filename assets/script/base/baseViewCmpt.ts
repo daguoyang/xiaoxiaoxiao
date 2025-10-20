@@ -3,6 +3,7 @@ import { WindowOpenType, WindowType } from '../definitions/enumConst';
 import { App } from '../core/app';
 import { CocosHelper } from '../helpers/cocosHelper';
 import { PrintLog } from '../helpers/logHelper';
+import { PathMap } from '../definitions/pathMap';
 const { ccclass, property } = _decorator;
 
 /** 点击按钮等待时间 */
@@ -155,7 +156,7 @@ export class ViewComponentBase extends Component {
     }
 
     protected openAnim(cb?: Function) {
-        let animNode = this.viewList.get('animNode')
+        let animNode = this.viewList.get(PathMap.common.animNode)
         if (animNode) {
             animNode.scale = v3(0, 0, 0)
             tween(animNode).to(0.2, { scale: v3(1, 1, 1) }, { easing: easing.backOut }).call(() => { cb && cb() }).start();

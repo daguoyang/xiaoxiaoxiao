@@ -14,6 +14,7 @@ import { GameEventSystem, GameEventType, EventPriority, GameEvent } from '../sys
 
 import { gridCmpt } from '../ui/item/gridCmpt';
 import { GameGridManager } from '../ui/gridManagerCmpt';
+import { PathMap } from '../../definitions/pathMap';
 
 const { ccclass, property } = _decorator;
 
@@ -155,7 +156,7 @@ export class ModernGameView extends BaseViewCmpt {
         this.gridSystemData.gridPositions = Array(GRID_SIZE).fill(null).map(() => Array(GRID_SIZE).fill(null));
 
         // 获取网格管理器
-        const gridManagerNode = this.viewList.get('center/gridManager');
+        const gridManagerNode = this.viewList.get(PathMap.gameView.gridManager);
         this.gridSystemData.gridManager = gridManagerNode.getComponent(GameGridManager);
 
         // 设置隐藏位置（使用动态生成而非硬编码）
@@ -323,7 +324,7 @@ export class ModernGameView extends BaseViewCmpt {
      * 创建网格布局
      */
     private async createGridLayout(): Promise<void> {
-        const gridContainer = this.viewList.get('center/gridNode');
+        const gridContainer = this.viewList.get(PathMap.gameView.gridNode);
 
         for (let h = 0; h < 9; h++) {
             for (let v = 0; v < 9; v++) {

@@ -2,6 +2,9 @@
 // Only used at runtime; no prefab/node renaming.
 
 export const PathMap = {
+  common: {
+    animNode: 'animNode',
+  },
   challenge: {
     title: 'animNode/content/lb/title',
     targetBox: 'animNode/content/target',
