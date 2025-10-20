@@ -202,21 +202,10 @@ export class LevelSelectController extends BaseViewCmpt {
         for (let i = 1; i < 4; i++) {
             let s = this.viewList.get(`animNode/content/bg/toolBtn${i}`).getChildByName('s');
             if (s.active) {
-                App.gameLogic.toolsArr.push(i + 8);
-                switch (i + 8) {
-                    case Bomb.allSame:
-                        GlobalFuncHelper.setBomb(Bomb.allSame, -1);
-                        break;;
-                    case Bomb.hor:
-                        GlobalFuncHelper.setBomb(Bomb.hor, -1);
-                        break;;
-                    case Bomb.ver:
-                        GlobalFuncHelper.setBomb(Bomb.ver, -1);
-                        break;;
-                    case Bomb.bomb:
-                        GlobalFuncHelper.setBomb(Bomb.bomb, -1);
-                        break;;
-                }
+                // Map button index to concrete power-up code
+                const code = (i === 1) ? Bomb.bomb : (i === 2 ? Bomb.hor : Bomb.ver);
+                App.gameLogic.toolsArr.push(code);
+                GlobalFuncHelper.setBomb(code, -1);
             }
         }
         this.handleClosePanel();
