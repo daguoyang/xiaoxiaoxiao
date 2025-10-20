@@ -10,6 +10,7 @@ import { GlobalFuncHelper } from '../../helpers/globalFuncHelper';
 import { ThemeManager } from '../../core/themeManager';
 // Advertise is loaded lazily on demand to keep first screen bundle smaller
 import { gridCmpt } from './item/gridCmpt';
+import { PathMap } from '../../definitions/pathMap';
 const { ccclass, property } = _decorator;
 
 @ccclass('challengeViewCmpt')
@@ -29,9 +30,9 @@ export class LevelSelectController extends BaseViewCmpt {
             this[`onClick_toolBtn${i}`] = this.onClickToolBtn.bind(this);
         }
         super.onLoad();
-        this.lbTool1 = this.viewList.get('animNode/content/bg/toolBtn1/prompt/lbTool1');
-        this.lbTool2 = this.viewList.get('animNode/content/bg/toolBtn2/prompt/lbTool2');
-        this.lbTool3 = this.viewList.get('animNode/content/bg/toolBtn3/prompt/lbTool3');
+        this.lbTool1 = this.viewList.get(PathMap.challenge.toolPrompt(1));
+        this.lbTool2 = this.viewList.get(PathMap.challenge.toolPrompt(2));
+        this.lbTool3 = this.viewList.get(PathMap.challenge.toolPrompt(3));
         // 正式模式 - 不设置无限道具
         const isTestMode = false; // 正式版本设为 false
         
@@ -44,9 +45,9 @@ export class LevelSelectController extends BaseViewCmpt {
 
     async loadExtraData(lv: number) {
         this.lv = lv;
-        CocosHelper.updateLabelText(this.viewList.get('animNode/content/lb/title'), `第${lv}关`);
+        CocosHelper.updateLabelText(this.viewList.get(PathMap.challenge.title), `第${lv}关`);
         let data: LevelData = await LevelConfig.getLevelData(lv);
-        let target = this.viewList.get('animNode/content/target');
+        let target = this.viewList.get(PathMap.challenge.targetBox);
         let idArr = data.mapData[0].m_id;
         let mkArr = data.mapData[0].m_mk;  // 🎯 使用正确的目标数量字段
 
@@ -113,7 +114,7 @@ export class LevelSelectController extends BaseViewCmpt {
         const isTestMode = false; // 正式版本设为 false
         
         for (let i = 1; i < 4; i++) {
-            let add = this.viewList.get(`animNode/content/bg/toolBtn${i}`).getChildByName('add');
+            let add = this.viewList.get(PathMap.challenge.toolBtn(i)).getChildByName('add');
             if (isTestMode) {
                 add.active = false; // 测试模式下不显示添加按钮
             } else {
@@ -172,7 +173,7 @@ export class LevelSelectController extends BaseViewCmpt {
                 this.setAddStatus();
                 
                 // 自动选中该道具
-                let btn = this.viewList.get(`animNode/content/bg/toolBtn${toolIndex}`);
+                let btn = this.viewList.get(PathMap.challenge.toolBtn(toolIndex));
                 btn.getChildByName("s").active = true;
                 btn.getChildByName("s1").active = true;
             },
@@ -200,7 +201,7 @@ export class LevelSelectController extends BaseViewCmpt {
         
         App.gameLogic.toolsArr = [];
         for (let i = 1; i < 4; i++) {
-            let s = this.viewList.get(`animNode/content/bg/toolBtn${i}`).getChildByName('s');
+            let s = this.viewList.get(PathMap.challenge.toolBtn(i)).getChildByName('s');
             if (s.active) {
                 // Map button index to concrete power-up code
                 const code = (i === 1) ? Bomb.bomb : (i === 2 ? Bomb.hor : Bomb.ver);

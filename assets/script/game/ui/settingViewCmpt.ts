@@ -1,5 +1,6 @@
 import { _decorator, Node, isValid } from 'cc';
 import { BaseViewCmpt } from '../../base/baseViewCmpt';
+import { PathMap } from '../../definitions/pathMap';
 import { NavigationIndex, PageIndex } from '../../definitions/enumConst';
 import { EventName } from '../../definitions/eventName';
 import { LevelConfig } from '../../definitions/levelConfig';
@@ -24,10 +25,10 @@ export class GameConfigController extends BaseViewCmpt {
             this[`onClick_head${i}`] = this.onClickHead.bind(this);
         }
         super.onLoad();
-        this.lbName = this.viewList.get('lbName');
-        this.lbHeart = this.viewList.get('animNode/content/p/lbHeart');
-        this.content = this.viewList.get('scrollview/view/content');
-        this.head = this.viewList.get('bg/head');
+        this.lbName = this.viewList.get(PathMap.setting.lbName);
+        this.lbHeart = this.viewList.get(PathMap.setting.lbHeart);
+        this.content = this.viewList.get(PathMap.setting.content);
+        this.head = this.viewList.get(PathMap.setting.head);
         this.updateOperateStatus();
 
         // 应用二风格（仅当开关打开）
@@ -41,12 +42,12 @@ export class GameConfigController extends BaseViewCmpt {
     }
 
     updateOperateStatus() {
-        if (this.viewList.get('bg/btnSound/off')) {
-            this.viewList.get('bg/btnSound/off').active = !DataStore.getBooleanData(DataKey.Music_Eff_Status);
-            this.viewList.get('bg/btnMusic/off').active = !DataStore.getBooleanData(DataKey.Music_Status);
+        if (this.viewList.get(PathMap.setting.btnSoundOff)) {
+            this.viewList.get(PathMap.setting.btnSoundOff).active = !DataStore.getBooleanData(DataKey.Music_Eff_Status);
+            this.viewList.get(PathMap.setting.btnMusicOff).active = !DataStore.getBooleanData(DataKey.Music_Status);
         } else {
-            this.viewList.get('animNode/content/btnSound/off').active = !DataStore.getBooleanData(DataKey.Music_Eff_Status);
-            this.viewList.get('animNode/content/btnMusic/off').active = !DataStore.getBooleanData(DataKey.Music_Status);
+            this.viewList.get(PathMap.setting.btnSoundOffAlt).active = !DataStore.getBooleanData(DataKey.Music_Eff_Status);
+            this.viewList.get(PathMap.setting.btnMusicOffAlt).active = !DataStore.getBooleanData(DataKey.Music_Status);
         }
         this.updateHeartInfo();
         this.updateUserDisplayName();

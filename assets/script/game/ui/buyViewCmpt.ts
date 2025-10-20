@@ -5,6 +5,7 @@ import { ViewName } from '../../definitions/viewNameConst';
 import { App } from '../../core/app';
 import { CocosHelper } from '../../helpers/cocosHelper';
 import { GlobalFuncHelper } from '../../helpers/globalFuncHelper';
+import { PathMap } from '../../definitions/pathMap';
 const { ccclass, property } = _decorator;
 
 /**
@@ -17,8 +18,8 @@ export class ShopController extends BaseViewCmpt {
 
     onLoad() {
         super.onLoad();
-        this.content = this.viewList.get('animNode/content/bg/scrollview/view/content');
-        this.lbGold = this.viewList.get('animNode/content/top/lbGold');
+        this.content = this.viewList.get(PathMap.buy.content);
+        this.lbGold = this.viewList.get(PathMap.buy.lbGold);
     }
 
     loadExtraData() {

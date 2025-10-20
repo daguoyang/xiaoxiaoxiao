@@ -12,6 +12,7 @@ import { ResLoadHelper } from '../../helpers/resLoadHelper';
 import { ToolsHelper } from '../../helpers/toolsHelper';
 import { SoundType } from '../../core/audioManager';
 import ThemeManager from '../../core/themeManager';
+import { PathMap } from '../../definitions/pathMap';
 const { ccclass, property } = _decorator;
 
 enum Pages {
@@ -53,23 +54,23 @@ export class MainMenuController extends BaseViewCmpt {
         // 播放主页面背景音乐
         App.audio.play('game_theme_music', SoundType.Music, true);
         
-        this.btnNode = this.viewList.get("bottom/btn");
-        this.pageView = this.viewList.get("page").getComponent(PageView);
-        this.home = this.viewList.get("page/view/content/home");
-        this.lbLife = this.viewList.get("page/view/content/home/top/life/lbLife");
-        this.lbCoin = this.viewList.get("page/view/content/home/top/coin/lbCoin");
-        this.lifeGroup = this.viewList.get("page/view/content/home/top/life");
-        this.coinGroup = this.viewList.get("page/view/content/home/top/coin");
-        this.head = this.viewList.get("page/view/content/home/top/head");
+        this.btnNode = this.viewList.get(PathMap.home.btnBar);
+        this.pageView = this.viewList.get(PathMap.home.pageRoot).getComponent(PageView);
+        this.home = this.viewList.get(PathMap.home.homeRoot);
+        this.lbLife = this.viewList.get(PathMap.home.lifeLabel);
+        this.lbCoin = this.viewList.get(PathMap.home.coinLabel);
+        this.lifeGroup = this.viewList.get(PathMap.home.lifeGroup);
+        this.coinGroup = this.viewList.get(PathMap.home.coinGroup);
+        this.head = this.viewList.get(PathMap.home.head);
         // 在 Theme_B 下隐藏左上角头像，仅显示体力与金币（不改结构/尺寸/UUID）
         try {
             if (ThemeManager.getVariant && ThemeManager.getVariant() === 'B' && this.head) {
                 this.head.active = false;
             }
         } catch {}
-        this.localBtn = this.viewList.get("page/view/content/home/localBtn");
+        this.localBtn = this.viewList.get(PathMap.home.localBtn);
         this.localBtn.active = false;
-        this.scrollview = this.viewList.get('page/view/content/home/scrollview').getComponent(ScrollViewCmpt);
+        this.scrollview = this.viewList.get(PathMap.home.scrollview).getComponent(ScrollViewCmpt);
         this.scrollview.node.on("scroll-to-top", this.scrollingToTop, this);
         App.event.on(EventName.Game.UpdataGold, this.initData, this);
         App.event.on(EventName.Game.Scrolling, this.evtScrolling, this);
