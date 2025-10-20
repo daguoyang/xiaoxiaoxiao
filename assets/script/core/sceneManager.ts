@@ -236,7 +236,7 @@ export class SceneManager extends BaseSystem {
      */
     private isModalScene(sceneName: string): boolean {
         // 可以根据场景名称或配置判断是否为模态场景
-        const modalScenes = ['settingScene', 'pauseScene', 'buyScene', 'alertScene'];
+        const modalScenes = ['settingScene', 'pauseScene', 'alertScene'];
         return modalScenes.some(modal => sceneName.includes(modal));
     }
 

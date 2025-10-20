@@ -3,7 +3,7 @@
 // Build paths from small tokens to avoid long literal repeats.
 
 function pathJoin(...parts: string[]): string { return parts.join('/'); }
-const T = { n: 'animNode', c: 'content', w: 'win', l: 'lose', bg: 'bg', lb: 'lb' } as const;
+const T = { n: 'animNode', c: 'content', w: 'win', l: 'lose', bg: 'bg', lb: 'lb', top: 'top', bottom: 'bottom', page: 'page', view: 'view', home: 'home', scrollview: 'scrollview', functionbg: 'functionbg' } as const;
 
 export const PathMap = {
   common: {
@@ -103,19 +103,19 @@ export const PathMap = {
     setting: 'settingBtn',
   },
   home: {
-    btnBar: 'bottom/btn',
-    pageRoot: 'page',
-    homeRoot: 'page/view/content/home',
-    lifeLabel: 'page/view/content/home/top/life/lbLife',
-    coinLabel: 'page/view/content/home/top/coin/lbCoin',
-    lifeGroup: 'page/view/content/home/top/life',
-    coinGroup: 'page/view/content/home/top/coin',
-    head: 'page/view/content/home/top/head',
-    localBtn: 'page/view/content/home/localBtn',
-    scrollview: 'page/view/content/home/scrollview',
-    functionBg: 'bottom/functionbg',
-    rankBg: 'page/view/content/rank/functionbg-002',
-    settingBg: 'page/view/content/setting/functionbg-004',
+    btnBar: pathJoin(T.bottom, 'btn'),
+    pageRoot: T.page,
+    homeRoot: pathJoin(T.page, T.view, T.c, T.home),
+    lifeLabel: pathJoin(T.page, T.view, T.c, T.home, T.top, 'life', 'lbLife'),
+    coinLabel: pathJoin(T.page, T.view, T.c, T.home, T.top, 'coin', 'lbCoin'),
+    lifeGroup: pathJoin(T.page, T.view, T.c, T.home, T.top, 'life'),
+    coinGroup: pathJoin(T.page, T.view, T.c, T.home, T.top, 'coin'),
+    head: pathJoin(T.page, T.view, T.c, T.home, T.top, 'head'),
+    localBtn: pathJoin(T.page, T.view, T.c, T.home, 'localBtn'),
+    scrollview: pathJoin(T.page, T.view, T.c, T.home, T.scrollview),
+    functionBg: pathJoin(T.bottom, T.functionbg),
+    rankBg: pathJoin(T.page, T.view, T.c, 'rank', 'functionbg-002'),
+    settingBg: pathJoin(T.page, T.view, T.c, 'setting', 'functionbg-004'),
   },
   buy: {
     content: pathJoin(T.n, T.c, T.bg, 'scrollview', 'view', 'content'),
