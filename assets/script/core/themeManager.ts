@@ -1,5 +1,6 @@
 import { Color, Node } from 'cc';
 import { DataStore } from '../helpers/dataStore';
+import { PathMap } from '../definitions/pathMap';
 
 type ThemeVariant = 'A' | 'B';
 
@@ -111,20 +112,20 @@ export class ThemeManager {
           { path: 'bg', color: '#EAD5DC' },
 
           // 主页滚动视图背景 - 莫兰迪粉色（这个覆盖了整个中间区域）
-          { path: 'page/view/content/home/scrollview', color: '#EAD5DC' },
+          { path: PathMap.home.scrollview, color: '#EAD5DC' },
 
           // 底部按钮栏 - 莫兰迪淡蓝（与排行榜相同）
           { path: 'bottom/functionbg', color: '#B8D4E6' },
-          { path: 'bottom/btn/homeBtn', scale: [1.02, 1.02] },
-          { path: 'bottom/btn/homeBtn/s/Label', color: '#FFFAF0' },
-          { path: 'bottom/btn/rankBtn', scale: [1.02, 1.02] },
-          { path: 'bottom/btn/rankBtn/s/Label', color: '#F0F8FF' },
-          { path: 'bottom/btn/settingBtn', scale: [1.02, 1.02] },
-          { path: 'bottom/btn/settingBtn/s/Label', color: '#FFF5E8' },
-          { path: 'bottom/btn/shareBtn', scale: [1.02, 1.02] },
-          { path: 'bottom/btn/shareBtn/s/Label', color: '#E8FFE8' },
-          { path: 'bottom/btn/shopBtn', scale: [1.02, 1.02] },
-          { path: 'bottom/btn/shopBtn/s/Label', color: '#FFE8D6' },
+          { path: `${PathMap.home.btnBar}/${PathMap.homeButtons.home}`, scale: [1.02, 1.02] },
+          { path: `${PathMap.home.btnBar}/${PathMap.homeButtons.home}/s/Label`, color: '#FFFAF0' },
+          { path: `${PathMap.home.btnBar}/${PathMap.homeButtons.rank}`, scale: [1.02, 1.02] },
+          { path: `${PathMap.home.btnBar}/${PathMap.homeButtons.rank}/s/Label`, color: '#F0F8FF' },
+          { path: `${PathMap.home.btnBar}/${PathMap.homeButtons.setting}`, scale: [1.02, 1.02] },
+          { path: `${PathMap.home.btnBar}/${PathMap.homeButtons.setting}/s/Label`, color: '#FFF5E8' },
+          { path: `${PathMap.home.btnBar}/${PathMap.homeButtons.share}`, scale: [1.02, 1.02] },
+          { path: `${PathMap.home.btnBar}/${PathMap.homeButtons.share}/s/Label`, color: '#E8FFE8' },
+          { path: `${PathMap.home.btnBar}/${PathMap.homeButtons.shop}`, scale: [1.02, 1.02] },
+          { path: `${PathMap.home.btnBar}/${PathMap.homeButtons.shop}/s/Label`, color: '#FFE8D6' },
 
           // 主页顶部信息栏
           { path: 'page/view/content/home/top/coin', color: '#FFF5E8', scale: [1.02, 1.02] },
@@ -197,6 +198,17 @@ export class ThemeManager {
           { path: 'bottom/proppenal/tool2/prompt', color: '#F0F8FF' },
           { path: 'bottom/proppenal/tool3/prompt', color: '#FFFAF0' },
           { path: 'bottom/proppenal/tool4/prompt', color: '#F5FFF0' },
+        ],
+        'ui/resultBoard': [
+          // 结果弹窗（win）
+          { path: PathMap.result.winRoot, opacity: 255 },
+          { path: PathMap.result.winBg, color: '#FFF8F0', opacity: 245 },
+          { path: PathMap.result.winTarget, opacity: 245 },
+          { path: PathMap.result.star, scale: [1.05, 1.05] },
+          // 结果弹窗（lose）
+          { path: PathMap.result.loseRoot, opacity: 255 },
+          { path: PathMap.result.loseBg, color: '#F5F5FF', opacity: 240 },
+          { path: PathMap.result.loseContinueBtn, scale: [1.02, 1.02] },
         ],
         'ui/resultBoard': [
           // Win场景差异化（与源码相同的节点）
