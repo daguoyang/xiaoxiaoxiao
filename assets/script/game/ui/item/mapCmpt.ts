@@ -4,6 +4,7 @@ import { LevelConfig } from '../../../definitions/levelConfig';
 import { ViewName } from '../../../definitions/viewNameConst';
 import { App } from '../../../core/app';
 import { CocosHelper } from '../../../helpers/cocosHelper';
+import { PathMap } from '../../../definitions/pathMap';
 const { ccclass, property } = _decorator;
 
 @ccclass('mapCmpt')
@@ -17,7 +18,7 @@ export class mapCmpt extends ScrollItemCmpt {
             this[`onClick_${i}`] = this.activateLevel.bind(this);
         }
         super.onLoad();
-        this.local = this.viewList.get('local');
+        this.local = this.viewList.get(PathMap.mapItem.local);
     }
 
     initData(i: number) {

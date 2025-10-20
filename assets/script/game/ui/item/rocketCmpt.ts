@@ -5,6 +5,7 @@
 
 import { _decorator, Component, Node, tween, v3, Vec3 } from 'cc';
 import { BaseNodeCmpt } from '../../../base/baseNodeCmpt';
+import { PathMap } from '../../../definitions/pathMap';
 import { PowerUpType, Bomb } from '../../../definitions/enumConst';
 import { App } from '../../../core/app';
 const { ccclass, property } = _decorator;
@@ -64,10 +65,10 @@ export class rocketCmpt extends BaseNodeCmpt {
 
     /** 配置星光消除火箭节点可见性 */
     private _configureStarlightRocketNodes(isVertical: boolean, isHorizontal: boolean): void {
-        this.viewList.get('down').active = isVertical;
-        this.viewList.get('up').active = isVertical;
-        this.viewList.get('right').active = isHorizontal;
-        this.viewList.get('left').active = isHorizontal;
+        this.viewList.get(PathMap.rocket.down).active = isVertical;
+        this.viewList.get(PathMap.rocket.up).active = isVertical;
+        this.viewList.get(PathMap.rocket.right).active = isHorizontal;
+        this.viewList.get(PathMap.rocket.left).active = isHorizontal;
     }
 
     /** 执行星光消除火箭动画 */
@@ -85,11 +86,11 @@ export class rocketCmpt extends BaseNodeCmpt {
         const upTarget = v3(0, this.STARLIGHT_EXPLOSION_RANGE.vertical.up, 1);
         const downTarget = v3(0, this.STARLIGHT_EXPLOSION_RANGE.vertical.down, 1);
 
-        tween(this.viewList.get('down'))
+        tween(this.viewList.get(PathMap.rocket.down))
             .to(duration, { position: downTarget })
             .start();
 
-        tween(this.viewList.get('up'))
+        tween(this.viewList.get(PathMap.rocket.up))
             .to(duration, { position: upTarget })
             .call(() => {
                 this._onStarlightRocketComplete(StarlightRocketDirection.VERTICAL);
@@ -103,11 +104,11 @@ export class rocketCmpt extends BaseNodeCmpt {
         const rightTarget = v3(this.STARLIGHT_EXPLOSION_RANGE.horizontal.right, 0, 1);
         const leftTarget = v3(this.STARLIGHT_EXPLOSION_RANGE.horizontal.left, 0, 1);
 
-        tween(this.viewList.get('right'))
+        tween(this.viewList.get(PathMap.rocket.right))
             .to(duration, { position: rightTarget })
             .start();
 
-        tween(this.viewList.get('left'))
+        tween(this.viewList.get(PathMap.rocket.left))
             .to(duration, { position: leftTarget })
             .call(() => {
                 this._onStarlightRocketComplete(StarlightRocketDirection.HORIZONTAL);

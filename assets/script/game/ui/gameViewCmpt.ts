@@ -13,6 +13,8 @@ import { ResLoadHelper } from '../../helpers/resLoadHelper';
 import { ToolsHelper } from '../../helpers/toolsHelper';
 // Advertise is loaded lazily to avoid bloating the first screen bundle
 import { GameGridManager } from './gridManagerCmpt';
+import { NodeAlias } from '../../definitions/nodeNames';
+import { PathMap } from '../../definitions/pathMap';
 import { isSpecialTile, describeSpecial } from '../../definitions/powerUpHelper';
 import { gridCmpt } from './item/gridCmpt';
 import { rocketCmpt } from './item/rocketCmpt';
@@ -83,24 +85,24 @@ export class StarlightBoardView extends BaseViewCmpt {
         }
         super.onLoad();
         App.audio.play('ambient_melody', SoundType.Music, true);
-        this.gridMgr = this.viewList.get('center/gridManager').getComponent(GameGridManager);
-        this.gridNode = this.viewList.get('center/gridNode');
-        this.effNode = this.viewList.get('center/effNode');
-        this.targetBg = this.viewList.get('top/content/targetBg');
-        this.target1 = this.viewList.get('top/target1');
-        this.target2 = this.viewList.get('top/target2');
-        this.lbStep = this.viewList.get('top/lbStep');
-        this.spPro = this.viewList.get('top/probg/spPro');
-        this.star = this.viewList.get('top/star');
-        this.lbTool1 = this.viewList.get('bottom/proppenal/tool1/prompt/lbTool1');
-        this.lbTool2 = this.viewList.get('bottom/proppenal/tool2/prompt/lbTool2');
-        this.lbTool3 = this.viewList.get('bottom/proppenal/tool3/prompt/lbTool3');
-        this.lbTool4 = this.viewList.get('bottom/proppenal/tool4/prompt/lbTool4');
-        this.addBtn1 = this.viewList.get('bottom/proppenal/tool1/addBtn1');
-        this.addBtn2 = this.viewList.get('bottom/proppenal/tool2/addBtn2');
-        this.addBtn3 = this.viewList.get('bottom/proppenal/tool3/addBtn3');
-        this.addBtn4 = this.viewList.get('bottom/proppenal/tool4/addBtn4');
-        this.headAvatar = this.viewList.get('top/head6');
+        this.gridMgr = this.viewList.get(PathMap.gameView.gridManager).getComponent(GameGridManager);
+        this.gridNode = this.viewList.get(PathMap.gameView.gridNode);
+        this.effNode = this.viewList.get(PathMap.gameView.effNode);
+        this.targetBg = this.viewList.get(PathMap.gameView.targetBg);
+        this.target1 = this.viewList.get(PathMap.gameView.target1);
+        this.target2 = this.viewList.get(PathMap.gameView.target2);
+        this.lbStep = this.viewList.get(PathMap.gameView.lbStep);
+        this.spPro = this.viewList.get(PathMap.gameView.spPro);
+        this.star = this.viewList.get(PathMap.gameView.star);
+        this.lbTool1 = this.viewList.get(PathMap.gameView.lbTool(1));
+        this.lbTool2 = this.viewList.get(PathMap.gameView.lbTool(2));
+        this.lbTool3 = this.viewList.get(PathMap.gameView.lbTool(3));
+        this.lbTool4 = this.viewList.get(PathMap.gameView.lbTool(4));
+        this.addBtn1 = this.viewList.get(PathMap.gameView.addBtn(1));
+        this.addBtn2 = this.viewList.get(PathMap.gameView.addBtn(2));
+        this.addBtn3 = this.viewList.get(PathMap.gameView.addBtn(3));
+        this.addBtn4 = this.viewList.get(PathMap.gameView.addBtn(4));
+        this.headAvatar = this.viewList.get(PathMap.gameView.headAvatar);
         // Apply theme: gameplayHud (only active in variant B, doesn't change hierarchy/size/UUID)
         ThemeManager.apply('gameplayHud', this.node);
     }
@@ -359,7 +361,7 @@ export class StarlightBoardView extends BaseViewCmpt {
         this.effNode.addChild(particle);
         particle.setPosition(p1);
         particle.children.forEach(item => {
-            item.active = item.name == "move";
+            item.active = item.name == NodeAlias.moveParticle;
         });
         let item: gridCmpt = this.getRandomBlock();
         if (item) {
