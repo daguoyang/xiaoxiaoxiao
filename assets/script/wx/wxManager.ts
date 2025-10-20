@@ -21,8 +21,8 @@ export class WxManager {
   private wxCode = '';
 
   public init() {
-    // 绑定分享事件监听
-    App.event.on(EventName.Game.Share, this._handleShareToOthers, this);
+    // 分享功能已停用：不再注册分享事件监听，避免误触发
+    // App.event.on(EventName.Game.Share, this._handleShareToOthers, this);
     // 登录流程
     this._doLogin();
   }
@@ -157,24 +157,8 @@ export class WxManager {
 
   /** 初始化分享配置与回调 */
   private _shareFunc() {
-    wxCall(() => {
-      // @ts-ignore
-      wx.showShareMenu({
-        withShareTicket: true,
-        menus: ['shareAppMessage', 'shareTimeline']
-      });
-      const imgUrl = this._snapshotShareImage();
-      // @ts-ignore
-            wx.onShareAppMessage(() => ({
-                title: '我正在嗨玩消消消火热闯关，快来一起',
-                imageUrl: imgUrl,
-            }));
-      // @ts-ignore
-            wx.onShareTimeline(() => ({
-                title: '我在嗨玩消消消被卡住了，快来助力我吧，拜托了！',
-                imageUrl: imgUrl,
-            }));
-    });
+    // 分享已停用：保持接口存在但不触发微信分享菜单
+    return;
   }
 
   private _snapshotShareImage() {
@@ -191,29 +175,14 @@ export class WxManager {
 
   /** 触发分享 */
   private _handleShareToOthers(lv: number, isAdd: boolean = true) {
-    if (!isWX()) {
-      App.view.showMsgTips('请在小程序中测试');
-      return;
-    }
-    const tempFilePath = this._snapshotShareImage();
-    // @ts-ignore
-        wx.shareAppMessage({
-            title: `我在嗨玩消消消挑战已经闯过${lv}关，快来挑战我呀`,
-            imageUrl: tempFilePath
-        });
+    // 分享已停用：直接给奖励或提示，不调用微信分享接口
+    App.view.showMsgTips('分享功能已停用');
     if (isAdd) this.addReward();
   }
 
   /** 对外分享接口：附带奖励 */
   public ShareToOthers(lv: number) {
-    if (isWX()) {
-      const tempFilePath = this._snapshotShareImage();
-      // @ts-ignore
-            wx.shareAppMessage({
-                title: `我以闯过${lv}关，邀您来挑战`,
-                imageUrl: tempFilePath
-            });
-    }
+    // 分享已停用：仅保留奖励发放
     this.addReward();
   }
 
@@ -246,8 +215,7 @@ export class WxManager {
   private _setUserData(res: any) {
     if (!isWX()) return;
     const info = res.userInfo;
-    // 初始化右上角分享
-    this._shareFunc();
+    // 分享已停用：不再初始化右上角分享
     if (info && info.nickName) {
       const data = { name: info.nickName, icon: info.avatarUrl };
       App.user.rankData.name = info.nickName;
