@@ -7,6 +7,7 @@ import { App } from '../../core/app';
 import { GlobalFuncHelper } from '../../helpers/globalFuncHelper';
 import { gridCmpt } from './item/gridCmpt';
 import { ThemeManager } from '../../core/themeManager';
+import { getChild } from '../../definitions/nodeNames';
 import { PathMap } from '../../definitions/pathMap';
 import { StarlightBoardView } from './gameViewCmpt';
 const { ccclass, property } = _decorator;
@@ -176,7 +177,8 @@ export class GameResultController extends BaseViewCmpt {
         let count = this.starCount;
         if (this.isWin) {
             this.star.children.forEach((item, idx) => {
-                item.getChildByName('s').active = idx + 1 <= count;
+                const s = getChild(item, 'selectOn');
+                if (s) s.active = idx + 1 <= count;
                 item.setScale(0, 0, 0);
                 tween(item).to(0.3 * (idx + 1), { scale: v3(1, 1, 1) }, { easing: 'backOut' }).start();
             });

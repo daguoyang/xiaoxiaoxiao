@@ -1,4 +1,5 @@
 import { _decorator, Component, Label, Node, UITransform, Vec3 } from 'cc';
+import { getChild } from '../../../definitions/nodeNames';
 const { ccclass, property } = _decorator;
 
 @ccclass('BorderComponent')
@@ -7,8 +8,10 @@ export class BorderComponent extends Component {
     private gridY: number = 0;
     
     initialize(x: number, y: number) {
-        this.node.getChildByName("single").children.forEach(item => item.active = false);
-        this.node.getChildByName("corner").children.forEach(item => item.active = false);
+        const single = getChild(this.node, 'singleBorder');
+        if (single) single.children.forEach(item => item.active = false);
+        const corner = getChild(this.node, 'cornerBorder');
+        if (corner) corner.children.forEach(item => item.active = false);
         this.gridX = x;
         this.gridY = y;
     }
@@ -26,15 +29,30 @@ export class BorderComponent extends Component {
     }
 
     setupBorders(top: Node, down: Node, left: Node, right: Node) {
-        this.node.getChildByName("single").getChildByName("top").active = !top;
-        this.node.getChildByName("single").getChildByName("down").active = !down;
-        this.node.getChildByName("single").getChildByName("left").active = !left;
-        this.node.getChildByName("single").getChildByName("right").active = !right;
-
-        this.node.getChildByName("corner").getChildByName("left_top").active = !top && !left;
-        this.node.getChildByName("corner").getChildByName("left_down").active = !down && !left;
-        this.node.getChildByName("corner").getChildByName("right_top").active = !top && !right;
-        this.node.getChildByName("corner").getChildByName("right_down").active = !down && !right;
+        const single = getChild(this.node, 'singleBorder');
+        const corner = getChild(this.node, 'cornerBorder');
+        const edge = {
+            top: 'top',
+            down: 'down',
+            left: 'left',
+            right: 'right',
+            lt: 'left_top',
+            ld: 'left_down',
+            rt: 'right_top',
+            rd: 'right_down',
+        } as const;
+        if (single) {
+            single.getChildByName(edge.top).active = !top;
+            single.getChildByName(edge.down).active = !down;
+            single.getChildByName(edge.left).active = !left;
+            single.getChildByName(edge.right).active = !right;
+        }
+        if (corner) {
+            corner.getChildByName(edge.lt).active = !top && !left;
+            corner.getChildByName(edge.ld).active = !down && !left;
+            corner.getChildByName(edge.rt).active = !top && !right;
+            corner.getChildByName(edge.rd).active = !down && !right;
+        }
     }
 
     // 兼容性方法

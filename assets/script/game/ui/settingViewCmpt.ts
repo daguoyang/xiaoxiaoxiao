@@ -10,6 +10,7 @@ import { CocosHelper } from '../../helpers/cocosHelper';
 import { GlobalFuncHelper } from '../../helpers/globalFuncHelper';
 import { DataStore, DataKey } from '../../helpers/dataStore';
 import { ThemeManager } from '../../core/themeManager';
+import { getChild } from '../../definitions/nodeNames';
 const { ccclass, property } = _decorator;
 
 @ccclass('settingViewCmpt')
@@ -129,7 +130,8 @@ export class GameConfigController extends BaseViewCmpt {
     updateHeadInfo(name: string) {
         if (!this.head) return;
         this.content.children.forEach(item => {
-            item.getChildByName('s').active = item.name == name;
+            const s = getChild(item, 'selectOn');
+            if (s) s.active = item.name == name;
         });
     }
 

@@ -4,6 +4,7 @@ import { LevelConfig } from '../../../definitions/levelConfig';
 import { ViewName } from '../../../definitions/viewNameConst';
 import { App } from '../../../core/app';
 import { CocosHelper } from '../../../helpers/cocosHelper';
+import { getChild } from '../../../definitions/nodeNames';
 import { PathMap } from '../../../definitions/pathMap';
 const { ccclass, property } = _decorator;
 
@@ -44,7 +45,7 @@ export class mapCmpt extends ScrollItemCmpt {
 
     private renderLevelItem(item: Node, absIdx: number, curLevel: number) {
         if (!item) return;
-        CocosHelper.updateLabelText(item.getChildByName("lv"), absIdx);
+        CocosHelper.updateLabelText(getChild(item, 'levelLabel'), absIdx);
         item.getComponent(Sprite).grayscale = absIdx > curLevel;
         // 将关卡按钮缩放到 0.9 倍
         if (!item['_scaleSet']) {
@@ -68,12 +69,10 @@ export class mapCmpt extends ScrollItemCmpt {
                 starNodeChild.active = shouldShowStars;
 
                 // 设置星星的显示状态（亮星/暗星）
-                if (shouldShowStars) {
-                    const sNode = starNodeChild.getChildByName('s');
-                    if (sNode) {
-                        sNode.active = n <= starNum;
-                    }
-                }
+            if (shouldShowStars) {
+                const sNode = getChild(starNodeChild, 'selectOn');
+                if (sNode) sNode.active = n <= starNum;
+            }
             }
         }
 

@@ -8,6 +8,7 @@ import { NotificationWidget } from "../game/ui/tipsViewCmpt";
 import { PrintError, PrintLog } from "../helpers/logHelper";
 import { ResLoadHelper } from "../helpers/resLoadHelper";
 import { App } from "./app";
+import { PathMap } from "../definitions/pathMap";
 import { SingletonClass } from "./InstanceManager";
 
 interface IMultiViewData {
@@ -71,7 +72,7 @@ export class UIFlowController extends SingletonClass<UIFlowController> {
      * 确保所有必需的UI层节点存在
      */
     private ensureUILayers(): void {
-        const requiredLayers = ['map', 'view', 'tips', 'marquee', 'toast', 'network'];
+        const requiredLayers = [PathMap.scene.map, PathMap.scene.view, PathMap.scene.tips, PathMap.scene.marquee, PathMap.scene.toast, PathMap.scene.network];
 
         requiredLayers.forEach(layerName => {
             let layer = this.sceneNode.getChildByName(layerName);
@@ -167,7 +168,7 @@ export class UIFlowController extends SingletonClass<UIFlowController> {
     async showMsgTips(text: string) {
         let msgNode = await this.msgPool.getNode();
         msgNode.setPosition(new Vec3());
-        this.sceneNode.getChildByName('toast').addChild(msgNode);
+        this.sceneNode.getChildByName(PathMap.scene.toast).addChild(msgNode);
         // this.getRootView(WindowType.eToast).addChild(msgNode);
         let msgCmpt = msgNode.getComponent(NotificationWidget);
         msgCmpt.setTips(text);
@@ -298,34 +299,34 @@ export class UIFlowController extends SingletonClass<UIFlowController> {
 
     protected getRootView(viewType: WindowType) {
         if (!this.sceneNode) {
-            return director.getScene().getChildByName('Canvas') || director.getScene();;
+            return director.getScene().getChildByName(PathMap.scene.canvas) || director.getScene();
         }
 
         let root: Node;
         switch (viewType) {
             case WindowType.eMap:
-                root = this.sceneNode.getChildByName('map');
+                root = this.sceneNode.getChildByName(PathMap.scene.map);
                 break;
             case WindowType.eView:
-                root = this.sceneNode.getChildByName('view');
+                root = this.sceneNode.getChildByName(PathMap.scene.view);
                 break;
             case WindowType.eTips:
-                root = this.sceneNode.getChildByName('tips');
+                root = this.sceneNode.getChildByName(PathMap.scene.tips);
                 break;
             case WindowType.eMarquee:
-                root = this.sceneNode.getChildByName('marquee');
+                root = this.sceneNode.getChildByName(PathMap.scene.marquee);
                 break;
             case WindowType.eToast:
-                root = this.sceneNode.getChildByName('toast');
+                root = this.sceneNode.getChildByName(PathMap.scene.toast);
                 break;
             case WindowType.eNetwork:
-                root = this.sceneNode.getChildByName('network');
+                root = this.sceneNode.getChildByName(PathMap.scene.network);
                 break;
         }
 
         // 增强的兜底逻辑
         if (!root) {
-            root = director.getScene().getChildByName('Canvas') || director.getScene() || this.sceneNode;
+            root = director.getScene().getChildByName(PathMap.scene.canvas) || director.getScene() || this.sceneNode;
             PrintLog(`⚠️ 使用兜底根节点: ${root?.name} (viewType: ${viewType})`);
         }
 

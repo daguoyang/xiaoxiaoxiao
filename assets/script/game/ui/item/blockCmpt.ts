@@ -1,4 +1,5 @@
 import { _decorator, Component, Label, Node, UITransform, Vec3 } from 'cc';
+import { getChild } from '../../../definitions/nodeNames';
 const { ccclass, property } = _decorator;
 
 /**
@@ -21,13 +22,13 @@ export class blockCmpt extends Component {
      */
     initData(h: number, v: number): void {
         // 隐藏单边框元素
-        const singleBorderNode = this.node.getChildByName("single");
+        const singleBorderNode = getChild(this.node, 'singleBorder');
         if (singleBorderNode) {
             singleBorderNode.children.forEach(childNode => childNode.active = false);
         }
 
         // 隐藏角落边框元素
-        const cornerBorderNode = this.node.getChildByName("corner");
+        const cornerBorderNode = getChild(this.node, 'cornerBorder');
         if (cornerBorderNode) {
             cornerBorderNode.children.forEach(childNode => childNode.active = false);
         }
@@ -71,7 +72,7 @@ export class blockCmpt extends Component {
      */
     handleBorders(topNeighbor: Node, bottomNeighbor: Node, leftNeighbor: Node, rightNeighbor: Node): void {
         // 处理单边框显示
-        const singleBorderContainer = this.node.getChildByName("single");
+        const singleBorderContainer = getChild(this.node, 'singleBorder');
         if (singleBorderContainer) {
             this._setBorderActive(singleBorderContainer, "top", !topNeighbor);
             this._setBorderActive(singleBorderContainer, "down", !bottomNeighbor);
@@ -80,7 +81,7 @@ export class blockCmpt extends Component {
         }
 
         // 处理角落边框显示
-        const cornerBorderContainer = this.node.getChildByName("corner");
+        const cornerBorderContainer = getChild(this.node, 'cornerBorder');
         if (cornerBorderContainer) {
             this._setBorderActive(cornerBorderContainer, "left_top", !topNeighbor && !leftNeighbor);
             this._setBorderActive(cornerBorderContainer, "left_down", !bottomNeighbor && !leftNeighbor);

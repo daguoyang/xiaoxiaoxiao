@@ -11,6 +11,7 @@ import { ThemeManager } from '../../core/themeManager';
 // Advertise is loaded lazily on demand to keep first screen bundle smaller
 import { gridCmpt } from './item/gridCmpt';
 import { PathMap } from '../../definitions/pathMap';
+import { NodeAlias } from '../../definitions/nodeNames';
 const { ccclass, property } = _decorator;
 
 @ccclass('challengeViewCmpt')
@@ -104,9 +105,9 @@ export class LevelSelectController extends BaseViewCmpt {
             this.showToolInsufficientDialog(idx);
             return;
         }
-        let ac = btn.getChildByName("s").active;
-        btn.getChildByName("s").active = !ac;
-        btn.getChildByName("s1").active = !ac;
+        let ac2 = btn.getChildByName(NodeAlias.selectOn).active;
+        btn.getChildByName(NodeAlias.selectOn).active = !ac2;
+        btn.getChildByName(NodeAlias.selectAlt).active = !ac2;
     }
 
     setAddStatus() {
@@ -114,7 +115,7 @@ export class LevelSelectController extends BaseViewCmpt {
         const isTestMode = false; // 正式版本设为 false
         
         for (let i = 1; i < 4; i++) {
-            let add = this.viewList.get(PathMap.challenge.toolBtn(i)).getChildByName('add');
+            let add = this.viewList.get(PathMap.challenge.toolBtn(i)).getChildByName(NodeAlias.addMark);
             if (isTestMode) {
                 add.active = false; // 测试模式下不显示添加按钮
             } else {
@@ -174,8 +175,8 @@ export class LevelSelectController extends BaseViewCmpt {
                 
                 // 自动选中该道具
                 let btn = this.viewList.get(PathMap.challenge.toolBtn(toolIndex));
-                btn.getChildByName("s").active = true;
-                btn.getChildByName("s1").active = true;
+                btn.getChildByName(NodeAlias.selectOn).active = true;
+                btn.getChildByName(NodeAlias.selectAlt).active = true;
             },
             () => {
                 // 广告播放失败或用户取消
@@ -201,7 +202,7 @@ export class LevelSelectController extends BaseViewCmpt {
         
         App.gameLogic.toolsArr = [];
         for (let i = 1; i < 4; i++) {
-            let s = this.viewList.get(PathMap.challenge.toolBtn(i)).getChildByName('s');
+            let s = this.viewList.get(PathMap.challenge.toolBtn(i)).getChildByName(NodeAlias.selectOn);
             if (s.active) {
                 // Map button index to concrete power-up code
                 const code = (i === 1) ? Bomb.bomb : (i === 2 ? Bomb.hor : Bomb.ver);

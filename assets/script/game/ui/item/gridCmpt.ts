@@ -1,6 +1,7 @@
 import { _decorator, Component, Node, Vec3, UITransform, Label, isValid } from 'cc';
 import { App } from '../../../core/app';
 import { isSpecialTile } from '../../../definitions/powerUpHelper';
+import { getChild, buildTypeSpriteName, NodeAlias } from '../../../definitions/nodeNames';
 const { ccclass, property } = _decorator;
 
 @ccclass('gridCmpt')
@@ -21,7 +22,7 @@ export class gridCmpt extends Component {
             // this.type = Math.floor(Math.random() * 6);
         }
 
-        const iconNode = this.node.getChildByName('icon');
+        const iconNode = getChild(this.node, 'tileIcon');
         if (iconNode && iconNode.children) {
             iconNode.children.forEach(item => {
                 item.active = false;
@@ -37,7 +38,7 @@ export class gridCmpt extends Component {
     }
 
     showPos(h: number = this.h, v: number = this.v) {
-        let lb = this.node.getChildByName('lb');
+        let lb = getChild(this.node, 'labelSlot');
         // lb.getComponent(Label).string = `(${h},${v})`;
         lb.active = false;
     }
@@ -53,11 +54,12 @@ export class gridCmpt extends Component {
     setSelected(bool: boolean) {
         if (!isValid(this)) return;
 
-        const iconNode = this.node.getChildByName('icon');
+        const iconNode = getChild(this.node, 'tileIcon');
         if (iconNode && iconNode.children) {
             iconNode.children.forEach(item => {
-                if (item.active && item.getChildByName('s')) {
-                    item.getChildByName('s').active = bool;
+                if (item.active) {
+                    const mark = getChild(item, 'selectOn');
+                    if (mark) mark.active = bool;
                 }
             });
         } else {
@@ -75,8 +77,8 @@ export class gridCmpt extends Component {
         if (!isValid(this)) return;
         this.type = type;
 
-        const iconNode = this.node.getChildByName('icon');
-        const toolsNode = this.node.getChildByName('tools');
+        const iconNode = getChild(this.node, 'tileIcon');
+        const toolsNode = getChild(this.node, 'powerTools');
 
         if (isSpecialTile(this.type)) {
             // 特效元素：优先使用tools节点，如果不存在则在icon节点中查找
@@ -90,7 +92,7 @@ export class gridCmpt extends Component {
                 }
                 if (iconNode) iconNode.active = false;
 
-                const toolResourceName = `Match${this.type}`;
+                const toolResourceName = buildTypeSpriteName(this.type);
                 toolsNode.children.forEach(item => {
                     item.active = false;
                     if (item.name == toolResourceName) {
@@ -103,7 +105,7 @@ export class gridCmpt extends Component {
                     toolsNode.active = true;
                 } else {
                     // 尝试备用命名
-                    const fallbackNames = [`tool${this.type}`, `Tool${this.type}`, `Match${this.type - 1}`];
+                    const fallbackNames = [`tool${this.type}`, `${NodeAlias.altTypePrefix}${this.type}`, buildTypeSpriteName(this.type - 1)];
                     for (const fallbackName of fallbackNames) {
                         toolsNode.children.forEach(item => {
                             if (item.name == fallbackName) {
@@ -126,7 +128,7 @@ export class gridCmpt extends Component {
                 iconNode.active = true;
 
                 // 在icon节点中查找特效资源
-                const powerUpNames = [`Match${this.type}`, `Tool${this.type}`, `Power${this.type}`, `Effect${this.type}`];
+                const powerUpNames = [buildTypeSpriteName(this.type), `${NodeAlias.altTypePrefix}${this.type}`, `Power${this.type}`, `Effect${this.type}`];
                 for (const powerUpName of powerUpNames) {
                     iconNode.children.forEach(item => {
                         item.active = false;
@@ -140,10 +142,10 @@ export class gridCmpt extends Component {
 
                 // 如果还是没找到，使用一个可用的普通糖果作为占位
                 if (!found) {
-                    const fallbackType = this.type % 6; // 映射到0-5的普通糖果
+                    const fallbackType = this.type % 6; // 映射到0-5的普通类型
                     iconNode.children.forEach(item => {
                         item.active = false;
-                        if (item.name == `Match${fallbackType}`) {
+                        if (item.name == buildTypeSpriteName(fallbackType)) {
                             item.active = true;
                             found = true;
                         }
@@ -174,14 +176,15 @@ export class gridCmpt extends Component {
         }
     }
     setCount(count: number) {
-        let lb = this.node.getChildByName('lb');
+        let lb = getChild(this.node, 'labelSlot');
         lb.getComponent(Label).string = `${count}`;
-        let okNode = this.node.getChildByName('ok');
+        let okNode = getChild(this.node, 'okMark');
         if (okNode) {
             okNode.active = count == 0;
         }
     }
     showGou(bool: boolean) {
-        this.node.getChildByName('gou').active = bool;
+        const g = getChild(this.node, 'tickMark');
+        if (g) g.active = bool;
     }
 }

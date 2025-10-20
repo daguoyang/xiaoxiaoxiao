@@ -66,6 +66,22 @@ export const PathMap = {
     winBg: 'animNode/win/bg',
     loseBg: 'animNode/lose/bg',
   },
+  scene: {
+    canvas: 'Canvas',
+    map: 'map',
+    view: 'view',
+    tips: 'tips',
+    marquee: 'marquee',
+    toast: 'toast',
+    network: 'network',
+  },
+  homeButtons: {
+    shop: 'shopBtn',
+    rank: 'rankBtn',
+    home: 'homeBtn',
+    share: 'shareBtn',
+    setting: 'settingBtn',
+  },
   home: {
     btnBar: 'bottom/btn',
     pageRoot: 'page',

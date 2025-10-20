@@ -13,6 +13,7 @@ import { ToolsHelper } from '../../helpers/toolsHelper';
 import { SoundType } from '../../core/audioManager';
 import ThemeManager from '../../core/themeManager';
 import { PathMap } from '../../definitions/pathMap';
+import { NodeAlias } from '../../definitions/nodeNames';
 const { ccclass, property } = _decorator;
 
 enum Pages {
@@ -364,8 +365,8 @@ export class MainMenuController extends BaseViewCmpt {
         this.btnNode.children.forEach(item => {
             // 只处理可见的按钮
             if (item.active) {
-                let selectedNode = item.getChildByName("s");
-                let normalNode = item.getChildByName("n");
+                const selectedNode = this.btnNode.getChildByName(NodeAlias.selectOn) || item.getChildByName(NodeAlias.selectOn);
+                const normalNode = this.btnNode.getChildByName(NodeAlias.normalMark) || item.getChildByName(NodeAlias.normalMark);
                 
                 if (selectedNode) {
                     selectedNode.active = n == item.name;
@@ -432,14 +433,14 @@ export class MainMenuController extends BaseViewCmpt {
         if (!this.btnNode) return;
         
         // 隐藏商店按钮 (shopBtn)
-        let shopBtn = this.btnNode.getChildByName('shopBtn');
+        let shopBtn = this.btnNode.getChildByName(PathMap.homeButtons.shop);
         if (shopBtn) {
             shopBtn.active = false;
             console.log("已隐藏商店按钮");
         }
         
         // 隐藏分享按钮 (shareBtn)
-        let shareBtn = this.btnNode.getChildByName('shareBtn');
+        let shareBtn = this.btnNode.getChildByName(PathMap.homeButtons.share);
         if (shareBtn) {
             shareBtn.active = false;
             console.log("已隐藏分享按钮");
@@ -541,9 +542,12 @@ export class MainMenuController extends BaseViewCmpt {
         if (!this.btnNode) return;
         
         // 获取所有按钮
-        let rankBtn = this.btnNode.getChildByName('rankBtn');
-        let homeBtn = this.btnNode.getChildByName('homeBtn'); 
-        let settingBtn = this.btnNode.getChildByName('settingBtn');
+        let rankBtn = this.btnNode.getChildByName(PathMap.homeButtons.rank);
+        let homeBtn = this.btnNode.getChildByName(PathMap.homeButtons.home); 
+        let settingBtn = this.btnNode.getChildByName(PathMap.homeButtons.setting);
+        const selectedMark = NodeAlias.selectOn;
+        const normalMark = NodeAlias.normalMark;
+        const getMark = (n: Node, name: string) => n && n.getChildByName(name);
         
         if (!rankBtn || !homeBtn || !settingBtn) {
             console.error('❌ 找不到必要的按钮');
@@ -813,9 +817,9 @@ export class MainMenuController extends BaseViewCmpt {
         this.hideDividerLines();
         
         // 再次处理按钮蒙层
-        let rankBtn = this.btnNode.getChildByName('rankBtn');
-        let homeBtn = this.btnNode.getChildByName('homeBtn'); 
-        let settingBtn = this.btnNode.getChildByName('settingBtn');
+        let rankBtn = this.btnNode.getChildByName(PathMap.homeButtons.rank);
+        let homeBtn = this.btnNode.getChildByName(PathMap.homeButtons.home); 
+        let settingBtn = this.btnNode.getChildByName(PathMap.homeButtons.setting);
         
         [rankBtn, homeBtn, settingBtn].forEach(btn => {
             if (btn) {

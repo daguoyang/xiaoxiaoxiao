@@ -17,6 +17,7 @@ import { NodeAlias } from '../../definitions/nodeNames';
 import { PathMap } from '../../definitions/pathMap';
 import { isSpecialTile, describeSpecial } from '../../definitions/powerUpHelper';
 import { gridCmpt } from './item/gridCmpt';
+import { getChild, buildTypeSpriteName } from '../../definitions/nodeNames';
 import { rocketCmpt } from './item/rocketCmpt';
 import { SelfRotatingComponent } from '../../base/rotateSelf';
 const { ccclass, property } = _decorator;
@@ -238,7 +239,8 @@ export class StarlightBoardView extends BaseViewCmpt {
             const per = scores[idx] / max;
             item.setPosition(v3(per * 180, 0, 1));
             const reached = this.curScore >= scores[idx];
-            item.getChildByName('s').active = reached;
+            const s = getChild(item, 'selectOn');
+            if (s) s.active = reached;
             if (reached) this.starCount = idx + 1;
         });
     }
@@ -678,15 +680,13 @@ export class StarlightBoardView extends BaseViewCmpt {
                     }
                 }
                 if (bc.node) {
-                    let iconNode = bc.node.getChildByName('icon');
+                    let iconNode = getChild(bc.node, 'tileIcon');
                     if (iconNode) {
-                        let node = iconNode.getChildByName('Match11');
+                        let node = iconNode.getChildByName(buildTypeSpriteName(11));
                         if (node) {
                             node.getComponent(Sprite).enabled = false;
-                            let aNode = node.getChildByName('a');
-                            if (aNode) {
-                                aNode.active = true;
-                            }
+                            const aNode = getChild(node, 'subLayerA');
+                            if (aNode) aNode.active = true;
                             // 停止五消元素的旋转动画
                             let rotateComponent = node.getComponent(SelfRotatingComponent);
                             if (rotateComponent) {
@@ -1908,40 +1908,14 @@ export class StarlightBoardView extends BaseViewCmpt {
     async detectPossibleMoves(): Promise<boolean> {
         return new Promise(resolve => {
             console.log("开始检测可能的移动...");
-            let totalChecked = 0;
-            
-            // 遍历所有格子，尝试与相邻格子交换
-            for (let h = 0; h < this.H; h++) {
-                for (let v = 0; v < this.V; v++) {
-                    if (!this.blockArr[h][v]) continue;
-                    let current = this.blockArr[h][v].getComponent(gridCmpt);
-                    if (!current) continue;
-                    
-                    // 检查右邻居
-                    if (h + 1 < this.H && this.blockArr[h + 1][v]) {
-                        let neighbor = this.blockArr[h + 1][v].getComponent(gridCmpt);
-                        totalChecked++;
-                        if (this.canMakeMatch(current, neighbor)) {
-                            console.log(`找到可移动组合：位置(${h},${v})与(${h+1},${v})`);
-                            resolve(true);
-                            return;
-                        }
-                    }
-                    
-                    // 检查下邻居
-                    if (v + 1 < this.V && this.blockArr[h][v + 1]) {
-                        let neighbor = this.blockArr[h][v + 1].getComponent(gridCmpt);
-                        totalChecked++;
-                        if (this.canMakeMatch(current, neighbor)) {
-                            console.log(`找到可移动组合：位置(${h},${v})与(${h},${v+1})`);
-                            resolve(true);
-                            return;
-                        }
-                    }
-                }
+            const move = this._findFirstPossibleSwap && this._findFirstPossibleSwap();
+            if (move) {
+                console.log(`找到可移动组合：位置(${move.pos1.h},${move.pos1.v})与(${move.pos2.h},${move.pos2.v})`);
+                resolve(true);
+            } else {
+                console.log('检查完成，未发现可移动元素');
+                resolve(false);
             }
-            console.log(`检查了${totalChecked}个组合，未发现可移动元素`);
-            resolve(false);
         });
     }
 
@@ -2244,46 +2218,14 @@ export class StarlightBoardView extends BaseViewCmpt {
             this.startHintAnimation();
         } else {
             console.log("未找到可移动的元素，无法显示提示");
+            try { await this.checkAndShuffle(); } catch {}
+            this.resetHintTimer();
         }
     }
 
     /** Find first possible move combination */
     async findFirstPossibleMove(): Promise<{pos1: {h: number, v: number}, pos2: {h: number, v: number}} | null> {
-        return new Promise(resolve => {
-            // 遍历所有格子，寻找第一个可移动的组合
-            for (let h = 0; h < this.H; h++) {
-                for (let v = 0; v < this.V; v++) {
-                    if (!this.blockArr[h][v]) continue;
-                    let current = this.blockArr[h][v].getComponent(gridCmpt);
-                    if (!current) continue;
-                    
-                    // 检查右邻居
-                    if (h + 1 < this.H && this.blockArr[h + 1][v]) {
-                        let neighbor = this.blockArr[h + 1][v].getComponent(gridCmpt);
-                        if (this.canMakeMatch(current, neighbor)) {
-                            resolve({
-                                pos1: {h: h, v: v},
-                                pos2: {h: h + 1, v: v}
-                            });
-                            return;
-                        }
-                    }
-                    
-                    // 检查下邻居
-                    if (v + 1 < this.V && this.blockArr[h][v + 1]) {
-                        let neighbor = this.blockArr[h][v + 1].getComponent(gridCmpt);
-                        if (this.canMakeMatch(current, neighbor)) {
-                            resolve({
-                                pos1: {h: h, v: v},
-                                pos2: {h: h, v: v + 1}
-                            });
-                            return;
-                        }
-                    }
-                }
-            }
-            resolve(null);
-        });
+        return Promise.resolve(this._findFirstPossibleSwap ? this._findFirstPossibleSwap() : null);
     }
 
     /** Start hint animation */
@@ -2592,14 +2534,14 @@ export class StarlightBoardView extends BaseViewCmpt {
 
     /** 播放五消特效动画 */
     async playFiveMatchEffect(fiveMatch: gridCmpt) {
-        let iconNode = fiveMatch.node.getChildByName('icon');
+        let iconNode = getChild(fiveMatch.node, 'tileIcon');
         if (iconNode) {
-            let node = iconNode.getChildByName('Match11');
+            let node = iconNode.getChildByName(buildTypeSpriteName(11));
             if (node) {
                 // 使用自身做快速旋转 0.6s
                 const spComp = node.getComponent(Sprite);
                 if (spComp) spComp.enabled = true;
-                let aNode = node.getChildByName('a');
+                const aNode = getChild(node, 'subLayerA');
                 if (aNode) { aNode.active = true; }
                 // 停止五消元素的旋转动画
                 let rotateComponent = node.getComponent(SelfRotatingComponent);
@@ -2621,6 +2563,38 @@ export class StarlightBoardView extends BaseViewCmpt {
                 // try { await this.spawnSwirlEffect(fiveMatch.node.worldPosition); } catch (e) { console.warn('[FiveEffect] spawn failed', e); }
             }
         }
+    }
+
+    /**
+     * 统一“可交换组合”搜索：跳过不可玩的格子，检查右邻(0,1)与下邻(1,0)
+     */
+    private _findFirstPossibleSwap(): {pos1: {h: number, v: number}, pos2: {h: number, v: number}} | null {
+        const dirs = [ [0,1], [1,0] ];
+        for (let h = 0; h < this.H; h++) {
+            for (let v = 0; v < this.V; v++) {
+                if (!this._isCellPlayable(h, v)) continue;
+                const cur = this.blockArr[h][v].getComponent(gridCmpt);
+                for (const [dh, dv] of dirs) {
+                    const nh = h + dh, nv = v + dv;
+                    if (nh >= this.H || nv >= this.V) continue;
+                    if (!this._isCellPlayable(nh, nv)) continue;
+                    const nb = this.blockArr[nh][nv].getComponent(gridCmpt);
+                    if (this.canMakeMatch(cur, nb)) {
+                        return { pos1: { h, v }, pos2: { h: nh, v: nv } };
+                    }
+                }
+            }
+        }
+        return null;
+    }
+
+    /** 当前格子是否可参与交换与判断 */
+    private _isCellPlayable(h: number, v: number): boolean {
+        const node = this.blockArr[h]?.[v];
+        if (!node || !node.activeInHierarchy) return false;
+        const cmpt = node.getComponent(gridCmpt);
+        if (!cmpt || (cmpt.getMoveState && cmpt.getMoveState())) return false;
+        return true;
     }
 
     /** 载入并缓存五消旋转效果帧 */
