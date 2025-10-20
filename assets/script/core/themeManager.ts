@@ -240,57 +240,57 @@ export class ThemeManager {
         ],
         'ui/challengeView': [
           // 背景差异化（与源码相同的节点）
-          { path: 'animNode/content/bg', color: '#FFF8F5', opacity: 245 },
-          { path: 'animNode/content/bg/dialoguebg', color: '#FFFAF5' },
-          { path: 'animNode/content/bg/frame3', color: '#FFE8CC' },
+          { path: PathMap.challenge.bgRoot, color: '#FFF8F5', opacity: 245 },
+          { path: PathMap.challenge.bgDialog, color: '#FFFAF5' },
+          { path: PathMap.challenge.bgFrame, color: '#FFE8CC' },
 
           // 道具按钮差异化
-          { path: 'animNode/content/bg/toolBtn1', color: '#FFE8D6', scale: [1.02, 1.02] },
-          { path: 'animNode/content/bg/toolBtn1/prompt/lbTool1', color: '#FFFAF0' },
-          { path: 'animNode/content/bg/toolBtn2', color: '#E8F4FF', scale: [1.02, 1.02] },
-          { path: 'animNode/content/bg/toolBtn2/prompt/lbTool2', color: '#F0F8FF' },
-          { path: 'animNode/content/bg/toolBtn3', color: '#FFF0E8', scale: [1.02, 1.02] },
-          { path: 'animNode/content/bg/toolBtn3/prompt/lbTool3', color: '#FFFAF0' },
+          { path: PathMap.challenge.toolBtn(1), color: '#FFE8D6', scale: [1.02, 1.02] },
+          { path: PathMap.challenge.toolPrompt(1), color: '#FFFAF0' },
+          { path: PathMap.challenge.toolBtn(2), color: '#E8F4FF', scale: [1.02, 1.02] },
+          { path: PathMap.challenge.toolPrompt(2), color: '#F0F8FF' },
+          { path: PathMap.challenge.toolBtn(3), color: '#FFF0E8', scale: [1.02, 1.02] },
+          { path: PathMap.challenge.toolPrompt(3), color: '#FFFAF0' },
 
           // 功能按钮
-          { path: 'animNode/content/closeBtn', scale: [1.02, 1.02] },
-          { path: 'animNode/content/playBtn', color: '#E8FFE8', scale: [1.03, 1.03] },
-          { path: 'animNode/content/playBtn/Label', color: '#F0FFF0' },
+          { path: PathMap.challenge.closeBtn, scale: [1.02, 1.02] },
+          { path: PathMap.challenge.playBtn, color: '#E8FFE8', scale: [1.03, 1.03] },
+          { path: PathMap.challenge.playBtnLabel, color: '#F0FFF0' },
 
           // 标题文字
-          { path: 'animNode/content/lb/title', color: '#FFD700' },  // 金色调
-          { path: 'animNode/content/lb/title-001', color: '#8B1616' },  // 深红色，在粉色背景上清晰可见
-          { path: 'animNode/content/lb/title-002', color: '#8B1616' },  // 深红色，"道具选择"
+          { path: PathMap.challenge.title, color: '#FFD700' },  // 金色调
+          { path: PathMap.challenge.titleVar1, color: '#8B1616' },  // 深红
+          { path: PathMap.challenge.titleVar2, color: '#8B1616' },  // 深红 “道具选择”
 
           // 目标区域
-          { path: 'animNode/content/target', opacity: 245 },
+          { path: PathMap.challenge.targetBox, opacity: 245 },
         ],
         'ui/inGameOptions': [
           // 背景差异化（与源码相同的节点）
-          { path: 'animNode/content/btm_tanchuang', color: '#FFF8F5', opacity: 245 },
-          { path: 'animNode/content/card_reward_bg', color: '#FFFAF5' },
+          { path: PathMap.inGameOptions.dialogBg, color: '#FFF8F5', opacity: 245 },
+          { path: PathMap.inGameOptions.cardRewardBg, color: '#FFFAF5' },
 
           // 标题
-          { path: 'animNode/content/title', color: '#FFD700' },  // 金色调
+          { path: PathMap.inGameOptions.title, color: '#FFD700' },  // 金色调
 
           // 功能按钮
-          { path: 'animNode/content/btn/homeBtn', color: '#E8F4FF', scale: [1.02, 1.02] },
-          { path: 'animNode/content/btn/homeBtn/Label', color: '#F0F8FF' },
-          { path: 'animNode/content/btn/replayBtn', color: '#FFE8D6', scale: [1.02, 1.02] },
-          { path: 'animNode/content/btn/replayBtn/Label', color: '#FFFAF0' },
-          { path: 'animNode/content/closeBtn', scale: [1.02, 1.02] },
+          { path: PathMap.inGameOptions.homeBtn, color: '#E8F4FF', scale: [1.02, 1.02] },
+          { path: PathMap.inGameOptions.homeBtnLabel, color: '#F0F8FF' },
+          { path: PathMap.inGameOptions.replayBtn, color: '#FFE8D6', scale: [1.02, 1.02] },
+          { path: PathMap.inGameOptions.replayBtnLabel, color: '#FFFAF0' },
+          { path: PathMap.inGameOptions.closeBtn, scale: [1.02, 1.02] },
 
           // 音乐/音效开关按钮
-          { path: 'animNode/content/btnMusic', scale: [1.02, 1.02] },
-          { path: 'animNode/content/btnMusic/on', color: '#E8FFE8' },
-          { path: 'animNode/content/btnMusic/off', opacity: 240 },
-          { path: 'animNode/content/btnSound', scale: [1.02, 1.02] },
-          { path: 'animNode/content/btnSound/on', color: '#E8FFE8' },
-          { path: 'animNode/content/btnSound/off', opacity: 240 },
+          { path: PathMap.inGameOptions.btnMusic, scale: [1.02, 1.02] },
+          { path: PathMap.inGameOptions.btnMusicOn, color: '#E8FFE8' },
+          { path: PathMap.inGameOptions.btnMusicOff, opacity: 240 },
+          { path: PathMap.inGameOptions.btnSound, scale: [1.02, 1.02] },
+          { path: PathMap.inGameOptions.btnSoundOn, color: '#E8FFE8' },
+          { path: PathMap.inGameOptions.btnSoundOff, opacity: 240 },
 
           // 体力显示
-          { path: 'animNode/content/p/item_underpin', color: '#FFF5E8' },
-          { path: 'animNode/content/p/lbHeart', color: '#444444' },  // 黑灰色，更清晰
+          { path: PathMap.inGameOptions.itemUnderpin, color: '#FFF5E8' },
+          { path: PathMap.inGameOptions.heartLabel, color: '#444444' },  // 黑灰色，更清晰
         ]
       }
     };
