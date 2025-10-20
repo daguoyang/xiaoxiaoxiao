@@ -4,6 +4,7 @@ import { ViewName } from '../../definitions/viewNameConst';
 import { App } from '../../core/app';
 import { SoundType } from '../../core/audioManager';
 import { CocosHelper } from '../../helpers/cocosHelper';
+import { PathMap } from '../../definitions/pathMap';
 import { ResLoadHelper } from '../../helpers/resLoadHelper';
 const { ccclass } = _decorator;
 
@@ -17,8 +18,8 @@ export class LoadingScene extends BaseViewCmpt {
   onLoad() {
     super.onLoad();
     console.log('[LoadingView] onLoad');
-    this.lbPro = this.viewList.get('lbPro');
-    this.spPro = this.viewList.get('spPro');
+    this.lbPro = this.viewList.get(PathMap.loading.lbPro);
+    this.spPro = this.viewList.get(PathMap.loading.spPro);
     console.log('[LoadingView] nodes:', {
       hasLbPro: !!this.lbPro,
       hasSpPro: !!this.spPro,
@@ -81,4 +82,3 @@ export class LoadingScene extends BaseViewCmpt {
     }, 1);
   }
 }
-

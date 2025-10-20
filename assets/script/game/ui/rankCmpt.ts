@@ -10,6 +10,7 @@ import { Net } from '../../net/net';
 import { Router } from '../../net/routers';
 import { GlobalFuncHelper } from '../../helpers/globalFuncHelper';
 import { rankItemCmpt } from './item/rankItemCmpt';
+import { PathMap } from '../../definitions/pathMap';
 const { ccclass, property } = _decorator;
 
 @ccclass('rankCmpt')
@@ -17,7 +18,7 @@ export class RankCmpt extends BaseViewCmpt {
     private scrollView: ScrollViewCmpt = null;
     onLoad() {
         super.onLoad();
-        this.scrollView = this.viewList.get('rankScroll').getComponent(ScrollViewCmpt);
+        this.scrollView = this.viewList.get(PathMap.rank.scroll).getComponent(ScrollViewCmpt);
         App.event.on(EventName.User.InfoUpdate, this.onUserInfoUpdate, this);
         this.initData();
     }
@@ -68,7 +69,7 @@ export class RankCmpt extends BaseViewCmpt {
 
     private ensureScrollView() {
         if (!this.scrollView) {
-            this.scrollView = this.viewList.get('rankScroll').getComponent(ScrollViewCmpt);
+            this.scrollView = this.viewList.get(PathMap.rank.scroll).getComponent(ScrollViewCmpt);
         }
     }
 }

@@ -7,6 +7,7 @@ import { App } from '../../core/app';
 import { GlobalFuncHelper } from '../../helpers/globalFuncHelper';
 import { gridCmpt } from './item/gridCmpt';
 import { ThemeManager } from '../../core/themeManager';
+import { PathMap } from '../../definitions/pathMap';
 import { StarlightBoardView } from './gameViewCmpt';
 const { ccclass, property } = _decorator;
 
@@ -19,7 +20,7 @@ export class GameResultController extends BaseViewCmpt {
 
     onLoad() {
         super.onLoad();
-        this.star = this.viewList.get('animNode/win/star');
+        this.star = this.viewList.get(PathMap.result.star);
         // 兜底一次，避免极端情况下未触发动画时仍能适配
         this.applyResponsiveMargin();
         // 应用二风格（仅当开关打开）
@@ -38,18 +39,18 @@ export class GameResultController extends BaseViewCmpt {
         this.level = lv;
         this.starCount = starCount;
         this.isWin = isWin;
-        this.viewList.get('animNode/win').active = isWin;
-        this.viewList.get('animNode/lose').active = !isWin;
+        this.viewList.get(PathMap.result.winRoot).active = isWin;
+        this.viewList.get(PathMap.result.loseRoot).active = !isWin;
         // 状态切换后再做一次适配（等待一帧让布局完成）
         this.scheduleOnce(() => this.applyResponsiveMargin(), 0);
         
         // 检查各种可能的按钮路径
-        let continueBtnWin = this.viewList.get('animNode/win/continueBtn');
-        let continueBtnLose = this.viewList.get('animNode/lose/continueBtn');
-        let nextBtnWin = this.viewList.get('animNode/win/nextBtn');
-        let nextBtnLose = this.viewList.get('animNode/lose/nextBtn');
-        let guanbiBtnWin = this.viewList.get('animNode/win/guanbiBtn');
-        let guanbiBtnLose = this.viewList.get('animNode/lose/guanbiBtn');
+        let continueBtnWin = this.viewList.get(PathMap.result.winContinueBtn);
+        let continueBtnLose = this.viewList.get(PathMap.result.loseContinueBtn);
+        let nextBtnWin = this.viewList.get(PathMap.result.winNextBtn);
+        let nextBtnLose = this.viewList.get(PathMap.result.loseNextBtn);
+        let guanbiBtnWin = this.viewList.get(PathMap.result.winCloseBtn);
+        let guanbiBtnLose = this.viewList.get(PathMap.result.loseCloseBtn);
         
         console.log(`按钮检查 - continueBtn win:${!!continueBtnWin} lose:${!!continueBtnLose}`);
         console.log(`按钮检查 - nextBtn win:${!!nextBtnWin} lose:${!!nextBtnLose}`);
@@ -77,12 +78,12 @@ export class GameResultController extends BaseViewCmpt {
      * - 不改 UITransform 尺寸与父子关系，仅对容器做等比缩放
      */
     private applyResponsiveMargin() {
-        const container = this.viewList.get('animNode') || this.node;
+        const container = this.viewList.get(PathMap.result.animNode) || this.node;
         const screenW = view.getVisibleSize().width;
         const wantPadding = 72; // 总留白（左右各约36px），更大显示
 
         // 计算当前内容宽度：优先取 lose/win 的 bg 节点宽度；若无，则遍历子树最大 UITransform 宽度
-        const tryPaths = ['animNode/lose/bg', 'animNode/win/bg'];
+        const tryPaths = [PathMap.result.loseBg, PathMap.result.winBg];
         let curWidth = 0;
         for (const p of tryPaths) {
             const n = this.viewList.get(p);
@@ -133,7 +134,7 @@ export class GameResultController extends BaseViewCmpt {
 
     // 覆盖基础打开动画：将目标缩放收敛到自适应比例，避免动画把比例拉回 1
     protected openAnim(cb?: Function) {
-        const animNode = this.viewList.get('animNode');
+        const animNode = this.viewList.get(PathMap.result.animNode);
         if (animNode) {
             const screenW = view.getVisibleSize().width;
             const wantPadding = 72;
@@ -152,7 +153,7 @@ export class GameResultController extends BaseViewCmpt {
     }
 
     handleWin(coutArr: any[]) {
-        let target = this.viewList.get('animNode/win/target');
+        let target = this.viewList.get(PathMap.result.winTarget);
         target.children.forEach((item, idx) => {
             if (!coutArr) return;
             item.active = idx < coutArr.length;

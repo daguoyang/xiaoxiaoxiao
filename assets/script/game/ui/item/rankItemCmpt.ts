@@ -3,6 +3,7 @@ import ScrollItemCmpt from '../../../base/scrollItemCmpt';
 import { RankData } from '../../../definitions/enumConst';
 import { App } from '../../../core/app';
 import { CocosHelper } from '../../../helpers/cocosHelper';
+import { PathMap } from '../../../definitions/pathMap';
 const { ccclass, property } = _decorator;
 
 @ccclass('rankItemCmpt')
@@ -15,11 +16,11 @@ export class rankItemCmpt extends ScrollItemCmpt {
 
   onLoad() {
     super.onLoad();
-    this.head = this.viewList.get('head');
-    this.lbName = this.viewList.get('lbName');
-    this.lbRank = this.viewList.get('lbRank');
-    this.lbLevel = this.viewList.get('lbLevel');
-    this.lbBei = this.viewList.get('lbBei');
+    this.head = this.viewList.get(PathMap.rankItem.head);
+    this.lbName = this.viewList.get(PathMap.rankItem.lbName);
+    this.lbRank = this.viewList.get(PathMap.rankItem.lbRank);
+    this.lbLevel = this.viewList.get(PathMap.rankItem.lbLevel);
+    this.lbBei = this.viewList.get(PathMap.rankItem.lbBei);
   }
 
   private setActive(name: string, on: boolean) {

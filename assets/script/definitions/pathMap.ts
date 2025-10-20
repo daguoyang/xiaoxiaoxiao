@@ -8,6 +8,38 @@ export const PathMap = {
     toolBtn: (i: number) => `animNode/content/bg/toolBtn${i}`,
     toolPrompt: (i: number) => `animNode/content/bg/toolBtn${i}/prompt/lbTool${i}`,
   },
+  loading: {
+    lbPro: 'lbPro',
+    spPro: 'spPro',
+  },
+  tips: {
+    label: 'animNode/lb',
+  },
+  rank: {
+    scroll: 'rankScroll',
+  },
+  rankItem: {
+    head: 'head',
+    lbName: 'lbName',
+    lbRank: 'lbRank',
+    lbLevel: 'lbLevel',
+    lbBei: 'lbBei',
+  },
+  result: {
+    animNode: 'animNode',
+    star: 'animNode/win/star',
+    winRoot: 'animNode/win',
+    loseRoot: 'animNode/lose',
+    winContinueBtn: 'animNode/win/continueBtn',
+    loseContinueBtn: 'animNode/lose/continueBtn',
+    winNextBtn: 'animNode/win/nextBtn',
+    loseNextBtn: 'animNode/lose/nextBtn',
+    winCloseBtn: 'animNode/win/guanbiBtn',
+    loseCloseBtn: 'animNode/lose/guanbiBtn',
+    winTarget: 'animNode/win/target',
+    winBg: 'animNode/win/bg',
+    loseBg: 'animNode/lose/bg',
+  },
   home: {
     btnBar: 'bottom/btn',
     pageRoot: 'page',
@@ -37,4 +69,3 @@ export const PathMap = {
 } as const;
 
 export type PathSection = keyof typeof PathMap;
-

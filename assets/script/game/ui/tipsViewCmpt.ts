@@ -2,6 +2,7 @@ import { _decorator, Component, Node, tween, Vec3 } from 'cc';
 import { BaseNodeCmpt } from '../../base/baseNodeCmpt';
 import { BaseViewCmpt } from '../../base/baseViewCmpt';
 import { CocosHelper } from '../../helpers/cocosHelper';
+import { PathMap } from '../../definitions/pathMap';
 import { ToolsHelper } from '../../helpers/toolsHelper';
 const { ccclass, property } = _decorator;
 
@@ -12,14 +13,14 @@ export class NotificationWidget extends BaseViewCmpt {
     onLoad() {
         super.onLoad();
         // 保存文字标签的原始位置
-        const label = this.viewList.get('animNode/lb');
+        const label = this.viewList.get(PathMap.tips.label);
         if (label) {
             this.originalLabelPos = label.position.clone();
         }
     }
 
     setTips(str: string) {
-        const label = this.viewList.get('animNode/lb');
+        const label = this.viewList.get(PathMap.tips.label);
         CocosHelper.updateLabelText(label, str, false);
         
         if (label) {
