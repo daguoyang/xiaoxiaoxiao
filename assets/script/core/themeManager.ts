@@ -115,7 +115,7 @@ export class ThemeManager {
           { path: PathMap.home.scrollview, color: '#EAD5DC' },
 
           // 底部按钮栏 - 莫兰迪淡蓝（与排行榜相同）
-          { path: 'bottom/functionbg', color: '#B8D4E6' },
+          { path: PathMap.home.functionBg, color: '#B8D4E6' },
           { path: `${PathMap.home.btnBar}/${PathMap.homeButtons.home}`, scale: [1.02, 1.02] },
           { path: `${PathMap.home.btnBar}/${PathMap.homeButtons.home}/s/Label`, color: '#FFFAF0' },
           { path: `${PathMap.home.btnBar}/${PathMap.homeButtons.rank}`, scale: [1.02, 1.02] },
@@ -128,20 +128,20 @@ export class ThemeManager {
           { path: `${PathMap.home.btnBar}/${PathMap.homeButtons.shop}/s/Label`, color: '#FFE8D6' },
 
           // 主页顶部信息栏
-          { path: 'page/view/content/home/top/coin', color: '#FFF5E8', scale: [1.02, 1.02] },
-          { path: 'page/view/content/home/top/coin/lbCoin', color: '#444444' },  // 黑灰色，更清晰
-          { path: 'page/view/content/home/top/life', color: '#FFE8E8', scale: [1.02, 1.02] },
-          { path: 'page/view/content/home/top/life/lbLife', color: '#444444' },  // 黑灰色，更清晰
-          { path: 'page/view/content/home/top/head', scale: [1.02, 1.02] },
+          { path: PathMap.home.coinGroup, color: '#FFF5E8', scale: [1.02, 1.02] },
+          { path: `${PathMap.home.coinGroup}/lbCoin`, color: '#444444' },
+          { path: PathMap.home.lifeGroup, color: '#FFE8E8', scale: [1.02, 1.02] },
+          { path: `${PathMap.home.lifeGroup}/lbLife`, color: '#444444' },
+          { path: PathMap.home.head, scale: [1.02, 1.02] },
 
           // 商店页面（已停用）规则移除
 
           // 排行榜页面 - 莫兰迪淡蓝
-          { path: 'page/view/content/rank/functionbg-002', color: '#B8D4E6' },
+          { path: PathMap.home.rankBg, color: '#B8D4E6' },
           { path: 'page/view/content/rank/Label', color: '#FFD700' },
 
           // 设置页面 - 莫兰迪配色完整方案
-          { path: 'page/view/content/setting/functionbg-004', color: '#B8D4E6' },  // 顶部条
+          { path: PathMap.home.settingBg, color: '#B8D4E6' },  // 顶部条
           { path: 'page/view/content/setting/Label', color: '#FFD700' },  // 标题"设置"
 
           // 用户信息卡片 - 已通过图片替换为 #F5F1F3，这里不需要额外颜色覆盖
@@ -158,8 +158,8 @@ export class ThemeManager {
         ],
         gameplayHud: [
           // 顶部莫兰迪淡粉色圆角矩形面板
-          { path: 'top/content', color: '#EAD5DC' },  // 莫兰迪淡粉
-          { path: 'top/content/bg_otherbox-001', color: '#EAD5DC' },  // 莫兰迪淡粉
+          { path: PathMap.gameView.topContent, color: '#EAD5DC' },  // 莫兰迪淡粉
+          { path: PathMap.gameView.topContentAltBg, color: '#EAD5DC' },  // 莫兰迪淡粉
 
           // 道具按钮颜色调整 - 添加莫兰迪蓝色调
           { path: 'bottom/proppenal/tool1/toolBtn1', color: '#D2E6F2' },  // 浅莫兰迪蓝
@@ -168,30 +168,30 @@ export class ThemeManager {
           { path: 'bottom/proppenal/tool4/toolBtn4', color: '#D2E6F2' },  // 浅莫兰迪蓝
 
           // 道具面板透明度调整（增加层次感）
-          { path: 'bottom/proppenal', opacity: 240 },
+          { path: PathMap.gameView.proPanel, opacity: 240 },
 
           // 目标区域轻微色调调整
-          { path: 'top/target1', color: '#FFF5F5' },
-          { path: 'top/target2', color: '#FFF5F5' },
+          { path: PathMap.gameView.target1, color: '#FFF5F5' },
+          { path: PathMap.gameView.target2, color: '#FFF5F5' },
 
           // 星星轻微缩放
-          { path: 'top/star', scale: [1.05, 1.05] },
+          { path: PathMap.gameView.star, scale: [1.05, 1.05] },
 
           // 进度条背景颜色调整
-          { path: 'top/probg', color: '#FFE5CC' },
+          { path: PathMap.gameView.probg, color: '#FFE5CC' },
 
           // 步数背景位置微调
-          { path: 'top/stepsbg', pos: [0, -3] },
-          { path: 'top/stepsbg-001', pos: [0, -3] },
+          { path: PathMap.gameView.stepsbg, pos: [0, -3] },
+          { path: PathMap.gameView.stepsbgAlt, pos: [0, -3] },
 
           // 目标背景颜色调整
-          { path: 'top/targetBg', color: '#FFF8F0', opacity: 235 },
+          { path: PathMap.gameView.targetBg, color: '#FFF8F0', opacity: 235 },
 
           // 道具标签颜色微调
-          { path: 'bottom/proppenal/tool1/prompt', color: '#FFFAF0' },
-          { path: 'bottom/proppenal/tool2/prompt', color: '#F0F8FF' },
-          { path: 'bottom/proppenal/tool3/prompt', color: '#FFFAF0' },
-          { path: 'bottom/proppenal/tool4/prompt', color: '#F5FFF0' },
+          { path: PathMap.gameView.toolPrompt(1), color: '#FFFAF0' },
+          { path: PathMap.gameView.toolPrompt(2), color: '#F0F8FF' },
+          { path: PathMap.gameView.toolPrompt(3), color: '#FFFAF0' },
+          { path: PathMap.gameView.toolPrompt(4), color: '#F5FFF0' },
         ],
         'ui/resultBoard': [
           // 结果弹窗（win）
@@ -231,11 +231,11 @@ export class ThemeManager {
           { path: 'animNode/lose/bg/lbLose', color: '#E8E8FF' },
 
           // Lose场景按钮
-          { path: 'animNode/lose/btn/continueBtn', color: '#FFE8D6', scale: [1.02, 1.02] },
-          { path: 'animNode/lose/btn/continueBtn/Label', color: '#FFFAF0' },
-          { path: 'animNode/lose/btn/continueBtn/coin0', scale: [1.05, 1.05] },
-          { path: 'animNode/lose/btn/shareBtn', color: '#E8FFE8', scale: [1.02, 1.02] },
-          { path: 'animNode/lose/btn/shareBtn/Label', color: '#F0FFF0' },
+          { path: `${PathMap.result.loseBtnRoot}/continueBtn`, color: '#FFE8D6', scale: [1.02, 1.02] },
+          { path: `${PathMap.result.loseBtnRoot}/continueBtn/Label`, color: '#FFFAF0' },
+          { path: `${PathMap.result.loseBtnRoot}/continueBtn/coin0`, scale: [1.05, 1.05] },
+          { path: `${PathMap.result.loseBtnRoot}/shareBtn`, color: '#E8FFE8', scale: [1.02, 1.02] },
+          { path: `${PathMap.result.loseBtnRoot}/shareBtn/Label`, color: '#F0FFF0' },
           { path: 'animNode/lose/guanbiBtn', scale: [1.02, 1.02] },
         ],
         'ui/challengeView': [
