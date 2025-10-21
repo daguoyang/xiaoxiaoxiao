@@ -1,2 +1,134 @@
-UUID 碰撞数量: 0
-✅ 排除备份目录后，没有发现 UUID 碰撞。
+UUID 碰撞数量: 33
+
+
+UUID: 09675968-0140-4e5b-9aa4-61c8dfa135e3
+  源码: assets/scene/map.scene.meta
+  当前: assets/scene/gameArena.scene.meta
+
+UUID: 0d7aebe3-e57e-4a49-bf07-9db2a27021c6
+  源码: assets/resources/prefab/ui/gameView.prefab.meta
+  当前: assets/resources/prefab/ui/gameplayHud.prefab.meta
+
+UUID: 0ef0db3c-b5ab-401b-bf67-d413b04dc6c5
+  源码: assets/script/game/ui/item/rankItemCmpt.ts.meta
+  当前: assets/script/game/ui/item/rankItemCmpt.ts.meta
+
+UUID: 0f90f004-23fb-4df1-9be0-0d57db30a759
+  源码: assets/script/game/ui/resultViewCmpt.ts.meta
+  当前: assets/script/game/ui/resultViewCmpt.ts.meta
+
+UUID: 10e6547f-52fe-4058-99fd-3e1b138d2e2a
+  源码: assets/resources/prefab/ui/homeView.prefab.meta
+  当前: assets/resources/prefab/ui/mainMenu.prefab.meta
+
+UUID: 13d654fb-533a-4ccd-9e67-2c9f7b12ad5b
+  源码: assets/script/game/ui/challengeViewCmpt.ts.meta
+  当前: assets/script/game/ui/challengeViewCmpt.ts.meta
+
+UUID: 1c7ddfc5-db24-4c52-8d6b-01e45aaf05c2
+  源码: assets/script/game/ui/acrossViewCmpt.ts.meta
+  当前: assets/script/game/ui/acrossViewCmpt.ts.meta
+
+UUID: 294b8622-ba90-42b8-b1f6-a21586ff90e7
+  源码: assets/script/game/ui/item/rocketCmpt.ts.meta
+  当前: assets/script/game/ui/item/rocketCmpt.ts.meta
+
+UUID: 2dcbf618-4675-4d31-a566-e218a9308b91
+  源码: assets/script/game/ui/item/gridTargetCmpt.ts.meta
+  当前: assets/script/game/ui/item/gridTargetCmpt.ts.meta
+
+UUID: 30704525-7656-47dc-af93-5fdba953e5b4
+  源码: assets/res/oldui/wxagency/age.png.meta
+  当前: assets/res/oldui/wxagency/age.png.meta
+
+UUID: 485d18c7-adb3-4a85-8b8d-2d7fad60393d
+  源码: assets/resources/prefab/ui/acrossView.prefab.meta
+  当前: assets/resources/prefab/ui/crossPromo.prefab.meta
+
+UUID: 5851bf90-9ca4-407e-8e4c-e8a8467dd9d6
+  源码: assets/script/game/ui/settingViewCmpt.ts.meta
+  当前: assets/script/game/ui/settingViewCmpt.ts.meta
+
+UUID: 6e08ec29-a7e7-437c-92a2-6734ec3ca877
+  源码: assets/script/game/ui/loadingViewCmpt.ts.meta
+  当前: assets/script/game/ui/loadingViewCmpt.ts.meta
+
+UUID: 70786227-b958-498d-9941-ba955f10bf7a
+  源码: assets/resources/prefab/pieces/block.prefab.meta
+  当前: assets/resources/prefab/pieces/block.prefab.meta
+
+UUID: 788eccb5-a065-470f-bf16-ab44d25ba379
+  源码: assets/script/game/ui/gameViewCmpt.ts.meta
+  当前: assets/script/game/ui/gameViewCmpt.ts.meta
+
+UUID: 7ad0e912-b39e-46ce-a42c-29afb52dbced
+  源码: assets/resources/prefab/pieces/rocket.prefab.meta
+  当前: assets/resources/prefab/pieces/rocket.prefab.meta
+
+UUID: 7e04465e-8352-4d85-b488-c1a904cbdbea
+  源码: assets/script/game/ui/buyViewCmpt.ts.meta
+  当前: assets/script/game/ui/buyViewCmpt.ts.meta
+
+UUID: 7ec007d5-2bc8-45c0-b84a-a3f08704296c
+  源码: assets/resources/prefab/ui/resultView.prefab.meta
+  当前: assets/resources/prefab/ui/resultBoard.prefab.meta
+
+UUID: 87dba244-5386-44e4-ac7e-0955b75f09cd
+  源码: assets/resources/prefab/pieces/score.prefab.meta
+  当前: assets/resources/prefab/pieces/score.prefab.meta
+
+UUID: 8a587e8e-4ea1-46c4-acd8-bd90210a3042
+  源码: assets/resources/prefab/ui/challengeView.prefab.meta
+  当前: assets/resources/prefab/ui/challengeView.prefab.meta
+
+UUID: 8d60e7ff-4a01-4ed5-b539-85df0558b01d
+  源码: assets/resources/prefab/ui/settingGameView.prefab.meta
+  当前: assets/resources/prefab/ui/inGameOptions.prefab.meta
+
+UUID: 98c9448f-7a63-433c-8e9f-c5030897e4d7
+  源码: assets/script/game/ui/rankCmpt.ts.meta
+  当前: assets/script/game/ui/rankCmpt.ts.meta
+
+UUID: a9b824c4-1b8d-47d5-95dc-ecfc0b62dcf0
+  源码: assets/resources/prefab/pieces/grid.prefab.meta
+  当前: assets/resources/prefab/pieces/grid.prefab.meta
+
+UUID: bee55939-1889-48c7-a4a2-37f971e51d93
+  源码: assets/resources/prefab/ui/tipsView.prefab.meta
+  当前: assets/resources/prefab/ui/tipsView.prefab.meta
+
+UUID: c0b3af20-ceaf-4443-8a02-6fd746aa6620
+  源码: assets/script/game/ui/item/gridCmpt.ts.meta
+  当前: assets/script/game/ui/item/gridCmpt.ts.meta
+
+UUID: c9855f54-ccd6-4bb5-83d7-932e9a402f1f
+  源码: assets/script/game/ui/item/blockCmpt.ts.meta
+  当前: assets/script/game/ui/item/blockCmpt.ts.meta
+
+UUID: d426da7f-d6b0-40a7-8637-dec90afe0e46
+  源码: assets/script/game/ui/item/mapCmpt.ts.meta
+  当前: assets/script/game/ui/item/mapCmpt.ts.meta
+
+UUID: dce1ecd3-b035-4121-bb6f-92428f9fba09
+  源码: assets/script/game/ui/homeViewCmpt.ts.meta
+  当前: assets/script/game/ui/homeViewCmpt.ts.meta
+
+UUID: e648b38d-98c2-4094-a794-f314dd2c4eff
+  源码: assets/resources/prefab/pieces/map.prefab.meta
+  当前: assets/resources/prefab/pieces/map.prefab.meta
+
+UUID: e8c9faca-e8db-49e2-8181-73f60a736962
+  源码: assets/resources/prefab/anim/exchange.prefab.meta
+  当前: assets/resources/prefab/anim/exchange.prefab.meta
+
+UUID: e9adca4f-8e6a-4e03-a681-86431fe5ba16
+  源码: assets/resources/prefab/ui/loadingView.prefab.meta
+  当前: assets/resources/prefab/ui/startLoading.prefab.meta
+
+UUID: eb22ce72-cfa9-4cac-9ae8-85ae891af61a
+  源码: assets/script/game/ui/gridManagerCmpt.ts.meta
+  当前: assets/script/game/ui/gridManagerCmpt.ts.meta
+
+UUID: fb0d4790-fb99-4155-b928-85012382ad4b
+  源码: assets/script/game/ui/tipsViewCmpt.ts.meta
+  当前: assets/script/game/ui/tipsViewCmpt.ts.meta
