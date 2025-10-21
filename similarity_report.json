@@ -1,0 +1,367 @@
+{
+  "code_similarity": {
+    "high_risk": [],
+    "medium_risk": [
+      {
+        "path": "assets/script/core/i18nManager.ts",
+        "similarity": 0.7671195279264443,
+        "base_lines": 110,
+        "target_lines": 112
+      },
+      {
+        "path": "assets/script/dy/DyManager.ts",
+        "similarity": 0.7654123298638911,
+        "base_lines": 163,
+        "target_lines": 151
+      },
+      {
+        "path": "assets/script/game/ui/acrossViewCmpt.ts",
+        "similarity": 0.7462006079027356,
+        "base_lines": 21,
+        "target_lines": 30
+      }
+    ],
+    "low_risk": [
+      {
+        "path": "assets/script/core/audioManager.ts",
+        "similarity": 0.6325129396852224,
+        "base_lines": 164,
+        "target_lines": 194
+      },
+      {
+        "path": "assets/script/core/timeManager.ts",
+        "similarity": 0.4718826405867971,
+        "base_lines": 41,
+        "target_lines": 68
+      },
+      {
+        "path": "assets/script/core/userInfo.ts",
+        "similarity": 0.6322067594433399,
+        "base_lines": 46,
+        "target_lines": 75
+      },
+      {
+        "path": "assets/script/game/control/screenRayCmpt.ts",
+        "similarity": 0.4838930774503084,
+        "base_lines": 41,
+        "target_lines": 61
+      },
+      {
+        "path": "assets/script/game/mainCmpt.ts",
+        "similarity": 0.4533333333333333,
+        "base_lines": 59,
+        "target_lines": 62
+      },
+      {
+        "path": "assets/script/game/role/characterCmpt.ts",
+        "similarity": 0.33975371013577516,
+        "base_lines": 63,
+        "target_lines": 59
+      },
+      {
+        "path": "assets/script/game/startCmpt.ts",
+        "similarity": 0.682842287694974,
+        "base_lines": 16,
+        "target_lines": 17
+      },
+      {
+        "path": "assets/script/game/ui/challengeViewCmpt.ts",
+        "similarity": 0.3992025518341308,
+        "base_lines": 109,
+        "target_lines": 223
+      },
+      {
+        "path": "assets/script/game/ui/gameViewCmpt.ts",
+        "similarity": 0.4337605427451394,
+        "base_lines": 1257,
+        "target_lines": 2714
+      },
+      {
+        "path": "assets/script/game/ui/gridManagerCmpt.ts",
+        "similarity": 0.3270332187857961,
+        "base_lines": 106,
+        "target_lines": 221
+      },
+      {
+        "path": "assets/script/game/ui/item/gridCmpt.ts",
+        "similarity": 0.36294027565084225,
+        "base_lines": 78,
+        "target_lines": 190
+      },
+      {
+        "path": "assets/script/game/ui/item/mapCmpt.ts",
+        "similarity": 0.48890339425587465,
+        "base_lines": 71,
+        "target_lines": 105
+      },
+      {
+        "path": "assets/script/game/ui/item/rankItemCmpt.ts",
+        "similarity": 0.3878419452887538,
+        "base_lines": 38,
+        "target_lines": 54
+      },
+      {
+        "path": "assets/script/game/ui/loadingViewCmpt.ts",
+        "similarity": 0.49485759493670883,
+        "base_lines": 50,
+        "target_lines": 84
+      },
+      {
+        "path": "assets/script/game/ui/rankCmpt.ts",
+        "similarity": 0.639090909090909,
+        "base_lines": 61,
+        "target_lines": 77
+      },
+      {
+        "path": "assets/script/game/ui/settingViewCmpt.ts",
+        "similarity": 0.3155890087965902,
+        "base_lines": 104,
+        "target_lines": 215
+      },
+      {
+        "path": "assets/script/game/ui/tipsViewCmpt.ts",
+        "similarity": 0.5636758321273516,
+        "base_lines": 33,
+        "target_lines": 58
+      },
+      {
+        "path": "assets/script/wx/advertise.ts",
+        "similarity": 0.5702960276629839,
+        "base_lines": 135,
+        "target_lines": 269
+      },
+      {
+        "path": "assets/script/wx/wxManager.ts",
+        "similarity": 0.3105426892499136,
+        "base_lines": 304,
+        "target_lines": 243
+      }
+    ],
+    "safe": [
+      {
+        "path": "assets/script/core/app.ts",
+        "similarity": 0.2849980208470774,
+        "base_lines": 79,
+        "target_lines": 91
+      },
+      {
+        "path": "assets/script/core/noticeManager.ts",
+        "similarity": 0.04228669307354673,
+        "base_lines": 173,
+        "target_lines": 379
+      },
+      {
+        "path": "assets/script/core/platformManager.ts",
+        "similarity": 0.1383086595011154,
+        "base_lines": 131,
+        "target_lines": 494
+      },
+      {
+        "path": "assets/script/core/singletonClass.ts",
+        "similarity": 0.1076923076923077,
+        "base_lines": 39,
+        "target_lines": 2
+      },
+      {
+        "path": "assets/script/core/subGameManager.ts",
+        "similarity": 0.017473607571896616,
+        "base_lines": 226,
+        "target_lines": 32
+      },
+      {
+        "path": "assets/script/game/ui/buyViewCmpt.ts",
+        "similarity": 0.035240690281562216,
+        "base_lines": 132,
+        "target_lines": 15
+      },
+      {
+        "path": "assets/script/game/ui/homeViewCmpt.ts",
+        "similarity": 0.23238190203165898,
+        "base_lines": 212,
+        "target_lines": 868
+      },
+      {
+        "path": "assets/script/game/ui/item/blockCmpt.ts",
+        "similarity": 0.17861205915813425,
+        "base_lines": 34,
+        "target_lines": 106
+      },
+      {
+        "path": "assets/script/game/ui/item/gridTargetCmpt.ts",
+        "similarity": 0.2407766990291262,
+        "base_lines": 55,
+        "target_lines": 151
+      },
+      {
+        "path": "assets/script/game/ui/item/rocketCmpt.ts",
+        "similarity": 0.1278262417660673,
+        "base_lines": 33,
+        "target_lines": 129
+      },
+      {
+        "path": "assets/script/game/ui/resultViewCmpt.ts",
+        "similarity": 0.27252854019917416,
+        "base_lines": 123,
+        "target_lines": 345
+      },
+      {
+        "path": "assets/script/net/dataviewUtils.ts",
+        "similarity": 0.05187793427230047,
+        "base_lines": 67,
+        "target_lines": 242
+      },
+      {
+        "path": "assets/script/net/err.ts",
+        "similarity": 0.2302158273381295,
+        "base_lines": 3,
+        "target_lines": 2
+      },
+      {
+        "path": "assets/script/net/globalUtils.ts",
+        "similarity": 0.02749312671832042,
+        "base_lines": 46,
+        "target_lines": 333
+      },
+      {
+        "path": "assets/script/net/net.ts",
+        "similarity": 0.022689356022689355,
+        "base_lines": 98,
+        "target_lines": 2
+      },
+      {
+        "path": "assets/script/net/routers.ts",
+        "similarity": 0.2597402597402597,
+        "base_lines": 11,
+        "target_lines": 2
+      },
+      {
+        "path": "assets/script/net/util.ts",
+        "similarity": 0.02460924509477885,
+        "base_lines": 122,
+        "target_lines": 2
+      }
+    ]
+  },
+  "identifier_fingerprint": {
+    "base_count": 2101,
+    "target_count": 5185,
+    "common_count": 2101,
+    "jaccard_similarity": 0.4052073288331726,
+    "risk_level": "LOW"
+  },
+  "string_fingerprint": {
+    "base_count": 560,
+    "target_count": 1685,
+    "common_count": 560,
+    "jaccard_similarity": 0.3323442136498516,
+    "common_samples": [
+      "   data = ",
+      "  播放声音 = ",
+      " PlatformManager not curPlatform",
+      " SavePicture Fail ",
+      " body:",
+      " nextMultiView 多个窗口也全部关闭 ",
+      " open repeat view !!!",
+      " receiveNativeMsg opt = ",
+      " runScene same Scene ",
+      " 获取失败 ",
+      "#FFFFFF",
+      "%c%s",
+      "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+      "----- close server -----",
+      "-------- privacy --------",
+      "-------------------- pid -------------------",
+      "------------------receiveData------------------",
+      "------------------res------------",
+      "------------------sendData------------------",
+      "--------------init ads-----------------"
+    ]
+  },
+  "structure_similarity": {
+    "base_files": 154,
+    "target_files": 267,
+    "common_files": 88,
+    "jaccard_similarity": 0.26426426426426425,
+    "risk_level": "LOW"
+  },
+  "uuid_collision": {
+    "base_count": 2034,
+    "target_count": 10879,
+    "collision_count": 2034,
+    "risk_level": "HIGH"
+  },
+  "resource_similarity": {},
+  "event_names": {
+    "base_count": 32,
+    "target_count": 52,
+    "common_count": 32,
+    "jaccard_similarity": 0.6153846153846154,
+    "common_samples": [
+      "EventName.Game.Connected",
+      "EventName.Game.ContinueGame",
+      "EventName.Game.EndMove",
+      "EventName.Game.GotoShop",
+      "EventName.Game.GuildEvent",
+      "EventName.Game.Move",
+      "EventName.Game.Restart",
+      "EventName.Game.Scrolling",
+      "EventName.Game.Share",
+      "EventName.Game.TIMER_DOWN",
+      "EventName.Game.ToolCountRefresh",
+      "EventName.Game.TouchEnd",
+      "EventName.Game.TouchMove",
+      "EventName.Game.TouchStart",
+      "EventName.Game.UpdataGold",
+      "EventName.Lobby.EMAIL_LIST_UPDATE",
+      "EventName.Lobby.EMAIL_SINGLE_UPDATE",
+      "EventName.Lobby.GAME_LOADING",
+      "EventName.Lobby.GETAPPVERSION",
+      "EventName.Lobby.GETPACKAGENAME"
+    ]
+  },
+  "node_names": {
+    "base_count": 93,
+    "target_count": 108,
+    "common_count": 93,
+    "jaccard_similarity": 0.8611111111111112,
+    "common_samples": [
+      "1",
+      "2",
+      "3",
+      "Canvas",
+      "Match11",
+      "a",
+      "add",
+      "animNode",
+      "animNode/content/bg/toolBtn1/prompt/lbTool1",
+      "animNode/content/bg/toolBtn2/prompt/lbTool2",
+      "animNode/content/bg/toolBtn3/prompt/lbTool3",
+      "animNode/content/btnMusic/off",
+      "animNode/content/btnSound/off",
+      "animNode/content/lb/title",
+      "animNode/content/p/lbHeart",
+      "animNode/content/target",
+      "animNode/lb",
+      "animNode/lose",
+      "animNode/win",
+      "animNode/win/star",
+      "animNode/win/target",
+      "bg/btnMusic/off",
+      "bg/btnSound/off",
+      "bg/head",
+      "bottom/btn",
+      "bottom/proppenal/tool1/addBtn1",
+      "bottom/proppenal/tool1/prompt/lbTool1",
+      "bottom/proppenal/tool2/addBtn2",
+      "bottom/proppenal/tool2/prompt/lbTool2",
+      "bottom/proppenal/tool3/addBtn3"
+    ]
+  },
+  "summary": {
+    "total_risks": 2,
+    "risk_items": [
+      "⚠️  UUID 碰撞: 2034 个",
+      "🔴 节点名 Jaccard 相似度: 0.861"
+    ]
+  }
+}

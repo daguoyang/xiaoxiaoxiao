@@ -1,0 +1,24 @@
+{
+  "timestamp": "2025-10-20T08:58:52.531Z",
+  "buildDirectory": "build/wechatgame",
+  "backupDirectory": "build/wechatgame_backup_2025-10-20T08-58-51",
+  "mappingFile": "uuid_map.json",
+  "statistics": {
+    "totalUUIDs": 93,
+    "filesProcessed": 2348,
+    "filesModified": 1,
+    "totalReplacements": 1,
+    "errors": 0
+  },
+  "validation": {
+    "remainingOldUUIDs": 0,
+    "isFullyReplaced": true
+  },
+  "details": {
+    "replacementsByFile": {
+      "build/wechatgame/assets/start-scene/import/0b/0bb27e659.json": 1
+    },
+    "errors": [],
+    "remainingUUIDs": {}
+  }
+}

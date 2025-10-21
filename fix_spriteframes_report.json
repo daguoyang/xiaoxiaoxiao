@@ -1,0 +1,41 @@
+{
+  "changed_files": [],
+  "unmapped": [
+    {
+      "file": "assets/resources/prefab/ui/crossPromo.prefab",
+      "reason": "base_prefab_not_found"
+    },
+    {
+      "file": "assets/resources/prefab/ui/gameplayHud.prefab",
+      "reason": "base_prefab_not_found"
+    },
+    {
+      "file": "assets/resources/prefab/ui/gameplayHud_v2.prefab",
+      "reason": "base_prefab_not_found"
+    },
+    {
+      "file": "assets/resources/prefab/ui/inGameOptions.prefab",
+      "reason": "base_prefab_not_found"
+    },
+    {
+      "file": "assets/resources/prefab/ui/mainMenu.prefab",
+      "reason": "base_prefab_not_found"
+    },
+    {
+      "file": "assets/resources/prefab/ui/resultBoard.prefab",
+      "reason": "base_prefab_not_found"
+    },
+    {
+      "file": "assets/resources/prefab/ui/startLoading.prefab",
+      "reason": "base_prefab_not_found"
+    },
+    {
+      "file": "assets/scene/gameArena.scene",
+      "reason": "base_prefab_not_found"
+    }
+  ],
+  "summary": {
+    "files": 0,
+    "replaced": 0
+  }
+}

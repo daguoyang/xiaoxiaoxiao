@@ -1,4 +1,4 @@
-import { _decorator, Node, Vec3, Prefab, instantiate, v2, ScrollView, PageView, UITransform, Sprite, SpriteFrame, Color, isValid } from 'cc';
+import { _decorator, Node, Vec3, Prefab, instantiate, v2, ScrollView, PageView, UITransform, Sprite, SpriteFrame, Color, isValid, view } from 'cc';
 import { BaseViewCmpt } from '../../base/baseViewCmpt';
 import { ScrollViewCmpt } from '../../base/scrollViewCmpt';
 import { EventName } from '../../definitions/eventName';
@@ -81,16 +81,16 @@ export class MainMenuController extends BaseViewCmpt {
         App.event.on(EventName.Game.HeartUpdate, this.updateHeartInfo, this);
         this.pageView.node.on('page-turning', this.evtPageView, this);
         
-        // 隐藏商店和分享按钮
+        // 隐藏商店和分享按钮（保留“排行/主页/设置”三项），不改变布局
         this.hideShopAndShareButtons();
-        
-        // 直接重新排列按钮（背景图片已直接替换）
-        this.scheduleOnce(() => {
-            this.rearrangeBottomButtons();
-        }, 0.1);
-        
-        // 延迟再次强制清理，确保所有元素都被处理
-        this.scheduleOnce(() => this.forceCleanupUI(), 0.5);
+
+        // 方案A：尊重编辑器布局，禁用运行时对底栏按钮的重新排布/清理
+        // 如需恢复代码动态排布，请取消以下两段注释
+        // this.scheduleOnce(() => { this.rearrangeBottomButtons(); }, 0.1);
+        // this.scheduleOnce(() => this.forceCleanupUI(), 0.5);
+
+        // 仅底栏三按钮做“等距排布”，不改其它内容
+        this.scheduleOnce(() => this.layoutBottomButtonsEqualSpacing(), 0.2);
 
         // Theme_B 下：调换体力与金币位置，并整体缩放到 0.8（不改层级/尺寸/UUID）
         try {
@@ -388,6 +388,8 @@ export class MainMenuController extends BaseViewCmpt {
                 console.log(`按钮 ${item.name}: s=${selectedNode?.active}, n=${normalNode?.active}`);
             }
         })
+        // 选中态可能切换不同尺寸的贴图；为避免视觉跳动，重新应用固定位置布局
+        this.layoutBottomButtonsEqualSpacing();
     }
 
     evtPageView(pv: PageView) {
@@ -588,6 +590,48 @@ export class MainMenuController extends BaseViewCmpt {
         this.hideDividerLines();
         
         console.log('✅ 按钮重新排列完成');
+    }
+
+    /**
+     * 等距排布底栏三个按钮（排行/主页/设置），只调整 X 坐标，保持你在编辑器设置的 Y/Scale 不变。
+     * 规则：四段等距（左边距、间距1、间距2、右边距），三按钮居中按其自身宽度计算。
+     */
+    private layoutBottomButtonsEqualSpacing() {
+        if (!this.btnNode) return;
+
+        const rankBtn = this.btnNode.getChildByName(PathMap.homeButtons.rank);
+        const homeBtn = this.btnNode.getChildByName(PathMap.homeButtons.home);
+        const settingBtn = this.btnNode.getChildByName(PathMap.homeButtons.setting);
+        if (!rankBtn || !homeBtn || !settingBtn) return;
+
+        // 优先取 functionbg 的宽度，其次取 btnBar，自最后退回屏幕可视宽度
+        const funcBgNode = this.viewList?.get?.(PathMap.home.functionBg) as Node;
+        const barTrans = (funcBgNode?.getComponent(UITransform)) || this.btnNode.getComponent(UITransform);
+        const rT = rankBtn.getComponent(UITransform);
+        const hT = homeBtn.getComponent(UITransform);
+        const sT = settingBtn.getComponent(UITransform);
+        if (!rT || !hT || !sT) return;
+
+        let barW = barTrans?.width || 0;
+        if (!isFinite(barW) || barW <= 0) {
+            barW = view.getVisibleSize().width || 720; // 兜底
+        }
+        const w1 = rT.width;
+        const w2 = hT.width;
+        const w3 = sT.width;
+        const totalBtnW = w1 + w2 + w3;
+
+        // 四段等距：左边缘→rank中心、rank中心→home中心、home中心→setting中心、setting中心→右边缘 等距
+        // 固定中心位置，不依赖按钮宽度，避免因选中样式切换导致位置跳动
+        const leftEdge = -barW / 2;
+        const G = barW / 4; // 四段等距的公差
+        const x1 = leftEdge + G;      // rank 按钮中心
+        const x2 = leftEdge + 2 * G;  // home 按钮中心
+        const x3 = leftEdge + 3 * G;  // setting 按钮中心
+
+        rankBtn.setPosition(x1, rankBtn.position.y);
+        homeBtn.setPosition(x2, homeBtn.position.y);
+        settingBtn.setPosition(x3, settingBtn.position.y);
     }
     
     /** 调试：打印按钮节点结构 */
