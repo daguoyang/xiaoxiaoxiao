@@ -1,9 +1,9 @@
 import { BYTEDANCE, WECHAT } from "cc/env";
 
-// 统一平台访问与广告对象创建的简单封装
-function getMiniPlatform(): any | null {
-    if (WECHAT) return (window as any)['wx'] || null;
+// 平台适配器：统一化平台API访问
+function retrievePlatformContext(): any | null {
     if (BYTEDANCE) return (window as any)['tt'] || null;
+    if (WECHAT) return (window as any)['wx'] || null;
     return null;
 }
 
@@ -17,132 +17,132 @@ export class SdkManager {
         return this._instance
     }
 
-    // 激励视频/插屏/横幅配置
-    videoId: string = ''
-    private videoAd = null
-    interstitialId: string = ''
-    private interstitialAd = null
-    bannerId: string = ''
-    private bannerAd = null
+    // 广告单元标识符配置
+    rewardedAdUnitId: string = ''
+    private rewardedAdInstance = null
+    interstitialAdUnitId: string = ''
+    private interstitialAdInstance = null
+    bannerAdUnitId: string = ''
+    private bannerAdInstance = null
 
-    // 获取平台
+    // 获取当前运行平台的上下文
     getPlatform() {
-        return getMiniPlatform();
+        return retrievePlatformContext();
     }
 
-    // 初始化横幅
+    // 初始化横幅广告
     initBannerAd() {
         const platform = this.getPlatform()
         if (!platform) {
             console.log('banner ad init...')
             return
         }
-        if (this.bannerId == '') {
+        if (this.bannerAdUnitId == '') {
             return
         }
-        let winSize = platform.getSystemInfoSync();
-        if (this.bannerAd == null) {
-            this.bannerAd = platform.createBannerAd({
-                adUnitId: this.bannerId,
+        let sysInfo = platform.getSystemInfoSync();
+        if (this.bannerAdInstance == null) {
+            this.bannerAdInstance = platform.createBannerAd({
+                adUnitId: this.bannerAdUnitId,
                 adIntervals: 30,
                 style: {
-                    height: winSize.windowHeight - 80,
+                    height: sysInfo.windowHeight - 80,
                     left: 0,
                     top: 500,
-                    width: winSize.windowWidth
+                    width: sysInfo.windowWidth
                 }
             });
-            this.bannerAd.onResize(() => {
-                this.bannerAd.style.top = winSize.windowHeight - this.bannerAd.style.realHeight;
-                this.bannerAd.style.left = winSize.windowWidth / 2 - this.bannerAd.style.realWidth / 2;
+            this.bannerAdInstance.onResize(() => {
+                this.bannerAdInstance.style.top = sysInfo.windowHeight - this.bannerAdInstance.style.realHeight;
+                this.bannerAdInstance.style.left = sysInfo.windowWidth / 2 - this.bannerAdInstance.style.realWidth / 2;
             });
-            this.bannerAd.onError((err: any) => {
+            this.bannerAdInstance.onError((err: any) => {
                 console.log('[AD] banner init error', err)
             });
         }
     }
 
-    // 横幅展示
-    toggleBannerAd(isShow: boolean) {
+    // 横幅广告显隐控制
+    toggleBannerAd(shouldDisplay: boolean) {
         const platform = this.getPlatform()
         if (!platform) {
-            console.log(`【流量主横幅:${isShow}】`)
+            console.log(`【流量主横幅:${shouldDisplay}】`)
             return
         }
-        if (this.bannerAd) {
-            isShow ? this.bannerAd.show() : this.bannerAd.hide();
+        if (this.bannerAdInstance) {
+            shouldDisplay ? this.bannerAdInstance.show() : this.bannerAdInstance.hide();
         }
     }
 
-    // 初始化插屏
+    // 初始化插屏广告
     initInterstitialAd() {
         const platform = this.getPlatform()
         if (!platform) {
             console.log('inter ad init...')
             return
         }
-        if (this.interstitialId == '') {
+        if (this.interstitialAdUnitId == '') {
             return
         }
-        if (this.interstitialAd == null) {
-            this.interstitialAd = platform.createInterstitialAd({ adUnitId: this.interstitialId });
-            this.interstitialAd.onError((err: any) => { console.log('[AD] interstitial error', err); });
+        if (this.interstitialAdInstance == null) {
+            this.interstitialAdInstance = platform.createInterstitialAd({ adUnitId: this.interstitialAdUnitId });
+            this.interstitialAdInstance.onError((err: any) => { console.log('[AD] interstitial error', err); });
         }
     }
 
-    // 插屏展示
+    // 展示插屏广告
     showInterstitialAd() {
         const platform = this.getPlatform()
         if (!platform) {
             console.log('【流量主插屏】')
             return
         }
-        if (this.interstitialAd) {
-            this.interstitialAd.show().catch((err: any) => {
+        if (this.interstitialAdInstance) {
+            this.interstitialAdInstance.show().catch((err: any) => {
             });
         }
     }
 
-    // 初始化激励
+    // 初始化激励视频
     initVideoAd() {
         const platform = this.getPlatform()
         if (!platform) {
             console.log('video ad init...')
             return
         }
-        if (this.videoId == '') {
+        if (this.rewardedAdUnitId == '') {
             return
         }
-        if (this.videoAd == null) {
-            this.videoAd = platform.createRewardedVideoAd({ adUnitId: this.videoId });
-            this.videoAd.onError((err: any) => { console.log('[AD] video error', err); });
+        if (this.rewardedAdInstance == null) {
+            this.rewardedAdInstance = platform.createRewardedVideoAd({ adUnitId: this.rewardedAdUnitId });
+            this.rewardedAdInstance.onError((err: any) => { console.log('[AD] video error', err); });
         }
     }
-// 去除个人信息注释
+// 移除冗余注释
 
-    // 激励展示
-    showVideoAd(success: any, fail?: any) {
+    // 展示激励视频广告
+    showVideoAd(onSuccess: any, onFail?: any) {
         const platform = this.getPlatform()
         if (!platform) {
             console.log('激励模拟成功')
-            return success && success('模拟成功，激励奖励已发放')
+            return onSuccess && onSuccess('模拟成功，激励奖励已发放')
         }
-        if (!this.videoAd) {
-            return fail && fail('该功能尚未开放')
+        if (!this.rewardedAdInstance) {
+            return onFail && onFail('该功能尚未开放')
         }
 
-        this.videoAd.offClose();
-        this.videoAd.onClose((res: any) => {
-            this.videoAd.offClose();
+        this.rewardedAdInstance.offClose();
+        this.rewardedAdInstance.onClose((res: any) => {
+            this.rewardedAdInstance.offClose();
             if ((res && res.isEnded) || res === undefined) {
-                return success && success('激励奖励已发放')
+                return onSuccess && onSuccess('激励奖励已发放')
             } else {
-                return fail && fail('视频播放中断')
+                return onFail && onFail('视频播放中断')
             }
         });
-        this.videoAd.show().catch(() => {
-            this.videoAd.load()
-                .then(() => this.videoAd.show())
+        this.rewardedAdInstance.show().catch(() => {
+            this.rewardedAdInstance.load()
+                .then(() => this.rewardedAdInstance.show())
                 .catch(() => { console.log('[AD] video show fail') })
         });
     }
