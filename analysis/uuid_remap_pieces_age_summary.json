@@ -1,0 +1,49 @@
+{
+  "changes": {
+    "assets/resources/prefab/pieces/block.prefab.meta": {
+      "old": "70786227-b958-498d-9941-ba955f10bf7a",
+      "new": "0c30a641-7ce5-41c6-bd26-02e1c102e359",
+      "updated_files_count": 0,
+      "updated_files_sample": []
+    },
+    "assets/resources/prefab/pieces/grid.prefab.meta": {
+      "old": "a9b824c4-1b8d-47d5-95dc-ecfc0b62dcf0",
+      "new": "c0689f63-bf52-4686-8501-d4a1666699f1",
+      "updated_files_count": 4,
+      "updated_files_sample": [
+        "assets/resources/prefab/ui/gameplayHud.prefab",
+        "assets/resources/prefab/ui/challengeView.prefab",
+        "assets/resources/prefab/ui/resultBoard.prefab",
+        "assets/resources/prefab/ui/gameplayHud_v2.prefab"
+      ]
+    },
+    "assets/resources/prefab/pieces/map.prefab.meta": {
+      "old": "e648b38d-98c2-4094-a794-f314dd2c4eff",
+      "new": "50efdc1d-04c6-4b66-b857-5b5bc5df218e",
+      "updated_files_count": 1,
+      "updated_files_sample": [
+        "assets/resources/prefab/ui/mainMenu.prefab"
+      ]
+    },
+    "assets/resources/prefab/pieces/rocket.prefab.meta": {
+      "old": "7ad0e912-b39e-46ce-a42c-29afb52dbced",
+      "new": "d6498b5e-3b2d-45a3-a4a7-1d0948f68559",
+      "updated_files_count": 0,
+      "updated_files_sample": []
+    },
+    "assets/resources/prefab/pieces/score.prefab.meta": {
+      "old": "87dba244-5386-44e4-ac7e-0955b75f09cd",
+      "new": "656f4734-a9a4-4589-b54f-148366f85c8e",
+      "updated_files_count": 0,
+      "updated_files_sample": []
+    },
+    "assets/res/oldui/wxagency/age.png.meta": {
+      "old": "30704525-7656-47dc-af93-5fdba953e5b4",
+      "new": "5fb67007-6311-47cd-917f-2d3883959888",
+      "updated_files_count": 1,
+      "updated_files_sample": [
+        "assets/resources/prefab/ui/startLoading.prefab"
+      ]
+    }
+  }
+}
