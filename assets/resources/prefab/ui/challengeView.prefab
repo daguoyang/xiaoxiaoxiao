@@ -829,7 +829,7 @@
     },
     "_type": 0,
     "_fillType": 0,
-    "_sizeMode": 1,
+    "_sizeMode": 0,
     "_fillCenter": {
       "__type__": "cc.Vec2",
       "x": 0,
@@ -1886,7 +1886,7 @@
     },
     "_type": 0,
     "_fillType": 0,
-    "_sizeMode": 1,
+    "_sizeMode": 0,
     "_fillCenter": {
       "__type__": "cc.Vec2",
       "x": 0,
@@ -2943,7 +2943,7 @@
     },
     "_type": 0,
     "_fillType": 0,
-    "_sizeMode": 1,
+    "_sizeMode": 0,
     "_fillCenter": {
       "__type__": "cc.Vec2",
       "x": 0,
@@ -7411,7 +7411,7 @@
     "fileId": "0b8yYCIpFLLYxwYAJg6pjy"
   },
   {
-    "__type__": "13d65T7UzpMzZ5nLJ97Eq1b",
+    "__type__": "55284uP7hxM5Io2JRoC7HBS",
     "_name": "",
     "_objFlags": 0,
     "__editorExtras__": {},
@@ -7425,16 +7425,16 @@
     "isSelectNode": true,
     "viewType": 2,
     "viewOpenType": 1,
-    "isAddFullWidget": true,
-    "isMask": true,
-    "isTouchSpaceClose": false,
-    "isPlayOpenAnim": true,
-    "isScreeShoot": false,
+    "shouldAddFullWidget": false,
+    "hasMask": false,
+    "canTouchSpaceClose": false,
+    "shouldPlayOpenAnim": false,
+    "hasScreenShot": false,
     "_id": ""
   },
   {
     "__type__": "cc.CompPrefabInfo",
-    "fileId": "3aiDtFE/tEM5aUIWwLXKQe"
+    "fileId": "fdsFc7iotIx4+ik/FvWEqn"
   },
   {
     "__type__": "cc.PrefabInfo",

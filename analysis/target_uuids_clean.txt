@@ -562,6 +562,7 @@
 44fe4ffc-ad83-44b0-8148-dfc28e1fb5ad -> assets/resources/config/1581.json.meta
 451fc73f-40fa-497a-a9d3-7dad526e8ce0 -> assets/resources/config/158.json.meta
 4575dcc4-2bde-4d82-8fb9-d01eec7080f7 -> assets/resources/config/578.json.meta
+4593129a-a524-4b0d-854a-5ba98b14898b -> assets/script/game/ui/gridManagerCmpt.ts.meta
 459ea88c-680b-4ee1-bd20-95947160d14c -> assets/resources/config/130.json.meta
 45a33043-aa82-447a-b9be-7ff91638af4e -> assets/resources/config/102.json.meta
 45b115d7-1e30-49bd-b306-54f89725acbc -> assets/resources/config/1502.json.meta
@@ -1025,7 +1026,6 @@
 7837e654-ebfe-490e-ba8c-09067c799ab1 -> assets/script/net/networkManager.ts.meta
 7844a59b-669f-460f-8a05-979e84e186bc -> assets/resources/config/1424.json.meta
 7848f21c-f7a7-4645-8bd9-d6020d4b1ec3 -> assets/resources/config/1416.json.meta
-788eccb5-a065-470f-bf16-ab44d25ba379 -> assets/script/game/ui/gameViewCmpt.ts.meta
 78903e1b-fec6-4317-bcc8-10b4ede43048 -> assets/resources/config/626.json.meta
 78cefef6-9043-4fd7-b814-78a6c2b961f5 -> assets/resources/config/720.json.meta
 78ee8434-3f30-4f4f-81bf-82d3ac82def2 -> assets/script/wx/wxController.ts.meta
@@ -1644,6 +1644,7 @@ c6611077-71d5-4971-a140-cc465de418b9 -> assets/resources/config/662.json.meta
 c6b06107-42f1-48ad-a50e-9e5a87e1ba4b -> assets/resources/config/1238.json.meta
 c6bf7dc7-8989-4e67-83a3-1b0bd06dbd0a -> assets/resources/popbg/common.png.meta
 c6e64dea-22b7-49b6-b143-124c7f673f52 -> assets/resources/config/292.json.meta
+c6e8beba-6a3d-4ef1-87ec-4156dfcec413 -> assets/script/game/ui/gameViewCmpt.ts.meta
 c7026e83-b685-4ef8-8da5-2772cbdf8d13 -> assets/resources/config/457.json.meta
 c704d016-03a5-40f4-a3ff-30cc54ef8b0b -> assets/script/game/engine/regionMatchDetector.ts.meta
 c738bbc9-7b33-407b-b9c0-2e56ce893c47 -> assets/resources/config/1648.json.meta
@@ -1754,6 +1755,7 @@ d277cd8a-85ab-4039-ab06-8262b63bfc57 -> assets/resources/config/896.json.meta
 d27d564a-6a21-40fa-8082-544867317e7b -> assets/resources/config/265.json.meta
 d281101c-c0d7-4613-866a-ed970dbf7faa -> assets/resources/config/283.json.meta
 d2883c04-e05b-4319-b7a3-a195438dd9c8 -> assets/resources/config/1133.json.meta
+d29695ab-733b-4251-91d5-e60aeb8b4a36 -> assets/script/game/ui/homeViewCmpt.ts.meta
 d29b5585-d31a-49bb-8816-f9e1e3bb33e5 -> assets/script/base/baseViewCmpt.ts.meta
 d2f2feaa-2e49-44dd-af9d-e3b43bb19852 -> assets/resources/config/732.json.meta
 d2fcdc54-0241-4f7c-a588-e503b7d2b600 -> assets/resources/config/164.json.meta
@@ -1839,7 +1841,6 @@ dc3adb3a-7451-4cdf-a575-03859a06cb7a -> assets/resources/config/725.json.meta
 dc6c9d43-3b19-463f-9dc9-16e8bfb9896d -> assets/resources/config/192.json.meta
 dc7eb2af-1fea-4b5b-ba1d-2236cbaca36e -> assets/resources/config/607.json.meta
 dcbac0db-fd1e-48a5-bf7b-e70299a4c60f -> assets/resources/config/744.json.meta
-dce1ecd3-b035-4121-bb6f-92428f9fba09 -> assets/script/game/ui/homeViewCmpt.ts.meta
 dd2ea5e2-b1ce-421f-b85c-0c042e7d2aff -> assets/resources/config/408.json.meta
 dd344290-258a-4ffa-bb69-98b8ec956861 -> assets/resources/config/21.json.meta
 dd345e86-d93e-4ab1-86bf-f8d7206fc4c0 -> assets/resources/config/770.json.meta
@@ -1957,7 +1958,6 @@ eb0069d3-9759-4a0c-a0f9-fd33a77e7534 -> assets/script/helpers/platform/iosPlatfo
 eb0c375d-5ecc-42d7-85db-ebed5946ad01 -> assets/resources/config/1674.json.meta
 eb148a0b-b2f5-4cd4-a56f-93ff8ef51c59 -> assets/resources/config/20.json.meta
 eb221631-cf8c-485a-8f5f-d36aca874157 -> assets/resources/config/1198.json.meta
-eb22ce72-cfa9-4cac-9ae8-85ae891af61a -> assets/script/game/ui/gridManagerCmpt.ts.meta
 eb372995-12de-46d2-87aa-0fc277d4e9d6 -> assets/resources/config/1234.json.meta
 eb3a5e8f-e2d5-4653-92b2-820b6d6c0f5d -> assets/resources/config/1018.json.meta
 eb46747c-3e89-4573-ad97-d72c564ab789 -> assets/resources/config/155.json.meta

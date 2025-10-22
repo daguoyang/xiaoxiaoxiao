@@ -1,20 +1,14 @@
 {
   "changes": {
-    "assets/script/game/ui/item/rocketCmpt.ts.meta": {
-      "old": "294b8622-ba90-42b8-b1f6-a21586ff90e7",
-      "new": "ee60fe14-b9c0-49d0-afe2-3a6e05b1fcb8",
+    "assets/script/game/ui/resultViewCmpt.ts.meta": {
+      "old": "0f90f004-23fb-4df1-9be0-0d57db30a759",
+      "new": "fc945c70-0475-45bc-a88c-bc405547b0aa",
       "updated_files_count": 0,
       "updated_files_sample": []
     },
-    "assets/script/game/ui/item/gridTargetCmpt.ts.meta": {
-      "old": "2dcbf618-4675-4d31-a566-e218a9308b91",
-      "new": "b6740bef-1d7e-47a0-9821-c7199bfb9a55",
-      "updated_files_count": 0,
-      "updated_files_sample": []
-    },
-    "assets/script/game/ui/acrossViewCmpt.ts.meta": {
-      "old": "1c7ddfc5-db24-4c52-8d6b-01e45aaf05c2",
-      "new": "26bee2a7-c58b-463b-8244-907ff542d2d5",
+    "assets/script/game/ui/challengeViewCmpt.ts.meta": {
+      "old": "13d654fb-533a-4ccd-9e67-2c9f7b12ad5b",
+      "new": "55284b8f-ee1c-4ce4-8a36-251a02ec7052",
       "updated_files_count": 0,
       "updated_files_sample": []
     }

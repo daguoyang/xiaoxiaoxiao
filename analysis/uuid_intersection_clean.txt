@@ -1,22 +1,2 @@
-UUID 碰撞数量: 5
-
-
-UUID: 0f90f004-23fb-4df1-9be0-0d57db30a759
-  源码: assets/script/game/ui/resultViewCmpt.ts.meta
-  当前: assets/script/game/ui/resultViewCmpt.ts.meta
-
-UUID: 13d654fb-533a-4ccd-9e67-2c9f7b12ad5b
-  源码: assets/script/game/ui/challengeViewCmpt.ts.meta
-  当前: assets/script/game/ui/challengeViewCmpt.ts.meta
-
-UUID: 788eccb5-a065-470f-bf16-ab44d25ba379
-  源码: assets/script/game/ui/gameViewCmpt.ts.meta
-  当前: assets/script/game/ui/gameViewCmpt.ts.meta
-
-UUID: dce1ecd3-b035-4121-bb6f-92428f9fba09
-  源码: assets/script/game/ui/homeViewCmpt.ts.meta
-  当前: assets/script/game/ui/homeViewCmpt.ts.meta
-
-UUID: eb22ce72-cfa9-4cac-9ae8-85ae891af61a
-  源码: assets/script/game/ui/gridManagerCmpt.ts.meta
-  当前: assets/script/game/ui/gridManagerCmpt.ts.meta
+UUID 碰撞数量: 0
+✅ 排除备份目录后，没有发现 UUID 碰撞。
