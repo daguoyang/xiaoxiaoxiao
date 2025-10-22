@@ -40,6 +40,8 @@ export class MainMenuController extends BaseViewCmpt {
     private lifeGroup: Node = null;
     private coinGroup: Node = null;
     private heartUpdateTimer: any = null; // 体力倒计时更新定时器
+    // 避免重复二次布局导致按钮“跳动”
+    private bottomButtonsArranged = false;
     private PagesName = {
         "0": "shopBtn",      // 商店按钮，但功能重定向到广告
         "1": "rankBtn",      // 排行按钮
@@ -84,13 +86,12 @@ export class MainMenuController extends BaseViewCmpt {
         // 隐藏商店和分享按钮
         this.hideShopAndShareButtons();
         
-        // 直接重新排列按钮（背景图片已直接替换）
-        this.scheduleOnce(() => {
+        // 直接同步排列（不延迟，不给首帧机会显示旧位置）
+        if (!this.bottomButtonsArranged) {
             this.rearrangeBottomButtons();
-        }, 0.1);
-        
-        // 延迟再次强制清理，确保所有元素都被处理
-        this.scheduleOnce(() => this.forceCleanupUI(), 0.5);
+            // 如需更换背景等清理，亦同步进行，避免视觉跳动
+            // this.forceCleanupUI(); // 如仍有需求，可放开，但不要延迟
+        }
 
         // Theme_B 下：调换体力与金币位置，并整体缩放到 0.8（不改层级/尺寸/UUID）
         try {
@@ -546,6 +547,9 @@ export class MainMenuController extends BaseViewCmpt {
     
     /** 重新排列底部按钮，只显示三个：排行、主页、设置 */
     rearrangeBottomButtons() {
+        if (this.bottomButtonsArranged) {
+            return; // 已处理过，避免再次改动引发布局跳动
+        }
         if (!this.btnNode) return;
         
         // 获取所有按钮
@@ -588,6 +592,7 @@ export class MainMenuController extends BaseViewCmpt {
         this.hideDividerLines();
         
         console.log('✅ 按钮重新排列完成');
+        this.bottomButtonsArranged = true;
     }
     
     /** 调试：打印按钮节点结构 */
