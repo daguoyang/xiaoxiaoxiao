@@ -1,9 +1,5 @@
-UUID 碰撞数量: 17
+UUID 碰撞数量: 14
 
-
-UUID: 0ef0db3c-b5ab-401b-bf67-d413b04dc6c5
-  源码: assets/script/game/ui/item/rankItemCmpt.ts.meta
-  当前: assets/script/game/ui/item/rankItemCmpt.ts.meta
 
 UUID: 0f90f004-23fb-4df1-9be0-0d57db30a759
   源码: assets/script/game/ui/resultViewCmpt.ts.meta
@@ -28,10 +24,6 @@ UUID: 2dcbf618-4675-4d31-a566-e218a9308b91
 UUID: 5851bf90-9ca4-407e-8e4c-e8a8467dd9d6
   源码: assets/script/game/ui/settingViewCmpt.ts.meta
   当前: assets/script/game/ui/settingViewCmpt.ts.meta
-
-UUID: 6e08ec29-a7e7-437c-92a2-6734ec3ca877
-  源码: assets/script/game/ui/loadingViewCmpt.ts.meta
-  当前: assets/script/game/ui/loadingViewCmpt.ts.meta
 
 UUID: 788eccb5-a065-470f-bf16-ab44d25ba379
   源码: assets/script/game/ui/gameViewCmpt.ts.meta
@@ -64,7 +56,3 @@ UUID: dce1ecd3-b035-4121-bb6f-92428f9fba09
 UUID: eb22ce72-cfa9-4cac-9ae8-85ae891af61a
   源码: assets/script/game/ui/gridManagerCmpt.ts.meta
   当前: assets/script/game/ui/gridManagerCmpt.ts.meta
-
-UUID: fb0d4790-fb99-4155-b928-85012382ad4b
-  源码: assets/script/game/ui/tipsViewCmpt.ts.meta
-  当前: assets/script/game/ui/tipsViewCmpt.ts.meta

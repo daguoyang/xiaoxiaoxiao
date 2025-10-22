@@ -103,7 +103,6 @@
 0dd709c3-4cf0-4341-bc28-efd0482acccc -> assets/resources/config/1191.json.meta
 0dfe0bab-cadf-436b-8c98-6cbfe36dfa4f -> assets/resources/config/50.json.meta
 0e18d18f-38f2-4792-9bed-b93fc9f5bbf2 -> assets/resources/prefab/ui/mainMenu.prefab.meta
-0ef0db3c-b5ab-401b-bf67-d413b04dc6c5 -> assets/script/game/ui/item/rankItemCmpt.ts.meta
 0f2f2bc9-0866-4787-9050-74b939cab7cb -> assets/resources/config/1455.json.meta
 0f90f004-23fb-4df1-9be0-0d57db30a759 -> assets/script/game/ui/resultViewCmpt.ts.meta
 0fa76858-1d90-4591-8a5f-377e6896cc02 -> assets/resources/config/557.json.meta
@@ -393,6 +392,7 @@
 313828f5-b712-43ca-a65e-1cde8e4a2646 -> assets/resources/config/1490.json.meta
 31495db4-77bd-4d55-9591-ec6d395bedf3 -> assets/resources/head/head3.png.meta
 317f35a5-3bf1-4311-b9a6-0ab8e0fa4807 -> assets/resources/config/1165.json.meta
+31a33646-c112-454d-b27e-8384287c95a7 -> assets/script/game/ui/tipsViewCmpt.ts.meta
 31bb8ff4-b0b8-4408-8eb6-c809ea93000c -> assets/resources/config/47.json.meta
 31ee691b-c92d-4dcb-9eb2-f94c3dddb0ce -> assets/script/game/engine/matchSystemTest.ts.meta
 32230f99-b095-4b0b-8898-803a36606c7f -> assets/resources/config/1184.json.meta
@@ -919,7 +919,6 @@
 6d571596-2834-4c58-ac0c-eb986c0ec197 -> assets/resources/config/730.json.meta
 6d5ea90c-827c-400b-afe2-bbec5282651e -> assets/resources/config/969.json.meta
 6d87cb19-9a62-4dc7-9cc2-5aa30583eb50 -> assets/resources/config/123.json.meta
-6e08ec29-a7e7-437c-92a2-6734ec3ca877 -> assets/script/game/ui/loadingViewCmpt.ts.meta
 6e14a1d0-fb3b-45e2-ab6b-d689a08633c5 -> assets/resources/config/1358.json.meta
 6e38d62d-4e33-457c-89f3-063506b49373 -> assets/resources/config/792.json.meta
 6e4aa7f5-8682-4c50-be91-ae1ef0bf35cd -> assets/res/ui/Sprite/acheck/goldbg.png.meta
@@ -1009,6 +1008,7 @@
 76c29f96-02ba-48d5-b267-e0c6b486c57a -> assets/resources/config/1515.json.meta
 76cbdde6-7dc7-449a-b1a3-b0246be8e0b2 -> assets/resources/config/140.json.meta
 76e9fa7d-3870-49bd-869e-5ccf3a76bda7 -> assets/resources/config/1294.json.meta
+77080e8f-1562-4a2b-8ea1-e5f228d5433c -> assets/script/game/ui/loadingViewCmpt.ts.meta
 7718e9af-e478-4b86-ba87-fb9fc79f6a92 -> assets/resources/config/928.json.meta
 7721a52d-93bf-4e03-82de-05de1da70ea2 -> assets/resources/config/18.json.meta
 77264eea-9c26-46ad-a654-8dd1a12fb253 -> assets/resources/config/272.json.meta
@@ -1909,6 +1909,7 @@ e528a0d1-c123-494a-a6b9-8158d376558f -> assets/resources/config/1363.json.meta
 e55d6dc7-a8ee-414a-82f9-95f59f611695 -> assets/resources/config/538.json.meta
 e56b0a0f-7695-4aa9-af3d-91af6a5bbc8a -> assets/resources/config/152.json.meta
 e58c5c90-d0ee-4024-bdaf-3a6af20a352b -> assets/resources/config/289.json.meta
+e5c63021-1c2b-4711-a6fd-909d0d8cd5d4 -> assets/script/game/ui/item/rankItemCmpt.ts.meta
 e5dfc8f9-c533-4ec3-867b-d53fd5c5deb5 -> assets/resources/config/824.json.meta
 e5f6a7b8-c9d0-4123-cdef-123456789012 -> assets/script/core/GameServices.ts.meta
 e60e3514-11b3-4910-afd5-2c2146715580 -> assets/resources/config/1630.json.meta
@@ -2079,7 +2080,6 @@ fa2d398d-0cf9-41ce-87f7-ab94c5b958d8 -> assets/resources/config/314.json.meta
 fa57970a-d1fd-423b-9b84-5aacd06ec40c -> assets/resources/config/1572.json.meta
 fa7e43fe-d826-47c2-ac6f-65c24bbfe811 -> assets/resources/config/711.json.meta
 fb0133e2-a4b0-4755-b3c1-63e51b2f7068 -> assets/resources/config/845.json.meta
-fb0d4790-fb99-4155-b928-85012382ad4b -> assets/script/game/ui/tipsViewCmpt.ts.meta
 fb0f13da-a32c-44e2-933f-0d28499e6356 -> assets/resources/config/554.json.meta
 fb3eb4ac-9b0d-4c55-98e7-21a3911f851a -> assets/resources/config/1253.json.meta
 fb51f263-6b23-41fc-87ae-bb40d07ff956 -> assets/resources/config/1607.json.meta

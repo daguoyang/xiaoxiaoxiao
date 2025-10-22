@@ -548,7 +548,7 @@
     "fileId": "73GKh/kBlIbLzJJMcwPqVK"
   },
   {
-    "__type__": "fb0d4eQ+5lBVbkohQEjgq1L",
+    "__type__": "31a33ZGwRJFTbJ+g4QofJWn",
     "_name": "",
     "_objFlags": 0,
     "__editorExtras__": {},
@@ -561,17 +561,17 @@
     },
     "isSelectNode": true,
     "viewType": 2,
-    "viewOpenType": 2,
-    "isAddFullWidget": false,
-    "isMask": false,
-    "isTouchSpaceClose": false,
-    "isPlayOpenAnim": true,
-    "isScreeShoot": false,
+    "viewOpenType": 1,
+    "shouldAddFullWidget": false,
+    "hasMask": false,
+    "canTouchSpaceClose": false,
+    "shouldPlayOpenAnim": false,
+    "hasScreenShot": false,
     "_id": ""
   },
   {
     "__type__": "cc.CompPrefabInfo",
-    "fileId": "d1UgQ+QR9If5YAl0SOcGfj"
+    "fileId": "5ci4KRf9dHYbqEhX8AE6Ps"
   },
   {
     "__type__": "cc.PrefabInfo",
