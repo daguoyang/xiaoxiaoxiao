@@ -99,11 +99,11 @@
 0d353193-0e90-4152-bbc7-1246b0ffde39 -> assets/resources/config/1496.json.meta
 0d465d95-4bb6-4206-b7d8-ffd29894742d -> assets/resources/config/1419.json.meta
 0d67c728-9821-4bf8-86d9-9d0d31043c9d -> assets/resources/config/62.json.meta
-0d7aebe3-e57e-4a49-bf07-9db2a27021c6 -> assets/resources/prefab/ui/gameplayHud.prefab.meta
 0db3e205-84d3-4d13-b889-31fe18e76944 -> assets/resources/config/634.json.meta
 0dca3964-7d4c-4b9d-b3f5-5dae794861e7 -> assets/resources/config/767.json.meta
 0dd709c3-4cf0-4341-bc28-efd0482acccc -> assets/resources/config/1191.json.meta
 0dfe0bab-cadf-436b-8c98-6cbfe36dfa4f -> assets/resources/config/50.json.meta
+0e18d18f-38f2-4792-9bed-b93fc9f5bbf2 -> assets/resources/prefab/ui/mainMenu.prefab.meta
 0ef0db3c-b5ab-401b-bf67-d413b04dc6c5 -> assets/script/game/ui/item/rankItemCmpt.ts.meta
 0f2f2bc9-0866-4787-9050-74b939cab7cb -> assets/resources/config/1455.json.meta
 0f90f004-23fb-4df1-9be0-0d57db30a759 -> assets/script/game/ui/resultViewCmpt.ts.meta
@@ -116,7 +116,6 @@
 104d0142-e41d-4d35-8176-024838a1a289 -> assets/resources/config/1096.json.meta
 1065bfc2-e8c6-43c3-8309-f8d4a6593808 -> assets/resources/config/324.json.meta
 106f6b4c-dd24-4116-a9d6-17012c7fef3b -> assets/resources/config/933.json.meta
-10e6547f-52fe-4058-99fd-3e1b138d2e2a -> assets/resources/prefab/ui/mainMenu.prefab.meta
 10fedccd-ca44-4b8b-a5ea-7b1105ab48b0 -> assets/resources/config/78.json.meta
 1101b96b-d340-4c26-899d-09626a9e7fe7 -> assets/script/game/engine/PlayfieldEngine.ts.meta
 11103a35-a50d-47e5-ab98-77fe664de1fc -> assets/resources/config/1240.json.meta
@@ -151,6 +150,7 @@
 148f823e-710a-4318-9bed-003e52cecd14 -> assets/resources/config/469.json.meta
 14af6ba8-282a-4a0b-833e-80a90a0fd01c -> assets/resources/config/326.json.meta
 14c2dffa-545a-43dc-911e-b8f93c5924a0 -> assets/resources/config/642.json.meta
+14cd7e71-177c-4745-b5ec-65b4b4b3200f -> assets/resources/prefab/ui/gameplayHud.prefab.meta
 14d29c26-6279-42af-be28-fde2a11ed69e -> assets/res/ui/Sprite/acheck/red_button_panel.png.meta
 14deac5a-8854-4613-9ed7-271a67fd3679 -> assets/resources/config/954.json.meta
 14fa2b5f-3368-4280-84a5-34327e13dbb3 -> assets/resources/config/1334.json.meta
@@ -1072,7 +1072,6 @@
 7e42b0d5-339d-49a2-8004-5d15acaa8f1b -> assets/resources/config/697.json.meta
 7e6835fc-1812-44b0-9686-eb910a0848d0 -> assets/resources/config/1349.json.meta
 7e78741a-e127-4008-86d8-9c66f9d6d01e -> assets/resources/config/1601.json.meta
-7ec007d5-2bc8-45c0-b84a-a3f08704296c -> assets/resources/prefab/ui/resultBoard.prefab.meta
 7ed0fe18-49f6-42fa-b9e4-5d28a28a0266 -> assets/resources/config/382.json.meta
 7f1b2cca-8b89-4b05-879f-dc2cb6607c1d -> assets/resources/config/1552.json.meta
 7f244269-6836-49c6-bef8-6b8d1dd1c3f4 -> assets/script/core/EventHub.ts.meta
@@ -1205,6 +1204,7 @@
 8fbbe5ab-37b0-4b63-90ce-28893ae1f0d0 -> assets/resources/config/587.json.meta
 8fcdfb73-10fb-442a-b4be-dfab5d54e09a -> assets/resources/config/38.json.meta
 8fe856c2-9d0a-4eec-a2d1-7052f8eceefc -> assets/script/base/i18nLabel.ts.meta
+90067019-1622-4524-9410-64ed0395b34d -> assets/resources/prefab/ui/startLoading.prefab.meta
 9029f4a6-9390-4907-ad9d-859f1f9c0396 -> assets/res/ui/Sprite/effect/ui_prop_hammer_09.png.meta
 902d86ca-5fbd-4ee9-af74-d53dec83ee3b -> assets/resources/material.meta
 9060cfa4-fa7e-4fa4-8ab3-6dc5352e01c1 -> assets/resources/config/1680.json.meta
@@ -1656,6 +1656,7 @@ c79b356c-ae6e-41b0-9bbc-f01f0c4c20b1 -> assets/resources/config/506.json.meta
 c7d90ab3-b6ab-4246-85e1-25e79ddd4b2d -> assets/resources/config/1389.json.meta
 c7e7399a-2267-403e-88ac-bda82b16066b -> assets/resources/config/852.json.meta
 c7e7e8d1-7300-4daa-8411-0a1fd1d84bec -> assets/resources/config/1140.json.meta
+c7fae56f-82a1-4a54-815d-fa1f552e9790 -> assets/resources/prefab/ui/resultBoard.prefab.meta
 c7fe2ab7-f94a-4660-b691-6ffeccd09150 -> assets/resources/config/1124.json.meta
 c812bd9b-421f-4a83-932f-649241684252 -> assets/resources/config/488.json.meta
 c840093c-330c-4d5a-948b-ddb01938054f -> assets/resources/config/667.json.meta
@@ -1947,7 +1948,6 @@ e95d0335-38ce-4e89-ba31-8ae42d809bbb -> assets/resources/config/1636.json.meta
 e968c402-1881-40b6-a2f9-c3599e85a6f6 -> assets/resources/config/683.json.meta
 e96ee2ce-0c87-40ca-9deb-87341d807000 -> assets/resources/config/1639.json.meta
 e98757d2-0c92-4519-8a84-1360fe1845a8 -> assets/res/ui/Sprite/tools.meta
-e9adca4f-8e6a-4e03-a681-86431fe5ba16 -> assets/resources/prefab/ui/startLoading.prefab.meta
 ea1c1881-fc85-44f8-8166-90327de2e1e4 -> assets/resources/config/945.json.meta
 ea680a7f-6a07-4737-96cb-a0f04b651b73 -> assets/resources/config/69.json.meta
 ea7592fc-c833-447d-877b-77fccd686d29 -> assets/resources/config/94.json.meta
