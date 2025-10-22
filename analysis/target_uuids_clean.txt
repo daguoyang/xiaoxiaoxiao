@@ -223,6 +223,7 @@
 1c61d05c-5853-42a5-b4b3-1232db516188 -> assets/resources/config/1299.json.meta
 1c7ddfc5-db24-4c52-8d6b-01e45aaf05c2 -> assets/script/game/ui/acrossViewCmpt.ts.meta
 1cd2ecaf-c8a7-49ea-8baf-33a29cbee727 -> assets/resources/config/1589.json.meta
+1cf1fed2-ec9d-452a-b666-879fbd877509 -> assets/script/game/ui/item/blockCmpt.ts.meta
 1d0c6a8c-a3e7-426b-852b-ab72ba2c94c8 -> assets/resources/config/1268.json.meta
 1d1daf0a-ae9e-48b1-8933-ab4a96cc1493 -> assets/resources/config/1408.json.meta
 1d253139-4391-4ca8-94fb-94c08af144a9 -> assets/resources/config/35.json.meta
@@ -270,6 +271,7 @@
 22cd3dad-009a-45b6-bcf7-58ee70ce968b -> assets/script/net/net.ts.meta
 22f82d63-d950-4159-8e83-869cdee21076 -> assets/resources/config/1091.json.meta
 23061272-d885-4f7c-bed0-22442a085937 -> assets/resources/config/22.json.meta
+2390950c-01dd-43a9-9590-846bf7524fca -> assets/script/game/ui/item/mapCmpt.ts.meta
 239a34d2-3c14-48ae-b6fa-cd4862fd8733 -> assets/res/ui/Sprite/home/Entrance.png.meta
 23d1785c-287c-40e9-a672-af2705fdb8f7 -> assets/resources/config/1230.json.meta
 23e918b5-1f74-4aba-bbd8-4eb68b420c06 -> assets/resources/config/962.json.meta
@@ -524,6 +526,7 @@
 40450d7c-b22c-4d6e-8cf1-567a76a5336d -> assets/resources/config/93.json.meta
 40556e63-b8e4-4783-a72f-f4e0bdcedd0c -> assets/resources/prefab/ui/inGameOptions.prefab.meta
 40e647d7-7e27-431a-a16b-5a6055485371 -> assets/resources/config/148.json.meta
+410ec76a-06ef-4a86-94dd-46f3f1a7d1c7 -> assets/script/game/ui/item/gridCmpt.ts.meta
 411ac49e-964c-4674-a08f-440fb277574e -> assets/res/ui/Sprite/home/modifyBG.png.meta
 4135ab64-df2e-4edb-8da2-ab2504eae078 -> assets/resources/config/30.json.meta
 41417544-c509-432c-989f-3c1d862473e6 -> assets/script/game/engine.meta
@@ -1598,7 +1601,6 @@ bfcf7bea-2dc9-4f0c-a27e-2ecb5318dc39 -> assets/resources/config/591.json.meta
 c02480a2-90a9-4e4a-add0-966d1e368bbf -> assets/resources/config/1142.json.meta
 c0689f63-bf52-4686-8501-d4a1666699f1 -> assets/resources/prefab/pieces/grid.prefab.meta
 c07602e8-8b4a-44d2-9196-b79a80125d8e -> assets/resources/config/253.json.meta
-c0b3af20-ceaf-4443-8a02-6fd746aa6620 -> assets/script/game/ui/item/gridCmpt.ts.meta
 c11a1233-7130-4135-a0c6-aa6466e381ad -> assets/script/definitions.meta
 c121f7bd-d23d-436b-b148-35585b2e01a1 -> assets/resources/config/1494.json.meta
 c15efb68-fc77-455b-b6ca-14f59c84733d -> assets/resources/config/368.json.meta
@@ -1672,7 +1674,6 @@ c90d2763-95d8-4546-80a8-03b809503802 -> assets/script/game/ui/item/borderCompone
 c92d8c31-d4a7-4296-a21b-8ae87fb98545 -> assets/resources/config/690.json.meta
 c93be231-4af0-42d9-a8a0-7771406a21f9 -> assets/resources/config/559.json.meta
 c968ad36-4aa6-4152-bd3f-624df8809909 -> assets/resources/config/294.json.meta
-c9855f54-ccd6-4bb5-83d7-932e9a402f1f -> assets/script/game/ui/item/blockCmpt.ts.meta
 c9891d12-69e7-47f2-8531-ec7a2f17408c -> assets/resources/config/2.json.meta
 c997e900-d652-4bc3-adb4-02801e4400b3 -> assets/resources/config/839.json.meta
 c9b0978c-5b2e-4d58-81f8-9a65d912e989 -> assets/resources/config/1332.json.meta
@@ -1770,7 +1771,6 @@ d3e9a703-efee-4b2a-8e34-ca997d138e3f -> assets/resources/head/head9.png.meta
 d3f120d0-6eaf-4215-abda-1e2d31371c1a -> assets/resources/config/1297.json.meta
 d3f28d66-19b1-412f-943e-b9775c75f3da -> assets/script/base/scrollItemCmpt.ts.meta
 d426a25e-4233-4258-81ac-09b8cf6287b3 -> assets/res/ui/Sprite/rect/grid_edge_line_bottom.png.meta
-d426da7f-d6b0-40a7-8637-dec90afe0e46 -> assets/script/game/ui/item/mapCmpt.ts.meta
 d47949c9-0bf6-4610-93bb-23906e801ab4 -> assets/resources/config/1599.json.meta
 d47e9ca5-e7f1-43e6-beb0-a8170860ca13 -> assets/resources/config/1545.json.meta
 d4ad1906-6bdf-4a71-ba3c-9a6a4d6fbc64 -> assets/resources/config/1583.json.meta
