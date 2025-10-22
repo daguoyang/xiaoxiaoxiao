@@ -588,7 +588,7 @@
     },
     "_type": 0,
     "_fillType": 0,
-    "_sizeMode": 1,
+    "_sizeMode": 0,
     "_fillCenter": {
       "__type__": "cc.Vec2",
       "x": 0,
@@ -3113,6 +3113,7 @@
       "b": 255,
       "a": 255
     },
+    "_spriteFrame": null,
     "_type": 0,
     "_fillType": 0,
     "_sizeMode": 1,
@@ -3175,6 +3176,7 @@
       "b": 124,
       "a": 255
     },
+    "_normalSprite": null,
     "_hoverSprite": null,
     "_pressedSprite": null,
     "_disabledSprite": null,
@@ -8902,7 +8904,7 @@
     },
     "_type": 0,
     "_fillType": 0,
-    "_sizeMode": 1,
+    "_sizeMode": 0,
     "_fillCenter": {
       "__type__": "cc.Vec2",
       "x": 0,
@@ -10329,7 +10331,7 @@
     },
     "_type": 0,
     "_fillType": 0,
-    "_sizeMode": 1,
+    "_sizeMode": 0,
     "_fillCenter": {
       "__type__": "cc.Vec2",
       "x": 0,
@@ -11759,7 +11761,7 @@
     },
     "_type": 0,
     "_fillType": 0,
-    "_sizeMode": 1,
+    "_sizeMode": 0,
     "_fillCenter": {
       "__type__": "cc.Vec2",
       "x": 0,
@@ -13245,7 +13247,7 @@
     },
     "_type": 0,
     "_fillType": 0,
-    "_sizeMode": 1,
+    "_sizeMode": 0,
     "_fillCenter": {
       "__type__": "cc.Vec2",
       "x": 0,
@@ -15488,11 +15490,11 @@
     "isSelectNode": true,
     "viewType": 2,
     "viewOpenType": 1,
-    "isAddFullWidget": true,
-    "isMask": false,
-    "isTouchSpaceClose": false,
-    "isPlayOpenAnim": false,
-    "isScreeShoot": false,
+    "shouldAddFullWidget": false,
+    "hasMask": false,
+    "canTouchSpaceClose": false,
+    "shouldPlayOpenAnim": false,
+    "hasScreenShot": false,
     "_id": ""
   },
   {
@@ -15568,7 +15570,7 @@
     "fileId": "066RVLEqdGW6VfwhOD+YTj"
   },
   {
-    "__type__": "af448ZFLpFJHqF7Ke94yyTx",
+    "__type__": "788ecy1oGVHD78Wq0TSW6N5",
     "_name": "",
     "_objFlags": 0,
     "__editorExtras__": {},
@@ -15580,11 +15582,18 @@
       "__id__": 761
     },
     "isSelectNode": true,
+    "viewType": 2,
+    "viewOpenType": 1,
+    "shouldAddFullWidget": false,
+    "hasMask": false,
+    "canTouchSpaceClose": false,
+    "shouldPlayOpenAnim": false,
+    "hasScreenShot": false,
     "_id": ""
   },
   {
     "__type__": "cc.CompPrefabInfo",
-    "fileId": "0cwL6/92pOOIkoXvbs5aeJ"
+    "fileId": "a8f4Vg3sRCRbeuYOmpkZ2q"
   },
   {
     "__type__": "cc.PrefabInfo",

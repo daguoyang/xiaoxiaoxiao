@@ -1,20 +1,20 @@
 {
   "changes": {
-    "assets/script/game/ui/item/rankItemCmpt.ts.meta": {
-      "old": "0ef0db3c-b5ab-401b-bf67-d413b04dc6c5",
-      "new": "e5c63021-1c2b-4711-a6fd-909d0d8cd5d4",
+    "assets/script/game/ui/rankCmpt.ts.meta": {
+      "old": "98c9448f-7a63-433c-8e9f-c5030897e4d7",
+      "new": "821fe46a-b07e-4c62-8ced-4a01d04c9ee8",
       "updated_files_count": 0,
       "updated_files_sample": []
     },
-    "assets/script/game/ui/tipsViewCmpt.ts.meta": {
-      "old": "fb0d4790-fb99-4155-b928-85012382ad4b",
-      "new": "31a33646-c112-454d-b27e-8384287c95a7",
+    "assets/script/game/ui/buyViewCmpt.ts.meta": {
+      "old": "7e04465e-8352-4d85-b488-c1a904cbdbea",
+      "new": "68b11808-35f6-4e40-95f0-6608e8f1c799",
       "updated_files_count": 0,
       "updated_files_sample": []
     },
-    "assets/script/game/ui/loadingViewCmpt.ts.meta": {
-      "old": "6e08ec29-a7e7-437c-92a2-6734ec3ca877",
-      "new": "77080e8f-1562-4a2b-8ea1-e5f228d5433c",
+    "assets/script/game/ui/settingViewCmpt.ts.meta": {
+      "old": "5851bf90-9ca4-407e-8e4c-e8a8467dd9d6",
+      "new": "f476a768-be7e-44a7-ac27-fe944ca081a1",
       "updated_files_count": 0,
       "updated_files_sample": []
     }

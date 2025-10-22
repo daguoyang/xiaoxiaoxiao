@@ -1,4 +1,4 @@
-UUID 碰撞数量: 14
+UUID 碰撞数量: 11
 
 
 UUID: 0f90f004-23fb-4df1-9be0-0d57db30a759
@@ -21,21 +21,9 @@ UUID: 2dcbf618-4675-4d31-a566-e218a9308b91
   源码: assets/script/game/ui/item/gridTargetCmpt.ts.meta
   当前: assets/script/game/ui/item/gridTargetCmpt.ts.meta
 
-UUID: 5851bf90-9ca4-407e-8e4c-e8a8467dd9d6
-  源码: assets/script/game/ui/settingViewCmpt.ts.meta
-  当前: assets/script/game/ui/settingViewCmpt.ts.meta
-
 UUID: 788eccb5-a065-470f-bf16-ab44d25ba379
   源码: assets/script/game/ui/gameViewCmpt.ts.meta
   当前: assets/script/game/ui/gameViewCmpt.ts.meta
-
-UUID: 7e04465e-8352-4d85-b488-c1a904cbdbea
-  源码: assets/script/game/ui/buyViewCmpt.ts.meta
-  当前: assets/script/game/ui/buyViewCmpt.ts.meta
-
-UUID: 98c9448f-7a63-433c-8e9f-c5030897e4d7
-  源码: assets/script/game/ui/rankCmpt.ts.meta
-  当前: assets/script/game/ui/rankCmpt.ts.meta
 
 UUID: c0b3af20-ceaf-4443-8a02-6fd746aa6620
   源码: assets/script/game/ui/item/gridCmpt.ts.meta
