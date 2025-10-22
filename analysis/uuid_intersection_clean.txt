@@ -1,9 +1,5 @@
-UUID 碰撞数量: 20
+UUID 碰撞数量: 17
 
-
-UUID: 09675968-0140-4e5b-9aa4-61c8dfa135e3
-  源码: assets/scene/map.scene.meta
-  当前: assets/scene/gameArena.scene.meta
 
 UUID: 0ef0db3c-b5ab-401b-bf67-d413b04dc6c5
   源码: assets/script/game/ui/item/rankItemCmpt.ts.meta
@@ -44,14 +40,6 @@ UUID: 788eccb5-a065-470f-bf16-ab44d25ba379
 UUID: 7e04465e-8352-4d85-b488-c1a904cbdbea
   源码: assets/script/game/ui/buyViewCmpt.ts.meta
   当前: assets/script/game/ui/buyViewCmpt.ts.meta
-
-UUID: 8a587e8e-4ea1-46c4-acd8-bd90210a3042
-  源码: assets/resources/prefab/ui/challengeView.prefab.meta
-  当前: assets/resources/prefab/ui/challengeView.prefab.meta
-
-UUID: 8d60e7ff-4a01-4ed5-b539-85df0558b01d
-  源码: assets/resources/prefab/ui/settingGameView.prefab.meta
-  当前: assets/resources/prefab/ui/inGameOptions.prefab.meta
 
 UUID: 98c9448f-7a63-433c-8e9f-c5030897e4d7
   源码: assets/script/game/ui/rankCmpt.ts.meta

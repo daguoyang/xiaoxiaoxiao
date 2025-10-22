@@ -62,7 +62,7 @@
     "_globals": {
       "__id__": 31
     },
-    "_id": "09675968-0140-4e5b-9aa4-61c8dfa135e3"
+    "_id": "e1980ec5-e15a-4d96-b68f-7fd219f6199c"
   },
   {
     "__type__": "cc.Node",
@@ -1033,7 +1033,7 @@
     "__type__": "cc.PrefabInfo",
     "root": null,
     "asset": null,
-    "fileId": "09675968-0140-4e5b-9aa4-61c8dfa135e3",
+    "fileId": "e1980ec5-e15a-4d96-b68f-7fd219f6199c",
     "instance": null,
     "targetOverrides": null
   },

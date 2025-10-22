@@ -61,7 +61,6 @@
 0924b489-31e8-4501-9791-770856f1299c -> assets/resources/config/1587.json.meta
 09368df8-4c38-47ca-8cec-dc258ba8927a -> assets/res/ui/Sprite/ui/frame5.png.meta
 0943d7f7-3fa3-421b-95f0-c34cc8684398 -> assets/resources/config/1593.json.meta
-09675968-0140-4e5b-9aa4-61c8dfa135e3 -> assets/scene/gameArena.scene.meta
 098ed274-d5d6-4b10-b501-2b5b52f56770 -> assets/resources/config/281.json.meta
 0993ccdf-0118-4c8e-87b7-859edb81d97e -> assets/resources/config/1625.json.meta
 09a93624-7e3a-48f9-8dd9-af62d5f053c9 -> assets/res/ui/Sprite/item/Match3.png.meta
@@ -523,6 +522,7 @@
 401fd8a3-2bda-4d48-ae90-3effc76abf23 -> assets/resources/config/608.json.meta
 402b30ff-2a37-4edc-8bcd-d31d2925abc4 -> assets/res/ui/Sprite/acheck/Common4.png.meta
 40450d7c-b22c-4d6e-8cf1-567a76a5336d -> assets/resources/config/93.json.meta
+40556e63-b8e4-4783-a72f-f4e0bdcedd0c -> assets/resources/prefab/ui/inGameOptions.prefab.meta
 40e647d7-7e27-431a-a16b-5a6055485371 -> assets/resources/config/148.json.meta
 411ac49e-964c-4674-a08f-440fb277574e -> assets/res/ui/Sprite/home/modifyBG.png.meta
 4135ab64-df2e-4edb-8da2-ab2504eae078 -> assets/resources/config/30.json.meta
@@ -644,6 +644,7 @@
 4f206320-e183-4e7c-9b88-8b6ee237a68d -> assets/resources/config/1302.json.meta
 4f7079a6-40b1-4f22-8f5a-94eb4ece4fdb -> assets/resources/config/1541.json.meta
 4f87f44f-aa4e-4859-8453-33d905dbb7ae -> assets/resources/config/582.json.meta
+4ff61f61-8029-4b06-ac2c-bea00871bf3d -> assets/resources/prefab/ui/challengeView.prefab.meta
 50166b9d-afeb-49d6-8500-26369969a911 -> assets/resources/config/1113.json.meta
 503f5f7d-ec68-4056-8129-c9298e55c08d -> assets/resources/config/1099.json.meta
 5068b659-569d-43ca-8809-28f720b6819a -> assets/resources/config/1050.json.meta
@@ -1167,7 +1168,6 @@
 899d9d83-37a2-43df-af35-3c6ccae0e57c -> assets/resources/config/611.json.meta
 899f2acf-4923-4363-9475-b6c64c0da2cf -> assets/resources/config/278.json.meta
 89ea19ef-e7b9-4592-b0b3-272369f0b7d9 -> assets/resources/config/811.json.meta
-8a587e8e-4ea1-46c4-acd8-bd90210a3042 -> assets/resources/prefab/ui/challengeView.prefab.meta
 8a6c8086-3d7e-4e35-af29-01972ccea2b0 -> assets/resources/config/1224.json.meta
 8a7fba78-7ae3-4117-a110-2448eae19ad8 -> assets/resources/config/572.json.meta
 8adc1702-7bb6-49fe-b6b4-2e00f6b56343 -> assets/res/ui/Sprite/acheck/set_half.png.meta
@@ -1189,7 +1189,6 @@
 8d259c78-55c1-4576-a4da-c84d5bf6b80a -> assets/resources/config/451.json.meta
 8d473bde-7fce-485d-9782-15cf5c9cf020 -> assets/res/ui/Sprite/acheck/propsBg.png.meta
 8d55fe9c-6ace-4419-8400-7cb6e725f1b6 -> assets/resources/config/783.json.meta
-8d60e7ff-4a01-4ed5-b539-85df0558b01d -> assets/resources/prefab/ui/inGameOptions.prefab.meta
 8d74011a-d60a-48cc-9532-f4d8a0c9a11c -> assets/resources/config/846.json.meta
 8d9d506e-e9ac-4d88-b259-325096701fbd -> assets/script/core/audioController.ts.meta
 8da0d0e5-1a43-4883-b4bd-197fd04fd59b -> assets/resources/config/1452.json.meta
@@ -1878,6 +1877,7 @@ e129ba4b-9857-4d26-b32c-0396f96b2f14 -> assets/res/ui/Sprite/v2_hud/steps_frame_
 e1387ac0-9ab8-4e79-acf9-c7422f5fdad4 -> assets/resources/config/1337.json.meta
 e1617ed0-49cf-4e6f-9e5f-00bc5b43b004 -> assets/resources/config/1532.json.meta
 e16950b1-41d2-4723-a921-012bcf1ecb2d -> assets/res/ui/Sprite/v2_hud/avatar_frame_v2.png.meta
+e1980ec5-e15a-4d96-b68f-7fd219f6199c -> assets/scene/gameArena.scene.meta
 e1a80d75-d445-493f-b42e-5060a51c03d2 -> assets/resources/config/1152.json.meta
 e1c12152-fd28-449e-a7af-59c91ec99e96 -> assets/resources/config/1562.json.meta
 e1f47b08-6fa8-4bc8-bf3e-75b06752941c -> assets/resources/config/407.json.meta
