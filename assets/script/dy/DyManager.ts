@@ -1,4 +1,5 @@
 import { BYTEDANCE, WECHAT } from "cc/env";
+import { WXAdConfig } from '../wx/adConfig';
 
 // 平台适配器：统一化平台API访问
 function retrievePlatformContext(): any | null {
@@ -18,11 +19,11 @@ export class SdkManager {
     }
 
     // 广告单元标识符配置
-    rewardedAdUnitId: string = ''
+    rewardedAdUnitId: string = WXAdConfig.rewardedVideoId || ''
     private rewardedAdInstance = null
-    interstitialAdUnitId: string = ''
+    interstitialAdUnitId: string = WXAdConfig.interstitialId || ''
     private interstitialAdInstance = null
-    bannerAdUnitId: string = ''
+    bannerAdUnitId: string = WXAdConfig.bannerId || ''
     private bannerAdInstance = null
 
     // 获取当前运行平台的上下文
@@ -147,5 +148,4 @@ export class SdkManager {
         });
     }
 }
-
 

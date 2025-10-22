@@ -2,22 +2,27 @@ import { sys } from "cc";
 import { EventName } from "../definitions/eventName";
 import { App } from "../core/app";
 import { WxMgr } from "./wxManager";
+import { WXAdConfig } from './adConfig';
 
 export class Ads {
     public bannerAdv = null;//banner广告
     public videoAdv = null;//激励式视频广告
     public interstitialAd = null;//插屏广告
 
-    private bannerId: string = "";// banner广告id
-    private videoId: string = "adunit-7fc34b1dba8ed852";// 激励式视频广告id
-    private interstitialId: string = "";// 插屏广告id
+    private bannerId: string = WXAdConfig.bannerId;// banner广告id
+    private videoId: string = WXAdConfig.rewardedVideoId;// 激励式视频广告id
+    private interstitialId: string = WXAdConfig.interstitialId;// 插屏广告id
     constructor() {
         this.init();
     }
 
     init() {
         if (sys.platform != sys.Platform.WECHAT_GAME) return;
-        console.log('--------------init ads-----------------');
+        console.log('--------------init ads-----------------', {
+            banner: !!this.bannerId,
+            video: this.videoId ? this.videoId : '(empty)',
+            interstitial: !!this.interstitialId,
+        });
         // @ts-ignore
         let winSize = wx.getSystemInfoSync();//获取像素size
         // 创建 Banner 广告实例，提前初始化
@@ -51,7 +56,7 @@ export class Ads {
                 adUnitId: this.videoId//传入自己的id，此处为视频广告位ID
             })
             videoAdv.onError((err) => {
-                console.error("创建视频广告时发生错误:", err);
+                try { console.error("创建视频广告时发生错误:", JSON.stringify(err)); } catch (_) { console.error("创建视频广告时发生错误:", err); }
                 console.error("广告ID:", this.videoId);
             })
             this.videoAdv = videoAdv;
@@ -108,8 +113,10 @@ export class Ads {
         // 先设置错误处理
         // @ts-ignore
         videoAdv.onError((err) => {
-            console.error("激励视频广告错误:", err);
-            console.error("错误详情:", JSON.stringify(err));
+            try { console.error("激励视频广告错误:", JSON.stringify(err)); } catch (_) { console.error("激励视频广告错误:", err); }
+            if (!this.videoId) {
+                console.warn('激励视频广告位未配置，请在 assets/script/wx/adConfig.ts 中填写 rewardedVideoId');
+            }
         });
 
         // 设置关闭回调
@@ -207,8 +214,10 @@ export class Ads {
         // 设置错误处理
         // @ts-ignore
         videoAdv.onError((err) => {
-            console.error("激励视频广告错误:", err);
-            console.error("错误详情:", JSON.stringify(err));
+            try { console.error("激励视频广告错误:", JSON.stringify(err)); } catch (_) { console.error("激励视频广告错误:", err); }
+            if (!this.videoId) {
+                console.warn('激励视频广告位未配置，请在 assets/script/wx/adConfig.ts 中填写 rewardedVideoId');
+            }
             onFail && onFail();
         });
 

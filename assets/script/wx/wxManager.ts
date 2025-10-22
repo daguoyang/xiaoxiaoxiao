@@ -232,10 +232,18 @@ export class WxManager {
   public setWxCloudRankData(lv: number) {
     wxCall(() => {
       // @ts-ignore
-      wx.setUserCloudStorage({
-        KVDataList: [{ key: 'level', value: lv }],
-        success: () => {}
-      })
+      try {
+        wx.setUserCloudStorage({
+          KVDataList: [{ key: 'level', value: lv }],
+          success: () => {},
+          fail: (err: any) => {
+            // 部分账号或测试环境未开通“开放数据域/云存储”能力，会抛出 operateWXData 相关错误
+            console.warn('setUserCloudStorage fail (可能未开通或测试环境):', err);
+          }
+        })
+      } catch (e) {
+        console.warn('setUserCloudStorage exception (可能 API 不可用):', e);
+      }
     });
   }
 }
