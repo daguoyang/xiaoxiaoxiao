@@ -582,7 +582,6 @@
 47836177-9c8f-4325-9f89-4c85178e856f -> assets/resources/sound/rocket_launch_sound.mp3.meta
 47d359b0-0b60-4f78-8022-760c68ced43f -> assets/resources/config/338.json.meta
 4846034d-523b-4c03-8a11-8357952cb55c -> assets/resources/config/134.json.meta
-485d18c7-adb3-4a85-8b8d-2d7fad60393d -> assets/resources/prefab/ui/crossPromo.prefab.meta
 48638d37-446f-4ddb-a263-2381fa9d7aed -> assets/resources/config/252.json.meta
 488c5ea0-e2cf-4fa6-94db-eace4b02b924 -> assets/resources/config/657.json.meta
 4897229a-9d1f-4dad-ad72-c51e0a131ff6 -> assets/resources/config/1087.json.meta
@@ -825,6 +824,7 @@
 640bb63e-6399-42da-921e-30cc243f87f3 -> assets/resources/config/165.json.meta
 640d2d03-2a26-4f58-8b39-98b137103350 -> assets/resources/config/56.json.meta
 6422b762-962d-47ad-ba88-2cb33a771257 -> assets/resources/config/244.json.meta
+64326745-e2c3-4429-89f1-9570e03cd1ce -> assets/resources/prefab/ui/tipsView.prefab.meta
 644c5629-bb69-4e9e-be15-f8355bc73e25 -> assets/resources/config/1647.json.meta
 645edfbc-6efc-488e-ae31-5c930d89a42d -> assets/resources/config/1507.json.meta
 647aac8d-2596-4367-952d-0a7400b8a69a -> assets/resources/config/790.json.meta
@@ -939,6 +939,7 @@
 6fc27ed1-7f85-48d0-a79f-c8d36910f657 -> assets/resources/popbg.meta
 6fd7f3fe-bcde-48af-a243-0af6dcbfdcca -> assets/resources/config/293.json.meta
 6fde59d5-8152-4ccc-b990-79d8b9f24bce -> assets/script/game/engine/scoreCalculator.ts.meta
+6feb361f-22a0-49d5-a3fd-51920aa9acf5 -> assets/resources/prefab/anim/exchange.prefab.meta
 6ff5bd8e-5181-48d5-81f1-c6b675dbb21c -> assets/resources/config/320.json.meta
 706251c6-f6c6-499c-9d15-3e97b69a3513 -> assets/resources/config/973.json.meta
 708050f7-af8d-4c11-a0fe-010e764846f3 -> assets/resources/config/1250.json.meta
@@ -1253,6 +1254,7 @@
 950f67f0-2adb-4d78-b983-a71ec3aeb542 -> assets/resources/config/1616.json.meta
 95354400-f0dd-4f91-9884-c97b6f2abbd8 -> assets/resources/config/1512.json.meta
 955e1649-99c3-480c-a01a-224fd12e3672 -> assets/resources/config/643.json.meta
+95641ff4-bbe3-42e0-81a4-ee6c6ffecfd6 -> assets/resources/prefab/ui/crossPromo.prefab.meta
 95d07809-4591-4811-8436-02a967aa8d80 -> assets/resources/config/1398.json.meta
 95ed8cb5-58b5-42de-af4e-11312e823323 -> assets/resources/config/1282.json.meta
 95ee6737-8f0f-4196-9aa0-645f96d275d5 -> assets/resources/config/789.json.meta
@@ -1586,7 +1588,6 @@ be55df56-000c-40f0-ab76-fbc40f1803f9 -> assets/resources/config/553.json.meta
 beaef16f-ba21-4bcf-9d2e-4a0c9c874774 -> assets/resources/config/1066.json.meta
 bebb9537-4108-4f30-958c-45670942acf2 -> assets/resources/config/706.json.meta
 bedcc765-5375-436f-917a-c2ae7c9da9d8 -> assets/resources/config/1254.json.meta
-bee55939-1889-48c7-a4a2-37f971e51d93 -> assets/resources/prefab/ui/tipsView.prefab.meta
 bf0eb50a-ce61-4567-86be-0e4bb6ba392f -> assets/resources/config/228.json.meta
 bf4f065b-d068-4eb1-b8ec-0e81e9cec2ad -> assets/resources/config/1164.json.meta
 bf5802f4-3345-42d0-bc21-d80f7a02aedf -> assets/resources/config/154.json.meta
@@ -1936,7 +1937,6 @@ e83cd538-d114-439d-b7e4-89ee4fa8354f -> assets/resources/config/1618.json.meta
 e8530d65-f24e-45d6-adad-4acb65cbb78a -> extensions/auto-drop-console/hooks/index.js.meta
 e882ea74-6538-4230-8692-6bd9321aa38c -> assets/resources/config/6.json.meta
 e88c466c-87de-44b9-ba63-0be8796a123d -> assets/resources/config/142.json.meta
-e8c9faca-e8db-49e2-8181-73f60a736962 -> assets/resources/prefab/anim/exchange.prefab.meta
 e8d0f29b-6aa4-41fc-ba52-25e74efa7993 -> assets/resources/config/296.json.meta
 e8e138c6-a711-4b4e-bc97-036410dcca0c -> assets/resources/config/826.json.meta
 e8fdc781-3890-4edc-8954-d619adf66c0e -> assets/resources/config/1345.json.meta

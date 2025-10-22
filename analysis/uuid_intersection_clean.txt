@@ -1,4 +1,4 @@
-UUID 碰撞数量: 27
+UUID 碰撞数量: 24
 
 
 UUID: 09675968-0140-4e5b-9aa4-61c8dfa135e3
@@ -37,10 +37,6 @@ UUID: 2dcbf618-4675-4d31-a566-e218a9308b91
   源码: assets/script/game/ui/item/gridTargetCmpt.ts.meta
   当前: assets/script/game/ui/item/gridTargetCmpt.ts.meta
 
-UUID: 485d18c7-adb3-4a85-8b8d-2d7fad60393d
-  源码: assets/resources/prefab/ui/acrossView.prefab.meta
-  当前: assets/resources/prefab/ui/crossPromo.prefab.meta
-
 UUID: 5851bf90-9ca4-407e-8e4c-e8a8467dd9d6
   源码: assets/script/game/ui/settingViewCmpt.ts.meta
   当前: assets/script/game/ui/settingViewCmpt.ts.meta
@@ -73,10 +69,6 @@ UUID: 98c9448f-7a63-433c-8e9f-c5030897e4d7
   源码: assets/script/game/ui/rankCmpt.ts.meta
   当前: assets/script/game/ui/rankCmpt.ts.meta
 
-UUID: bee55939-1889-48c7-a4a2-37f971e51d93
-  源码: assets/resources/prefab/ui/tipsView.prefab.meta
-  当前: assets/resources/prefab/ui/tipsView.prefab.meta
-
 UUID: c0b3af20-ceaf-4443-8a02-6fd746aa6620
   源码: assets/script/game/ui/item/gridCmpt.ts.meta
   当前: assets/script/game/ui/item/gridCmpt.ts.meta
@@ -92,10 +84,6 @@ UUID: d426da7f-d6b0-40a7-8637-dec90afe0e46
 UUID: dce1ecd3-b035-4121-bb6f-92428f9fba09
   源码: assets/script/game/ui/homeViewCmpt.ts.meta
   当前: assets/script/game/ui/homeViewCmpt.ts.meta
-
-UUID: e8c9faca-e8db-49e2-8181-73f60a736962
-  源码: assets/resources/prefab/anim/exchange.prefab.meta
-  当前: assets/resources/prefab/anim/exchange.prefab.meta
 
 UUID: e9adca4f-8e6a-4e03-a681-86431fe5ba16
   源码: assets/resources/prefab/ui/loadingView.prefab.meta

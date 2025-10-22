@@ -1,0 +1,16 @@
+{
+  "changes": {
+    "assets/resources/prefab/ui/crossPromo.prefab.meta": {
+      "old": "485d18c7-adb3-4a85-8b8d-2d7fad60393d",
+      "new": "95641ff4-bbe3-42e0-81a4-ee6c6ffecfd6",
+      "updated_files_count": 0,
+      "updated_files_sample": []
+    },
+    "assets/resources/prefab/ui/tipsView.prefab.meta": {
+      "old": "bee55939-1889-48c7-a4a2-37f971e51d93",
+      "new": "64326745-e2c3-4429-89f1-9570e03cd1ce",
+      "updated_files_count": 0,
+      "updated_files_sample": []
+    }
+  }
+}
