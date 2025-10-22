@@ -1,20 +1,20 @@
 {
   "changes": {
-    "assets/script/game/ui/item/gridCmpt.ts.meta": {
-      "old": "c0b3af20-ceaf-4443-8a02-6fd746aa6620",
-      "new": "410ec76a-06ef-4a86-94dd-46f3f1a7d1c7",
+    "assets/script/game/ui/item/rocketCmpt.ts.meta": {
+      "old": "294b8622-ba90-42b8-b1f6-a21586ff90e7",
+      "new": "ee60fe14-b9c0-49d0-afe2-3a6e05b1fcb8",
       "updated_files_count": 0,
       "updated_files_sample": []
     },
-    "assets/script/game/ui/item/blockCmpt.ts.meta": {
-      "old": "c9855f54-ccd6-4bb5-83d7-932e9a402f1f",
-      "new": "1cf1fed2-ec9d-452a-b666-879fbd877509",
+    "assets/script/game/ui/item/gridTargetCmpt.ts.meta": {
+      "old": "2dcbf618-4675-4d31-a566-e218a9308b91",
+      "new": "b6740bef-1d7e-47a0-9821-c7199bfb9a55",
       "updated_files_count": 0,
       "updated_files_sample": []
     },
-    "assets/script/game/ui/item/mapCmpt.ts.meta": {
-      "old": "d426da7f-d6b0-40a7-8637-dec90afe0e46",
-      "new": "2390950c-01dd-43a9-9590-846bf7524fca",
+    "assets/script/game/ui/acrossViewCmpt.ts.meta": {
+      "old": "1c7ddfc5-db24-4c52-8d6b-01e45aaf05c2",
+      "new": "26bee2a7-c58b-463b-8244-907ff542d2d5",
       "updated_files_count": 0,
       "updated_files_sample": []
     }

@@ -2316,7 +2316,7 @@
     },
     "_type": 0,
     "_fillType": 0,
-    "_sizeMode": 1,
+    "_sizeMode": 0,
     "_fillCenter": {
       "__type__": "cc.Vec2",
       "x": 0,
@@ -3615,7 +3615,7 @@
     "fileId": "b5x1yCdS9EMLw1+mTYjKjQ"
   },
   {
-    "__type__": "5851b+QnKRAfo5M6KhGfdnW",
+    "__type__": "f476adovn5Ep6wn/pRMoIGh",
     "_name": "",
     "_objFlags": 0,
     "__editorExtras__": {},
@@ -3627,18 +3627,18 @@
       "__id__": 155
     },
     "isSelectNode": true,
-    "viewType": 3,
+    "viewType": 2,
     "viewOpenType": 1,
-    "isAddFullWidget": true,
-    "isMask": true,
-    "isTouchSpaceClose": false,
-    "isPlayOpenAnim": true,
-    "isScreeShoot": false,
+    "shouldAddFullWidget": false,
+    "hasMask": false,
+    "canTouchSpaceClose": false,
+    "shouldPlayOpenAnim": false,
+    "hasScreenShot": false,
     "_id": ""
   },
   {
     "__type__": "cc.CompPrefabInfo",
-    "fileId": "2alIA/tq1Nr6iGS4m3vz7v"
+    "fileId": "cf0yNqzYhG+IARxFkyzcYB"
   },
   {
     "__type__": "cc.PrefabInfo",
