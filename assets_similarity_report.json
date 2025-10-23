@@ -35,11 +35,11 @@
       "similarity": 58.88
     },
     {
-      "file": "resources/prefab.meta",
+      "file": "script/game/ui.meta",
       "similarity": 58.7
     },
     {
-      "file": "script/game/ui.meta",
+      "file": "resources/prefab.meta",
       "similarity": 58.7
     },
     {
@@ -51,11 +51,11 @@
       "similarity": 58.15
     },
     {
-      "file": "script/game/role.meta",
+      "file": "script/game/control.meta",
       "similarity": 58.15
     },
     {
-      "file": "script/game/control.meta",
+      "file": "script/game/role.meta",
       "similarity": 58.15
     },
     {
@@ -91,7 +91,7 @@
       "similarity": 54.5
     },
     {
-      "file": "resources/config.meta",
+      "file": "resources/head.meta",
       "similarity": 54.46
     },
     {
@@ -103,7 +103,7 @@
       "similarity": 54.46
     },
     {
-      "file": "resources/head.meta",
+      "file": "resources/config.meta",
       "similarity": 54.46
     },
     {
@@ -111,7 +111,7 @@
       "similarity": 54.45
     },
     {
-      "file": "res/oldui/wxagency.meta",
+      "file": "res/oldui.meta",
       "similarity": 54.24
     },
     {
@@ -119,7 +119,7 @@
       "similarity": 54.24
     },
     {
-      "file": "res/oldui.meta",
+      "file": "res/oldui/wxagency.meta",
       "similarity": 54.24
     },
     {
@@ -131,15 +131,15 @@
       "similarity": 54.23
     },
     {
-      "file": "script/game/ui/rankCmpt.ts",
-      "similarity": 54.02
-    },
-    {
       "file": "res/ui/Sprite/effect.meta",
       "similarity": 54.01
     },
     {
       "file": "res/ui/Sprite.meta",
+      "similarity": 54.01
+    },
+    {
+      "file": "res/ui/Sprite/rect.meta",
       "similarity": 54.01
     },
     {
@@ -151,16 +151,8 @@
       "similarity": 54.01
     },
     {
-      "file": "res/ui/Sprite/rect.meta",
-      "similarity": 54.01
-    },
-    {
       "file": "script/core/audioManager.ts.meta",
       "similarity": 53.94
-    },
-    {
-      "file": "script/game/ui/item/mapCmpt.ts",
-      "similarity": 53.92
     },
     {
       "file": "res/ui/Sprite/acheck/shop.png.meta",
@@ -171,10 +163,6 @@
       "similarity": 53.85
     },
     {
-      "file": "res/ui/Sprite/ui.meta",
-      "similarity": 53.79
-    },
-    {
       "file": "res/ui/Sprite/home.meta",
       "similarity": 53.79
     },
@@ -183,16 +171,12 @@
       "similarity": 53.79
     },
     {
-      "file": "script/core/i18nManager.ts",
-      "similarity": 53.78
+      "file": "res/ui/Sprite/ui.meta",
+      "similarity": 53.79
     },
     {
       "file": "res/ui/Sprite/acheck/Common3.png.meta",
       "similarity": 53.75
-    },
-    {
-      "file": "script/core/audioManager.ts",
-      "similarity": 53.73
     },
     {
       "file": "res/ui/Sprite/acheck/itemBG4 #44641.png.meta",
@@ -203,11 +187,11 @@
       "similarity": 53.54
     },
     {
-      "file": "res/ui/Sprite/item/yellow_piece2.png.meta",
+      "file": "res/ui/Sprite/effect/ui_prop_hammer_09.png.meta",
       "similarity": 53.4
     },
     {
-      "file": "res/ui/Sprite/effect/ui_prop_hammer_09.png.meta",
+      "file": "res/ui/Sprite/item/yellow_piece2.png.meta",
       "similarity": 53.4
     },
     {
@@ -343,6 +327,14 @@
       "similarity": 52.31
     },
     {
+      "file": "script/core/userInfo.ts",
+      "similarity": 52.27
+    },
+    {
+      "file": "script/core/audioManager.ts",
+      "similarity": 52.26
+    },
+    {
       "file": "res/ui/Sprite/acheck/setbg.png.meta",
       "similarity": 52.26
     },
@@ -363,11 +355,11 @@
       "similarity": 52.11
     },
     {
-      "file": "res/ui/Sprite/ui/Btn2.png.meta",
+      "file": "res/ui/Sprite/acheck/coin8.png.meta",
       "similarity": 52.06
     },
     {
-      "file": "res/ui/Sprite/acheck/coin8.png.meta",
+      "file": "res/ui/Sprite/ui/Btn2.png.meta",
       "similarity": 52.06
     },
     {
@@ -377,10 +369,6 @@
     {
       "file": "res/ui/Sprite/acheck/event.png.meta",
       "similarity": 52.0
-    },
-    {
-      "file": "script/core/userInfo.ts",
-      "similarity": 51.96
     },
     {
       "file": "res/ui/Sprite/acheck/a.png.meta",
@@ -407,15 +395,15 @@
       "similarity": 51.75
     },
     {
-      "file": "res/ui/Sprite/acheck/headRect2.png.meta",
-      "similarity": 51.74
-    },
-    {
       "file": "res/ui/Sprite/acheck/Common2 #52522.png.meta",
       "similarity": 51.74
     },
     {
       "file": "res/ui/Sprite/home/_0004_item.png.meta",
+      "similarity": 51.74
+    },
+    {
+      "file": "res/ui/Sprite/acheck/headRect2.png.meta",
       "similarity": 51.74
     },
     {
@@ -429,10 +417,6 @@
     {
       "file": "res/ui/Sprite/ui/Btn3.png.meta",
       "similarity": 51.63
-    },
-    {
-      "file": "script/core/timeManager.ts",
-      "similarity": 51.6
     },
     {
       "file": "res/ui/Sprite/acheck/coin0.png.meta",
@@ -451,15 +435,15 @@
       "similarity": 51.33
     },
     {
+      "file": "script/game/ui/item/blockCmpt.ts.meta",
+      "similarity": 51.28
+    },
+    {
       "file": "script/game/ui/buyViewCmpt.ts.meta",
       "similarity": 51.28
     },
     {
       "file": "script/game/ui/resultViewCmpt.ts.meta",
-      "similarity": 51.28
-    },
-    {
-      "file": "script/game/ui/item/blockCmpt.ts.meta",
       "similarity": 51.28
     },
     {
@@ -475,6 +459,10 @@
       "similarity": 51.06
     },
     {
+      "file": "script/core/i18nManager.ts",
+      "similarity": 51.05
+    },
+    {
       "file": "script/net/dataviewUtils.ts.meta",
       "similarity": 50.83
     },
@@ -487,15 +475,15 @@
       "similarity": 50.7
     },
     {
-      "file": "script/game/ui/loadingViewCmpt.ts.meta",
-      "similarity": 50.61
-    },
-    {
       "file": "script/game/ui/settingViewCmpt.ts.meta",
       "similarity": 50.61
     },
     {
       "file": "script/game/ui/rankCmpt.ts.meta",
+      "similarity": 50.61
+    },
+    {
+      "file": "script/game/ui/loadingViewCmpt.ts.meta",
       "similarity": 50.61
     },
     {
@@ -559,11 +547,15 @@
       "similarity": 49.88
     },
     {
-      "file": "res/ui/Sprite/rect/grid_edge_out_left_top.png.meta",
-      "similarity": 49.76
+      "file": "script/game/ui/rankCmpt.ts",
+      "similarity": 49.79
     },
     {
       "file": "res/ui/Sprite/ui/close.png.meta",
+      "similarity": 49.76
+    },
+    {
+      "file": "res/ui/Sprite/rect/grid_edge_out_left_top.png.meta",
       "similarity": 49.76
     },
     {
@@ -599,11 +591,11 @@
       "similarity": 49.46
     },
     {
-      "file": "script/game/control/screenRayCmpt.ts",
+      "file": "res/ui/Sprite/tools/bomb.png.meta",
       "similarity": 49.43
     },
     {
-      "file": "res/ui/Sprite/tools/bomb.png.meta",
+      "file": "script/game/control/screenRayCmpt.ts",
       "similarity": 49.43
     },
     {
@@ -615,11 +607,11 @@
       "similarity": 49.38
     },
     {
-      "file": "res/ui/Sprite/ui/frame5.png.meta",
+      "file": "res/ui/Sprite/ui/second.png.meta",
       "similarity": 49.34
     },
     {
-      "file": "res/ui/Sprite/ui/second.png.meta",
+      "file": "res/ui/Sprite/ui/frame5.png.meta",
       "similarity": 49.34
     },
     {
@@ -655,11 +647,11 @@
       "similarity": 48.85
     },
     {
-      "file": "res/ui/Sprite/rect/grid_edge_line_left.png.meta",
+      "file": "res/ui/Sprite/rect/grid_edge_out_right_top.png.meta",
       "similarity": 48.7
     },
     {
-      "file": "res/ui/Sprite/rect/grid_edge_out_right_top.png.meta",
+      "file": "res/ui/Sprite/rect/grid_edge_line_left.png.meta",
       "similarity": 48.7
     },
     {
@@ -791,11 +783,11 @@
       "similarity": 42.94
     },
     {
-      "file": "script/core/subGameManager.ts.meta",
+      "file": "script/core/userInfo.ts.meta",
       "similarity": 42.85
     },
     {
-      "file": "script/core/userInfo.ts.meta",
+      "file": "script/core/subGameManager.ts.meta",
       "similarity": 42.85
     },
     {
@@ -809,6 +801,14 @@
     {
       "file": "res/ui/Sprite/acheck/homebtn.png.meta",
       "similarity": 42.32
+    },
+    {
+      "file": "res/oldui/wxagency/age.png.meta",
+      "similarity": 42.24
+    },
+    {
+      "file": "res/ui/Sprite/acheck/bg.png.meta",
+      "similarity": 42.18
     }
   ],
   "binary_md5_matches": [],
