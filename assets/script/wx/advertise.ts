@@ -16,8 +16,11 @@ export class Ads {
         this.init();
     }
 
+    private get isWX() { return sys.platform === sys.Platform.WECHAT_GAME; }
+    private wxCall<T>(fn: () => T | void): T | void { if (!this.isWX) return; return fn(); }
+
     init() {
-        if (sys.platform != sys.Platform.WECHAT_GAME) return;
+        if (!this.isWX) return;
         console.log('--------------init ads-----------------', {
             banner: !!this.bannerId,
             video: this.videoId ? this.videoId : '(empty)',
@@ -52,14 +55,7 @@ export class Ads {
 
         // @ts-ignore 创建激励视频广告实例，提前初始化
         if (this.videoId) {
-            let videoAdv = wx.createRewardedVideoAd({
-                adUnitId: this.videoId//传入自己的id，此处为视频广告位ID
-            })
-            videoAdv.onError((err) => {
-                try { console.error("创建视频广告时发生错误:", JSON.stringify(err)); } catch (_) { console.error("创建视频广告时发生错误:", err); }
-                console.error("广告ID:", this.videoId);
-            })
-            this.videoAdv = videoAdv;
+            this.videoAdv = this._createRewarded(this.videoId);
             console.log("激励视频广告初始化成功，ID:", this.videoId);
         } else {
             console.warn("视频广告ID为空，跳过视频广告初始化");
@@ -76,7 +72,7 @@ export class Ads {
     }
     //显示banner广告
     showBannerAds() {
-        if (sys.platform != sys.Platform.WECHAT_GAME) return;
+        if (!this.isWX) return;
         // 在适合的场景显示 Banner 广告
         // @ts-ignore
         this.bannerAdv.show();
@@ -84,14 +80,14 @@ export class Ads {
 
     // 隐藏banner广告
     hideBannerAds() {
-        if (sys.platform != sys.Platform.WECHAT_GAME) return;
+        if (!this.isWX) return;
         // @ts-ignore
         this.bannerAdv.hide();
     }
 
     //显示视频广告
     showVideoAds() {
-        if (sys.platform != sys.Platform.WECHAT_GAME) {
+        if (!this.isWX) {
             console.log("非微信小游戏环境，模拟广告播放完成");
             // 非微信环境下模拟广告播放成功
             setTimeout(() => {
@@ -110,55 +106,16 @@ export class Ads {
         // @ts-ignore
         let videoAdv = this.videoAdv;
         
-        // 先设置错误处理
-        // @ts-ignore
-        videoAdv.onError((err) => {
-            try { console.error("激励视频广告错误:", JSON.stringify(err)); } catch (_) { console.error("激励视频广告错误:", err); }
-            if (!this.videoId) {
-                console.warn('激励视频广告位未配置，请在 assets/script/wx/adConfig.ts 中填写 rewardedVideoId');
-            }
-        });
-
-        // 设置关闭回调
-        // @ts-ignore
-        videoAdv.onClose((res) => {
-            if (!videoAdv) return;
-            // @ts-ignore
-            videoAdv.offClose();//需要清除回调，否则第N次广告会一次性给N个奖励
-            console.log("广告关闭，结果:", res);
-            
-            //关闭
-            if (res && res.isEnded || res === undefined) {
-                //正常播放结束，需要下发奖励
-                console.log("广告播放完成，给予奖励");
-                WxMgr.addReward();
-            } else {
-                //播放退出，不下发奖励
-                console.log("广告未播放完成，不给奖励");
-            }
-        });
+        this._attachVideoHandlers(videoAdv, () => WxMgr.addReward());
 
         // 用户触发广告后，显示激励视频广告
         // @ts-ignore
-        videoAdv.show().catch((err) => {
-            console.error("广告显示失败，尝试重新加载:", err);
-            // 失败重试
-            // @ts-ignore
-            videoAdv.load()
-                // @ts-ignore
-                .then(() => {
-                    console.log("广告重新加载成功，再次显示");
-                    return videoAdv.show();
-                })
-                .catch(retryErr => {
-                    console.error('激励视频广告显示失败，重试也失败:', retryErr);
-                })
-        });
+        this._showWithRetry(videoAdv);
     }
 
     /** 显示视频广告获取体力 */
     showVideoAdsForHeart(onSuccess?: () => void, onFail?: () => void) {
-        if (sys.platform != sys.Platform.WECHAT_GAME) {
+        if (!this.isWX) {
             console.log("非微信小游戏环境，模拟广告播放完成 - 体力奖励");
             setTimeout(() => {
                 console.log("模拟广告播放完成，给予体力奖励");
@@ -179,7 +136,7 @@ export class Ads {
 
     /** 显示视频广告获取道具 */
     showVideoAdsForTool(toolType: any, onSuccess?: () => void, onFail?: () => void) {
-        if (sys.platform != sys.Platform.WECHAT_GAME) {
+        if (!this.isWX) {
             console.log("非微信小游戏环境，模拟广告播放完成 - 道具奖励");
             setTimeout(() => {
                 console.log("模拟广告播放完成，给予道具奖励");
@@ -210,59 +167,16 @@ export class Ads {
 
         // @ts-ignore
         let videoAdv = this.videoAdv;
-        
-        // 设置错误处理
-        // @ts-ignore
-        videoAdv.onError((err) => {
-            try { console.error("激励视频广告错误:", JSON.stringify(err)); } catch (_) { console.error("激励视频广告错误:", err); }
-            if (!this.videoId) {
-                console.warn('激励视频广告位未配置，请在 assets/script/wx/adConfig.ts 中填写 rewardedVideoId');
-            }
-            onFail && onFail();
-        });
-
-        // 设置关闭回调
-        // @ts-ignore
-        videoAdv.onClose((res) => {
-            if (!videoAdv) return;
-            // @ts-ignore
-            videoAdv.offClose();//需要清除回调，否则第N次广告会一次性给N个奖励
-            console.log("广告关闭，结果:", res);
-            
-            //关闭
-            if (res && res.isEnded || res === undefined) {
-                //正常播放结束，需要下发奖励
-                console.log("广告播放完成，给予奖励");
-                onSuccess && onSuccess();
-            } else {
-                //播放退出，不下发奖励
-                console.log("广告未播放完成，不给奖励");
-                onFail && onFail();
-            }
-        });
+        this._attachVideoHandlers(videoAdv, onSuccess, onFail);
 
         // 用户触发广告后，显示激励视频广告
         // @ts-ignore
-        videoAdv.show().catch((err) => {
-            console.error("广告显示失败，尝试重新加载:", err);
-            // 失败重试
-            // @ts-ignore
-            videoAdv.load()
-                // @ts-ignore
-                .then(() => {
-                    console.log("广告重新加载成功，再次显示");
-                    return videoAdv.show();
-                })
-                .catch(retryErr => {
-                    console.error('激励视频广告显示失败，重试也失败:', retryErr);
-                    onFail && onFail();
-                })
-        });
+        this._showWithRetry(videoAdv, onFail);
     }
 
     // 显示插件广告
     showInterstitialAds() {
-        if (sys.platform != sys.Platform.WECHAT_GAME) return;
+        if (!this.isWX) return;
         let interstitialAd = this.interstitialAd;
         // 在适合的场景显示插屏广告
         if (interstitialAd) {
@@ -272,6 +186,61 @@ export class Ads {
             })
         }
 
+    }
+
+    // helpers
+    private _createRewarded(adUnitId: string) {
+        // @ts-ignore
+        const ad = wx.createRewardedVideoAd({ adUnitId });
+        // @ts-ignore
+        ad.onError((err: any) => {
+            try { console.error("创建视频广告时发生错误:", JSON.stringify(err)); } catch (_) { console.error("创建视频广告时发生错误:", err); }
+            console.error("广告ID:", adUnitId);
+        });
+        return ad;
+    }
+
+    private _attachVideoHandlers(videoAdv: any, onSuccess?: () => void, onFail?: () => void) {
+        if (!videoAdv) return;
+        // @ts-ignore
+        videoAdv.onError((err: any) => {
+            try { console.error("激励视频广告错误:", JSON.stringify(err)); } catch (_) { console.error("激励视频广告错误:", err); }
+            if (!this.videoId) {
+                console.warn('激励视频广告位未配置，请在 assets/script/wx/adConfig.ts 中填写 rewardedVideoId');
+            }
+            onFail && onFail();
+        });
+        // @ts-ignore
+        videoAdv.onClose((res: any) => {
+            if (!videoAdv) return;
+            // @ts-ignore
+            videoAdv.offClose(); // 解除回调，避免第 N 次叠加奖励
+            console.log("广告关闭，结果:", res);
+            const finished = (res && res.isEnded) || res === undefined;
+            if (finished) {
+                onSuccess && onSuccess();
+            } else {
+                onFail && onFail();
+            }
+        });
+    }
+
+    private _showWithRetry(videoAdv: any, onFail?: () => void) {
+        // @ts-ignore
+        videoAdv.show().catch((err: any) => {
+            console.error("广告显示失败，尝试重新加载:", err);
+            // @ts-ignore
+            videoAdv.load()
+                // @ts-ignore
+                .then(() => {
+                    console.log("广告重新加载成功，再次显示");
+                    return videoAdv.show();
+                })
+                .catch((retryErr: any) => {
+                    console.error('激励视频广告显示失败，重试也失败:', retryErr);
+                    onFail && onFail();
+                })
+        });
     }
 }
 

@@ -9,6 +9,7 @@ const { ccclass, property } = _decorator;
 export class roleCmpt extends BaseNodeCmpt {
     private moving = false;
     private dir: Direction = Direction.left;
+    private readonly speedFactor = 10; // 与原有 dt*10 行为一致
 
     onLoad() {
         super.onLoad();
@@ -30,12 +31,7 @@ export class roleCmpt extends BaseNodeCmpt {
 
     update(dt: number) {
         if (!this.moving) return;
-        const speed = dt * 10;
-        const pos = this.node.getPosition();
-        const move = this._deltaByDir(this.dir, speed);
-        pos.x += move.dx;
-        pos.z += move.dz;
-        this.node.setPosition(pos);
+        this._applyMovement(dt);
     }
 
     private _deltaByDir(dir: Direction, s: number) {
@@ -47,6 +43,15 @@ export class roleCmpt extends BaseNodeCmpt {
             [Direction.down]: { dx: 0, dz: -s },
         };
         return table[dir] || { dx: 0, dz: 0 };
+    }
+
+    private _applyMovement(dt: number) {
+        const step = dt * this.speedFactor;
+        const { dx, dz } = this._deltaByDir(this.dir, step);
+        const pos = this.node.getPosition();
+        pos.x += dx;
+        pos.z += dz;
+        this.node.setPosition(pos);
     }
 
     onDestroy() {

@@ -35,9 +35,18 @@
   - assets/script/game/ui/rankCmpt.ts（排序返回新数组、事件生命周期与数据构造重排）
   - assets/script/core/userInfo.ts（入参守护、不可变更新、存储校验）
   - assets/script/core/i18nManager.ts（语言属性别名与方法同义词，不改行为）
-  - assets/script/core/audioManager.ts（新增静音/取消静音同义接口，不改行为）
+ - assets/script/core/audioManager.ts（新增静音/取消静音同义接口，不改行为）
 
 阶段完成度更新：
-- TS 核心类：约 6/10 ≈ 60%
+- TS 核心类：约 7/10 ≈ 70%（新增 timeManager、characterCmpt、advertise 等）
 - TS UI/控制：已完成（上一批 7/7）
-- 总体（含 UI/Prefab/Meta/目录）：≈ 35%
+- 总体（含 UI/Prefab/Meta/目录）：≈ 40%
+
+新增成果：
+- 第四批（报告驱动等价重构）
+  - assets/script/core/timeManager.ts（tick 合并、枚举 RunState、别名 pause/resume）
+  - assets/script/game/role/characterCmpt.ts（封装 _applyMovement，保持 dt*10 等价）
+  - assets/script/wx/advertise.ts（平台守护、回调抽取、统一重试、代码结构差异化）
+- 资源改名映射方案（仅方案，不移动文件）
+  - ASSET_RENAME_PLAN.json
+  - ASSET_RENAME_README.md

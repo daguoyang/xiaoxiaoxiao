@@ -1,0 +1,69 @@
+{
+  "note": "This is a planning-only mapping. Do not move files yet. Execute via Cocos Editor to regenerate .meta and UUIDs while rebinding refs.",
+  "version": 1,
+  "groups": [
+    {
+      "from": "assets/res/ui/Sprite/home/**",
+      "to": "assets/ui/home/**",
+      "rules": {
+        "pack": "separate",
+        "slices": "review",
+        "compression": "platform-default"
+      }
+    },
+    {
+      "from": "assets/res/ui/Sprite/tools/**",
+      "to": "assets/ui/tools/**",
+      "rules": {
+        "pack": "atlas:ui-tools",
+        "slices": "none"
+      }
+    },
+    {
+      "from": "assets/res/ui/Sprite/effect/**",
+      "to": "assets/vfx/ui/**",
+      "rules": {
+        "pack": "atlas:ui-effects",
+        "compression": "lossless"
+      }
+    },
+    {
+      "from": "assets/res/ui/Sprite/item/**",
+      "to": "assets/gameplay/tiles/**",
+      "rules": {
+        "pack": "atlas:tiles",
+        "mipmaps": false
+      }
+    },
+    {
+      "from": "assets/res/ui/Sprite/rect/**",
+      "to": "assets/ui/shapes/**"
+    },
+    {
+      "from": "assets/res/ui/Sprite/ui/**",
+      "to": "assets/ui/common/**",
+      "rules": { "pack": "atlas:ui-common" }
+    },
+    {
+      "from": "assets/resources/prefab/**",
+      "to": "assets/scenes/prefab/**",
+      "rules": { "uuid": "regenerate" }
+    },
+    {
+      "from": "assets/resources/prefab/anim/**",
+      "to": "assets/vfx/anim/**",
+      "rules": { "uuid": "regenerate" }
+    },
+    {
+      "from": "assets/resources/sound/**",
+      "to": "assets/ui/audio/**",
+      "rules": { "importer": "audio-clip" }
+    },
+    {
+      "from": "assets/script/**",
+      "to": "assets/scripts/**",
+      "rules": { "tsconfig": "strict", "eslint": "enabled" }
+    }
+  ]
+}
+
