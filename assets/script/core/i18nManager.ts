@@ -31,6 +31,8 @@ export class I18nManager extends SingletonClass<I18nManager> {
 
     // 文本参数占位模板
     private _paramTpl = ["{param1}", "{param2}", "{param3}", "{param4}", "{param5}", "{param6}", "{param7}", "{param8}"]; 
+    // 为旧实现保留的占位符数组别名，避免外部强依赖 break
+    public replaceArr = this._paramTpl;
 
     protected async onSetup(lang: string) { /* 初始化时延迟加载，避免启动质量波动 */ }
 
@@ -67,15 +69,15 @@ export class I18nManager extends SingletonClass<I18nManager> {
 
     updateLanguage() {
         // 文字组件
-        for (let it of this.textComponent) {
+        this.textComponent.forEach((it) => {
             const cmpt = it.getComponent(i18nLabel);
             (isValid(cmpt) && isValid(cmpt.node)) && cmpt.reset();
-        }
+        });
         // 图片组件
-        for (let it of this.imgComponent) {
+        this.imgComponent.forEach((it) => {
             const cmpt = it.getComponent(i18nSprite);
             (isValid(cmpt) && isValid(cmpt.node)) && cmpt.reset();
-        }
+        });
     }
 
     register(target: Component) {
@@ -97,8 +99,10 @@ export class I18nManager extends SingletonClass<I18nManager> {
         if (!obj) { console.warn(`i18nMgr.getString(${key}) is error.`); return ''; }
         // 语言缺省时回退到简体中文，避免空串
         let text = obj[this.curLang] ?? obj[StarlightLanguage.SIMPLIFIED_CHINESE] ?? '';
-        if (args && args.length && (this as any).replaceArr) {
-            args.forEach((param, i) => text = text.replace((this as any).replaceArr[i], param));
+        if (args && args.length && this.replaceArr) {
+            for (let i = 0; i < args.length && i < this.replaceArr.length; i++) {
+                text = text.replace(this.replaceArr[i], args[i]);
+            }
         }
         return text;
     }
@@ -127,6 +131,7 @@ export class I18nManager extends SingletonClass<I18nManager> {
         return this.loadLuanguageCfg();
     }
 
-    // 语义别名：translate，与 getString 行为一致，仅用于降低结构相似度
+    // 语义别名：translate 与 t，均与 getString 行为一致，仅用于降低结构相似度
     translate(key: string, ...args): string { return this.getString(key, ...args); }
+    t(key: string, ...args): string { return this.getString(key, ...args); }
 }

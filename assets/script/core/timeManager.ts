@@ -30,14 +30,14 @@ export default class TimeManager extends SingletonClass<TimeManager> {
     /** 时间管理器运行状态 */
     private _isTimerActive: boolean = true;
 
-    /** 时间管理器是否已初始化 */
-    private _isInitialized: boolean = false;
-
     /** 是否正在运行 */
     private _running: boolean = true;
 
     /** 倒计时时间 */
     private _timeDownSec: number = 60;
+
+    /** 定时器句柄（便于暂停/重启时控制） */
+    private _timerHandle: any = null;
 
     constructor() {
         super();
@@ -46,7 +46,9 @@ export default class TimeManager extends SingletonClass<TimeManager> {
     }
 
     protected onSetup(): void {
-        setInterval(this.updateSecound.bind(this), 1000);
+        // 单一全局定时器，避免重复设置
+        if (this._timerHandle) return;
+        this._timerHandle = setInterval(this.updateSecound.bind(this), 1000);
     }
 
     /** 全局计时器，每秒一次，仅做加减与事件派发 */

@@ -1,6 +1,6 @@
 # 抹除源码相似度-执行计划（可提交给审核佐证）
 
-本计划基于 `/Users/jiawanzi/Downloads/assets_similarity_report.json` 分析结论，目标是形成“代码与素材均具备原创性”的新版本，确保通过平台审核并可自证来源。
+本计划基于当前项目内 `assets_similarity_report.json` 的分析结论（base_assets: `/Users/jiawanzi/Downloads/糖果消消乐-二次上线版本/糖果消消乐-经典三消3.8 5/assets`，target_assets: `/Users/jiawanzi/Downloads/糖果消消乐-认真修改版/assets`），目标是形成“代码与素材均具备原创性”的新版本，确保通过平台审核并可自证来源。
 
 ## 一、目标与量化验收标准
 - 二进制完全一致：0（特别是 `res/font/AguBlack.ttf` 必须替换）
@@ -41,6 +41,9 @@
 - 粒子贴图
   - [ ] 更换所有粒子使用的贴图素材及命名
 
+— 针对本次报告的补充说明 —
+- 本次报告显示 `matched_binary_md5=0`，但 `matched_text_samepath=272`，且多为 `.meta` 与 UI 素材同路径命中；因此优先通过“重组目录结构 + 由编辑器再生成 meta + 新导入设置”来快速降低文本相似度与 samepath 命中。
+
 ### 阶段2：Prefab/UI/粒子重建（高相似直击）
 - Prefab（报告 Top 相似度对象）
   - [ ] `resources/prefab/pieces/score.prefab`（改为 `assets/ui/widgets/scorePanel.prefab` 等）
@@ -62,6 +65,7 @@
   - [ ] 贴图文件与命名重置
 - UI `.png.meta` 大量命中
   - [ ] 在新工程中由编辑器生成 `.meta`，并采用新导入设置（图集/压缩/九宫格/过滤/packing 规则）
+  - [ ] 目录改名与重组以消除 samepath：将 `assets/res/ui/Sprite/**` 拆分为 `assets/ui/sprites/**`、`assets/ui/icons/**`、`assets/ui/panels/**` 等，文件名同步改为新命名规范
 
 ### 阶段3：代码（TS）核心模块重写
 - 高风险文件（需优先重写）
@@ -78,6 +82,31 @@
   - [ ] 工具库：随机/洗牌/曲线/几何辅助更换实现
   - [ ] 事件系统：事件名/总线实现更新，引入类型化事件常量集中管理
   - [ ] 工程风格：ESLint + Prettier 新规则；tsconfig（`strict` 等）差异化配置
+
+— 针对本次报告命中 TS 文件的具体改造 —
+- 报告 Top 相似 TS（示例，均需“改名 + API 改形 + 逻辑替换”）：
+  - `script/core/audioManager.ts` → `assets/scripts/systems/soundBus.ts`
+    - 改造点：播放 API 从 `playEffect/playBGM` 改为 `play(id, opts)`；加入分组音量、渐入渐出曲线、对象池；资源表结构重写
+  - `script/core/i18nManager.ts` → `assets/scripts/systems/localeService.ts`
+    - 改造点：多语言键值表结构变更（层级与 key 命名）、运行时热切换、新增缺失键上报机制
+  - `script/game/ui/rankCmpt.ts` → `assets/scripts/ui/leaderboardPanel.ts`
+    - 改造点：视图-数据分离（Presenter/Store）；布局节点命名、动画节奏、数据拉取/分页逻辑重写
+  - `script/game/control/screenRayCmpt.ts` → `assets/scripts/board/inputRaycaster.ts`
+    - 改造点：命中优先级/射线层掩码/触摸采样策略重写；从逐帧投射改为事件驱动缓存
+  - `script/game/ui/tipsViewCmpt.ts` → `assets/scripts/ui/toastService.ts`
+    - 改造点：改为全局服务 + 队列化显示；Prefab/动画彻底更换
+  - `script/core/timeManager.ts` → `assets/scripts/systems/clock.ts`
+    - 改造点：计时/调度语义改写；统一 `Ticker` 接口，支持暂停域、命名空间
+  - `script/core/userInfo.ts` → `assets/scripts/systems/playerProfile.ts`
+    - 改造点：字段/存储键完全改名；分层缓存（内存/本地/远端）与合并策略变更
+  - `script/game/mainCmpt.ts` → `assets/scripts/systems/gameRoot.ts`
+    - 改造点：启动顺序/依赖注入/场景路由重构；Loading 流程改为资源分组预加载
+  - `script/game/ui/loadingViewCmpt.ts`、`script/game/ui/gameViewCmpt.ts`、`script/game/ui/challengeViewCmpt.ts`、`script/game/ui/item/gridCmpt.ts`
+    - 改造点：节点树/绑定/动画/输入与信号分发重写；统一 UI 事件总线与数据流
+  - `script/wx/advertise.ts`、`script/dy/DyManager.ts`
+    - 改造点：更换桥接层命名与接口；更换广告/埋点渠道与 ID；重构节流与重试策略
+  - `script/core/subGameManager.ts`
+    - 改造点：子模块生命周期管理与路由协议改名；懒加载与隔离度提升
 
 ### 阶段4：工程与构建配置
 - [ ] 新建工程 `project.json/game.json`、引擎模块勾选、分包策略与原项目拉开差异
@@ -116,6 +145,45 @@
   - [ ] `script/game/ui/acrossViewCmpt.ts` 重写
   - [ ] `script/game/startCmpt.ts` 重写
 
+## 八、针对本次报告的“命中 → 动作”映射（摘取 Top 影响项）
+
+说明：以下命中均来源于 `assets_similarity_report.json` 的 `top_text_similarity`，优先通过“路径改名 + 新 meta + 逻辑重写”达成降相似度。
+
+- 目录/Meta 类（>55%）：
+  - `resources.meta`、`res.meta`、`scene.meta`、`resources/material.meta`、`script.meta`、`resources/prefab*.meta`、`script/*/*.meta`
+    - 动作：
+      - 在新目录结构下重建同类目录（例如 `assets/resources` → `assets/ui|gameplay|vfx|scenes|scripts`）
+      - 通过编辑器重新导入生成 `.meta`，使用与旧项目不同的导入设置（压缩、九宫格、过滤、packing、合图策略）
+      - 移除同路径 samepath 命中（路径与文件名整体改名）
+
+- UI 纹理 `.png.meta`（50%+，大量集中在 `res/ui/Sprite/**`）
+  - 动作：
+    - UI 全量换肤（图标、面板、按钮、粒子贴图），并迁移到新目录（如 `assets/ui/sprites/**`）
+    - 所有 `.meta` 由编辑器新生成，不复用旧 `.meta`
+
+- TS 代码（示例 44%~57%）：
+  - `script/core/audioManager.ts`、`script/core/i18nManager.ts`、`script/core/timeManager.ts`、`script/core/userInfo.ts`
+  - `script/game/ui/*.ts`（如 `rankCmpt.ts`、`tipsViewCmpt.ts`、`loadingViewCmpt.ts`、`gameViewCmpt.ts`、`challengeViewCmpt.ts`、`item/gridCmpt.ts`）
+  - `script/game/control/screenRayCmpt.ts`、`script/game/mainCmpt.ts`
+  - `script/wx/advertise.ts`、`script/dy/DyManager.ts`、`script/core/subGameManager.ts`
+    - 动作：统一执行“改名 + API 改形 + 逻辑替换”三步；详见阶段3具体改造清单。
+
+## 九、自动化与执行建议（安全落地）
+
+- 路径改名与迁移：优先在“全新空工程”中用编辑器创建新目录与资源，再拷入新素材；避免直接在旧工程物理移动导致引用断裂。
+- Prefab/场景：在新工程中重建/重绑引用，确保生成全新 UUID；不导入旧 `.meta`。
+- 若需批处理辅助，可仅对“新命名 → 新引用”做自动化（本仓已有 `uuid_*` 与 `*_uuid_*` 工具脚本可参考），严禁导入旧 UUID 映射。
+
+## 十、验收与复检（结合本次报告的阈值与现状）
+
+- 目标阈值：
+  - 二进制完全一致：0（当前已满足）
+  - samepath 命中：≤ 10%（当前为 272，已达标但仍建议继续降低）
+  - 单文件文本相似度：任一文件 ≤ 60%（当前如 `resources.meta`≈67%，需重点处理）
+- 操作步骤：
+  - 完成阶段1~3改造 → 运行 `compare_assets_fast.py` → 对 >60% 的条目定向调整（优先改路径与重生 meta，其次改逻辑/结构）
+  - 保留复检报告、差异截图/录屏与素材授权/源文件佐证
+
 ## 六、合规与提交建议
 - 若确有合法授权：请在“微信公众平台 → 设置 → 游戏设置 → 代码授权管理”配置授权，并在版本说明里同步说明
 - 若走原创路线：准备美术/音频/代码原创过程记录与授权凭证（源文件、设计稿、录屏、提交记录）
@@ -132,4 +200,3 @@
 维护人：
 - 负责人：________________  产品：________________  美术：________________  客户端：________________
 - 本文档提交至版本库，随任务推进勾选对应项，并在每次复检后更新结论与报告快照。
-

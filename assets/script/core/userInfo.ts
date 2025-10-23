@@ -65,11 +65,8 @@ export class UserInfo extends SingletonClass<UserInfo> implements UserInfo {
     }
 
     evtLogin(data) {
-        this.pid = data.msg.user.pid;
-        console.log('-------------------- pid -------------------');
-        console.log('-------------------- pid -------------------');
-        console.log('-------------------- pid -------------------');
-        console.log(this.pid);
+        this.pid = data?.msg?.user?.pid ?? 0;
+        console.log('pid:', this.pid);
     }
 }//电子邮件zheliyo@qq.com
 //官网https://zheliyo.com

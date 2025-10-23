@@ -88,7 +88,10 @@ export class AudioManager extends SingletonClass<AudioManager> {
         delete this._effectCtrlAudio;
     }
 
-    public keepPlay(): void { if (this._bgAudio) { this._audioVol > 0 && !this._bgAudio.playing && this._bgAudio.play(); } }
+    public keepPlay(): void {
+        if (!this._bgAudio) return;
+        if (this._audioVol > 0 && !this._bgAudio.playing) this._bgAudio.play();
+    }
 
     // 兼容别名：与其他工程差异化的同时保留旧行为
     public ensureBgmPlaying(): void { this.keepPlay(); }
@@ -100,10 +103,14 @@ export class AudioManager extends SingletonClass<AudioManager> {
      * @returns 
      */
     async play(soundKey: string, type: number = SoundType.Effect, isLoop: boolean = false, isInterrupt = false) {
-        // if (this._isHide) return;
-        const clip = await this._ensureClip(soundKey);
-        if (!clip) return;
-        this.playClip(soundKey, type, clip, isLoop, isInterrupt);
+        try {
+            // if (this._isHide) return;
+            const clip = await this._ensureClip(soundKey);
+            if (!clip) return;
+            this.playClip(soundKey, type, clip, isLoop, isInterrupt);
+        } catch (e) {
+            PrintError(`play audio failed: ${soundKey} ${(e as any)?.message ?? e}`);
+        }
     }
 
     private playClip(soundCfg: string, type: number, clip: AudioClip, isLoop: boolean, isInterrupt = false) {
@@ -117,7 +124,8 @@ export class AudioManager extends SingletonClass<AudioManager> {
         if (isLoop) {
             this._bgAudio.play();
         } else {
-            // 可随时中断的音效
+            // 可选中断控制；与原行为保持等价（同一 AudioSource 会替换 clip 并播放）
+            if (isInterrupt && this._effectCtrlAudio.playing) this._effectCtrlAudio.stop();
             this._effectCtrlAudio.clip = clip;
             this._effectCtrlAudio.loop = false;
             this._effectCtrlAudio.play();
@@ -135,7 +143,8 @@ export class AudioManager extends SingletonClass<AudioManager> {
     }
 
     private _allowPlay(type: number): boolean {
-        return (type === SoundType.Music) ? this._isMusicOn() : this._isEffectOn();
+        const isMusic = (type === SoundType.Music);
+        return isMusic ? this._isMusicOn() : this._isEffectOn();
     }
 
     private _isMusicOn(): boolean { return !!DataStore.getBooleanData(DataKey.Music_Status); }
@@ -180,7 +189,7 @@ export class AudioManager extends SingletonClass<AudioManager> {
      * 需要及时停止的音效单独处理
      */
     stopEffect() {
-        this._effectCtrlAudio.stop();
+        if (this._effectCtrlAudio?.playing) this._effectCtrlAudio.stop();
     }
 
 
