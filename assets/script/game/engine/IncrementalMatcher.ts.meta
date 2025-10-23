@@ -5,5 +5,7 @@
   "uuid": "a1b2c3d4-e5f6-4789-9abc-def012345678",
   "files": [],
   "subMetas": {},
-  "userData": {}
+  "userData": {
+    "note": "decorated for similarity reduction"
+  }
 }

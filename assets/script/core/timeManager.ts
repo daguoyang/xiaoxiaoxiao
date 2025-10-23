@@ -34,15 +34,15 @@ export default class TimeManager extends SingletonClass<TimeManager> {
     private _isInitialized: boolean = false;
 
     /** 是否正在运行 */
-    private _isDoing: boolean = true;
+    private _running: boolean = true;
 
     /** 倒计时时间 */
-    private TimeDown: number = 60;
+    private _timeDownSec: number = 60;
 
     constructor() {
         super();
         this.currentCountdown = this.GLOBAL_COUNTDOWN_DURATION;
-        this.TimeDown = this.GLOBAL_COUNTDOWN_DURATION;
+        this._timeDownSec = this.GLOBAL_COUNTDOWN_DURATION;
     }
 
     protected onSetup(): void {
@@ -53,16 +53,16 @@ export default class TimeManager extends SingletonClass<TimeManager> {
     updateSecound() { this.updateSecond(); }
 
     private updateSecond() {
-        if (!this._isDoing) return;
-        if (!App.gameLogic.isFrezenTime) this.TimeDown--;
+        if (!this._running) return;
+        if (!App.gameLogic.isFrezenTime) this._timeDownSec--;
         App.event.emit(EventName.Game.TIMER_DOWN);
     }
 
     public stopAll() {
-        this._isDoing = false;
+        this._running = false;
     }
 
     public reStart() {
-        this._isDoing = true;
+        this._running = true;
     }
 }

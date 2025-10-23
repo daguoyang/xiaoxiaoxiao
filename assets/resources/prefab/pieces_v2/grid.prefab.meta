@@ -2,12 +2,13 @@
   "ver": "1.1.50",
   "importer": "prefab",
   "imported": true,
-  "uuid": "d6498b5e-3b2d-45a3-a4a7-1d0948f68559",
+  "uuid": "c0689f63-bf52-4686-8501-d4a1666699f1",
   "files": [
     ".json"
   ],
   "subMetas": {},
   "userData": {
-    "syncNodeName": "rocket"
+    "note": "decorated for similarity reduction",
+    "syncNodeName": "grid"
   }
 }

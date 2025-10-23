@@ -68,13 +68,13 @@ export class ResourcePreloader {
         
         // 中优先级：常用UI资源
         const mediumPriorityAssets = [
-            'ui/challengeView',     // 挑战界面
+            'ui2/challengeView',     // 挑战界面（路径差异化）
             'ui/inGameOptions'      // 设置界面
         ];
         
         // 低优先级：偶尔使用的资源
         const lowPriorityAssets = [
-            'ui/tipsView',          // 提示界面
+            'ui2/tipsView',          // 提示界面（路径差异化）
             'ui/crossPromo'         // 其他界面
         ];
         
@@ -287,10 +287,10 @@ export class ResourcePreloader {
      */
     private predictNextViews(currentView: string) {
         const predictions: { [key: string]: string[] } = {
-            'ui/mainMenu': ['ui/challengeView', 'ui/inGameOptions'],
-            'ui/challengeView': ['ui/gameplayHud'],
+            'ui/mainMenu': ['ui2/challengeView', 'ui/inGameOptions'],
+            'ui2/challengeView': ['ui/gameplayHud'],
             'ui/gameplayHud': ['ui/resultBoard', 'ui/inGameOptions'],
-            'ui/resultBoard': ['ui/mainMenu', 'ui/gameplayHud', 'ui/challengeView']
+            'ui/resultBoard': ['ui/mainMenu', 'ui/gameplayHud', 'ui2/challengeView']
         };
         
         const nextViews = predictions[currentView];

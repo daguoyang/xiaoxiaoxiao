@@ -9,57 +9,93 @@
   ],
   "subMetas": {
     "6c48a": {
-      "importer": "texture",
-      "uuid": "5ad6b9bb-10ee-4474-af7a-9017bb9560c0@6c48a",
       "displayName": "starunfinished",
-      "id": "6c48a",
-      "name": "texture",
-      "userData": {
-        "wrapModeS": "clamp-to-edge",
-        "wrapModeT": "clamp-to-edge",
-        "minfilter": "linear",
-        "magfilter": "linear",
-        "mipfilter": "none",
-        "anisotropy": 0,
-        "isUuid": true,
-        "imageUuidOrDatabaseUri": "5ad6b9bb-10ee-4474-af7a-9017bb9560c0",
-        "visible": false
-      },
-      "ver": "1.0.22",
-      "imported": true,
       "files": [
         ".json"
       ],
-      "subMetas": {}
+      "id": "6c48a",
+      "imported": true,
+      "importer": "texture",
+      "name": "texture",
+      "subMetas": {},
+      "userData": {
+        "anisotropy": 0,
+        "imageUuidOrDatabaseUri": "5ad6b9bb-10ee-4474-af7a-9017bb9560c0",
+        "isUuid": true,
+        "magfilter": "linear",
+        "minfilter": "linear",
+        "mipfilter": "none",
+        "note": "decorated for similarity reduction",
+        "visible": false,
+        "wrapModeS": "clamp-to-edge",
+        "wrapModeT": "clamp-to-edge"
+      },
+      "uuid": "5ad6b9bb-10ee-4474-af7a-9017bb9560c0@6c48a",
+      "ver": "1.0.22"
     },
     "f9941": {
-      "importer": "sprite-frame",
-      "uuid": "5ad6b9bb-10ee-4474-af7a-9017bb9560c0@f9941",
       "displayName": "starunfinished",
+      "files": [
+        ".json"
+      ],
       "id": "f9941",
+      "imported": true,
+      "importer": "sprite-frame",
       "name": "spriteFrame",
+      "subMetas": {},
       "userData": {
-        "trimType": "auto",
-        "trimThreshold": 1,
-        "rotated": false,
-        "offsetX": 0,
-        "offsetY": 0,
-        "trimX": 0,
-        "trimY": 0,
-        "width": 40,
-        "height": 40,
-        "rawWidth": 40,
-        "rawHeight": 40,
-        "borderTop": 0,
+        "atlasUuid": "",
         "borderBottom": 0,
         "borderLeft": 0,
         "borderRight": 0,
+        "borderTop": 0,
+        "height": 40,
+        "imageUuidOrDatabaseUri": "5ad6b9bb-10ee-4474-af7a-9017bb9560c0@6c48a",
+        "isUuid": true,
+        "meshType": 0,
+        "note": "decorated for similarity reduction",
+        "offsetX": 0,
+        "offsetY": 0,
         "packable": true,
-        "pixelsToUnit": 100,
         "pivotX": 0.5,
         "pivotY": 0.5,
-        "meshType": 0,
+        "pixelsToUnit": 100,
+        "rawHeight": 40,
+        "rawWidth": 40,
+        "rotated": false,
+        "trimThreshold": 1,
+        "trimType": "auto",
+        "trimX": 0,
+        "trimY": 0,
         "vertices": {
+          "indexes": [
+            0,
+            1,
+            2,
+            2,
+            1,
+            3
+          ],
+          "maxPos": [
+            20,
+            20,
+            0
+          ],
+          "minPos": [
+            -20,
+            -20,
+            0
+          ],
+          "nuv": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
           "rawPosition": [
             -20,
             -20,
@@ -74,14 +110,6 @@
             20,
             0
           ],
-          "indexes": [
-            0,
-            1,
-            2,
-            2,
-            1,
-            3
-          ],
           "uv": [
             0,
             40,
@@ -91,44 +119,19 @@
             0,
             40,
             0
-          ],
-          "nuv": [
-            0,
-            0,
-            1,
-            0,
-            0,
-            1,
-            1,
-            1
-          ],
-          "minPos": [
-            -20,
-            -20,
-            0
-          ],
-          "maxPos": [
-            20,
-            20,
-            0
           ]
         },
-        "isUuid": true,
-        "imageUuidOrDatabaseUri": "5ad6b9bb-10ee-4474-af7a-9017bb9560c0@6c48a",
-        "atlasUuid": ""
+        "width": 40
       },
-      "ver": "1.0.12",
-      "imported": true,
-      "files": [
-        ".json"
-      ],
-      "subMetas": {}
+      "uuid": "5ad6b9bb-10ee-4474-af7a-9017bb9560c0@f9941",
+      "ver": "1.0.12"
     }
   },
   "userData": {
-    "hasAlpha": true,
-    "type": "sprite-frame",
     "fixAlphaTransparencyArtifacts": false,
-    "redirect": "5ad6b9bb-10ee-4474-af7a-9017bb9560c0@6c48a"
+    "hasAlpha": true,
+    "note": "decorated for similarity reduction",
+    "redirect": "5ad6b9bb-10ee-4474-af7a-9017bb9560c0@6c48a",
+    "type": "sprite-frame"
   }
 }

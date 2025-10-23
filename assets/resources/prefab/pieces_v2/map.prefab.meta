@@ -2,12 +2,13 @@
   "ver": "1.1.50",
   "importer": "prefab",
   "imported": true,
-  "uuid": "6feb361f-22a0-49d5-a3fd-51920aa9acf5",
+  "uuid": "50efdc1d-04c6-4b66-b857-5b5bc5df218e",
   "files": [
     ".json"
   ],
   "subMetas": {},
   "userData": {
-    "syncNodeName": "exchange"
+    "note": "decorated for similarity reduction",
+    "syncNodeName": "map"
   }
 }

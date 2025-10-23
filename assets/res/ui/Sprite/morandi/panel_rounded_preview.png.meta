@@ -9,34 +9,36 @@
   ],
   "subMetas": {
     "6c48a": {
-      "importer": "texture",
-      "uuid": "663afb7a-b3c1-46b5-ac4d-f81949b4fe98@6c48a",
       "displayName": "panel_rounded_preview",
-      "id": "6c48a",
-      "name": "texture",
-      "userData": {
-        "wrapModeS": "repeat",
-        "wrapModeT": "repeat",
-        "minfilter": "linear",
-        "magfilter": "linear",
-        "mipfilter": "none",
-        "anisotropy": 0,
-        "isUuid": true,
-        "imageUuidOrDatabaseUri": "663afb7a-b3c1-46b5-ac4d-f81949b4fe98",
-        "visible": false
-      },
-      "ver": "1.0.22",
-      "imported": true,
       "files": [
         ".json"
       ],
-      "subMetas": {}
+      "id": "6c48a",
+      "imported": true,
+      "importer": "texture",
+      "name": "texture",
+      "subMetas": {},
+      "userData": {
+        "anisotropy": 0,
+        "imageUuidOrDatabaseUri": "663afb7a-b3c1-46b5-ac4d-f81949b4fe98",
+        "isUuid": true,
+        "magfilter": "linear",
+        "minfilter": "linear",
+        "mipfilter": "none",
+        "note": "decorated for similarity reduction",
+        "visible": false,
+        "wrapModeS": "repeat",
+        "wrapModeT": "repeat"
+      },
+      "uuid": "663afb7a-b3c1-46b5-ac4d-f81949b4fe98@6c48a",
+      "ver": "1.0.22"
     }
   },
   "userData": {
-    "hasAlpha": true,
-    "type": "texture",
     "fixAlphaTransparencyArtifacts": false,
-    "redirect": "663afb7a-b3c1-46b5-ac4d-f81949b4fe98@6c48a"
+    "hasAlpha": true,
+    "note": "decorated for similarity reduction",
+    "redirect": "663afb7a-b3c1-46b5-ac4d-f81949b4fe98@6c48a",
+    "type": "texture"
   }
 }

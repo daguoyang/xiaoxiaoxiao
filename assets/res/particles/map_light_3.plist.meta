@@ -9,78 +9,79 @@
   ],
   "subMetas": {},
   "userData": {
-    "totalParticles": 10,
-    "life": 0.73,
-    "lifeVar": 0.4,
-    "emissionRate": 13.698630136986301,
-    "duration": -1,
-    "srcBlendFactor": 770,
+    "angle": 87,
+    "angleVar": 50,
     "dstBlendFactor": 1,
-    "startColor": {
-      "_val": 4294967295,
-      "r": 255,
-      "g": 204,
-      "b": 51,
-      "a": 255
-    },
-    "startColorVar": {
-      "_val": 1560294230,
-      "r": 0,
-      "g": 38.25,
-      "b": 51,
-      "a": 25.5
-    },
+    "duration": -1,
+    "emissionRate": 13.698630136986301,
+    "emitterMode": 0,
     "endColor": {
       "_val": 16777215,
-      "r": 0,
-      "g": 0,
+      "a": 255,
       "b": 0,
-      "a": 255
+      "g": 0,
+      "r": 0
     },
     "endColorVar": {
       "_val": 3217920,
-      "r": 0,
-      "g": 0,
+      "a": 38.25,
       "b": 0,
-      "a": 38.25
+      "g": 0,
+      "r": 0
     },
-    "startSize": 7,
-    "startSizeVar": 10,
+    "endRadius": 0,
+    "endRadiusVar": 0,
     "endSize": 7,
     "endSizeVar": 0,
-    "positionType": 0,
-    "sourcePos": {
-      "x": 0,
-      "y": 0
-    },
-    "posVar": {
-      "x": 105,
-      "y": 40
-    },
-    "angle": 87,
-    "angleVar": 50,
-    "startSpin": 720,
-    "startSpinVar": 0,
     "endSpin": 0,
     "endSpinVar": 0,
-    "emitterMode": 0,
     "gravity": {
       "x": -6,
       "y": 65
     },
-    "speed": 43,
-    "speedVar": 5,
+    "life": 0.73,
+    "lifeVar": 0.4,
+    "note": "decorated for similarity reduction",
+    "posVar": {
+      "x": 105,
+      "y": 40
+    },
+    "positionType": 0,
     "radialAccel": 0,
     "radialAccelVar": 0,
-    "tangentialAccel": 0,
-    "tangentialAccelVar": 0,
-    "rotationIsDir": false,
-    "startRadius": 0,
-    "startRadiusVar": 0,
-    "endRadius": 0,
-    "endRadiusVar": 0,
     "rotatePerS": 0,
     "rotatePerSVar": 0,
-    "spriteFrameUuid": ""
+    "rotationIsDir": false,
+    "sourcePos": {
+      "x": 0,
+      "y": 0
+    },
+    "speed": 43,
+    "speedVar": 5,
+    "spriteFrameUuid": "",
+    "srcBlendFactor": 770,
+    "startColor": {
+      "_val": 4294967295,
+      "a": 255,
+      "b": 51,
+      "g": 204,
+      "r": 255
+    },
+    "startColorVar": {
+      "_val": 1560294230,
+      "a": 25.5,
+      "b": 51,
+      "g": 38.25,
+      "r": 0
+    },
+    "startRadius": 0,
+    "startRadiusVar": 0,
+    "startSize": 7,
+    "startSizeVar": 10,
+    "startSpin": 720,
+    "startSpinVar": 0,
+    "tangentialAccel": 0,
+    "tangentialAccelVar": 0,
+    "totalParticles": 10
   }
 }

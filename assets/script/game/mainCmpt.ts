@@ -11,7 +11,7 @@ const { ccclass, property } = _decorator;
 @ccclass('mainCmpt')
 export class mainCmpt extends BaseNodeCmpt {
     @property(Node)
-    canvase: Node = null;
+    canvasNodeRef: Node = null;
     
     onLoad() {
         super.onLoad();
@@ -26,15 +26,15 @@ export class mainCmpt extends BaseNodeCmpt {
      */
     private getCanvasNode(): Node {
         // 优先使用绑定节点，其次回退到场景根节点
-        if (this.canvase) return this.canvase;
+        if (this.canvasNodeRef) return this.canvasNodeRef;
         let current = this.node;
         while (current.parent) current = current.parent;
         return current;
     }
 
     addEvent() {
-        input.on(Input.EventType.KEY_DOWN, this.evtKeyDown, this);
-        input.on(Input.EventType.KEY_UP, this.evtKeyUp, this);
+        input.on(Input.EventType.KEY_DOWN, this.onKeyDown, this);
+        input.on(Input.EventType.KEY_UP, this.onKeyUp, this);
     }
 
     initView() {
@@ -43,7 +43,7 @@ export class mainCmpt extends BaseNodeCmpt {
         App.view.openView(ViewName.Single.eLoadingView);
     }
 
-    evtKeyDown(key: EventKeyboard) {
+    onKeyDown(key: EventKeyboard) {
         // WASD → 方向事件
         const K = key.keyCode;
         if (K == 68) App.event.emit(EventName.Game.Move, Direction.right);
@@ -52,7 +52,7 @@ export class mainCmpt extends BaseNodeCmpt {
         if (K == 83) App.event.emit(EventName.Game.Move, Direction.down);
     }
 
-    evtKeyUp(key: EventKeyboard) {
+    onKeyUp(key: EventKeyboard) {
         App.event.emit(EventName.Game.EndMove);
     }
 

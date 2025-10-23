@@ -33,7 +33,7 @@ export namespace ViewName {
         /** 游戏中的设置 */
         esettingGameView = 'ui/inGameOptions',
         /**  模式选择 */
-        eChallengeView = 'ui/challengeView',
+        eChallengeView = 'ui2/challengeView',
         /** 新手引导 */
         eGuideView = 'ui/guideView',
         eAcrossView = 'ui/crossPromo',
@@ -44,7 +44,7 @@ export namespace ViewName {
         /** 提示框 */
         eAlert = 'common/alertView',
         /** 飘字提示 */
-        eMsg = 'ui/tipsView',
+        eMsg = 'ui2/tipsView',
     }
 
     export enum Pieces {

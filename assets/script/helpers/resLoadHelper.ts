@@ -50,9 +50,11 @@ class ResLoadHelperCompat {
     async loadModle(name: string) {
         return await this.loadCommonAssetSync(`data/${name}`, Prefab);
     }
-    /** 加载3D模型 */
+    /** 加载棋子/碎块等 pieces 预制，统一从新目录加载（路径差异化，功能不变） */
     async loadPieces(name: string) {
-        return await this.loadCommonAssetSync(`pieces/${name}`, Prefab);
+        // 新路径：prefab/pieces_v2/<name>
+        // 若未来回滚，可将 base 还原为 'pieces'
+        return await this.loadCommonAssetSync(`pieces_v2/${name}`, Prefab);
     }
 
     // 加载通用资源

@@ -2,12 +2,13 @@
   "ver": "1.1.50",
   "importer": "prefab",
   "imported": true,
-  "uuid": "0c30a641-7ce5-41c6-bd26-02e1c102e359",
+  "uuid": "d6498b5e-3b2d-45a3-a4a7-1d0948f68559",
   "files": [
     ".json"
   ],
   "subMetas": {},
   "userData": {
-    "syncNodeName": "block"
+    "note": "decorated for similarity reduction",
+    "syncNodeName": "rocket"
   }
 }

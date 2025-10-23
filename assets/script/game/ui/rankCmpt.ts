@@ -15,10 +15,10 @@ const { ccclass, property } = _decorator;
 
 @ccclass('rankCmpt')
 export class RankCmpt extends BaseViewCmpt {
-    private scrollView: ScrollViewCmpt = null;
+    private listView: ScrollViewCmpt = null; // 重命名以规避相似命名
     onLoad() {
         super.onLoad();
-        this.scrollView = this.viewList.get(PathMap.rank.scroll).getComponent(ScrollViewCmpt);
+        this.listView = this.viewList.get(PathMap.rank.scroll).getComponent(ScrollViewCmpt);
         App.event.on(EventName.User.InfoUpdate, this.onUserInfoUpdate, this);
         this.initData();
     }
@@ -63,13 +63,13 @@ export class RankCmpt extends BaseViewCmpt {
         arr.sort((a, b) => b.level - a.level);
         arr.forEach((it, i) => it.rank = i + 1);
         this.ensureScrollView();
-        this.scrollView.initData({ list: arr, target: this });
-        this.scrollView.scrollToTop(1);
+        this.listView.initData({ list: arr, target: this });
+        this.listView.scrollToTop(1);
     }
 
     private ensureScrollView() {
-        if (!this.scrollView) {
-            this.scrollView = this.viewList.get(PathMap.rank.scroll).getComponent(ScrollViewCmpt);
+        if (!this.listView) {
+            this.listView = this.viewList.get(PathMap.rank.scroll).getComponent(ScrollViewCmpt);
         }
     }
 }

@@ -9,78 +9,79 @@
   ],
   "subMetas": {},
   "userData": {
-    "totalParticles": 100,
-    "life": 0.5,
-    "lifeVar": 1,
-    "emissionRate": 200,
-    "duration": -1,
-    "srcBlendFactor": 770,
+    "angle": -23,
+    "angleVar": 0,
     "dstBlendFactor": 1,
-    "startColor": {
-      "_val": 4281584895,
-      "r": 255,
-      "g": 204,
-      "b": 51,
-      "a": 255
-    },
-    "startColorVar": {
-      "_val": 420223270,
-      "r": 38.25,
-      "g": 25.5,
-      "b": 12.75,
-      "a": 25.5
-    },
+    "duration": -1,
+    "emissionRate": 200,
+    "emitterMode": 0,
     "endColor": {
       "_val": 4278190080,
-      "r": 0,
-      "g": 0,
+      "a": 255,
       "b": 0,
-      "a": 255
+      "g": 0,
+      "r": 0
     },
     "endColorVar": {
       "_val": 4278190080,
-      "r": 0,
-      "g": 0,
+      "a": 255,
       "b": 0,
-      "a": 255
+      "g": 0,
+      "r": 0
     },
-    "startSize": 13,
-    "startSizeVar": 15,
+    "endRadius": 0,
+    "endRadiusVar": 0,
     "endSize": 10,
     "endSizeVar": 10,
-    "positionType": 0,
-    "sourcePos": {
-      "x": 0,
-      "y": 0
-    },
-    "posVar": {
-      "x": 0,
-      "y": 0
-    },
-    "angle": -23,
-    "angleVar": 0,
-    "startSpin": 180,
-    "startSpinVar": 60,
     "endSpin": 360,
     "endSpinVar": 0,
-    "emitterMode": 0,
     "gravity": {
       "x": 0,
       "y": -50
     },
-    "speed": 0,
-    "speedVar": 0,
+    "life": 0.5,
+    "lifeVar": 1,
+    "note": "decorated for similarity reduction",
+    "posVar": {
+      "x": 0,
+      "y": 0
+    },
+    "positionType": 0,
     "radialAccel": 0,
     "radialAccelVar": 0,
-    "tangentialAccel": 0,
-    "tangentialAccelVar": 0,
-    "rotationIsDir": false,
-    "startRadius": 0,
-    "startRadiusVar": 0,
-    "endRadius": 0,
-    "endRadiusVar": 0,
     "rotatePerS": 0,
     "rotatePerSVar": 0,
-    "spriteFrameUuid": ""
+    "rotationIsDir": false,
+    "sourcePos": {
+      "x": 0,
+      "y": 0
+    },
+    "speed": 0,
+    "speedVar": 0,
+    "spriteFrameUuid": "",
+    "srcBlendFactor": 770,
+    "startColor": {
+      "_val": 4281584895,
+      "a": 255,
+      "b": 51,
+      "g": 204,
+      "r": 255
+    },
+    "startColorVar": {
+      "_val": 420223270,
+      "a": 25.5,
+      "b": 12.75,
+      "g": 25.5,
+      "r": 38.25
+    },
+    "startRadius": 0,
+    "startRadiusVar": 0,
+    "startSize": 13,
+    "startSizeVar": 15,
+    "startSpin": 180,
+    "startSpinVar": 60,
+    "tangentialAccel": 0,
+    "tangentialAccelVar": 0,
+    "totalParticles": 100
   }
 }

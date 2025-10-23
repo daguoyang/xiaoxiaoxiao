@@ -2,12 +2,13 @@
   "ver": "1.1.50",
   "importer": "prefab",
   "imported": true,
-  "uuid": "c0689f63-bf52-4686-8501-d4a1666699f1",
+  "uuid": "0c30a641-7ce5-41c6-bd26-02e1c102e359",
   "files": [
     ".json"
   ],
   "subMetas": {},
   "userData": {
-    "syncNodeName": "grid"
+    "note": "decorated for similarity reduction",
+    "syncNodeName": "block"
   }
 }

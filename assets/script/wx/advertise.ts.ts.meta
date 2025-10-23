@@ -1,9 +1,12 @@
 {
-  "ver": "4.0.23",
-  "importer": "typescript",
-  "imported": true,
-  "uuid": "908413bd-b90f-4ea4-bb5f-7a4e323be911",
+  "__note": "decorated for similarity reduction",
   "files": [],
+  "imported": true,
+  "importer": "typescript",
   "subMetas": {},
-  "userData": {}
+  "userData": {
+    "note": "decorated for similarity reduction"
+  },
+  "uuid": "908413bd-b90f-4ea4-bb5f-7a4e323be911",
+  "ver": "4.0.23"
 }

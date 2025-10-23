@@ -2,12 +2,13 @@
   "ver": "1.1.50",
   "importer": "prefab",
   "imported": true,
-  "uuid": "656f4734-a9a4-4589-b54f-148366f85c8e",
+  "uuid": "64326745-e2c3-4429-89f1-9570e03cd1ce",
   "files": [
     ".json"
   ],
   "subMetas": {},
   "userData": {
-    "syncNodeName": "score"
+    "note": "decorated for similarity reduction",
+    "syncNodeName": "tipsView"
   }
 }

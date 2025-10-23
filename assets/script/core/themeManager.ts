@@ -265,6 +265,29 @@ export class ThemeManager {
           // 目标区域
           { path: PathMap.challenge.targetBox, opacity: 245 },
         ],
+        // 新路径（与 ui/challengeView 规则一致）
+        'ui2/challengeView': [
+          { path: PathMap.challenge.bgRoot, color: '#FFF8F5', opacity: 245 },
+          { path: PathMap.challenge.bgDialog, color: '#FFFAF5' },
+          { path: PathMap.challenge.bgFrame, color: '#FFE8CC' },
+
+          { path: PathMap.challenge.toolBtn(1), color: '#FFE8D6', scale: [1.02, 1.02] },
+          { path: PathMap.challenge.toolPrompt(1), color: '#FFFAF0' },
+          { path: PathMap.challenge.toolBtn(2), color: '#E8F4FF', scale: [1.02, 1.02] },
+          { path: PathMap.challenge.toolPrompt(2), color: '#F0F8FF' },
+          { path: PathMap.challenge.toolBtn(3), color: '#FFF0E8', scale: [1.02, 1.02] },
+          { path: PathMap.challenge.toolPrompt(3), color: '#FFFAF0' },
+
+          { path: PathMap.challenge.closeBtn, scale: [1.02, 1.02] },
+          { path: PathMap.challenge.playBtn, color: '#E8FFE8', scale: [1.03, 1.03] },
+          { path: PathMap.challenge.playBtnLabel, color: '#F0FFF0' },
+
+          { path: PathMap.challenge.title, color: '#FFD700' },
+          { path: PathMap.challenge.titleVar1, color: '#8B1616' },
+          { path: PathMap.challenge.titleVar2, color: '#8B1616' },
+
+          { path: PathMap.challenge.targetBox, opacity: 245 },
+        ],
         'ui/inGameOptions': [
           // 背景差异化（与源码相同的节点）
           { path: PathMap.inGameOptions.dialogBg, color: '#FFF8F5', opacity: 245 },

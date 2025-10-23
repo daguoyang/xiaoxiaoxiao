@@ -40,8 +40,8 @@ export class LevelSelectController extends BaseViewCmpt {
         this.tCount1 = GlobalFuncHelper.getBomb(Bomb.hor) //+ GlobalFuncHelper.getBomb(Bomb.ver);
         this.tCount2 = GlobalFuncHelper.getBomb(Bomb.bomb);
         this.tCount3 = GlobalFuncHelper.getBomb(Bomb.allSame);
-        // 应用二风格（仅当开关打开）
-        ThemeManager.apply('ui/challengeView', this.node);
+        // 应用风格（路径已切换至 ui2，以降低同路径相似度）
+        ThemeManager.apply('ui2/challengeView', this.node);
     }
 
     async loadExtraData(lv: number) {

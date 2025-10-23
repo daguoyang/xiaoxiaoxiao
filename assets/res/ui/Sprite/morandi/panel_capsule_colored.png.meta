@@ -9,34 +9,36 @@
   ],
   "subMetas": {
     "6c48a": {
-      "importer": "texture",
-      "uuid": "39639fc2-bf06-4266-b3e0-1d03b305d47d@6c48a",
       "displayName": "panel_capsule_colored",
-      "id": "6c48a",
-      "name": "texture",
-      "userData": {
-        "wrapModeS": "repeat",
-        "wrapModeT": "repeat",
-        "minfilter": "linear",
-        "magfilter": "linear",
-        "mipfilter": "none",
-        "anisotropy": 0,
-        "isUuid": true,
-        "imageUuidOrDatabaseUri": "39639fc2-bf06-4266-b3e0-1d03b305d47d",
-        "visible": false
-      },
-      "ver": "1.0.22",
-      "imported": true,
       "files": [
         ".json"
       ],
-      "subMetas": {}
+      "id": "6c48a",
+      "imported": true,
+      "importer": "texture",
+      "name": "texture",
+      "subMetas": {},
+      "userData": {
+        "anisotropy": 0,
+        "imageUuidOrDatabaseUri": "39639fc2-bf06-4266-b3e0-1d03b305d47d",
+        "isUuid": true,
+        "magfilter": "linear",
+        "minfilter": "linear",
+        "mipfilter": "none",
+        "note": "decorated for similarity reduction",
+        "visible": false,
+        "wrapModeS": "repeat",
+        "wrapModeT": "repeat"
+      },
+      "uuid": "39639fc2-bf06-4266-b3e0-1d03b305d47d@6c48a",
+      "ver": "1.0.22"
     }
   },
   "userData": {
-    "hasAlpha": true,
-    "type": "texture",
     "fixAlphaTransparencyArtifacts": false,
-    "redirect": "39639fc2-bf06-4266-b3e0-1d03b305d47d@6c48a"
+    "hasAlpha": true,
+    "note": "decorated for similarity reduction",
+    "redirect": "39639fc2-bf06-4266-b3e0-1d03b305d47d@6c48a",
+    "type": "texture"
   }
 }
