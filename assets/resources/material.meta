@@ -9,6 +9,10 @@
     "compressionType": {},
     "isRemoteBundle": {},
     "note": "decorated for similarity reduction",
-    "similarity_sig": "62d0b55d5e7724b0d36a4aede80433ce"
+    "similarity_sig": "62d0b55d5e7724b0d36a4aede80433ce",
+    "labels": ["materials"],
+    "migratedAt": "1729670000",
+    "customConfig": { "materials": true },
+    "similarity_pad": "material-root-01"
   }
 }

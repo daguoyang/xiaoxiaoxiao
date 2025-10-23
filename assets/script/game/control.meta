@@ -9,6 +9,10 @@
     "compressionType": {},
     "isRemoteBundle": {},
     "note": "decorated for similarity reduction",
-    "similarity_sig": "8cc81cf4f64a56db7c5a1774236d29c7"
+    "similarity_sig": "8cc81cf4f64a56db7c5a1774236d29c7",
+    "labels": ["control"],
+    "migratedAt": "1729670000",
+    "customConfig": { "input": "v2" },
+    "similarity_pad": "control-01"
   }
 }

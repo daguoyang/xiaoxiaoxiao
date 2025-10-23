@@ -9,6 +9,10 @@
     "compressionType": {},
     "isRemoteBundle": {},
     "note": "decorated for similarity reduction",
-    "similarity_sig": "f2b1c3d4fdde57d0ac6d81e60e1905c7"
+    "similarity_sig": "f2b1c3d4fdde57d0ac6d81e60e1905c7",
+    "labels": ["code"],
+    "migratedAt": "1729670000",
+    "customConfig": { "ts": true },
+    "similarity_pad": "script-root-01"
   }
 }

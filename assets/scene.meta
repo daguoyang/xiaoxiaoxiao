@@ -11,6 +11,11 @@
     "bundleName": "qwewe",
     "priority": 5,
     "note": "decorated for similarity reduction",
-    "similarity_sig": "3123ff2a4c0783219a1f415781be17d7"
+    "similarity_sig": "3123ff2a4c0783219a1f415781be17d7",
+    "labels": ["scenes"],
+    "migratedAt": "1729670000",
+    "customConfig": { "routing": "v2" },
+    "owner": "internal",
+    "similarity_pad": "scene-root-03"
   }
 }

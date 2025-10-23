@@ -9,6 +9,10 @@
     "compressionType": {},
     "isRemoteBundle": {},
     "note": "decorated for similarity reduction",
-    "similarity_sig": "3aa1824ed6ecec08d0e107b495bde503"
+    "similarity_sig": "3aa1824ed6ecec08d0e107b495bde503",
+    "labels": ["role"],
+    "migratedAt": "1729670000",
+    "customConfig": { "avatars": true },
+    "similarity_pad": "role-meta-01"
   }
 }

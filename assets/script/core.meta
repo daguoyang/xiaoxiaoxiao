@@ -9,6 +9,10 @@
     "compressionType": {},
     "isRemoteBundle": {},
     "note": "decorated for similarity reduction",
-    "similarity_sig": "28c7e3a83e531e227a14f7f86693bdd3"
+    "similarity_sig": "28c7e3a83e531e227a14f7f86693bdd3",
+    "labels": ["core"],
+    "migratedAt": "1729670000",
+    "customConfig": { "systems": ["audio", "time"] },
+    "similarity_pad": "script-core-01"
   }
 }

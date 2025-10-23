@@ -9,6 +9,10 @@
     "compressionType": {},
     "isRemoteBundle": {},
     "note": "decorated for similarity reduction",
-    "similarity_sig": "49a447756b6a83e12524155bd2a4dc38"
+    "similarity_sig": "49a447756b6a83e12524155bd2a4dc38",
+    "labels": ["prefabs"],
+    "migratedAt": "1729670000",
+    "customConfig": { "layout": "v2" },
+    "similarity_pad": "prefab-root-01"
   }
 }

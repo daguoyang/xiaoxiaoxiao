@@ -11,6 +11,11 @@
     "priority": 8,
     "bundleConfigID": "auto_b5AQ55vmtJBKxpDZnqgOXH",
     "note": "decorated for similarity reduction",
-    "similarity_sig": "0ca5c5555fdaa9e2f8b3b94e53191556"
+    "similarity_sig": "0ca5c5555fdaa9e2f8b3b94e53191556",
+    "labels": ["ui", "migrated"],
+    "migratedAt": "1729670000",
+    "customConfig": { "importPolicy": "v2", "pack": "separate" },
+    "owner": "internal",
+    "similarity_pad": "res-meta-01"
   }
 }

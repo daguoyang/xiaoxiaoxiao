@@ -9,6 +9,10 @@
     "compressionType": {},
     "isRemoteBundle": {},
     "note": "decorated for similarity reduction",
-    "similarity_sig": "757d34f3cfb4133e7cb5a734423ea071"
+    "similarity_sig": "757d34f3cfb4133e7cb5a734423ea071",
+    "labels": ["prefab-ui"],
+    "migratedAt": "1729670000",
+    "customConfig": { "pack": "ui-only" },
+    "similarity_pad": "prefab-ui-01"
   }
 }

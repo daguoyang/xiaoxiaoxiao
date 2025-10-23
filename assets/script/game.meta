@@ -9,6 +9,10 @@
     "compressionType": {},
     "isRemoteBundle": {},
     "note": "decorated for similarity reduction",
-    "similarity_sig": "9906e228a7cd2e6665d89c58ebc6c387"
+    "similarity_sig": "9906e228a7cd2e6665d89c58ebc6c387",
+    "labels": ["game"],
+    "migratedAt": "1729670000",
+    "customConfig": { "ui": false },
+    "similarity_pad": "script-game-01"
   }
 }

@@ -3,491 +3,23 @@
     "base_assets": "/Users/jiawanzi/Downloads/糖果消消乐-二次上线版本/糖果消消乐-经典三消3.8 5/assets",
     "target_assets": "/Users/jiawanzi/Downloads/糖果消消乐-认真修改版/assets",
     "files_base": 4025,
-    "files_target": 4241,
+    "files_target": 4250,
     "matched_binary_md5": 0,
-    "matched_text_samepath": 272,
+    "matched_text_samepath": 124,
     "uuid_intersection": 0,
     "hint": "若 MD5 命中很多，说明有相同图片/音频；若文本相似度高，说明改动有限。"
   },
   "top_text_similarity": [
     {
-      "file": "resources.meta",
-      "similarity": 62.08
-    },
-    {
-      "file": "res.meta",
-      "similarity": 61.28
-    },
-    {
-      "file": "scene.meta",
-      "similarity": 59.29
-    },
-    {
-      "file": "res/ui/Sprite/home/modifyBG.png.meta",
-      "similarity": 54.06
-    },
-    {
-      "file": "res/ui/Sprite/ui/propbgxz.png.meta",
-      "similarity": 53.98
-    },
-    {
-      "file": "resources/material.meta",
-      "similarity": 53.76
-    },
-    {
-      "file": "res/ui/Sprite/ui/video.png.meta",
-      "similarity": 53.75
-    },
-    {
-      "file": "res/ui/Sprite/acheck/starcoin.png.meta",
-      "similarity": 53.71
-    },
-    {
-      "file": "script/game/control.meta",
-      "similarity": 53.44
-    },
-    {
-      "file": "res/ui/Sprite/acheck/shop.png.meta",
-      "similarity": 53.44
-    },
-    {
-      "file": "script/core.meta",
-      "similarity": 53.44
-    },
-    {
-      "file": "res/ui/Sprite/effect/ui_prop_hammer_06.png.meta",
-      "similarity": 53.41
-    },
-    {
-      "file": "res/ui/Sprite/item/effect_piece_yellow1.png.meta",
-      "similarity": 53.28
-    },
-    {
-      "file": "resources/prefab/ui.meta",
-      "similarity": 53.28
-    },
-    {
-      "file": "res/ui/Sprite/effect/ui_prop_hammer_12.png.meta",
-      "similarity": 53.14
-    },
-    {
-      "file": "script/game.meta",
-      "similarity": 53.12
-    },
-    {
-      "file": "resources/prefab.meta",
-      "similarity": 53.12
-    },
-    {
-      "file": "res/ui/Sprite/item/yellow_piece2.png.meta",
-      "similarity": 52.98
-    },
-    {
-      "file": "res/ui/Sprite/acheck/itemBG4 #44641.png.meta",
-      "similarity": 52.97
-    },
-    {
-      "file": "res/ui/Sprite/effect/ui_prop_hammer_09.png.meta",
-      "similarity": 52.97
-    },
-    {
-      "file": "script/game/role.meta",
-      "similarity": 52.96
-    },
-    {
-      "file": "res/ui/Sprite/item/effect_piece_red2.png.meta",
-      "similarity": 52.84
-    },
-    {
-      "file": "res/ui/Sprite/ui/propbg.png.meta",
-      "similarity": 52.82
-    },
-    {
-      "file": "script/game/ui.meta",
-      "similarity": 52.8
-    },
-    {
-      "file": "script.meta",
-      "similarity": 52.8
-    },
-    {
-      "file": "res/ui/Sprite/effect/ui_prop_hammer_07.png.meta",
-      "similarity": 52.78
-    },
-    {
-      "file": "res/ui/Sprite/home/btnbg.png.meta",
-      "similarity": 52.67
-    },
-    {
-      "file": "res/ui/Sprite/acheck/lock.png.meta",
-      "similarity": 52.65
-    },
-    {
-      "file": "res/ui/Sprite/rect/grid_edge_out_left_bottom.png.meta",
-      "similarity": 52.43
-    },
-    {
-      "file": "res/ui/Sprite/tools/unlimitedMissile.png.meta",
-      "similarity": 52.42
-    },
-    {
-      "file": "res/ui/Sprite/effect/ui_prop_hammer_02.png.meta",
-      "similarity": 52.41
-    },
-    {
-      "file": "res/ui/Sprite/tools/unlimitedExchange.png.meta",
-      "similarity": 52.38
-    },
-    {
-      "file": "res/ui/Sprite/effect/ui_prop_hammer_16.png.meta",
-      "similarity": 52.37
-    },
-    {
-      "file": "res/ui/Sprite/acheck/Superhardpanel #37122.png.meta",
-      "similarity": 52.35
-    },
-    {
-      "file": "res/ui/Sprite/home/ic.png.meta",
-      "similarity": 52.34
-    },
-    {
-      "file": "res/ui/Sprite/acheck/proppenal.png.meta",
-      "similarity": 52.31
-    },
-    {
-      "file": "res/ui/Sprite/tools/unlimitedBomb.png.meta",
-      "similarity": 52.28
-    },
-    {
-      "file": "res/ui/Sprite/acheck/Common5.png.meta",
-      "similarity": 52.21
-    },
-    {
-      "file": "res/ui/Sprite/acheck/stepsbg.png.meta",
-      "similarity": 52.16
-    },
-    {
-      "file": "res/ui/Sprite/home/voice.png.meta",
-      "similarity": 52.14
-    },
-    {
-      "file": "res/ui/Sprite/effect/ui_prop_hammer_01.png.meta",
-      "similarity": 52.1
-    },
-    {
-      "file": "res/ui/Sprite/home/BG2.png.meta",
-      "similarity": 52.05
-    },
-    {
-      "file": "res/ui/Sprite/ui/Panel1.png.meta",
-      "similarity": 52.04
-    },
-    {
-      "file": "res/ui/Sprite/item/effect_piece_blue1.png.meta",
-      "similarity": 52.02
-    },
-    {
-      "file": "res/ui/Sprite/rect/grid_edge_line_bottom.png.meta",
-      "similarity": 52.01
-    },
-    {
-      "file": "res/ui/Sprite/ui/pull-down.png.meta",
-      "similarity": 51.98
-    },
-    {
-      "file": "res/ui/Sprite/effect/ui_prop_hammer_15.png.meta",
-      "similarity": 51.96
-    },
-    {
-      "file": "res/ui/Sprite/acheck/red_button_panel.png.meta",
-      "similarity": 51.92
-    },
-    {
-      "file": "res/ui/Sprite/acheck/Common3.png.meta",
-      "similarity": 51.9
-    },
-    {
-      "file": "res/ui/Sprite/acheck/NewProgressBar.png.meta",
-      "similarity": 51.87
-    },
-    {
-      "file": "res/ui/Sprite/effect/effect_ring4.png.meta",
-      "similarity": 51.87
-    },
-    {
-      "file": "res/ui/Sprite/acheck/life.png.meta",
-      "similarity": 51.85
-    },
-    {
-      "file": "res/ui/Sprite/effect/ui_prop_hammer_08.png.meta",
-      "similarity": 51.84
-    },
-    {
-      "file": "res/ui/Sprite/tools/bummer.png.meta",
-      "similarity": 51.84
-    },
-    {
-      "file": "res/ui/Sprite/acheck/setbg.png.meta",
-      "similarity": 51.83
-    },
-    {
-      "file": "res/ui/Sprite/effect/ui_prop_hammer_14.png.meta",
-      "similarity": 51.8
-    },
-    {
-      "file": "res/ui/Sprite/effect/ui_prop_hammer_03.png.meta",
-      "similarity": 51.67
-    },
-    {
-      "file": "res/ui/Sprite/home/role.png.meta",
-      "similarity": 51.66
-    },
-    {
-      "file": "res/ui/Sprite/ui/Btn2.png.meta",
-      "similarity": 51.65
-    },
-    {
-      "file": "res/ui/Sprite/acheck/coin8.png.meta",
-      "similarity": 51.63
-    },
-    {
-      "file": "res/ui/Sprite/ui/prompt.png.meta",
-      "similarity": 51.58
-    },
-    {
-      "file": "res/ui/Sprite/acheck/event.png.meta",
-      "similarity": 51.57
-    },
-    {
-      "file": "res/ui/Sprite/acheck/a.png.meta",
-      "similarity": 51.5
-    },
-    {
-      "file": "res/ui/Sprite/acheck/team.png.meta",
-      "similarity": 51.46
-    },
-    {
-      "file": "res/ui/Sprite/effect/ui_prop_hammer_04.png.meta",
-      "similarity": 51.43
-    },
-    {
-      "file": "res/ui/Sprite/acheck/functionbg.png.meta",
-      "similarity": 51.37
-    },
-    {
-      "file": "res/ui/Sprite/home/Entrance.png.meta",
-      "similarity": 51.36
-    },
-    {
-      "file": "res/ui/Sprite/home/_0004_item.png.meta",
-      "similarity": 51.31
-    },
-    {
-      "file": "res/ui/Sprite/acheck/headRect2.png.meta",
-      "similarity": 51.31
-    },
-    {
-      "file": "res/ui/Sprite/acheck/headRect1.png.meta",
-      "similarity": 51.29
-    },
-    {
-      "file": "res/ui/Sprite/acheck/Common2 #52522.png.meta",
-      "similarity": 51.28
-    },
-    {
-      "file": "res/ui/Sprite/ui/dialoguebg.png.meta",
-      "similarity": 51.23
-    },
-    {
-      "file": "res/ui/Sprite/ui/Btn3.png.meta",
-      "similarity": 51.23
-    },
-    {
-      "file": "res/ui/Sprite/acheck/homebg.png.meta",
-      "similarity": 51.21
-    },
-    {
-      "file": "res/ui/Sprite/acheck/coin0.png.meta",
-      "similarity": 51.12
-    },
-    {
-      "file": "res/ui/Sprite/home/BtnBg1.png.meta",
-      "similarity": 50.95
-    },
-    {
-      "file": "res/ui/Sprite/home/music.png.meta",
-      "similarity": 50.84
-    },
-    {
       "file": "resources/material/material.mtl.meta",
-      "similarity": 50.6
-    },
-    {
-      "file": "res/ui/Sprite/effect/ui_prop_hammer_13.png.meta",
-      "similarity": 50.58
-    },
-    {
-      "file": "res/ui/Sprite/effect/ui_prop_hammer_19.png.meta",
-      "similarity": 50.29
-    },
-    {
-      "file": "res/ui/Sprite/acheck/coins.png.meta",
-      "similarity": 50.04
-    },
-    {
-      "file": "res/ui/Sprite/effect/ui_prop_hammer_05.png.meta",
-      "similarity": 49.98
-    },
-    {
-      "file": "res/ui/Sprite/ui/adv.png.meta",
-      "similarity": 49.95
-    },
-    {
-      "file": "res/ui/Sprite/acheck/BG9.png.meta",
-      "similarity": 49.92
-    },
-    {
-      "file": "res/ui/Sprite/acheck/NewProgressBarBG.png.meta",
-      "similarity": 49.9
-    },
-    {
-      "file": "res/ui/Sprite/ui/frame3.png.meta",
-      "similarity": 49.9
-    },
-    {
-      "file": "res/ui/Sprite/effect/ui_prop_hammer_17.png.meta",
-      "similarity": 49.89
-    },
-    {
-      "file": "res/ui/Sprite/acheck/commonpanel.png.meta",
-      "similarity": 49.89
-    },
-    {
-      "file": "res/ui/Sprite/item/match5s.png.meta",
-      "similarity": 49.88
-    },
-    {
-      "file": "res/ui/Sprite/rect/grid_edge_out_left_top.png.meta",
-      "similarity": 49.76
-    },
-    {
-      "file": "res/ui/Sprite/ui/close.png.meta",
-      "similarity": 49.76
-    },
-    {
-      "file": "res/ui/Sprite/item/effect_piece_green1.png.meta",
-      "similarity": 49.75
-    },
-    {
-      "file": "res/ui/Sprite/acheck/set_half.png.meta",
-      "similarity": 49.74
-    },
-    {
-      "file": "res/ui/Sprite/effect/ui_prop_hammer_10.png.meta",
-      "similarity": 49.72
-    },
-    {
-      "file": "res/ui/Sprite/rect/grid_fill.png.meta",
-      "similarity": 49.72
-    },
-    {
-      "file": "res/ui/Sprite/acheck/home.png.meta",
-      "similarity": 49.69
-    },
-    {
-      "file": "res/ui/Sprite/ui/contentbg.png.meta",
-      "similarity": 49.65
-    },
-    {
-      "file": "res/ui/Sprite/acheck/propsBg.png.meta",
-      "similarity": 49.64
-    },
-    {
-      "file": "res/ui/Sprite/acheck/ProgressBarBG.png.meta",
-      "similarity": 49.56
-    },
-    {
-      "file": "res/ui/Sprite/acheck/normal.png.meta",
-      "similarity": 49.52
-    },
-    {
-      "file": "res/ui/Sprite/acheck/add.png.meta",
-      "similarity": 49.52
-    },
-    {
-      "file": "res/ui/Sprite/ui/close2.png.meta",
-      "similarity": 49.47
-    },
-    {
-      "file": "res/ui/Sprite/ui/third.png.meta",
-      "similarity": 49.46
-    },
-    {
-      "file": "res/ui/Sprite/tools/bomb.png.meta",
-      "similarity": 49.43
-    },
-    {
-      "file": "res/ui/Sprite/acheck/panel.png.meta",
-      "similarity": 49.4
-    },
-    {
-      "file": "res/ui/Sprite/acheck/ProgressBar.png.meta",
-      "similarity": 49.38
-    },
-    {
-      "file": "res/ui/Sprite/ui/frame5.png.meta",
-      "similarity": 49.34
-    },
-    {
-      "file": "res/ui/Sprite/ui/second.png.meta",
-      "similarity": 49.34
-    },
-    {
-      "file": "res/ui/Sprite/rect/grid_edge_line_top.png.meta",
-      "similarity": 49.32
-    },
-    {
-      "file": "res/ui/Sprite/home/modify.png.meta",
-      "similarity": 49.32
-    },
-    {
-      "file": "res/ui/Sprite/tools/cross.png.meta",
-      "similarity": 49.29
-    },
-    {
-      "file": "res/ui/Sprite/acheck/line.png.meta",
-      "similarity": 49.29
-    },
-    {
-      "file": "res/ui/Sprite/ui/first.png.meta",
-      "similarity": 49.17
-    },
-    {
-      "file": "res/ui/Sprite/acheck/propbg #34932.png.meta",
-      "similarity": 49.16
-    },
-    {
-      "file": "res/ui/Sprite/acheck/goldbg.png.meta",
-      "similarity": 49.15
-    },
-    {
-      "file": "res/ui.meta",
-      "similarity": 49.14
-    },
-    {
-      "file": "resources/sound.meta",
-      "similarity": 49.14
-    },
-    {
-      "file": "res/ui/Sprite/acheck/star.png.meta",
-      "similarity": 48.98
+      "similarity": 50.23
     },
     {
       "file": "script/game/role/characterCmpt.ts",
       "similarity": 48.98
     },
     {
-      "file": "script/game/ui/item.meta",
+      "file": "res/oldui.meta",
       "similarity": 48.95
     },
     {
@@ -495,63 +27,31 @@
       "similarity": 48.93
     },
     {
-      "file": "res/ui/Sprite/effect/ui_prop_hammer_11.png.meta",
-      "similarity": 48.85
-    },
-    {
-      "file": "resources/head.meta",
-      "similarity": 48.75
-    },
-    {
       "file": "resources/prefab/pieces.meta",
       "similarity": 48.75
     },
     {
-      "file": "script/net.meta",
-      "similarity": 48.75
+      "file": "script/core/subGameManager.ts.meta",
+      "similarity": 48.55
     },
     {
-      "file": "res/oldui/wxagency.meta",
-      "similarity": 48.75
+      "file": "script/net.meta",
+      "similarity": 48.55
+    },
+    {
+      "file": "resources/config.meta",
+      "similarity": 48.55
+    },
+    {
+      "file": "res/ui.meta",
+      "similarity": 48.55
+    },
+    {
+      "file": "resources/sound.meta",
+      "similarity": 48.55
     },
     {
       "file": "script/core/audioManager.ts.meta",
-      "similarity": 48.73
-    },
-    {
-      "file": "res/ui/Sprite/rect/grid_edge_line_left.png.meta",
-      "similarity": 48.7
-    },
-    {
-      "file": "res/ui/Sprite/rect/grid_edge_out_right_top.png.meta",
-      "similarity": 48.7
-    },
-    {
-      "file": "res/ui/Sprite/rect/grid_edge_line_right.png.meta",
-      "similarity": 48.67
-    },
-    {
-      "file": "res/ui/Sprite/acheck/namebg.png.meta",
-      "similarity": 48.66
-    },
-    {
-      "file": "res/ui/Sprite/acheck/starunfinished.png.meta",
-      "similarity": 48.64
-    },
-    {
-      "file": "res/ui/Sprite/tools/exchange.png.meta",
-      "similarity": 48.61
-    },
-    {
-      "file": "res/ui/Sprite/acheck/oneself.png.meta",
-      "similarity": 48.6
-    },
-    {
-      "file": "res/ui/Sprite/acheck/progressBar1.png.meta",
-      "similarity": 48.59
-    },
-    {
-      "file": "script/wx.meta",
       "similarity": 48.55
     },
     {
@@ -559,43 +59,27 @@
       "similarity": 48.55
     },
     {
-      "file": "res/oldui.meta",
-      "similarity": 48.55
+      "file": "script/game/ui/item.meta",
+      "similarity": 48.36
     },
     {
-      "file": "res/ui/Sprite/tools.meta",
-      "similarity": 48.55
+      "file": "script/wx.meta",
+      "similarity": 48.36
     },
     {
-      "file": "script/dy.meta",
-      "similarity": 48.55
-    },
-    {
-      "file": "res/ui/Sprite/home.meta",
-      "similarity": 48.55
-    },
-    {
-      "file": "res/ui/Sprite/item/effect_piece_pupple1.png.meta",
-      "similarity": 48.52
-    },
-    {
-      "file": "res/ui/Sprite/effect/ui_prop_hammer_20.png.meta",
-      "similarity": 48.4
-    },
-    {
-      "file": "script/core/platformManager.ts.meta",
-      "similarity": 48.38
+      "file": "res/oldui/wxagency.meta",
+      "similarity": 48.36
     },
     {
       "file": "res/ui/Sprite/ui.meta",
       "similarity": 48.36
     },
     {
-      "file": "resources/prefab/anim.meta",
+      "file": "res/ui/Sprite/tools.meta",
       "similarity": 48.36
     },
     {
-      "file": "res/ui/Sprite/item.meta",
+      "file": "resources/head.meta",
       "similarity": 48.36
     },
     {
@@ -607,52 +91,44 @@
       "similarity": 48.29
     },
     {
-      "file": "res/ui/Sprite/rect/grid_edge_out_right_bottom.png.meta",
-      "similarity": 48.28
+      "file": "script/core/timeManager.ts.meta",
+      "similarity": 48.2
     },
     {
-      "file": "res/ui/Sprite/acheck/progressBox1.png.meta",
-      "similarity": 48.24
-    },
-    {
-      "file": "res/ui/Sprite/rect.meta",
-      "similarity": 48.16
+      "file": "script/core/platformManager.ts.meta",
+      "similarity": 48.2
     },
     {
       "file": "res/font.meta",
       "similarity": 48.16
     },
     {
-      "file": "res/ui/Sprite/acheck/Common4.png.meta",
-      "similarity": 48.14
+      "file": "resources/prefab/anim.meta",
+      "similarity": 48.16
     },
     {
-      "file": "res/ui/Sprite/acheck/starbg.png.meta",
-      "similarity": 48.13
-    },
-    {
-      "file": "res/ui/Sprite/tools/Match7.png.meta",
-      "similarity": 48.03
-    },
-    {
-      "file": "res/ui/Sprite/effect/ui_prop_hammer_18.png.meta",
-      "similarity": 48.01
+      "file": "res/ui/Sprite/home.meta",
+      "similarity": 48.16
     },
     {
       "file": "res/ui/Sprite/effect.meta",
-      "similarity": 47.96
+      "similarity": 48.16
     },
     {
-      "file": "resources/config.meta",
+      "file": "res/ui/Sprite/item.meta",
+      "similarity": 48.16
+    },
+    {
+      "file": "script/core/noticeManager.ts.meta",
+      "similarity": 48.03
+    },
+    {
+      "file": "res/ui/Sprite/rect.meta",
       "similarity": 47.96
     },
     {
       "file": "script/game/mainCmpt.ts",
       "similarity": 47.83
-    },
-    {
-      "file": "res/ui/Sprite/ui/frame1.png.meta",
-      "similarity": 47.18
     },
     {
       "file": "script/game/ui/loadingViewCmpt.ts",
@@ -663,56 +139,56 @@
       "similarity": 46.36
     },
     {
+      "file": "resources.meta",
+      "similarity": 46.34
+    },
+    {
       "file": "script/game/ui/challengeViewCmpt.ts",
       "similarity": 46.23
     },
     {
-      "file": "res/ui/Sprite/item/match2s.png.meta",
-      "similarity": 46.16
+      "file": "script/game/ui/settingViewCmpt.ts.meta",
+      "similarity": 46.08
     },
     {
       "file": "script/wx/advertise.ts.meta",
       "similarity": 46.08
     },
     {
-      "file": "script/game/ui/tipsViewCmpt.ts.meta",
+      "file": "script/game/ui/item/gridTargetCmpt.ts.meta",
       "similarity": 45.88
     },
     {
-      "file": "script/game/ui/item/gridTargetCmpt.ts.meta",
-      "similarity": 45.88
+      "file": "script/game/ui/item/blockCmpt.ts.meta",
+      "similarity": 45.69
+    },
+    {
+      "file": "script/game/ui/loadingViewCmpt.ts.meta",
+      "similarity": 45.5
+    },
+    {
+      "file": "script/game/ui/tipsViewCmpt.ts.meta",
+      "similarity": 45.5
     },
     {
       "file": "script/net/dataviewUtils.ts.meta",
       "similarity": 45.5
     },
     {
-      "file": "script/game/ui/item/blockCmpt.ts.meta",
+      "file": "script/game/ui/resultViewCmpt.ts.meta",
       "similarity": 45.5
     },
     {
-      "file": "script/game/ui/resultViewCmpt.ts.meta",
-      "similarity": 45.3
-    },
-    {
-      "file": "script/game/ui/loadingViewCmpt.ts.meta",
-      "similarity": 45.3
-    },
-    {
-      "file": "script/game/ui/settingViewCmpt.ts.meta",
-      "similarity": 45.3
-    },
-    {
       "file": "script/game/ui/rankCmpt.ts.meta",
-      "similarity": 45.3
+      "similarity": 45.5
     },
     {
       "file": "script/core/singletonClass.ts.meta",
-      "similarity": 45.01
+      "similarity": 44.83
     },
     {
-      "file": "res/ui/Sprite/item/Match1.png.meta",
-      "similarity": 44.65
+      "file": "scene.meta",
+      "similarity": 44.7
     },
     {
       "file": "script/game/ui/item/gridCmpt.ts",
@@ -723,92 +199,312 @@
       "similarity": 44.46
     },
     {
-      "file": "res/ui/Sprite/item/Match2.png.meta",
-      "similarity": 44.17
-    },
-    {
-      "file": "res/ui/Sprite/item/match4s.png.meta",
-      "similarity": 44.14
-    },
-    {
-      "file": "res/ui/Sprite/effect/collect_rocket_blue_up.png.meta",
-      "similarity": 43.44
+      "file": "res.meta",
+      "similarity": 44.41
     },
     {
       "file": "script/dy/DyManager.ts",
       "similarity": 43.36
     },
     {
-      "file": "res/ui/Sprite/item/Match4.png.meta",
-      "similarity": 43.18
+      "file": "script/game/control.meta",
+      "similarity": 41.92
     },
     {
-      "file": "res/ui/Sprite/tools/missile.png.meta",
-      "similarity": 43.07
-    },
-    {
-      "file": "res/ui/Sprite/item/match5.png.meta",
-      "similarity": 42.98
-    },
-    {
-      "file": "resources/head/head4.png.meta",
-      "similarity": 42.94
-    },
-    {
-      "file": "script/core/userInfo.ts.meta",
-      "similarity": 42.85
-    },
-    {
-      "file": "script/core/subGameManager.ts.meta",
-      "similarity": 42.85
-    },
-    {
-      "file": "script/core/timeManager.ts.meta",
-      "similarity": 42.65
-    },
-    {
-      "file": "script/core/i18nManager.ts.meta",
-      "similarity": 42.45
-    },
-    {
-      "file": "res/ui/Sprite/acheck/homebtn.png.meta",
-      "similarity": 42.32
+      "file": "script.meta",
+      "similarity": 41.5
     },
     {
       "file": "res/oldui/wxagency/age.png.meta",
-      "similarity": 42.24
+      "similarity": 41.48
     },
     {
-      "file": "res/ui/Sprite/acheck/bg.png.meta",
-      "similarity": 42.18
+      "file": "script/game.meta",
+      "similarity": 41.46
     },
     {
-      "file": "script/core/noticeManager.ts.meta",
-      "similarity": 42.06
+      "file": "resources/material.meta",
+      "similarity": 41.15
     },
     {
-      "file": "res/ui/Sprite/effect/collect_rocket_blue_right.png.meta",
-      "similarity": 41.42
+      "file": "script/game/ui.meta",
+      "similarity": 41.11
+    },
+    {
+      "file": "script/game/ui/item/mapCmpt.ts",
+      "similarity": 41.06
     },
     {
       "file": "resources/head/head1.png.meta",
-      "similarity": 41.38
+      "similarity": 41.01
     },
     {
-      "file": "res/ui/Sprite/acheck/nowaday.png.meta",
-      "similarity": 41.24
+      "file": "script/game/role.meta",
+      "similarity": 41.0
     },
     {
-      "file": "res/ui/Sprite/item/Match3.png.meta",
-      "similarity": 41.22
+      "file": "script/dy.meta",
+      "similarity": 40.91
     },
     {
-      "file": "res/ui/Sprite/tools/Match9.png.meta",
-      "similarity": 41.21
+      "file": "script/core.meta",
+      "similarity": 40.67
     },
     {
-      "file": "res/ui/Sprite/item/match1s.png.meta",
-      "similarity": 41.16
+      "file": "script/game/control/screenRayCmpt.ts",
+      "similarity": 40.33
+    },
+    {
+      "file": "res/ui/Sprite/acheck.meta",
+      "similarity": 40.12
+    },
+    {
+      "file": "resources/prefab/ui.meta",
+      "similarity": 40.12
+    },
+    {
+      "file": "resources/head/head8.png.meta",
+      "similarity": 39.93
+    },
+    {
+      "file": "resources/head/head6.png.meta",
+      "similarity": 39.89
+    },
+    {
+      "file": "resources/head/head9.png.meta",
+      "similarity": 39.82
+    },
+    {
+      "file": "resources/head/head4.png.meta",
+      "similarity": 39.8
+    },
+    {
+      "file": "script/core/timeManager.ts",
+      "similarity": 39.6
+    },
+    {
+      "file": "script/wx/wxManager.ts",
+      "similarity": 39.49
+    },
+    {
+      "file": "script/net/net.ts.meta",
+      "similarity": 39.44
+    },
+    {
+      "file": "script/game/mainCmpt.ts.meta",
+      "similarity": 39.21
+    },
+    {
+      "file": "script/game/ui/gameViewCmpt.ts.meta",
+      "similarity": 38.99
+    },
+    {
+      "file": "script/core/userInfo.ts.meta",
+      "similarity": 38.95
+    },
+    {
+      "file": "script/core/i18nManager.ts.meta",
+      "similarity": 38.77
+    },
+    {
+      "file": "script/dy/DyManager.ts.meta",
+      "similarity": 38.77
+    },
+    {
+      "file": "resources/head/head5.png.meta",
+      "similarity": 38.63
+    },
+    {
+      "file": "script/core/app.ts.meta",
+      "similarity": 38.6
+    },
+    {
+      "file": "script/net/routers.ts.meta",
+      "similarity": 38.54
+    },
+    {
+      "file": "script/game/ui/gridManagerCmpt.ts.meta",
+      "similarity": 38.54
+    },
+    {
+      "file": "script/game/ui/acrossViewCmpt.ts.meta",
+      "similarity": 38.54
+    },
+    {
+      "file": "script/game/control/screenRayCmpt.ts.meta",
+      "similarity": 38.54
+    },
+    {
+      "file": "script/game/ui/item/mapCmpt.ts.meta",
+      "similarity": 38.54
+    },
+    {
+      "file": "script/wx/wxManager.ts.meta",
+      "similarity": 38.54
+    },
+    {
+      "file": "script/game/ui/homeViewCmpt.ts.meta",
+      "similarity": 38.54
+    },
+    {
+      "file": "resources/head/head3.png.meta",
+      "similarity": 38.51
+    },
+    {
+      "file": "resources/head/head7.png.meta",
+      "similarity": 38.44
+    },
+    {
+      "file": "res/oldui/wxagency/helthreport.png.meta",
+      "similarity": 38.39
+    },
+    {
+      "file": "script/game/role/characterCmpt.ts.meta",
+      "similarity": 38.32
+    },
+    {
+      "file": "script/net/util.ts.meta",
+      "similarity": 38.32
+    },
+    {
+      "file": "script/game/ui/challengeViewCmpt.ts.meta",
+      "similarity": 38.32
+    },
+    {
+      "file": "script/net/err.ts.meta",
+      "similarity": 38.32
+    },
+    {
+      "file": "script/game/ui/item/rankItemCmpt.ts.meta",
+      "similarity": 38.32
+    },
+    {
+      "file": "script/game/ui/item/rocketCmpt.ts.meta",
+      "similarity": 38.32
+    },
+    {
+      "file": "script/game/ui/item/gridCmpt.ts.meta",
+      "similarity": 38.1
+    },
+    {
+      "file": "script/game/startCmpt.ts.meta",
+      "similarity": 38.1
+    },
+    {
+      "file": "script/game/ui/acrossViewCmpt.ts",
+      "similarity": 37.76
+    },
+    {
+      "file": "script/core/i18nManager.ts",
+      "similarity": 37.67
+    },
+    {
+      "file": "resources/head/head2.png.meta",
+      "similarity": 36.68
+    },
+    {
+      "file": "script/wx/advertise.ts",
+      "similarity": 36.55
+    },
+    {
+      "file": "script/game/ui/item/gridTargetCmpt.ts",
+      "similarity": 35.93
+    },
+    {
+      "file": "script/game/ui/item/rankItemCmpt.ts",
+      "similarity": 35.58
+    },
+    {
+      "file": "script/game/startCmpt.ts",
+      "similarity": 35.54
+    },
+    {
+      "file": "script/net/globalUtils.ts.meta",
+      "similarity": 35.01
+    },
+    {
+      "file": "script/game/ui/buyViewCmpt.ts.meta",
+      "similarity": 34.62
+    },
+    {
+      "file": "script/core/app.ts",
+      "similarity": 34.35
+    },
+    {
+      "file": "script/game/ui/item/blockCmpt.ts",
+      "similarity": 31.39
+    },
+    {
+      "file": "script/core/subGameManager.ts",
+      "similarity": 31.1
+    },
+    {
+      "file": "resources/prefab.meta",
+      "similarity": 31.08
+    },
+    {
+      "file": "script/game/ui/settingViewCmpt.ts",
+      "similarity": 30.51
+    },
+    {
+      "file": "script/game/ui/resultViewCmpt.ts",
+      "similarity": 29.49
+    },
+    {
+      "file": "script/game/ui/gridManagerCmpt.ts",
+      "similarity": 28.16
+    },
+    {
+      "file": "script/game/ui/item/rocketCmpt.ts",
+      "similarity": 27.81
+    },
+    {
+      "file": "script/wx/advertise.ts.ts.meta",
+      "similarity": 26.05
+    },
+    {
+      "file": "script/net/routers.ts",
+      "similarity": 25.12
+    },
+    {
+      "file": "script/game/ui/homeViewCmpt.ts",
+      "similarity": 23.98
+    },
+    {
+      "file": "script/core/platformManager.ts",
+      "similarity": 21.8
+    },
+    {
+      "file": "script/net/err.ts",
+      "similarity": 17.13
+    },
+    {
+      "file": "script/net/dataviewUtils.ts",
+      "similarity": 9.58
+    },
+    {
+      "file": "script/core/singletonClass.ts",
+      "similarity": 7.38
+    },
+    {
+      "file": "script/game/ui/buyViewCmpt.ts",
+      "similarity": 7.23
+    },
+    {
+      "file": "script/net/globalUtils.ts",
+      "similarity": 5.64
+    },
+    {
+      "file": "script/net/net.ts",
+      "similarity": 2.61
+    },
+    {
+      "file": "script/net/util.ts",
+      "similarity": 2.11
+    },
+    {
+      "file": "script/core/noticeManager.ts",
+      "similarity": 1.42
     }
   ],
   "binary_md5_matches": [],
