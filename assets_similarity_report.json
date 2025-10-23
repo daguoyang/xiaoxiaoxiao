@@ -31,7 +31,7 @@
       "similarity": 48.75
     },
     {
-      "file": "script/core/subGameManager.ts.meta",
+      "file": "res/ui.meta",
       "similarity": 48.55
     },
     {
@@ -39,15 +39,7 @@
       "similarity": 48.55
     },
     {
-      "file": "resources/config.meta",
-      "similarity": 48.55
-    },
-    {
-      "file": "res/ui.meta",
-      "similarity": 48.55
-    },
-    {
-      "file": "resources/sound.meta",
+      "file": "res/ui/Sprite.meta",
       "similarity": 48.55
     },
     {
@@ -55,11 +47,31 @@
       "similarity": 48.55
     },
     {
-      "file": "res/ui/Sprite.meta",
+      "file": "resources/config.meta",
+      "similarity": 48.55
+    },
+    {
+      "file": "resources/sound.meta",
+      "similarity": 48.55
+    },
+    {
+      "file": "script/core/subGameManager.ts.meta",
       "similarity": 48.55
     },
     {
       "file": "script/game/ui/item.meta",
+      "similarity": 48.36
+    },
+    {
+      "file": "res/ui/Sprite/tools.meta",
+      "similarity": 48.36
+    },
+    {
+      "file": "res/ui/Sprite/ui.meta",
+      "similarity": 48.36
+    },
+    {
+      "file": "resources/head.meta",
       "similarity": 48.36
     },
     {
@@ -71,18 +83,6 @@
       "similarity": 48.36
     },
     {
-      "file": "res/ui/Sprite/ui.meta",
-      "similarity": 48.36
-    },
-    {
-      "file": "res/ui/Sprite/tools.meta",
-      "similarity": 48.36
-    },
-    {
-      "file": "resources/head.meta",
-      "similarity": 48.36
-    },
-    {
       "file": "script/game/ui/tipsViewCmpt.ts",
       "similarity": 48.33
     },
@@ -91,19 +91,15 @@
       "similarity": 48.29
     },
     {
-      "file": "script/core/timeManager.ts.meta",
-      "similarity": 48.2
-    },
-    {
       "file": "script/core/platformManager.ts.meta",
       "similarity": 48.2
     },
     {
-      "file": "res/font.meta",
-      "similarity": 48.16
+      "file": "script/core/timeManager.ts.meta",
+      "similarity": 48.2
     },
     {
-      "file": "resources/prefab/anim.meta",
+      "file": "res/ui/Sprite/item.meta",
       "similarity": 48.16
     },
     {
@@ -111,11 +107,15 @@
       "similarity": 48.16
     },
     {
-      "file": "res/ui/Sprite/effect.meta",
+      "file": "resources/prefab/anim.meta",
       "similarity": 48.16
     },
     {
-      "file": "res/ui/Sprite/item.meta",
+      "file": "res/font.meta",
+      "similarity": 48.16
+    },
+    {
+      "file": "res/ui/Sprite/effect.meta",
       "similarity": 48.16
     },
     {
@@ -139,19 +139,15 @@
       "similarity": 46.36
     },
     {
-      "file": "resources.meta",
-      "similarity": 46.34
-    },
-    {
       "file": "script/game/ui/challengeViewCmpt.ts",
       "similarity": 46.23
     },
     {
-      "file": "script/game/ui/settingViewCmpt.ts.meta",
+      "file": "script/wx/advertise.ts.meta",
       "similarity": 46.08
     },
     {
-      "file": "script/wx/advertise.ts.meta",
+      "file": "script/game/ui/settingViewCmpt.ts.meta",
       "similarity": 46.08
     },
     {
@@ -167,15 +163,11 @@
       "similarity": 45.5
     },
     {
-      "file": "script/game/ui/tipsViewCmpt.ts.meta",
-      "similarity": 45.5
-    },
-    {
       "file": "script/net/dataviewUtils.ts.meta",
       "similarity": 45.5
     },
     {
-      "file": "script/game/ui/resultViewCmpt.ts.meta",
+      "file": "script/game/ui/tipsViewCmpt.ts.meta",
       "similarity": 45.5
     },
     {
@@ -183,12 +175,12 @@
       "similarity": 45.5
     },
     {
-      "file": "script/core/singletonClass.ts.meta",
-      "similarity": 44.83
+      "file": "script/game/ui/resultViewCmpt.ts.meta",
+      "similarity": 45.5
     },
     {
-      "file": "scene.meta",
-      "similarity": 44.7
+      "file": "script/core/singletonClass.ts.meta",
+      "similarity": 44.83
     },
     {
       "file": "script/game/ui/item/gridCmpt.ts",
@@ -199,36 +191,12 @@
       "similarity": 44.46
     },
     {
-      "file": "res.meta",
-      "similarity": 44.41
-    },
-    {
       "file": "script/dy/DyManager.ts",
       "similarity": 43.36
     },
     {
-      "file": "script/game/control.meta",
-      "similarity": 41.92
-    },
-    {
-      "file": "script.meta",
-      "similarity": 41.5
-    },
-    {
       "file": "res/oldui/wxagency/age.png.meta",
       "similarity": 41.48
-    },
-    {
-      "file": "script/game.meta",
-      "similarity": 41.46
-    },
-    {
-      "file": "resources/material.meta",
-      "similarity": 41.15
-    },
-    {
-      "file": "script/game/ui.meta",
-      "similarity": 41.11
     },
     {
       "file": "script/game/ui/item/mapCmpt.ts",
@@ -239,16 +207,8 @@
       "similarity": 41.01
     },
     {
-      "file": "script/game/role.meta",
-      "similarity": 41.0
-    },
-    {
       "file": "script/dy.meta",
       "similarity": 40.91
-    },
-    {
-      "file": "script/core.meta",
-      "similarity": 40.67
     },
     {
       "file": "script/game/control/screenRayCmpt.ts",
@@ -256,10 +216,6 @@
     },
     {
       "file": "res/ui/Sprite/acheck.meta",
-      "similarity": 40.12
-    },
-    {
-      "file": "resources/prefab/ui.meta",
       "similarity": 40.12
     },
     {
@@ -303,11 +259,11 @@
       "similarity": 38.95
     },
     {
-      "file": "script/core/i18nManager.ts.meta",
+      "file": "script/dy/DyManager.ts.meta",
       "similarity": 38.77
     },
     {
-      "file": "script/dy/DyManager.ts.meta",
+      "file": "script/core/i18nManager.ts.meta",
       "similarity": 38.77
     },
     {
@@ -319,14 +275,6 @@
       "similarity": 38.6
     },
     {
-      "file": "script/net/routers.ts.meta",
-      "similarity": 38.54
-    },
-    {
-      "file": "script/game/ui/gridManagerCmpt.ts.meta",
-      "similarity": 38.54
-    },
-    {
       "file": "script/game/ui/acrossViewCmpt.ts.meta",
       "similarity": 38.54
     },
@@ -335,15 +283,23 @@
       "similarity": 38.54
     },
     {
-      "file": "script/game/ui/item/mapCmpt.ts.meta",
-      "similarity": 38.54
-    },
-    {
-      "file": "script/wx/wxManager.ts.meta",
+      "file": "script/net/routers.ts.meta",
       "similarity": 38.54
     },
     {
       "file": "script/game/ui/homeViewCmpt.ts.meta",
+      "similarity": 38.54
+    },
+    {
+      "file": "script/game/ui/item/mapCmpt.ts.meta",
+      "similarity": 38.54
+    },
+    {
+      "file": "script/game/ui/gridManagerCmpt.ts.meta",
+      "similarity": 38.54
+    },
+    {
+      "file": "script/wx/wxManager.ts.meta",
       "similarity": 38.54
     },
     {
@@ -359,7 +315,23 @@
       "similarity": 38.39
     },
     {
+      "file": "script/game/ui/item/rocketCmpt.ts.meta",
+      "similarity": 38.32
+    },
+    {
+      "file": "script/game/ui/item/rankItemCmpt.ts.meta",
+      "similarity": 38.32
+    },
+    {
       "file": "script/game/role/characterCmpt.ts.meta",
+      "similarity": 38.32
+    },
+    {
+      "file": "scene.meta",
+      "similarity": 38.32
+    },
+    {
+      "file": "script/net/err.ts.meta",
       "similarity": 38.32
     },
     {
@@ -371,16 +343,8 @@
       "similarity": 38.32
     },
     {
-      "file": "script/net/err.ts.meta",
-      "similarity": 38.32
-    },
-    {
-      "file": "script/game/ui/item/rankItemCmpt.ts.meta",
-      "similarity": 38.32
-    },
-    {
-      "file": "script/game/ui/item/rocketCmpt.ts.meta",
-      "similarity": 38.32
+      "file": "resources.meta",
+      "similarity": 38.2
     },
     {
       "file": "script/game/ui/item/gridCmpt.ts.meta",
@@ -391,12 +355,32 @@
       "similarity": 38.1
     },
     {
+      "file": "script/game/control.meta",
+      "similarity": 37.87
+    },
+    {
       "file": "script/game/ui/acrossViewCmpt.ts",
       "similarity": 37.76
     },
     {
       "file": "script/core/i18nManager.ts",
       "similarity": 37.67
+    },
+    {
+      "file": "script/game/role.meta",
+      "similarity": 37.57
+    },
+    {
+      "file": "script/core.meta",
+      "similarity": 37.47
+    },
+    {
+      "file": "script/game.meta",
+      "similarity": 37.26
+    },
+    {
+      "file": "res.meta",
+      "similarity": 37.17
     },
     {
       "file": "resources/head/head2.png.meta",
@@ -407,8 +391,24 @@
       "similarity": 36.55
     },
     {
+      "file": "script.meta",
+      "similarity": 36.2
+    },
+    {
+      "file": "resources/prefab/ui.meta",
+      "similarity": 36.02
+    },
+    {
+      "file": "script/game/ui.meta",
+      "similarity": 35.96
+    },
+    {
       "file": "script/game/ui/item/gridTargetCmpt.ts",
       "similarity": 35.93
+    },
+    {
+      "file": "resources/material.meta",
+      "similarity": 35.68
     },
     {
       "file": "script/game/ui/item/rankItemCmpt.ts",
@@ -439,10 +439,6 @@
       "similarity": 31.1
     },
     {
-      "file": "resources/prefab.meta",
-      "similarity": 31.08
-    },
-    {
       "file": "script/game/ui/settingViewCmpt.ts",
       "similarity": 30.51
     },
@@ -457,6 +453,10 @@
     {
       "file": "script/game/ui/item/rocketCmpt.ts",
       "similarity": 27.81
+    },
+    {
+      "file": "resources/prefab.meta",
+      "similarity": 27.49
     },
     {
       "file": "script/wx/advertise.ts.ts.meta",

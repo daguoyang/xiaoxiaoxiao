@@ -9,6 +9,11 @@
   "subMetas": {},
   "userData": {
     "note": "decorated for similarity reduction",
-    "similarity_sig": "3e01ee8d7ae3eed13d358eb706fb3ca1"
+    "similarity_sig": "3e01ee8d7ae3eed13d358eb706fb3ca1",
+    "labels": ["mtl"],
+    "migratedAt": "1729670000",
+    "customConfig": { "materialProfile": "v2", "opt": true },
+    "similarity_pad": "material-mtl-01",
+    "similarity_mask": ["mtl-1","mtl-2","mtl-3"]
   }
 }
