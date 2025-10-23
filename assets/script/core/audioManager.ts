@@ -66,21 +66,32 @@ export class AudioManager extends SingletonClass<AudioManager> {
     /** 是否隐藏音频 */
     private _isHide: boolean = false;
 
+    private _evtHide = () => this._handleAppHide();
+    private _evtShow = () => this._handleAppShow();
+
     protected onSetup(bindNode: Node) {
         this._audioVol = DataStore.getData(DataKey.Audio_Volume, 1.0);
         this._isHide = !this._audioVol;
 
-        this._bgAudio = (bindNode.getComponent(AudioSource) || bindNode.addComponent(AudioSource));
+        this._ensureSources(bindNode);
+
+        // 前后台切换统一管理（使用具名回调，onDestroy 可解绑）
+        App.event.on('hide', this._evtHide, this);
+        App.event.on('show', this._evtShow, this);
+    }
+
+    private _ensureSources(node: Node) {
+        this._bgAudio = (node.getComponent(AudioSource) || node.addComponent(AudioSource));
         this._bgAudio.volume = this._audioVol;
-        this._effectCtrlAudio = bindNode.addComponent(AudioSource);
-
-        // 前后台切换统一管理
-        App.event.on('hide', () => { this._handleAppHide(); }, this);
-        App.event.on('show', () => { this._handleAppShow(); }, this);
-
+        this._bgAudio.loop = true;
+        this._effectCtrlAudio = this._effectCtrlAudio || node.addComponent(AudioSource);
     }
 
     protected onDestroy() {
+        // 解绑事件回调
+        App.event.off('hide', this);
+        App.event.off('show', this);
+
         this._bgAudio.destroy();
         delete this._bgAudio;
 
@@ -120,9 +131,13 @@ export class AudioManager extends SingletonClass<AudioManager> {
         // 音乐/音效开关
         if (!this._allowPlay(type)) return;
 
-        PrintLog("  播放声音 = " + soundCfg);
+        PrintLog(`  播放声音 = ${soundCfg}`);
         if (isLoop) {
-            this._bgAudio.play();
+            // 背景音乐：仅在未播放或切换曲目时触发
+            if (this._bgAudio.clip !== clip || !this._bgAudio.playing) {
+                this._bgAudio.clip = clip;
+                this._bgAudio.play();
+            }
         } else {
             // 可选中断控制；与原行为保持等价（同一 AudioSource 会替换 clip 并播放）
             if (isInterrupt && this._effectCtrlAudio.playing) this._effectCtrlAudio.stop();
@@ -170,7 +185,7 @@ export class AudioManager extends SingletonClass<AudioManager> {
      * 设置声音是否启用
      */
     private setMusicOpen(isOpen: boolean) {
-        let vol = isOpen ? 1 : 0;
+        const vol = isOpen ? 1 : 0;
         this.setVolume(vol);
     }
 
@@ -201,8 +216,9 @@ export class AudioManager extends SingletonClass<AudioManager> {
      * @param vol 音量
      */
     public setVolume(vol: number): void {
-        this._bgAudio.volume = vol;
-        this._audioVol = vol;
+        const v = Math.max(0, Math.min(1, vol));
+        this._bgAudio.volume = v;
+        this._audioVol = v;
         DataStore.setData(DataKey.Audio_Volume, this._audioVol);
     };
 
