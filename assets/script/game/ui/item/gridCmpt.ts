@@ -24,12 +24,9 @@ export class gridCmpt extends Component {
 
         const iconNode = getChild(this.node, 'tileIcon');
         if (iconNode && iconNode.children) {
-            iconNode.children.forEach(item => {
-                item.active = false;
-                if (item.name == `Match${this.type}`) {
-                    item.active = true;
-                }
-            });
+            for (const item of iconNode.children) {
+                item.active = (item.name == `Match${this.type}`);
+            }
         } else {
             console.warn(`❌ 找不到 'icon' 节点或其 children 属性在 gridCmpt.initData [${h},${v}]`);
         }
@@ -38,9 +35,9 @@ export class gridCmpt extends Component {
     }
 
     showPos(h: number = this.h, v: number = this.v) {
-        let lb = getChild(this.node, 'labelSlot');
+        const lb = getChild(this.node, 'labelSlot');
         // lb.getComponent(Label).string = `(${h},${v})`;
-        lb.active = false;
+        if (lb) lb.active = false;
     }
 
     isInside(pos: Vec3): boolean {
@@ -56,12 +53,11 @@ export class gridCmpt extends Component {
 
         const iconNode = getChild(this.node, 'tileIcon');
         if (iconNode && iconNode.children) {
-            iconNode.children.forEach(item => {
-                if (item.active) {
-                    const mark = getChild(item, 'selectOn');
-                    if (mark) mark.active = bool;
-                }
-            });
+            for (const item of iconNode.children) {
+                if (!item.active) continue;
+                const mark = getChild(item, 'selectOn');
+                if (mark) mark.active = bool;
+            }
         } else {
             console.warn(`❌ 找不到 'icon' 节点或其 children 属性在 gridCmpt.setSelected`);
         }
@@ -176,8 +172,8 @@ export class gridCmpt extends Component {
         }
     }
     setCount(count: number) {
-        let lb = getChild(this.node, 'labelSlot');
-        lb.getComponent(Label).string = `${count}`;
+        const lb = getChild(this.node, 'labelSlot');
+        if (lb) lb.getComponent(Label).string = `${count}`;
         let okNode = getChild(this.node, 'okMark');
         if (okNode) {
             okNode.active = count == 0;

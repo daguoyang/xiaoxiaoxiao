@@ -23,6 +23,13 @@ export class screenRayCmpt extends BaseNodeCmpt {
     input.on(Input.EventType.TOUCH_CANCEL, this.onPointerEnd, this);
   }
 
+  onDestroy() {
+    input.off(Input.EventType.TOUCH_START, this.onPointerBegin, this);
+    input.off(Input.EventType.TOUCH_MOVE, this.onPointerDrag, this);
+    input.off(Input.EventType.TOUCH_END, this.onPointerEnd, this);
+    input.off(Input.EventType.TOUCH_CANCEL, this.onPointerEnd, this);
+  }
+
   private _emit(evt: EventTouch, which: 'start' | 'move' | 'end') {
     const p = evt.getUILocation();
     switch (which) {

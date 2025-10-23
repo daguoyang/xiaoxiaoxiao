@@ -23,6 +23,11 @@ export class RankCmpt extends BaseViewCmpt {
         this.initData();
     }
 
+    onDisable() {
+        // 防重复注册，避免隐藏/显示过程中重复绑定
+        App.event.off(EventName.User.InfoUpdate, this);
+    }
+
     /**
      * 用户信息更新处理
      */
@@ -55,11 +60,11 @@ export class RankCmpt extends BaseViewCmpt {
     }
 
     setRankList(list?: RankData[]) {
-        let arr = RankConfig.getData();
-        if (list) arr = arr.concat(list);
-        arr = this.computeRanks(arr);
+        let source = RankConfig.getData();
+        const merged = list ? source.concat(list) : source.slice();
+        const ranked = this.computeRanks(merged);
         this.ensureScrollView();
-        this.listView.initData({ list: arr, target: this });
+        this.listView.initData({ list: ranked, target: this });
         this.listView.scrollToTop(1);
     }
 
@@ -71,9 +76,9 @@ export class RankCmpt extends BaseViewCmpt {
     }
 
     private ensureScrollView() {
-        if (!this.listView) {
-            this.listView = this.viewList.get(PathMap.rank.scroll).getComponent(ScrollViewCmpt);
-        }
+        if (this.listView) return;
+        const node = this.viewList.get(PathMap.rank.scroll);
+        this.listView = node ? node.getComponent(ScrollViewCmpt) : null;
     }
 }
 

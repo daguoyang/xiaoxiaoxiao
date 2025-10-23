@@ -14,6 +14,7 @@ export class LoadingScene extends BaseViewCmpt {
   private barMaxWidth = 0;
   private lbPro: Node = null;
   private _bundleReady = false;
+  private _startTs = 0;
 
   onLoad() {
     super.onLoad();
@@ -29,7 +30,8 @@ export class LoadingScene extends BaseViewCmpt {
     this.barMaxWidth = this.spPro.getComponent(UITransform).width;
     this.spPro.getComponent(UITransform).width = 0;
     CocosHelper.updateLabelText(this.lbPro, 'Loading... 0.00%', false);
-    console.log('[LoadingView] start preload');
+    this._startTs = Date.now();
+    console.log('[LoadingView] start preload at', this._startTs);
     this._startPreload();
     App.audio.play('game_theme_music', SoundType.Music, true);
   }
@@ -58,7 +60,7 @@ export class LoadingScene extends BaseViewCmpt {
   }
 
   private _onProgress(finish: number, total: number) {
-    const ratio = total > 0 ? finish / total : 0;
+    const ratio = total > 0 ? Math.min(1, Math.max(0, finish / total)) : 0;
     console.log('[LoadingView] progress', finish, '/', total, 'ratio', ratio);
     const per = `${(ratio * 100).toFixed(2)}%`;
     if (this.spPro) {
@@ -68,7 +70,8 @@ export class LoadingScene extends BaseViewCmpt {
   }
 
   private _onComplete() {
-    console.log('[LoadingView] preload complete');
+    const cost = Date.now() - this._startTs;
+    console.log('[LoadingView] preload complete in', cost, 'ms');
     this.scheduleOnce(() => {
       if (!this._bundleReady) {
         // In case bundle callback comes slightly later, try to wait a short while

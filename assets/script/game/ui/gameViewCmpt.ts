@@ -384,14 +384,22 @@ export class StarlightBoardView extends BaseViewCmpt {
     }
 
     getRandomBlock() {
-        let h = Math.floor(Math.random() * this.H);
-        let v = Math.floor(Math.random() * this.V);
-        if (this.blockArr[h][v] && this.blockArr[h][v].getComponent(gridCmpt).type < 7) {
-            return this.blockArr[h][v].getComponent(gridCmpt);
+        // 避免无穷递归：限定随机尝试次数，否则线性扫描保证找到或返回空
+        for (let k = 0; k < 10; k++) {
+            const h = Math.floor(Math.random() * this.H);
+            const v = Math.floor(Math.random() * this.V);
+            const node = this.blockArr?.[h]?.[v];
+            const comp = node?.getComponent(gridCmpt);
+            if (comp && comp.type < 7) return comp;
         }
-        else {
-            return this.getRandomBlock();
+        for (let i = 0; i < this.H; i++) {
+            for (let j = 0; j < this.V; j++) {
+                const node = this.blockArr?.[i]?.[j];
+                const comp = node?.getComponent(gridCmpt);
+                if (comp && comp.type < 7) return comp;
+            }
         }
+        return null as any;
     }
 
     evtGoOn() {

@@ -39,16 +39,19 @@ export class NotificationWidget extends BaseViewCmpt {
     }
 
     async setCloseFunc(cb: Function) {
-        await ToolsHelper.delayTime(2);
-        tween(this.node).to(0.5, { position: new Vec3(0, 1000) }).call(() => {
-            cb && cb();
-        }).start()
+        try {
+            await ToolsHelper.delayTime(2);
+        } finally {
+            tween(this.node)
+                .to(0.5, { position: new Vec3(0, 1000) })
+                .call(() => { cb && cb(); })
+                .start();
+        }
     }
 
     upMove() {
-        let pos = this.node.position;
-        let v3p = new Vec3(pos.x, pos.y + 100, pos.z);
-        this.node.setPosition(v3p);
+        const { x, y, z } = this.node.position;
+        this.node.setPosition(new Vec3(x, y + 100, z));
     }
 
 }

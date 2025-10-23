@@ -115,12 +115,11 @@ export class LevelSelectController extends BaseViewCmpt {
         const isTestMode = false; // 正式版本设为 false
         
         for (let i = 1; i < 4; i++) {
-            let add = this.viewList.get(PathMap.challenge.toolBtn(i)).getChildByName(NodeAlias.addMark);
-            if (isTestMode) {
-                add.active = false; // 测试模式下不显示添加按钮
-            } else {
-                add.active = this[`tCount${i}`] <= 0; // 正常模式
-            }
+            const btn = this.viewList.get(PathMap.challenge.toolBtn(i));
+            if (!btn) continue;
+            const add = btn.getChildByName(NodeAlias.addMark);
+            if (!add) continue;
+            add.active = isTestMode ? false : (this[`tCount${i}`] <= 0);
         }
     }
 
