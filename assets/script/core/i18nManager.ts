@@ -18,6 +18,11 @@ export enum StarlightLanguage {
     JAPANESE = 'ja_JP'
 }
 
+// 内部类型定义（不影响对外接口）
+type LanguageKey = keyof typeof StarlightLanguage | string;
+type LocaleDict = Record<string, string>;
+const DEFAULT_LANG = StarlightLanguage.SIMPLIFIED_CHINESE;
+
 /**
  * 星光消除国际化管理器
  * 提供多语言文本、图片资源的统一管理和动态切换
@@ -50,7 +55,13 @@ export class I18nManager extends SingletonClass<I18nManager> {
         try {
             const language = await ResLoadHelper.loadCommonAssetSync("config/language", JsonAsset);
             if (language && language.json) {
-                this.textConfig = new Map(language.json);
+                if (Array.isArray(language.json)) {
+                    this.textConfig = new Map(language.json);
+                } else {
+                    const m = new Map<string, any>();
+                    Object.keys(language.json).forEach(k => m.set(k, (language.json as any)[k]));
+                    this.textConfig = m;
+                }
             }
         } finally { this._loading = false; }
     }
@@ -115,9 +126,10 @@ export class I18nManager extends SingletonClass<I18nManager> {
 
     getString(key: string, ...args): string {
         if (!this.textConfig) return '';
-        const obj = this.textConfig.get(key);
-        if (!obj) { console.warn(`i18nMgr.getString(${key}) is error.`); return ''; }
-        const text = obj[this.curLang] ?? obj[StarlightLanguage.SIMPLIFIED_CHINESE] ?? '';
+        const dict = this._resolveKey(key);
+        if (!dict) { console.warn(`i18nMgr.getString(${key}) is error.`); return ''; }
+        const seq = this._fallbackSequence(this.curLang);
+        const text = this._prefer(dict, seq) ?? '';
         return this._format(text, args);
     }
 
@@ -129,6 +141,25 @@ export class I18nManager extends SingletonClass<I18nManager> {
         return out;
     }
 
+    private _resolveKey(key: string): LocaleDict | null {
+        const v = this.textConfig?.get(key);
+        if (!v) return null;
+        return v as LocaleDict;
+    }
+
+    private _fallbackSequence(cur: LanguageKey): LanguageKey[] {
+        const seq: LanguageKey[] = [cur, DEFAULT_LANG, StarlightLanguage.ENGLISH];
+        return Array.from(new Set(seq));
+    }
+
+    private _prefer(dict: LocaleDict, langs: LanguageKey[]): string | undefined {
+        for (const l of langs) {
+            const hit = dict[String(l)];
+            if (typeof hit === 'string' && hit.length > 0) return hit;
+        }
+        return undefined;
+    }
+
     async setText(component: Label | RichText, key: string) {
         if (!this.textConfig || this.textConfig.size === 0) {
             await this._ensureConfigLoaded();
@@ -136,12 +167,18 @@ export class I18nManager extends SingletonClass<I18nManager> {
         component && (component.string = this.getString(key));
     }
 
+    // 便捷同义方法
+    async applyText(component: Label | RichText, key: string) { return this.setText(component, key); }
+
     async setSprite(url: string, cb: (spriteFrame: SpriteFrame) => void) {
         const path = `i18n/${url}`;
         const sf: SpriteFrame = await ResLoadHelper.loadCommonAssetSync(path, SpriteFrame);
         if (!sf) { PrintError(`i18n not SpriteFrame = ${path}`); return; }
         cb(sf);
     }
+
+    // 便捷同义方法
+    async applySprite(url: string, cb: (spriteFrame: SpriteFrame) => void) { return this.setSprite(url, cb); }
 
     getLanguage() { return this.curLang; }
 
