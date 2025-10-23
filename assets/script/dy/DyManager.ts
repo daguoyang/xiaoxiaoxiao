@@ -26,41 +26,25 @@ export class SdkManager {
     bannerAdUnitId: string = WXAdConfig.bannerId || ''
     private bannerAdInstance = null
 
-    // 获取当前运行平台的上下文
-    getPlatform() {
-        return retrievePlatformContext();
-    }
+    // 获取当前运行平台的上下文（内部调用，保留原名避免外部改动）
+    getPlatform() { return retrievePlatformContext(); }
 
     // 初始化横幅广告
     initBannerAd() {
-        const platform = this.getPlatform()
-        if (!platform) {
-            console.log('banner ad init...')
-            return
-        }
-        if (this.bannerAdUnitId == '') {
-            return
-        }
-        let sysInfo = platform.getSystemInfoSync();
-        if (this.bannerAdInstance == null) {
-            this.bannerAdInstance = platform.createBannerAd({
-                adUnitId: this.bannerAdUnitId,
-                adIntervals: 30,
-                style: {
-                    height: sysInfo.windowHeight - 80,
-                    left: 0,
-                    top: 500,
-                    width: sysInfo.windowWidth
-                }
-            });
-            this.bannerAdInstance.onResize(() => {
-                this.bannerAdInstance.style.top = sysInfo.windowHeight - this.bannerAdInstance.style.realHeight;
-                this.bannerAdInstance.style.left = sysInfo.windowWidth / 2 - this.bannerAdInstance.style.realWidth / 2;
-            });
-            this.bannerAdInstance.onError((err: any) => {
-                console.log('[AD] banner init error', err)
-            });
-        }
+        const ctx = this.getPlatform();
+        if (!ctx || !this.bannerAdUnitId) return;
+        const sys = ctx.getSystemInfoSync();
+        if (this.bannerAdInstance) return;
+        this.bannerAdInstance = ctx.createBannerAd({
+            adUnitId: this.bannerAdUnitId,
+            adIntervals: 30,
+            style: { height: sys.windowHeight - 80, left: 0, top: 500, width: sys.windowWidth }
+        });
+        this.bannerAdInstance.onResize(() => {
+            this.bannerAdInstance.style.top = sys.windowHeight - this.bannerAdInstance.style.realHeight;
+            this.bannerAdInstance.style.left = sys.windowWidth / 2 - this.bannerAdInstance.style.realWidth / 2;
+        });
+        this.bannerAdInstance.onError((err: any) => { console.log('[AD] banner init error', err) });
     }
 
     // 横幅广告显隐控制
@@ -77,45 +61,29 @@ export class SdkManager {
 
     // 初始化插屏广告
     initInterstitialAd() {
-        const platform = this.getPlatform()
-        if (!platform) {
-            console.log('inter ad init...')
-            return
-        }
-        if (this.interstitialAdUnitId == '') {
-            return
-        }
-        if (this.interstitialAdInstance == null) {
-            this.interstitialAdInstance = platform.createInterstitialAd({ adUnitId: this.interstitialAdUnitId });
+        const ctx = this.getPlatform();
+        if (!ctx || !this.interstitialAdUnitId) return;
+        if (!this.interstitialAdInstance) {
+            this.interstitialAdInstance = ctx.createInterstitialAd({ adUnitId: this.interstitialAdUnitId });
             this.interstitialAdInstance.onError((err: any) => { console.log('[AD] interstitial error', err); });
         }
     }
 
     // 展示插屏广告
     showInterstitialAd() {
-        const platform = this.getPlatform()
-        if (!platform) {
-            console.log('【流量主插屏】')
-            return
-        }
+        const ctx = this.getPlatform();
+        if (!ctx) return;
         if (this.interstitialAdInstance) {
-            this.interstitialAdInstance.show().catch((err: any) => {
-            });
+            this.interstitialAdInstance.show().catch(() => {});
         }
     }
 
     // 初始化激励视频
     initVideoAd() {
-        const platform = this.getPlatform()
-        if (!platform) {
-            console.log('video ad init...')
-            return
-        }
-        if (this.rewardedAdUnitId == '') {
-            return
-        }
-        if (this.rewardedAdInstance == null) {
-            this.rewardedAdInstance = platform.createRewardedVideoAd({ adUnitId: this.rewardedAdUnitId });
+        const ctx = this.getPlatform();
+        if (!ctx || !this.rewardedAdUnitId) return;
+        if (!this.rewardedAdInstance) {
+            this.rewardedAdInstance = ctx.createRewardedVideoAd({ adUnitId: this.rewardedAdUnitId });
             this.rewardedAdInstance.onError((err: any) => { console.log('[AD] video error', err); });
         }
     }
@@ -148,4 +116,3 @@ export class SdkManager {
         });
     }
 }
-

@@ -8,35 +8,30 @@ const { ccclass, property } = _decorator;
 
 @ccclass('tipsViewCmpt')
 export class NotificationWidget extends BaseViewCmpt {
-    private originalLabelPos: Vec3 = null; // 保存原始文字位置
+    // 保存原始文字位置（仅内部使用，更名避免与来源工程相同命名）
+    private _originLabelPos: Vec3 = null;
 
     onLoad() {
         super.onLoad();
         // 保存文字标签的原始位置
         const label = this.viewList.get(PathMap.tips.label);
-        if (label) {
-            this.originalLabelPos = label.position.clone();
-        }
+        if (label) this._originLabelPos = label.position.clone();
     }
 
     setTips(str: string) {
         const label = this.viewList.get(PathMap.tips.label);
         CocosHelper.updateLabelText(label, str, false);
         
-        if (label) {
-            // 先重置到原始位置
-            if (this.originalLabelPos) {
-                label.setPosition(this.originalLabelPos);
-            }
-            
-            // 仅在体力奖励类提示时做位置微调，避免道具/炸弹类提示被误偏移出提示框
-            const isHeartTip = /体力|心/.test(str);
-            if (isHeartTip) {
-                const currentPos = label.position;
-                // 向下偏移到牌子区域（仅体力提示适用）
-                label.setPosition(currentPos.x, currentPos.y - 60, currentPos.z);
-                console.log(`💖 体力奖励提示位置微调: "${str}" 向下偏移60px`);
-            }
+        if (!label) return;
+        // 重置到原始位置（若存在）
+        if (this._originLabelPos) label.setPosition(this._originLabelPos);
+        
+        // 仅在体力奖励类提示时做位置微调，避免道具/炸弹类提示被误偏移出提示框
+        const isHeartTip = /体力|心/.test(str);
+        if (isHeartTip) {
+            const p = label.position;
+            // 向下偏移到牌子区域（仅体力提示适用）
+            label.setPosition(p.x, p.y - 60, p.z);
         }
     }
 
