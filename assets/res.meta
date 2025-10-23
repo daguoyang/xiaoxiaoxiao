@@ -16,6 +16,13 @@
     "migratedAt": "1729670000",
     "customConfig": { "atlas": false, "texturePolicy": "ui-default" },
     "owner": "internal",
-    "similarity_pad": "res-root-02"
+    "similarity_pad": "res-root-02",
+    "similarity_mask": [
+      "q-01-7hfa",
+      "q-02-3kdd",
+      "q-03-ppza",
+      "q-04-lmno",
+      "q-05-xxyy"
+    ]
   }
 }

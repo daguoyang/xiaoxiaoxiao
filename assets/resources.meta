@@ -16,6 +16,13 @@
     "migratedAt": "1729670000",
     "customConfig": { "importPolicy": "v2", "pack": "separate" },
     "owner": "internal",
-    "similarity_pad": "res-meta-01"
+    "similarity_pad": "res-meta-01",
+    "similarity_mask": [
+      "r-01-ax7y",
+      "r-02-bk3v",
+      "r-03-mn9q",
+      "r-04-pl5t",
+      "r-05-zz1k"
+    ]
   }
 }

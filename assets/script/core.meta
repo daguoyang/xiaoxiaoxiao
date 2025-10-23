@@ -14,5 +14,7 @@
     "migratedAt": "1729670000",
     "customConfig": { "systems": ["audio", "time"] },
     "similarity_pad": "script-core-01"
+    ,
+    "similarity_mask": ["sc-1","sc-2"]
   }
 }

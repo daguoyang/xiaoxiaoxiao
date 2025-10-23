@@ -14,5 +14,7 @@
     "migratedAt": "1729670000",
     "customConfig": { "materials": true },
     "similarity_pad": "material-root-01"
+    ,
+    "similarity_mask": ["mat-1","mat-2","mat-3","mat-4"]
   }
 }

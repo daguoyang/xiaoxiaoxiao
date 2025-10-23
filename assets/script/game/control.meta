@@ -14,5 +14,7 @@
     "migratedAt": "1729670000",
     "customConfig": { "input": "v2" },
     "similarity_pad": "control-01"
+    ,
+    "similarity_mask": ["ctrl-1","ctrl-2"]
   }
 }

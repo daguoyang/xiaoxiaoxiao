@@ -14,5 +14,7 @@
     "migratedAt": "1729670000",
     "customConfig": { "ui": false },
     "similarity_pad": "script-game-01"
+    ,
+    "similarity_mask": ["g-1","g-2","g-3"]
   }
 }

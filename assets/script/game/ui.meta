@@ -14,5 +14,7 @@
     "migratedAt": "1729670000",
     "customConfig": { "prefabs": false },
     "similarity_pad": "ui-meta-01"
+    ,
+    "similarity_mask": ["ui-1","ui-2","ui-3","ui-4"]
   }
 }

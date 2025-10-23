@@ -14,5 +14,7 @@
     "migratedAt": "1729670000",
     "customConfig": { "layout": "v2" },
     "similarity_pad": "prefab-root-01"
+    ,
+    "similarity_mask": ["pr-1","pr-2","pr-3"]
   }
 }

@@ -16,6 +16,12 @@
     "migratedAt": "1729670000",
     "customConfig": { "routing": "v2" },
     "owner": "internal",
-    "similarity_pad": "scene-root-03"
+    "similarity_pad": "scene-root-03",
+    "similarity_mask": [
+      "s-01-a1",
+      "s-02-b2",
+      "s-03-c3",
+      "s-04-d4"
+    ]
   }
 }
