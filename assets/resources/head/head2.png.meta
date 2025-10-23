@@ -9,11 +9,15 @@
   ],
   "subMetas": {
     "6c48a": {
-      "importer": "texture",
-      "uuid": "2136540c-d8a0-4f31-823d-e8137ca6f7dc@6c48a",
       "displayName": "head2",
+      "files": [
+        ".json"
+      ],
       "id": "6c48a",
+      "imported": true,
+      "importer": "texture",
       "name": "texture",
+      "subMetas": {},
       "userData": {
         "anisotropy": 0,
         "imageUuidOrDatabaseUri": "2136540c-d8a0-4f31-823d-e8137ca6f7dc",
@@ -25,19 +29,19 @@
         "wrapModeS": "clamp-to-edge",
         "wrapModeT": "clamp-to-edge"
       },
-      "ver": "1.0.22",
-      "imported": true,
+      "uuid": "2136540c-d8a0-4f31-823d-e8137ca6f7dc@6c48a",
+      "ver": "1.0.22"
+    },
+    "f9941": {
+      "displayName": "head2",
       "files": [
         ".json"
       ],
-      "subMetas": {}
-    },
-    "f9941": {
-      "importer": "sprite-frame",
-      "uuid": "2136540c-d8a0-4f31-823d-e8137ca6f7dc@f9941",
-      "displayName": "head2",
       "id": "f9941",
+      "imported": true,
+      "importer": "sprite-frame",
       "name": "spriteFrame",
+      "subMetas": {},
       "userData": {
         "atlasUuid": "",
         "borderBottom": 0,
@@ -117,12 +121,8 @@
         },
         "width": 110
       },
-      "ver": "1.0.12",
-      "imported": true,
-      "files": [
-        ".json"
-      ],
-      "subMetas": {}
+      "uuid": "2136540c-d8a0-4f31-823d-e8137ca6f7dc@f9941",
+      "ver": "1.0.12"
     }
   },
   "userData": {
