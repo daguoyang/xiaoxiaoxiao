@@ -34,17 +34,29 @@ export class I18nManager extends SingletonClass<I18nManager> {
 
     protected async onSetup(lang: string) { /* 初始化时延迟加载，避免启动质量波动 */ }
 
+    // 轻量加载状态，避免重复请求
+    private _loading = false;
+    private async _ensureConfigLoaded() {
+        if (this.textConfig && this.textConfig.size > 0) return;
+        if (this._loading) return;
+        this._loading = true;
+        try {
+            const language = await ResLoadHelper.loadCommonAssetSync("config/language", JsonAsset);
+            if (language && language.json) {
+                this.textConfig = new Map(language.json);
+            }
+        } finally {
+            this._loading = false;
+        }
+    }
+
     setLanguage(lan: string) { this.curLang = lan; this.updateLanguage(); }
 
     /** 多语言测试调通，先留着 */
     async loadLuanguageCfg() {
-        return new Promise(async resolve => {
-            let language = await ResLoadHelper.loadCommonAssetSync("config/language", JsonAsset);
-            PrintLog(language.json);
-            this.textConfig = new Map(language.json);
-            this.updateLanguage();
-            resolve("");
-        });
+        await this._ensureConfigLoaded();
+        this.updateLanguage();
+        return "" as any;
     }
 
     protected onDestroy(): void {
@@ -89,8 +101,8 @@ export class I18nManager extends SingletonClass<I18nManager> {
     }
 
     async setText(component: Label | RichText, key: string) {
-        if (!this.textConfig) {
-            await this.loadLuanguageCfg();
+        if (!this.textConfig || this.textConfig.size === 0) {
+            await this._ensureConfigLoaded();
         }
         component && (component.string = this.getString(key));
     }
