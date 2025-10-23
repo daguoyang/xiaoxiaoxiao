@@ -2608,24 +2608,29 @@ export class StarlightBoardView extends BaseViewCmpt {
     /** 载入并缓存五消旋转效果帧 */
     private async loadSwirlFrames(): Promise<SpriteFrame[]> {
         if (this.swirlFrames && this.swirlFrames.length) return this.swirlFrames;
-        return new Promise<SpriteFrame[]>((resolve) => {
-            assetManager.loadBundle('res', (err, bundle) => {
-                if (err || !bundle) { console.warn('[FiveEffect] loadBundle res failed:', err); resolve([]); return; }
-                const names = [1,2,3,4,5,6,7,8].map(n => `ui/Sprite/effect/effect_exchange_scroll${n}`);
+        const tryLoad = (bundleName: string, basePath: string) => new Promise<SpriteFrame[]>((resolve) => {
+            assetManager.loadBundle(bundleName, (err, bundle) => {
+                if (err || !bundle) { resolve([]); return; }
+                const names = [1,2,3,4,5,6,7,8].map(n => `${basePath}/effect_exchange_scroll${n}`);
                 const out: SpriteFrame[] = [];
                 let left = names.length;
                 names.forEach((p, idx) => {
                     const try1 = (done: (sf: SpriteFrame|null) => void) => bundle.load(p + '/spriteFrame', SpriteFrame, (e, sf) => done(e ? null : sf));
                     const try2 = (done: (sf: SpriteFrame|null) => void) => bundle.load(p, SpriteFrame, (e, sf) => done(e ? null : sf));
                     try1((sf1) => {
-                        if (sf1) { out[idx] = sf1; if (--left===0){ this.swirlFrames = out.filter(Boolean); console.log('[FiveEffect] frames:', this.swirlFrames.length); resolve(this.swirlFrames);} }
-                        else {
-                            try2((sf2)=>{ out[idx]=sf2; if (--left===0){ this.swirlFrames = out.filter(Boolean); console.log('[FiveEffect] frames(fallback):', this.swirlFrames.length); resolve(this.swirlFrames);} });
-                        }
+                        if (sf1) { out[idx] = sf1; if (--left===0){ resolve(out.filter(Boolean)); } }
+                        else { try2((sf2)=>{ out[idx]=sf2; if (--left===0){ resolve(out.filter(Boolean)); } }); }
                     });
                 });
             });
         });
+
+        // 尝试新的res2+ui_v2路径 -> 旧的res+ui路径
+        const a = await tryLoad('res2', 'ui_v2/Sprite/effect');
+        if (a && a.length) { this.swirlFrames = a; return a; }
+        const b = await tryLoad('res', 'ui/Sprite/effect');
+        this.swirlFrames = b || [];
+        return this.swirlFrames;
     }
 
     /** 在特效层生成一段旋转序列，自动销毁 */
