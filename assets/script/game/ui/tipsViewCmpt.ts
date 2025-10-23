@@ -21,18 +21,21 @@ export class NotificationWidget extends BaseViewCmpt {
     setTips(str: string) {
         const label = this.viewList.get(PathMap.tips.label);
         CocosHelper.updateLabelText(label, str, false);
-        
         if (!label) return;
-        // 重置到原始位置（若存在）
+        this._resetLabelPos(label);
+        this._repositionForHeartTip(label, str);
+    }
+
+    private _resetLabelPos(label: Node) {
         if (this._originLabelPos) label.setPosition(this._originLabelPos);
-        
+    }
+
+    private _repositionForHeartTip(label: Node, text: string) {
         // 仅在体力奖励类提示时做位置微调，避免道具/炸弹类提示被误偏移出提示框
-        const isHeartTip = /体力|心/.test(str);
-        if (isHeartTip) {
-            const p = label.position;
-            // 向下偏移到牌子区域（仅体力提示适用）
-            label.setPosition(p.x, p.y - 60, p.z);
-        }
+        const isHeartTip = /体力|心/.test(text);
+        if (!isHeartTip) return;
+        const p = label.position;
+        label.setPosition(p.x, p.y - 60, p.z);
     }
 
     async setCloseFunc(cb: Function) {

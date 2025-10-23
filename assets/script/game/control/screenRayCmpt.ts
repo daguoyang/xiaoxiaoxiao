@@ -23,7 +23,7 @@ export class screenRayCmpt extends BaseNodeCmpt {
     input.on(Input.EventType.TOUCH_CANCEL, this.onPointerEnd, this);
   }
 
-  private emitPoint(evt: EventTouch, which: 'start' | 'move' | 'end') {
+  private _emit(evt: EventTouch, which: 'start' | 'move' | 'end') {
     const p = evt.getUILocation();
     switch (which) {
       case 'start':
@@ -42,7 +42,7 @@ export class screenRayCmpt extends BaseNodeCmpt {
   onPointerBegin(event: EventTouch) {
     if (this.active) return; // 已在一次触摸周期
     this.active = true;
-    this.emitPoint(event, 'start');
+    this._emit(event, 'start');
   }
 
   onPointerDrag(event: EventTouch) {
@@ -51,11 +51,11 @@ export class screenRayCmpt extends BaseNodeCmpt {
       this.active = true;
       return;
     }
-    this.emitPoint(event, 'move');
+    this._emit(event, 'move');
   }
 
   onPointerEnd(event: EventTouch) {
     this.active = false;
-    this.emitPoint(event, 'end');
+    this._emit(event, 'end');
   }
 }
