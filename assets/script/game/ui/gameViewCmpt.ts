@@ -1517,17 +1517,21 @@ export class StarlightBoardView extends BaseViewCmpt {
 
     /** Get final fall grid count */
     async getDownLastCount(i, j, count): Promise<number> {
+        // 计算该列可下落的最终步数，确保不越界且不会返回负数
         return new Promise(resolve => {
-            let tempCount = 0;
-            let func = (i, j, count) => {
-                tempCount = count;
-                let bool = App.gameLogic.checkInHideList(i, j - count);
-                if (bool || this.blockArr[i][j - count]) {
-                    func(i, j, count - 1);
+            let c = Math.max(0, count);
+            while (c > 0) {
+                const dest = j - c;
+                if (dest < 0) { // 落到底部
+                    c = j; // 直接落到第0行
+                    break;
                 }
+                const isHide = App.gameLogic.checkInHideList(i, dest);
+                const occupied = !!this.blockArr[i][dest];
+                if (!isHide && !occupied) break; // 找到可落入位置
+                c--;
             }
-            func(i, j, count);
-            resolve(tempCount);
+            resolve(Math.max(0, c));
         })
     }
 
