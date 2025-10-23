@@ -56,12 +56,16 @@ export class RankCmpt extends BaseViewCmpt {
     }
 
     setRankList(list?: RankData[]) {
-        let source = RankConfig.getData();
-        const merged = list ? source.concat(list) : source.slice();
-        const ranked = this.computeRanks(merged);
+        const data = this._composeRankData(list);
         this.ensureScrollView();
-        this.listView.initData({ list: ranked, target: this });
+        this.listView.initData({ list: data, target: this });
         this.listView.scrollToTop(1);
+    }
+
+    private _composeRankData(extra?: RankData[]): RankData[] {
+        const base = RankConfig.getData();
+        const merged = extra ? base.concat(extra) : base.slice();
+        return this.computeRanks(merged);
     }
 
     private computeRanks(items: RankData[]): RankData[] {

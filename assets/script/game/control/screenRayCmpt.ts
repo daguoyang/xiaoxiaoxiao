@@ -11,6 +11,9 @@ const { ccclass, property } = _decorator;
 export class screenRayCmpt extends BaseNodeCmpt {
   // 是否处于可操作状态（一次触摸周期内）
   private active = false;
+  private pointerId: number | null = null;
+  private lastMoveX = -1;
+  private lastMoveY = -1;
 
   onLoad() {
     super.onLoad();
@@ -49,6 +52,10 @@ export class screenRayCmpt extends BaseNodeCmpt {
   onPointerBegin(event: EventTouch) {
     if (this.active) return; // 已在一次触摸周期
     this.active = true;
+    this.pointerId = (event as any)?.getID ? (event as any).getID() : null;
+    const p = event.getUILocation();
+    this.lastMoveX = p.x;
+    this.lastMoveY = p.y;
     this._emit(event, 'start');
   }
 
@@ -58,11 +65,20 @@ export class screenRayCmpt extends BaseNodeCmpt {
       this.active = true;
       return;
     }
-    this._emit(event, 'move');
+    const p = event.getUILocation();
+    // 仅当位置发生变化时派发，避免相同坐标的冗余派发
+    if (p.x !== this.lastMoveX || p.y !== this.lastMoveY) {
+      this.lastMoveX = p.x;
+      this.lastMoveY = p.y;
+      this._emit(event, 'move');
+    }
   }
 
   onPointerEnd(event: EventTouch) {
     this.active = false;
+    this.pointerId = null;
+    this.lastMoveX = -1;
+    this.lastMoveY = -1;
     this._emit(event, 'end');
   }
 }
