@@ -1,0 +1,361 @@
+{
+  "summary": {
+    "scanned_files": 539,
+    "suggested_moves_total": 283,
+    "report_flagged_count": 200,
+    "offset": 200,
+    "limit": 200,
+    "min_similarity": 50.0
+  },
+  "mappings": [
+    {
+      "source": "assets/script/definitions/gameEnums.ts",
+      "target": "assets/scripts/**/definitions/gameEnums.ts"
+    },
+    {
+      "source": "assets/script/definitions/levelConfig.ts",
+      "target": "assets/scripts/**/definitions/levelConfig.ts"
+    },
+    {
+      "source": "assets/script/definitions/messageChannels.ts",
+      "target": "assets/scripts/**/definitions/messageChannels.ts"
+    },
+    {
+      "source": "assets/script/definitions/modleNameConst.ts",
+      "target": "assets/scripts/**/definitions/modleNameConst.ts"
+    },
+    {
+      "source": "assets/script/definitions/nodeNames.ts",
+      "target": "assets/scripts/**/definitions/nodeNames.ts"
+    },
+    {
+      "source": "assets/script/definitions/pathMap.ts",
+      "target": "assets/scripts/**/definitions/pathMap.ts"
+    },
+    {
+      "source": "assets/script/definitions/powerUpHelper.ts",
+      "target": "assets/scripts/**/definitions/powerUpHelper.ts"
+    },
+    {
+      "source": "assets/script/definitions/rankConfig.ts",
+      "target": "assets/scripts/**/definitions/rankConfig.ts"
+    },
+    {
+      "source": "assets/script/definitions/sceneNameConst.ts",
+      "target": "assets/scripts/**/definitions/sceneNameConst.ts"
+    },
+    {
+      "source": "assets/script/definitions/viewNameConst.ts",
+      "target": "assets/scripts/**/definitions/viewNameConst.ts"
+    },
+    {
+      "source": "assets/script/dy/DyManager.ts",
+      "target": "assets/scripts/**/dy/DyManager.ts",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/script/game/MainController.ts",
+      "target": "assets/scripts/**/game/MainController.ts"
+    },
+    {
+      "source": "assets/script/game/control/screenRayCmpt.ts",
+      "target": "assets/scripts/**/game/control/screenRayCmpt.ts",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/script/game/controllers",
+      "target": "assets/scripts/**/game/controllers",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/script/game/controllers/gameController.ts",
+      "target": "assets/scripts/**/game/controllers/gameController.ts"
+    },
+    {
+      "source": "assets/script/game/data",
+      "target": "assets/scripts/**/game/data",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/script/game/data/tileCmpt.ts",
+      "target": "assets/scripts/**/game/data/tileCmpt.ts"
+    },
+    {
+      "source": "assets/script/game/engine",
+      "target": "assets/scripts/**/game/engine",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/script/game/engine/IncrementalMatcher.ts",
+      "target": "assets/scripts/**/game/engine/IncrementalMatcher.ts"
+    },
+    {
+      "source": "assets/script/game/engine/PhysicsFallSystem.ts",
+      "target": "assets/scripts/**/game/engine/PhysicsFallSystem.ts"
+    },
+    {
+      "source": "assets/script/game/engine/PlayfieldEngine.ts",
+      "target": "assets/scripts/**/game/engine/PlayfieldEngine.ts"
+    },
+    {
+      "source": "assets/script/game/engine/TieredScoring.ts",
+      "target": "assets/scripts/**/game/engine/TieredScoring.ts"
+    },
+    {
+      "source": "assets/script/game/engine/effectEventQueue.ts",
+      "target": "assets/scripts/**/game/engine/effectEventQueue.ts"
+    },
+    {
+      "source": "assets/script/game/engine/matchEngine.ts",
+      "target": "assets/scripts/**/game/engine/matchEngine.ts"
+    },
+    {
+      "source": "assets/script/game/engine/matchGroup.ts",
+      "target": "assets/scripts/**/game/engine/matchGroup.ts"
+    },
+    {
+      "source": "assets/script/game/engine/matchSystemTest.ts",
+      "target": "assets/scripts/**/game/engine/matchSystemTest.ts"
+    },
+    {
+      "source": "assets/script/game/engine/powerUpFactory.ts",
+      "target": "assets/scripts/**/game/engine/powerUpFactory.ts"
+    },
+    {
+      "source": "assets/script/game/engine/regionMatchDetector.ts",
+      "target": "assets/scripts/**/game/engine/regionMatchDetector.ts"
+    },
+    {
+      "source": "assets/script/game/engine/scoreCalculator.ts",
+      "target": "assets/scripts/**/game/engine/scoreCalculator.ts"
+    },
+    {
+      "source": "assets/script/game/engine/systemIntegrationGuide.ts",
+      "target": "assets/scripts/**/game/engine/systemIntegrationGuide.ts"
+    },
+    {
+      "source": "assets/script/game/level",
+      "target": "assets/scripts/**/game/level",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/script/game/level/dynamicLevelGenerator.ts",
+      "target": "assets/scripts/**/game/level/dynamicLevelGenerator.ts"
+    },
+    {
+      "source": "assets/script/game/level/levelSystemDemo.ts",
+      "target": "assets/scripts/**/game/level/levelSystemDemo.ts"
+    },
+    {
+      "source": "assets/script/game/mainCmpt.ts",
+      "target": "assets/scripts/**/game/mainCmpt.ts",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/script/game/managers",
+      "target": "assets/scripts/**/game/managers",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/script/game/managers/gameStateManager.ts",
+      "target": "assets/scripts/**/game/managers/gameStateManager.ts"
+    },
+    {
+      "source": "assets/script/game/role/characterCmpt.ts",
+      "target": "assets/scripts/**/game/role/characterCmpt.ts",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/script/game/startCmpt.ts",
+      "target": "assets/scripts/**/game/startCmpt.ts"
+    },
+    {
+      "source": "assets/script/game/systems",
+      "target": "assets/scripts/**/game/systems",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/script/game/systems/gameEventSystem.ts",
+      "target": "assets/scripts/**/game/systems/gameEventSystem.ts"
+    },
+    {
+      "source": "assets/script/game/ui/acrossViewCmpt.ts",
+      "target": "assets/scripts/**/game/ui/acrossViewCmpt.ts"
+    },
+    {
+      "source": "assets/script/game/ui/challengeViewCmpt.ts",
+      "target": "assets/scripts/**/game/ui/challengeViewCmpt.ts",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/script/game/ui/gameViewCmpt.ts",
+      "target": "assets/scripts/**/game/ui/gameViewCmpt.ts",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/script/game/ui/gridManagerCmpt.ts",
+      "target": "assets/scripts/**/game/ui/gridManagerCmpt.ts"
+    },
+    {
+      "source": "assets/script/game/ui/homeViewCmpt.ts",
+      "target": "assets/scripts/**/game/ui/homeViewCmpt.ts"
+    },
+    {
+      "source": "assets/script/game/ui/item/borderComponent.ts",
+      "target": "assets/scripts/**/game/ui/item/borderComponent.ts"
+    },
+    {
+      "source": "assets/script/game/ui/item/gridCmpt.ts",
+      "target": "assets/scripts/**/game/ui/item/gridCmpt.ts",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/script/game/ui/item/mapCmpt.ts",
+      "target": "assets/scripts/**/game/ui/item/mapCmpt.ts"
+    },
+    {
+      "source": "assets/script/game/ui/item/rankItemCmpt.ts",
+      "target": "assets/scripts/**/game/ui/item/rankItemCmpt.ts"
+    },
+    {
+      "source": "assets/script/game/ui/item/rocketCmpt.ts",
+      "target": "assets/scripts/**/game/ui/item/rocketCmpt.ts"
+    },
+    {
+      "source": "assets/script/game/ui/item/rocketComponent.ts",
+      "target": "assets/scripts/**/game/ui/item/rocketComponent.ts"
+    },
+    {
+      "source": "assets/script/game/views",
+      "target": "assets/scripts/**/game/views",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/script/game/views/modernGameView.ts",
+      "target": "assets/scripts/**/game/views/modernGameView.ts"
+    },
+    {
+      "source": "assets/script/helpers",
+      "target": "assets/scripts/**/helpers",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/script/helpers/cocosHelper.ts",
+      "target": "assets/scripts/**/helpers/cocosHelper.ts"
+    },
+    {
+      "source": "assets/script/helpers/dataStore.ts",
+      "target": "assets/scripts/**/helpers/dataStore.ts"
+    },
+    {
+      "source": "assets/script/helpers/globalFuncHelper.ts",
+      "target": "assets/scripts/**/helpers/globalFuncHelper.ts"
+    },
+    {
+      "source": "assets/script/helpers/logHelper.ts",
+      "target": "assets/scripts/**/helpers/logHelper.ts"
+    },
+    {
+      "source": "assets/script/helpers/platform",
+      "target": "assets/scripts/**/helpers/platform",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/script/helpers/platform/androidPlatform.ts",
+      "target": "assets/scripts/**/helpers/platform/androidPlatform.ts"
+    },
+    {
+      "source": "assets/script/helpers/platform/basePlatform.ts",
+      "target": "assets/scripts/**/helpers/platform/basePlatform.ts"
+    },
+    {
+      "source": "assets/script/helpers/platform/iosPlatform.ts",
+      "target": "assets/scripts/**/helpers/platform/iosPlatform.ts"
+    },
+    {
+      "source": "assets/script/helpers/platform/nativePlatform.ts",
+      "target": "assets/scripts/**/helpers/platform/nativePlatform.ts"
+    },
+    {
+      "source": "assets/script/helpers/platform/webPlatform.ts",
+      "target": "assets/scripts/**/helpers/platform/webPlatform.ts"
+    },
+    {
+      "source": "assets/script/helpers/resLoadHelper.ts",
+      "target": "assets/scripts/**/helpers/resLoadHelper.ts"
+    },
+    {
+      "source": "assets/script/helpers/storageHelper.ts",
+      "target": "assets/scripts/**/helpers/storageHelper.ts"
+    },
+    {
+      "source": "assets/script/helpers/toolsHelper.ts",
+      "target": "assets/scripts/**/helpers/toolsHelper.ts"
+    },
+    {
+      "source": "assets/script/net/AddressResolver.ts",
+      "target": "assets/scripts/**/net/AddressResolver.ts"
+    },
+    {
+      "source": "assets/script/net/EndpointRegistry.ts",
+      "target": "assets/scripts/**/net/EndpointRegistry.ts"
+    },
+    {
+      "source": "assets/script/net/ErrorCodes.ts",
+      "target": "assets/scripts/**/net/ErrorCodes.ts"
+    },
+    {
+      "source": "assets/script/net/NetworkClient.ts",
+      "target": "assets/scripts/**/net/NetworkClient.ts"
+    },
+    {
+      "source": "assets/script/net/NetworkTypes.ts",
+      "target": "assets/scripts/**/net/NetworkTypes.ts"
+    },
+    {
+      "source": "assets/script/net/PacketCodec.ts",
+      "target": "assets/scripts/**/net/PacketCodec.ts"
+    },
+    {
+      "source": "assets/script/net/err.ts",
+      "target": "assets/scripts/**/net/err.ts"
+    },
+    {
+      "source": "assets/script/net/net.ts",
+      "target": "assets/scripts/**/net/net.ts"
+    },
+    {
+      "source": "assets/script/net/networkManager.ts",
+      "target": "assets/scripts/**/net/networkManager.ts"
+    },
+    {
+      "source": "assets/script/net/networkRoutes.ts",
+      "target": "assets/scripts/**/net/networkRoutes.ts"
+    },
+    {
+      "source": "assets/script/net/routers.ts",
+      "target": "assets/scripts/**/net/routers.ts"
+    },
+    {
+      "source": "assets/script/net/util.ts",
+      "target": "assets/scripts/**/net/util.ts"
+    },
+    {
+      "source": "assets/script/wx/adConfig.ts",
+      "target": "assets/scripts/**/wx/adConfig.ts"
+    },
+    {
+      "source": "assets/script/wx/advertise.ts.ts.meta",
+      "target": "assets/scripts/**/wx/advertise.ts.ts.meta"
+    },
+    {
+      "source": "assets/script/wx/wxController.ts",
+      "target": "assets/scripts/**/wx/wxController.ts"
+    },
+    {
+      "source": "assets/script/wx/wxManager.ts",
+      "target": "assets/scripts/**/wx/wxManager.ts"
+    }
+  ],
+  "note": "Preview only. Execute in Cocos Editor to regenerate .meta/UUID properly."
+}

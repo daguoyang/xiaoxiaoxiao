@@ -27,19 +27,19 @@
       "similarity": 59.06
     },
     {
-      "file": "resources/prefab/ui.meta",
-      "similarity": 58.88
-    },
-    {
       "file": "script.meta",
       "similarity": 58.88
     },
     {
-      "file": "resources/prefab.meta",
-      "similarity": 58.7
+      "file": "resources/prefab/ui.meta",
+      "similarity": 58.88
     },
     {
       "file": "script/game/ui.meta",
+      "similarity": 58.7
+    },
+    {
+      "file": "resources/prefab.meta",
       "similarity": 58.7
     },
     {
@@ -51,11 +51,11 @@
       "similarity": 58.15
     },
     {
-      "file": "script/game/role.meta",
+      "file": "script/core.meta",
       "similarity": 58.15
     },
     {
-      "file": "script/core.meta",
+      "file": "script/game/role.meta",
       "similarity": 58.15
     },
     {
@@ -75,15 +75,15 @@
       "similarity": 54.73
     },
     {
-      "file": "res/ui/Sprite/acheck.meta",
-      "similarity": 54.69
-    },
-    {
       "file": "script/net.meta",
       "similarity": 54.69
     },
     {
       "file": "script/wx.meta",
+      "similarity": 54.69
+    },
+    {
+      "file": "res/ui/Sprite/acheck.meta",
       "similarity": 54.69
     },
     {
@@ -111,11 +111,7 @@
       "similarity": 54.45
     },
     {
-      "file": "res/ui.meta",
-      "similarity": 54.24
-    },
-    {
-      "file": "res/oldui/wxagency.meta",
+      "file": "res/oldui.meta",
       "similarity": 54.24
     },
     {
@@ -123,7 +119,11 @@
       "similarity": 54.24
     },
     {
-      "file": "res/oldui.meta",
+      "file": "res/oldui/wxagency.meta",
+      "similarity": 54.24
+    },
+    {
+      "file": "res/ui.meta",
       "similarity": 54.24
     },
     {
@@ -131,15 +131,7 @@
       "similarity": 54.23
     },
     {
-      "file": "res/font.meta",
-      "similarity": 54.01
-    },
-    {
       "file": "res/ui/Sprite/effect.meta",
-      "similarity": 54.01
-    },
-    {
-      "file": "res/ui/Sprite/rect.meta",
       "similarity": 54.01
     },
     {
@@ -147,7 +139,15 @@
       "similarity": 54.01
     },
     {
+      "file": "res/font.meta",
+      "similarity": 54.01
+    },
+    {
       "file": "resources/prefab/pieces.meta",
+      "similarity": 54.01
+    },
+    {
+      "file": "res/ui/Sprite/rect.meta",
       "similarity": 54.01
     },
     {
@@ -163,15 +163,15 @@
       "similarity": 53.85
     },
     {
-      "file": "res/ui/Sprite/home.meta",
-      "similarity": 53.79
-    },
-    {
       "file": "res/ui/Sprite/ui.meta",
       "similarity": 53.79
     },
     {
       "file": "resources/prefab/anim.meta",
+      "similarity": 53.79
+    },
+    {
+      "file": "res/ui/Sprite/home.meta",
       "similarity": 53.79
     },
     {
@@ -303,11 +303,11 @@
       "similarity": 52.42
     },
     {
-      "file": "res/ui/Sprite/effect/ui_prop_hammer_15.png.meta",
+      "file": "res/ui/Sprite/ui/pull-down.png.meta",
       "similarity": 52.41
     },
     {
-      "file": "res/ui/Sprite/ui/pull-down.png.meta",
+      "file": "res/ui/Sprite/effect/ui_prop_hammer_15.png.meta",
       "similarity": 52.41
     },
     {
@@ -331,11 +331,11 @@
       "similarity": 52.27
     },
     {
-      "file": "res/ui/Sprite/acheck/setbg.png.meta",
+      "file": "script/core/audioManager.ts",
       "similarity": 52.26
     },
     {
-      "file": "script/core/audioManager.ts",
+      "file": "res/ui/Sprite/acheck/setbg.png.meta",
       "similarity": 52.26
     },
     {
@@ -395,7 +395,7 @@
       "similarity": 51.75
     },
     {
-      "file": "res/ui/Sprite/home/_0004_item.png.meta",
+      "file": "res/ui/Sprite/acheck/headRect2.png.meta",
       "similarity": 51.74
     },
     {
@@ -403,7 +403,7 @@
       "similarity": 51.74
     },
     {
-      "file": "res/ui/Sprite/acheck/headRect2.png.meta",
+      "file": "res/ui/Sprite/home/_0004_item.png.meta",
       "similarity": 51.74
     },
     {
@@ -423,16 +423,20 @@
       "similarity": 51.59
     },
     {
-      "file": "script/game/ui/item/gridTargetCmpt.ts.meta",
+      "file": "script/net/globalUtils.ts.meta",
       "similarity": 51.5
     },
     {
-      "file": "script/net/globalUtils.ts.meta",
+      "file": "script/game/ui/item/gridTargetCmpt.ts.meta",
       "similarity": 51.5
     },
     {
       "file": "res/ui/Sprite/home/BtnBg1.png.meta",
       "similarity": 51.33
+    },
+    {
+      "file": "script/game/ui/resultViewCmpt.ts.meta",
+      "similarity": 51.28
     },
     {
       "file": "script/game/ui/item/blockCmpt.ts.meta",
@@ -444,10 +448,6 @@
     },
     {
       "file": "script/wx/advertise.ts.meta",
-      "similarity": 51.28
-    },
-    {
-      "file": "script/game/ui/resultViewCmpt.ts.meta",
       "similarity": 51.28
     },
     {
@@ -475,11 +475,11 @@
       "similarity": 50.61
     },
     {
-      "file": "script/game/ui/loadingViewCmpt.ts.meta",
+      "file": "script/game/ui/rankCmpt.ts.meta",
       "similarity": 50.61
     },
     {
-      "file": "script/game/ui/rankCmpt.ts.meta",
+      "file": "script/game/ui/loadingViewCmpt.ts.meta",
       "similarity": 50.61
     },
     {
@@ -583,11 +583,11 @@
       "similarity": 49.46
     },
     {
-      "file": "res/ui/Sprite/tools/bomb.png.meta",
+      "file": "script/game/control/screenRayCmpt.ts",
       "similarity": 49.43
     },
     {
-      "file": "script/game/control/screenRayCmpt.ts",
+      "file": "res/ui/Sprite/tools/bomb.png.meta",
       "similarity": 49.43
     },
     {
@@ -607,11 +607,11 @@
       "similarity": 49.34
     },
     {
-      "file": "res/ui/Sprite/rect/grid_edge_line_top.png.meta",
+      "file": "res/ui/Sprite/home/modify.png.meta",
       "similarity": 49.32
     },
     {
-      "file": "res/ui/Sprite/home/modify.png.meta",
+      "file": "res/ui/Sprite/rect/grid_edge_line_top.png.meta",
       "similarity": 49.32
     },
     {
@@ -631,11 +631,11 @@
       "similarity": 49.15
     },
     {
-      "file": "script/game/role/characterCmpt.ts",
+      "file": "res/ui/Sprite/acheck/star.png.meta",
       "similarity": 48.98
     },
     {
-      "file": "res/ui/Sprite/acheck/star.png.meta",
+      "file": "script/game/role/characterCmpt.ts",
       "similarity": 48.98
     },
     {
