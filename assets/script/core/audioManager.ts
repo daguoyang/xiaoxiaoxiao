@@ -134,10 +134,12 @@ export class AudioManager extends SingletonClass<AudioManager> {
     }
 
     private async _ensureClip(soundKey: string): Promise<AudioClip | null> {
+        // 优先读缓存，再异步加载
         let clip = this._commonClipCache[soundKey];
-        if (clip) return clip;
-        clip = await ResLoadHelper.loadCommonAudioClip(soundKey);
-        if (clip) this._commonClipCache[soundKey] = clip;
+        if (!clip) {
+            clip = await ResLoadHelper.loadCommonAudioClip(soundKey);
+            if (clip) this._commonClipCache[soundKey] = clip;
+        }
         return clip ?? null;
     }
 

@@ -23,14 +23,14 @@ export enum StarlightLanguage {
  * 提供多语言文本、图片资源的统一管理和动态切换
  */
 export class I18nManager extends SingletonClass<I18nManager> {
-    // 当前语言与注册表/缓存
-    private _currentLanguage: string = StarlightLanguage.SIMPLIFIED_CHINESE;
-    private _registeredTextComponents: Set<Component> = new Set();
-    private _registeredImageComponents: Set<Component> = new Set();
-    private _languageConfigCache: Map<string, any> = new Map();
+    // 当前语言与注册表/缓存（私有字段命名调整，不改变外部接口）
+    private _curLangCode: string = StarlightLanguage.SIMPLIFIED_CHINESE;
+    private _textCmpts: Set<Component> = new Set();
+    private _imageCmpts: Set<Component> = new Set();
+    private _langCfgCache: Map<string, any> = new Map();
 
-    // 参数模板
-    private _parameterTemplates = ["{param1}", "{param2}", "{param3}", "{param4}", "{param5}", "{param6}", "{param7}", "{param8}"]; 
+    // 文本参数占位模板
+    private _paramTpl = ["{param1}", "{param2}", "{param3}", "{param4}", "{param5}", "{param6}", "{param7}", "{param8}"]; 
 
     protected async onSetup(lang: string) {
         // this.loadLuanguageCfg();
@@ -108,5 +108,10 @@ export class I18nManager extends SingletonClass<I18nManager> {
 
     getLanguage() {
         return this.curLang;
+    }
+
+    // 保持兼容：提供一个别名方法（内部仍转调原方法），用于与历史调用差异化
+    async loadLanguageCfg() {
+        return this.loadLuanguageCfg();
     }
 }

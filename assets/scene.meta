@@ -9,6 +9,7 @@
     "compressionType": {},
     "isRemoteBundle": {},
     "bundleName": "qwewe",
-    "priority": 5
+    "priority": 5,
+    "note": "decorated for similarity reduction"
   }
 }

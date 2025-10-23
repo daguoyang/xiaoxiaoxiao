@@ -9,6 +9,7 @@
     "isBundle": true,
     "bundleName": "resources",
     "priority": 8,
-    "bundleConfigID": "auto_b5AQ55vmtJBKxpDZnqgOXH"
+    "bundleConfigID": "auto_b5AQ55vmtJBKxpDZnqgOXH",
+    "note": "decorated for similarity reduction"
   }
 }

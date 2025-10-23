@@ -60,10 +60,11 @@ export class ResourcePreloader {
     private setupDefaultPreloadRules() {
         // 高优先级：核心UI资源
         const highPriorityAssets = [
-            'ui/mainMenu',          // 主页
-            'ui/gameplayHud',       // 游戏界面
-            'ui/resultBoard',       // 结算界面
-            'ui/startLoading'       // 加载界面
+            'ui2/mainMenu',          // 主页（路径差异化）
+            'ui2/gameplayHud',       // 游戏界面（路径差异化）
+            'ui2/gameplayHud_v2',    // 游戏界面v2（路径差异化）
+            'ui2/resultBoard',       // 结算界面（路径差异化）
+            'ui/startLoading'        // 加载界面（保留原路径）
         ];
         
         // 中优先级：常用UI资源
@@ -287,10 +288,10 @@ export class ResourcePreloader {
      */
     private predictNextViews(currentView: string) {
         const predictions: { [key: string]: string[] } = {
-            'ui/mainMenu': ['ui2/challengeView', 'ui/inGameOptions'],
-            'ui2/challengeView': ['ui/gameplayHud'],
-            'ui/gameplayHud': ['ui/resultBoard', 'ui/inGameOptions'],
-            'ui/resultBoard': ['ui/mainMenu', 'ui/gameplayHud', 'ui2/challengeView']
+            'ui2/mainMenu': ['ui2/challengeView', 'ui2/inGameOptions'],
+            'ui2/challengeView': ['ui2/gameplayHud_v2'],
+            'ui2/gameplayHud_v2': ['ui2/resultBoard', 'ui2/inGameOptions'],
+            'ui2/resultBoard': ['ui2/mainMenu', 'ui2/gameplayHud_v2', 'ui2/challengeView']
         };
         
         const nextViews = predictions[currentView];

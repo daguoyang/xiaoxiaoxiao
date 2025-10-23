@@ -204,6 +204,30 @@ export class ThemeManager {
           { path: PathMap.result.loseBg, color: '#F5F5FF', opacity: 240 },
           { path: PathMap.result.loseContinueBtn, scale: [1.02, 1.02] },
         ],
+        'ui2/resultBoard': [
+          { path: PathMap.result.winBg, color: '#FFF8F0', opacity: 245 },
+          { path: `${PathMap.result.winBg}/dialoguebg`, color: '#FFFAF5' },
+          { path: `${PathMap.result.winBg}/lbWin`, color: '#FFD700' },
+          { path: `${PathMap.result.winBg}/line`, color: '#FFE8CC' },
+          { path: PathMap.result.winCloseBtn, scale: [1.02, 1.02] },
+          { path: PathMap.result.winNextBtn, color: '#E8F4FF', scale: [1.03, 1.03] },
+          { path: `${PathMap.result.winNextBtn}/Label`, color: '#FFFAF0' },
+          { path: PathMap.result.star, scale: [1.05, 1.05] },
+          { path: `${PathMap.result.star}/1`, pos: [-2, 1] },
+          { path: `${PathMap.result.star}/2`, pos: [0, 2] },
+          { path: `${PathMap.result.star}/3`, pos: [2, 1] },
+          { path: PathMap.result.winTarget, opacity: 245 },
+
+          { path: PathMap.result.loseBg, color: '#F5F5FF', opacity: 240 },
+          { path: `${PathMap.result.loseBg}/dialoguebg`, color: '#F8F8FF' },
+          { path: `${PathMap.result.loseBg}/lbLose`, color: '#E8E8FF' },
+          { path: `${PathMap.result.loseBtnRoot}/continueBtn`, color: '#FFE8D6', scale: [1.02, 1.02] },
+          { path: `${PathMap.result.loseBtnRoot}/continueBtn/Label`, color: '#FFFAF0' },
+          { path: `${PathMap.result.loseBtnRoot}/continueBtn/coin0`, scale: [1.05, 1.05] },
+          { path: `${PathMap.result.loseBtnRoot}/shareBtn`, color: '#E8FFE8', scale: [1.02, 1.02] },
+          { path: `${PathMap.result.loseBtnRoot}/shareBtn/Label`, color: '#F0FFF0' },
+          { path: PathMap.result.loseCloseBtn, scale: [1.02, 1.02] },
+        ],
         'ui/resultBoard': [
           // Win场景差异化（与源码相同的节点）
           { path: PathMap.result.winBg, color: '#FFF8F0', opacity: 245 },
@@ -314,6 +338,25 @@ export class ThemeManager {
           // 体力显示
           { path: PathMap.inGameOptions.itemUnderpin, color: '#FFF5E8' },
           { path: PathMap.inGameOptions.heartLabel, color: '#444444' },  // 黑灰色，更清晰
+        ]
+        ,
+        'ui2/inGameOptions': [
+          { path: PathMap.inGameOptions.dialogBg, color: '#FFF8F5', opacity: 245 },
+          { path: PathMap.inGameOptions.cardRewardBg, color: '#FFFAF5' },
+          { path: PathMap.inGameOptions.title, color: '#FFD700' },
+          { path: PathMap.inGameOptions.homeBtn, color: '#E8F4FF', scale: [1.02, 1.02] },
+          { path: PathMap.inGameOptions.homeBtnLabel, color: '#F0F8FF' },
+          { path: PathMap.inGameOptions.replayBtn, color: '#FFE8D6', scale: [1.02, 1.02] },
+          { path: PathMap.inGameOptions.replayBtnLabel, color: '#FFFAF0' },
+          { path: PathMap.inGameOptions.closeBtn, scale: [1.02, 1.02] },
+          { path: PathMap.inGameOptions.btnMusic, scale: [1.02, 1.02] },
+          { path: PathMap.inGameOptions.btnMusicOn, color: '#E8FFE8' },
+          { path: PathMap.inGameOptions.btnMusicOff, opacity: 240 },
+          { path: PathMap.inGameOptions.btnSound, scale: [1.02, 1.02] },
+          { path: PathMap.inGameOptions.btnSoundOn, color: '#E8FFE8' },
+          { path: PathMap.inGameOptions.btnSoundOff, opacity: 240 },
+          { path: PathMap.inGameOptions.itemUnderpin, color: '#FFF5E8' },
+          { path: PathMap.inGameOptions.heartLabel, color: '#444444' },
         ]
       }
     };

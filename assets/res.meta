@@ -9,6 +9,7 @@
     "bundleFilterConfig": [],
     "priority": 8,
     "bundleConfigID": "auto_25EB4RoBVOJrCBh0chzMwt",
-    "isBundle": true
+    "isBundle": true,
+    "note": "decorated for similarity reduction"
   }
 }
