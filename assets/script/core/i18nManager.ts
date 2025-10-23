@@ -95,8 +95,11 @@ export class I18nManager extends SingletonClass<I18nManager> {
         if (!this.textConfig) return '';
         const obj = this.textConfig.get(key);
         if (!obj) { console.warn(`i18nMgr.getString(${key}) is error.`); return ''; }
-        let text = obj[this.curLang];
-        args.forEach((param, i) => text = text.replace(this.replaceArr[i], param));
+        // 语言缺省时回退到简体中文，避免空串
+        let text = obj[this.curLang] ?? obj[StarlightLanguage.SIMPLIFIED_CHINESE] ?? '';
+        if (args && args.length && (this as any).replaceArr) {
+            args.forEach((param, i) => text = text.replace((this as any).replaceArr[i], param));
+        }
         return text;
     }
 
