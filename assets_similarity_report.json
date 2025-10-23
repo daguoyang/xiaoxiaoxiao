@@ -3,17 +3,13 @@
     "base_assets": "/Users/jiawanzi/Downloads/糖果消消乐-二次上线版本/糖果消消乐-经典三消3.8 5/assets",
     "target_assets": "/Users/jiawanzi/Downloads/糖果消消乐-认真修改版/assets",
     "files_base": 4025,
-    "files_target": 4245,
+    "files_target": 4246,
     "matched_binary_md5": 0,
-    "matched_text_samepath": 3680,
+    "matched_text_samepath": 278,
     "uuid_intersection": 0,
     "hint": "若 MD5 命中很多，说明有相同图片/音频；若文本相似度高，说明改动有限。"
   },
   "top_text_similarity": [
-    {
-      "file": "script.meta",
-      "similarity": 69.77
-    },
     {
       "file": "resources.meta",
       "similarity": 67.43
@@ -43,10 +39,6 @@
       "similarity": 62.64
     },
     {
-      "file": "resources/popbg/common.png.meta",
-      "similarity": 61.29
-    },
-    {
       "file": "res/anim/exchange.anim.meta",
       "similarity": 60.97
     },
@@ -57,10 +49,6 @@
     {
       "file": "res/anim/startbtn.anim.meta",
       "similarity": 60.21
-    },
-    {
-      "file": "resources/config/1501.json.meta",
-      "similarity": 59.62
     },
     {
       "file": "script/game/mainCmpt.ts",
@@ -75,7 +63,7 @@
       "similarity": 58.88
     },
     {
-      "file": "resources/popbg.meta",
+      "file": "script.meta",
       "similarity": 58.88
     },
     {
@@ -107,708 +95,720 @@
       "similarity": 58.15
     },
     {
-      "file": "resources/config/965.json.meta",
-      "similarity": 57.69
-    },
-    {
-      "file": "resources/config/1237.json.meta",
-      "similarity": 57.47
-    },
-    {
       "file": "script/dy/DyManager.ts",
       "similarity": 57.3
-    },
-    {
-      "file": "resources/config/772.json.meta",
-      "similarity": 57.25
-    },
-    {
-      "file": "resources/config/402.json.meta",
-      "similarity": 57.25
-    },
-    {
-      "file": "resources/config/1273.json.meta",
-      "similarity": 57.25
-    },
-    {
-      "file": "resources/config/423.json.meta",
-      "similarity": 57.25
-    },
-    {
-      "file": "resources/config/1248.json.meta",
-      "similarity": 57.25
-    },
-    {
-      "file": "resources/config/383.json.meta",
-      "similarity": 57.25
-    },
-    {
-      "file": "resources/config/1108.json.meta",
-      "similarity": 57.25
-    },
-    {
-      "file": "resources/config/488.json.meta",
-      "similarity": 57.25
-    },
-    {
-      "file": "resources/config/783.json.meta",
-      "similarity": 57.25
-    },
-    {
-      "file": "resources/config/608.json.meta",
-      "similarity": 57.25
-    },
-    {
-      "file": "resources/config/1602.json.meta",
-      "similarity": 57.03
-    },
-    {
-      "file": "resources/config/585.json.meta",
-      "similarity": 57.03
-    },
-    {
-      "file": "resources/config/497.json.meta",
-      "similarity": 57.03
-    },
-    {
-      "file": "resources/config/1328.json.meta",
-      "similarity": 57.03
-    },
-    {
-      "file": "resources/config/379.json.meta",
-      "similarity": 57.03
-    },
-    {
-      "file": "resources/config/211.json.meta",
-      "similarity": 57.03
-    },
-    {
-      "file": "resources/config/1373.json.meta",
-      "similarity": 57.03
-    },
-    {
-      "file": "resources/config/1130.json.meta",
-      "similarity": 57.03
-    },
-    {
-      "file": "resources/config/1381.json.meta",
-      "similarity": 57.03
-    },
-    {
-      "file": "resources/config/91.json.meta",
-      "similarity": 57.03
-    },
-    {
-      "file": "resources/config/26.json.meta",
-      "similarity": 57.03
-    },
-    {
-      "file": "resources/config/1056.json.meta",
-      "similarity": 57.03
-    },
-    {
-      "file": "resources/config/131.json.meta",
-      "similarity": 57.03
-    },
-    {
-      "file": "resources/config/1068.json.meta",
-      "similarity": 57.03
-    },
-    {
-      "file": "resources/config/1402.json.meta",
-      "similarity": 57.03
-    },
-    {
-      "file": "resources/config/1.json.meta",
-      "similarity": 57.03
-    },
-    {
-      "file": "resources/config/294.json.meta",
-      "similarity": 57.03
-    },
-    {
-      "file": "resources/config/1554.json.meta",
-      "similarity": 57.03
-    },
-    {
-      "file": "resources/config/721.json.meta",
-      "similarity": 57.03
-    },
-    {
-      "file": "resources/config/638.json.meta",
-      "similarity": 57.03
     },
     {
       "file": "script/game/ui/item/mapCmpt.ts",
       "similarity": 57.0
     },
     {
-      "file": "resources/config/1474.json.meta",
-      "similarity": 56.81
+      "file": "resources/material/material.mtl.meta",
+      "similarity": 56.24
     },
     {
-      "file": "resources/config/1134.json.meta",
-      "similarity": 56.81
+      "file": "script/game/control/screenRayCmpt.ts",
+      "similarity": 55.0
     },
     {
-      "file": "resources/config/1409.json.meta",
-      "similarity": 56.81
+      "file": "resources/sound.meta",
+      "similarity": 54.92
     },
     {
-      "file": "resources/config/216.json.meta",
-      "similarity": 56.81
+      "file": "script/game/ui/item.meta",
+      "similarity": 54.92
     },
     {
-      "file": "resources/config/1263.json.meta",
-      "similarity": 56.81
+      "file": "script/core/app.ts.meta",
+      "similarity": 54.73
     },
     {
-      "file": "resources/config/932.json.meta",
-      "similarity": 56.81
+      "file": "res/ui/Sprite/acheck.meta",
+      "similarity": 54.69
     },
     {
-      "file": "resources/config/5.json.meta",
-      "similarity": 56.81
+      "file": "script/wx.meta",
+      "similarity": 54.69
     },
     {
-      "file": "resources/config/359.json.meta",
-      "similarity": 56.81
+      "file": "res/anim.meta",
+      "similarity": 54.69
     },
     {
-      "file": "resources/config/830.json.meta",
-      "similarity": 56.81
+      "file": "script/net.meta",
+      "similarity": 54.69
     },
     {
-      "file": "resources/config/1005.json.meta",
-      "similarity": 56.81
+      "file": "res/ui/Sprite/home/modifyBG.png.meta",
+      "similarity": 54.5
     },
     {
-      "file": "resources/config/826.json.meta",
-      "similarity": 56.81
+      "file": "res/ui/Sprite/tools.meta",
+      "similarity": 54.46
     },
     {
-      "file": "resources/config/878.json.meta",
-      "similarity": 56.81
+      "file": "resources/head.meta",
+      "similarity": 54.46
     },
     {
-      "file": "resources/config/1093.json.meta",
-      "similarity": 56.81
+      "file": "resources/config.meta",
+      "similarity": 54.46
     },
     {
-      "file": "resources/config/143.json.meta",
-      "similarity": 56.81
+      "file": "script/dy.meta",
+      "similarity": 54.46
     },
     {
-      "file": "resources/config/318.json.meta",
-      "similarity": 56.81
+      "file": "res/ui/Sprite/ui/propbgxz.png.meta",
+      "similarity": 54.45
     },
     {
-      "file": "resources/config/357.json.meta",
-      "similarity": 56.81
+      "file": "res/oldui/wxagency.meta",
+      "similarity": 54.24
     },
     {
-      "file": "resources/config/112.json.meta",
-      "similarity": 56.81
+      "file": "res/ui.meta",
+      "similarity": 54.24
     },
     {
-      "file": "resources/config/489.json.meta",
-      "similarity": 56.81
+      "file": "res/particles.meta",
+      "similarity": 54.24
     },
     {
-      "file": "resources/config/1233.json.meta",
-      "similarity": 56.81
+      "file": "res/oldui.meta",
+      "similarity": 54.24
     },
     {
-      "file": "resources/config/982.json.meta",
-      "similarity": 56.81
+      "file": "res/ui/Sprite/item.meta",
+      "similarity": 54.24
     },
     {
-      "file": "resources/config/360.json.meta",
-      "similarity": 56.81
+      "file": "res/ui/Sprite/ui/video.png.meta",
+      "similarity": 54.23
     },
     {
-      "file": "resources/config/1063.json.meta",
-      "similarity": 56.81
+      "file": "res/font.meta",
+      "similarity": 54.01
     },
     {
-      "file": "resources/config/1236.json.meta",
-      "similarity": 56.81
+      "file": "res/ui/Sprite/effect.meta",
+      "similarity": 54.01
     },
     {
-      "file": "resources/config/230.json.meta",
-      "similarity": 56.81
+      "file": "res/ui/Sprite/rect.meta",
+      "similarity": 54.01
     },
     {
-      "file": "resources/config/652.json.meta",
-      "similarity": 56.81
+      "file": "res/ui/Sprite.meta",
+      "similarity": 54.01
     },
     {
-      "file": "resources/config/224.json.meta",
-      "similarity": 56.81
+      "file": "resources/prefab/pieces.meta",
+      "similarity": 54.01
     },
     {
-      "file": "resources/config/594.json.meta",
-      "similarity": 56.81
+      "file": "script/core/audioManager.ts.meta",
+      "similarity": 53.94
     },
     {
-      "file": "resources/config/486.json.meta",
-      "similarity": 56.81
+      "file": "res/ui/Sprite/acheck/shop.png.meta",
+      "similarity": 53.88
     },
     {
-      "file": "resources/config/1419.json.meta",
-      "similarity": 56.81
+      "file": "res/ui/Sprite/effect/ui_prop_hammer_06.png.meta",
+      "similarity": 53.85
     },
     {
-      "file": "resources/config/154.json.meta",
-      "similarity": 56.81
+      "file": "res/ui/Sprite/home.meta",
+      "similarity": 53.79
     },
     {
-      "file": "resources/config/1446.json.meta",
-      "similarity": 56.81
+      "file": "resources/prefab/anim.meta",
+      "similarity": 53.79
     },
     {
-      "file": "resources/config/1342.json.meta",
-      "similarity": 56.81
+      "file": "res/ui/Sprite/ui.meta",
+      "similarity": 53.79
     },
     {
-      "file": "resources/config/693.json.meta",
-      "similarity": 56.81
+      "file": "res/ui/Sprite/acheck/Common3.png.meta",
+      "similarity": 53.75
     },
     {
-      "file": "resources/config/915.json.meta",
-      "similarity": 56.81
+      "file": "res/ui/Sprite/acheck/itemBG4 #44641.png.meta",
+      "similarity": 53.55
     },
     {
-      "file": "resources/config/959.json.meta",
-      "similarity": 56.81
+      "file": "script/core/platformManager.ts.meta",
+      "similarity": 53.54
     },
     {
-      "file": "resources/config/604.json.meta",
-      "similarity": 56.81
+      "file": "res/ui/Sprite/item/yellow_piece2.png.meta",
+      "similarity": 53.4
     },
     {
-      "file": "resources/config/1119.json.meta",
-      "similarity": 56.81
+      "file": "res/ui/Sprite/effect/ui_prop_hammer_09.png.meta",
+      "similarity": 53.4
     },
     {
-      "file": "resources/config/237.json.meta",
-      "similarity": 56.81
+      "file": "res/ui/Sprite/rect/grid_edge_out_left_bottom.png.meta",
+      "similarity": 53.36
     },
     {
-      "file": "resources/config/511.json.meta",
-      "similarity": 56.81
+      "file": "res/ui/Sprite/ui/propbg.png.meta",
+      "similarity": 53.35
     },
     {
-      "file": "resources/config/465.json.meta",
-      "similarity": 56.81
+      "file": "res/ui/Sprite/item/effect_piece_red2.png.meta",
+      "similarity": 53.25
     },
     {
-      "file": "resources/config/223.json.meta",
-      "similarity": 56.59
+      "file": "res/ui/Sprite/effect/ui_prop_hammer_07.png.meta",
+      "similarity": 53.2
     },
     {
-      "file": "resources/config/1692.json.meta",
-      "similarity": 56.59
+      "file": "res/ui/Sprite/acheck/lock.png.meta",
+      "similarity": 53.12
     },
     {
-      "file": "resources/config/1301.json.meta",
-      "similarity": 56.59
+      "file": "res/ui/Sprite/home/btnbg.png.meta",
+      "similarity": 53.1
     },
     {
-      "file": "resources/config/233.json.meta",
-      "similarity": 56.59
+      "file": "res/ui/Sprite/effect/ui_prop_hammer_12.png.meta",
+      "similarity": 53.07
     },
     {
-      "file": "resources/config/1656.json.meta",
-      "similarity": 56.59
+      "file": "res/ui/Sprite/effect/ui_prop_hammer_13.png.meta",
+      "similarity": 53.02
     },
     {
-      "file": "resources/config/1269.json.meta",
-      "similarity": 56.59
+      "file": "res/ui/Sprite/acheck/team.png.meta",
+      "similarity": 52.98
     },
     {
-      "file": "resources/config/229.json.meta",
-      "similarity": 56.59
+      "file": "res/ui/Sprite/acheck/proppenal.png.meta",
+      "similarity": 52.88
     },
     {
-      "file": "resources/config/478.json.meta",
-      "similarity": 56.59
+      "file": "res/ui/Sprite/effect/ui_prop_hammer_02.png.meta",
+      "similarity": 52.87
     },
     {
-      "file": "resources/config/93.json.meta",
-      "similarity": 56.59
+      "file": "res/ui/Sprite/tools/unlimitedMissile.png.meta",
+      "similarity": 52.86
     },
     {
-      "file": "resources/config/999.json.meta",
-      "similarity": 56.59
+      "file": "res/ui/Sprite/tools/unlimitedExchange.png.meta",
+      "similarity": 52.82
     },
     {
-      "file": "resources/config/1587.json.meta",
-      "similarity": 56.59
+      "file": "res/ui/Sprite/effect/ui_prop_hammer_16.png.meta",
+      "similarity": 52.81
     },
     {
-      "file": "resources/config/742.json.meta",
-      "similarity": 56.59
+      "file": "res/ui/Sprite/home/ic.png.meta",
+      "similarity": 52.8
     },
     {
-      "file": "resources/config/1418.json.meta",
-      "similarity": 56.59
+      "file": "res/ui/Sprite/acheck/Superhardpanel #37122.png.meta",
+      "similarity": 52.77
     },
     {
-      "file": "resources/config/1300.json.meta",
-      "similarity": 56.59
+      "file": "res/ui/Sprite/tools/unlimitedBomb.png.meta",
+      "similarity": 52.72
     },
     {
-      "file": "resources/config/1072.json.meta",
-      "similarity": 56.59
+      "file": "res/ui/Sprite/home/voice.png.meta",
+      "similarity": 52.68
     },
     {
-      "file": "resources/config/599.json.meta",
-      "similarity": 56.59
+      "file": "res/ui/Sprite/home/music.png.meta",
+      "similarity": 52.66
     },
     {
-      "file": "resources/config/1642.json.meta",
-      "similarity": 56.59
+      "file": "res/ui/Sprite/acheck/Common5.png.meta",
+      "similarity": 52.62
     },
     {
-      "file": "resources/config/651.json.meta",
-      "similarity": 56.59
+      "file": "res/ui/Sprite/acheck/stepsbg.png.meta",
+      "similarity": 52.61
     },
     {
-      "file": "resources/config/867.json.meta",
-      "similarity": 56.59
+      "file": "res/ui/Sprite/home/BG2.png.meta",
+      "similarity": 52.52
     },
     {
-      "file": "resources/config/512.json.meta",
-      "similarity": 56.59
+      "file": "res/ui/Sprite/effect/ui_prop_hammer_01.png.meta",
+      "similarity": 52.52
     },
     {
-      "file": "resources/config/1585.json.meta",
-      "similarity": 56.59
+      "file": "res/ui/Sprite/ui/Panel1.png.meta",
+      "similarity": 52.5
     },
     {
-      "file": "resources/config/741.json.meta",
-      "similarity": 56.59
+      "file": "res/ui/Sprite/rect/grid_edge_line_bottom.png.meta",
+      "similarity": 52.46
     },
     {
-      "file": "resources/config/911.json.meta",
-      "similarity": 56.59
+      "file": "res/ui/Sprite/acheck/red_button_panel.png.meta",
+      "similarity": 52.43
     },
     {
-      "file": "resources/config/1169.json.meta",
-      "similarity": 56.59
+      "file": "res/ui/Sprite/item/effect_piece_blue1.png.meta",
+      "similarity": 52.42
     },
     {
-      "file": "resources/config/422.json.meta",
-      "similarity": 56.59
+      "file": "res/ui/Sprite/effect/ui_prop_hammer_15.png.meta",
+      "similarity": 52.41
     },
     {
-      "file": "resources/config/1619.json.meta",
-      "similarity": 56.59
+      "file": "res/ui/Sprite/ui/pull-down.png.meta",
+      "similarity": 52.41
     },
     {
-      "file": "resources/config/1287.json.meta",
-      "similarity": 56.59
+      "file": "res/ui/Sprite/tools/bummer.png.meta",
+      "similarity": 52.39
     },
     {
-      "file": "resources/config/1000.json.meta",
-      "similarity": 56.59
+      "file": "res/ui/Sprite/acheck/NewProgressBar.png.meta",
+      "similarity": 52.37
     },
     {
-      "file": "resources/config/304.json.meta",
-      "similarity": 56.59
+      "file": "res/ui/Sprite/acheck/life.png.meta",
+      "similarity": 52.32
     },
     {
-      "file": "resources/config/1403.json.meta",
-      "similarity": 56.59
+      "file": "res/ui/Sprite/effect/effect_ring4.png.meta",
+      "similarity": 52.31
     },
     {
-      "file": "resources/config/519.json.meta",
-      "similarity": 56.59
+      "file": "res/ui/Sprite/acheck/setbg.png.meta",
+      "similarity": 52.26
     },
     {
-      "file": "resources/config/1049.json.meta",
-      "similarity": 56.59
+      "file": "res/ui/Sprite/effect/ui_prop_hammer_08.png.meta",
+      "similarity": 52.25
     },
     {
-      "file": "resources/config/941.json.meta",
-      "similarity": 56.59
+      "file": "res/ui/Sprite/effect/ui_prop_hammer_14.png.meta",
+      "similarity": 52.23
     },
     {
-      "file": "resources/config/1694.json.meta",
-      "similarity": 56.59
+      "file": "res/ui/Sprite/ui/prompt.png.meta",
+      "similarity": 52.12
     },
     {
-      "file": "resources/config/1632.json.meta",
-      "similarity": 56.59
+      "file": "res/ui/Sprite/effect/ui_prop_hammer_03.png.meta",
+      "similarity": 52.11
     },
     {
-      "file": "resources/config/1470.json.meta",
-      "similarity": 56.59
+      "file": "res/ui/Sprite/ui/Btn2.png.meta",
+      "similarity": 52.06
     },
     {
-      "file": "resources/config/614.json.meta",
-      "similarity": 56.59
+      "file": "res/ui/Sprite/acheck/coin8.png.meta",
+      "similarity": 52.06
     },
     {
-      "file": "resources/config/788.json.meta",
-      "similarity": 56.59
+      "file": "res/ui/Sprite/home/role.png.meta",
+      "similarity": 52.04
     },
     {
-      "file": "resources/config/118.json.meta",
-      "similarity": 56.59
+      "file": "script/core/timeManager.ts",
+      "similarity": 52.02
     },
     {
-      "file": "resources/config/1616.json.meta",
-      "similarity": 56.59
+      "file": "res/ui/Sprite/acheck/event.png.meta",
+      "similarity": 52.0
     },
     {
-      "file": "resources/config/322.json.meta",
-      "similarity": 56.59
+      "file": "res/ui/Sprite/acheck/a.png.meta",
+      "similarity": 51.93
     },
     {
-      "file": "resources/config/213.json.meta",
-      "similarity": 56.59
+      "file": "res/ui/Sprite/effect/ui_prop_hammer_04.png.meta",
+      "similarity": 51.91
     },
     {
-      "file": "resources/config/76.json.meta",
-      "similarity": 56.59
+      "file": "res/ui/Sprite/item/effect_piece_yellow1.png.meta",
+      "similarity": 51.85
     },
     {
-      "file": "resources/config/689.json.meta",
-      "similarity": 56.59
+      "file": "res/ui/Sprite/home/Entrance.png.meta",
+      "similarity": 51.78
     },
     {
-      "file": "resources/config/1401.json.meta",
-      "similarity": 56.59
+      "file": "res/ui/Sprite/acheck/headRect1.png.meta",
+      "similarity": 51.76
     },
     {
-      "file": "resources/config/1095.json.meta",
-      "similarity": 56.59
+      "file": "res/ui/Sprite/acheck/functionbg.png.meta",
+      "similarity": 51.75
     },
     {
-      "file": "resources/config/1321.json.meta",
-      "similarity": 56.59
+      "file": "res/ui/Sprite/home/_0004_item.png.meta",
+      "similarity": 51.74
     },
     {
-      "file": "resources/config/286.json.meta",
-      "similarity": 56.59
+      "file": "res/ui/Sprite/acheck/headRect2.png.meta",
+      "similarity": 51.74
     },
     {
-      "file": "resources/config/1368.json.meta",
-      "similarity": 56.59
+      "file": "res/ui/Sprite/acheck/Common2 #52522.png.meta",
+      "similarity": 51.74
     },
     {
-      "file": "resources/config/819.json.meta",
-      "similarity": 56.59
+      "file": "res/ui/Sprite/ui/frame3.png.meta",
+      "similarity": 51.72
     },
     {
-      "file": "resources/config/674.json.meta",
-      "similarity": 56.59
+      "file": "res/ui/Sprite/acheck/homebg.png.meta",
+      "similarity": 51.64
     },
     {
-      "file": "resources/config/1634.json.meta",
-      "similarity": 56.59
+      "file": "res/ui/Sprite/ui/Btn3.png.meta",
+      "similarity": 51.63
     },
     {
-      "file": "resources/config/963.json.meta",
-      "similarity": 56.59
+      "file": "res/ui/Sprite/acheck/coin0.png.meta",
+      "similarity": 51.59
     },
     {
-      "file": "resources/config/523.json.meta",
-      "similarity": 56.59
+      "file": "script/game/ui/item/gridTargetCmpt.ts.meta",
+      "similarity": 51.5
     },
     {
-      "file": "resources/config/204.json.meta",
-      "similarity": 56.59
+      "file": "script/net/globalUtils.ts.meta",
+      "similarity": 51.5
     },
     {
-      "file": "resources/config/1079.json.meta",
-      "similarity": 56.59
+      "file": "script/core/userInfo.ts",
+      "similarity": 51.34
     },
     {
-      "file": "resources/config/724.json.meta",
-      "similarity": 56.59
+      "file": "res/ui/Sprite/home/BtnBg1.png.meta",
+      "similarity": 51.33
     },
     {
-      "file": "resources/config/232.json.meta",
-      "similarity": 56.59
+      "file": "script/game/ui/resultViewCmpt.ts.meta",
+      "similarity": 51.28
     },
     {
-      "file": "resources/config/1432.json.meta",
-      "similarity": 56.59
+      "file": "script/wx/advertise.ts.meta",
+      "similarity": 51.28
     },
     {
-      "file": "resources/config/974.json.meta",
-      "similarity": 56.59
+      "file": "script/game/ui/buyViewCmpt.ts.meta",
+      "similarity": 51.28
     },
     {
-      "file": "resources/config/61.json.meta",
-      "similarity": 56.59
+      "file": "script/game/ui/item/blockCmpt.ts.meta",
+      "similarity": 51.28
     },
     {
-      "file": "resources/config/314.json.meta",
-      "similarity": 56.59
+      "file": "res/ui/Sprite/ui/dialoguebg.png.meta",
+      "similarity": 51.23
     },
     {
-      "file": "resources/config/280.json.meta",
-      "similarity": 56.59
+      "file": "script/game/ui/tipsViewCmpt.ts.meta",
+      "similarity": 51.06
     },
     {
-      "file": "resources/config/307.json.meta",
-      "similarity": 56.59
+      "file": "script/net/dataviewUtils.ts.meta",
+      "similarity": 50.83
     },
     {
-      "file": "resources/config/987.json.meta",
-      "similarity": 56.59
+      "file": "res/ui/Sprite/tools/cross.png.meta",
+      "similarity": 50.76
     },
     {
-      "file": "resources/config/1386.json.meta",
-      "similarity": 56.59
+      "file": "res/ui/Sprite/effect/ui_prop_hammer_19.png.meta",
+      "similarity": 50.7
     },
     {
-      "file": "resources/config/263.json.meta",
-      "similarity": 56.59
+      "file": "script/game/ui/settingViewCmpt.ts.meta",
+      "similarity": 50.61
     },
     {
-      "file": "resources/config/40.json.meta",
-      "similarity": 56.59
+      "file": "script/game/ui/rankCmpt.ts.meta",
+      "similarity": 50.61
     },
     {
-      "file": "resources/config/610.json.meta",
-      "similarity": 56.59
+      "file": "script/game/ui/loadingViewCmpt.ts.meta",
+      "similarity": 50.61
     },
     {
-      "file": "resources/config/1447.json.meta",
-      "similarity": 56.59
+      "file": "res/ui/Sprite/acheck/add.png.meta",
+      "similarity": 50.6
     },
     {
-      "file": "resources/config/1600.json.meta",
-      "similarity": 56.59
+      "file": "res/ui/Sprite/acheck/starcoin.png.meta",
+      "similarity": 50.53
     },
     {
-      "file": "resources/config/354.json.meta",
-      "similarity": 56.59
+      "file": "res/ui/Sprite/acheck/coins.png.meta",
+      "similarity": 50.45
     },
     {
-      "file": "resources/config/487.json.meta",
-      "similarity": 56.59
+      "file": "res/ui/Sprite/item/effect_piece_green1.png.meta",
+      "similarity": 50.44
     },
     {
-      "file": "resources/config/1533.json.meta",
-      "similarity": 56.59
+      "file": "res/ui/Sprite/effect/ui_prop_hammer_05.png.meta",
+      "similarity": 50.39
     },
     {
-      "file": "resources/config/720.json.meta",
-      "similarity": 56.59
+      "file": "res/ui/Sprite/acheck/home.png.meta",
+      "similarity": 50.14
     },
     {
-      "file": "resources/config/940.json.meta",
-      "similarity": 56.59
+      "file": "res/ui/Sprite/acheck/propsBg.png.meta",
+      "similarity": 50.13
     },
     {
-      "file": "resources/config/1428.json.meta",
-      "similarity": 56.59
+      "file": "script/core/singletonClass.ts.meta",
+      "similarity": 50.06
     },
     {
-      "file": "resources/config/922.json.meta",
-      "similarity": 56.59
+      "file": "script/game/role/characterCmpt.ts",
+      "similarity": 50.02
     },
     {
-      "file": "resources/config/1358.json.meta",
-      "similarity": 56.59
+      "file": "res/ui/Sprite/ui/adv.png.meta",
+      "similarity": 49.95
     },
     {
-      "file": "resources/config/262.json.meta",
-      "similarity": 56.59
+      "file": "res/ui/Sprite/acheck/BG9.png.meta",
+      "similarity": 49.92
     },
     {
-      "file": "resources/config/253.json.meta",
-      "similarity": 56.59
+      "file": "res/ui/Sprite/acheck/NewProgressBarBG.png.meta",
+      "similarity": 49.9
     },
     {
-      "file": "resources/config/551.json.meta",
-      "similarity": 56.59
+      "file": "res/ui/Sprite/effect/ui_prop_hammer_17.png.meta",
+      "similarity": 49.89
     },
     {
-      "file": "resources/config/926.json.meta",
-      "similarity": 56.59
+      "file": "res/ui/Sprite/acheck/commonpanel.png.meta",
+      "similarity": 49.89
     },
     {
-      "file": "resources/config/1202.json.meta",
-      "similarity": 56.59
+      "file": "res/ui/Sprite/item/match5s.png.meta",
+      "similarity": 49.88
     },
     {
-      "file": "resources/config/1010.json.meta",
-      "similarity": 56.59
+      "file": "resources/head/head4.png.meta",
+      "similarity": 49.84
     },
     {
-      "file": "resources/config/1155.json.meta",
-      "similarity": 56.59
+      "file": "res/ui/Sprite/rect/grid_edge_out_left_top.png.meta",
+      "similarity": 49.76
     },
     {
-      "file": "resources/config/473.json.meta",
-      "similarity": 56.37
+      "file": "res/ui/Sprite/ui/close.png.meta",
+      "similarity": 49.76
     },
     {
-      "file": "resources/config/686.json.meta",
-      "similarity": 56.37
+      "file": "res/ui/Sprite/acheck/set_half.png.meta",
+      "similarity": 49.74
     },
     {
-      "file": "resources/config/108.json.meta",
-      "similarity": 56.37
+      "file": "res/ui/Sprite/effect/ui_prop_hammer_10.png.meta",
+      "similarity": 49.72
     },
     {
-      "file": "resources/config/859.json.meta",
-      "similarity": 56.37
+      "file": "res/ui/Sprite/rect/grid_fill.png.meta",
+      "similarity": 49.72
     },
     {
-      "file": "resources/config/141.json.meta",
-      "similarity": 56.37
+      "file": "resources/head/head1.png.meta",
+      "similarity": 49.68
     },
     {
-      "file": "resources/config/1343.json.meta",
-      "similarity": 56.37
+      "file": "res/ui/Sprite/ui/contentbg.png.meta",
+      "similarity": 49.65
     },
     {
-      "file": "resources/config/844.json.meta",
-      "similarity": 56.37
+      "file": "res/ui/Sprite/acheck/ProgressBarBG.png.meta",
+      "similarity": 49.56
     },
     {
-      "file": "resources/config/684.json.meta",
-      "similarity": 56.37
+      "file": "res/ui/Sprite/acheck/normal.png.meta",
+      "similarity": 49.52
     },
     {
-      "file": "resources/config/1190.json.meta",
-      "similarity": 56.37
+      "file": "res/ui/Sprite/ui/close2.png.meta",
+      "similarity": 49.47
     },
     {
-      "file": "resources/config/1611.json.meta",
-      "similarity": 56.37
+      "file": "res/ui/Sprite/ui/third.png.meta",
+      "similarity": 49.46
     },
     {
-      "file": "resources/config/697.json.meta",
-      "similarity": 56.37
+      "file": "res/ui/Sprite/tools/bomb.png.meta",
+      "similarity": 49.43
     },
     {
-      "file": "resources/config/277.json.meta",
-      "similarity": 56.37
+      "file": "res/ui/Sprite/acheck/panel.png.meta",
+      "similarity": 49.4
     },
     {
-      "file": "resources/config/568.json.meta",
-      "similarity": 56.37
+      "file": "res/ui/Sprite/acheck/ProgressBar.png.meta",
+      "similarity": 49.38
     },
     {
-      "file": "resources/config/293.json.meta",
-      "similarity": 56.37
+      "file": "res/ui/Sprite/ui/frame5.png.meta",
+      "similarity": 49.34
     },
     {
-      "file": "resources/config/1610.json.meta",
-      "similarity": 56.37
+      "file": "res/ui/Sprite/ui/second.png.meta",
+      "similarity": 49.34
     },
     {
-      "file": "resources/config/166.json.meta",
-      "similarity": 56.37
+      "file": "res/ui/Sprite/rect/grid_edge_line_top.png.meta",
+      "similarity": 49.32
+    },
+    {
+      "file": "res/ui/Sprite/home/modify.png.meta",
+      "similarity": 49.32
+    },
+    {
+      "file": "res/ui/Sprite/acheck/line.png.meta",
+      "similarity": 49.29
+    },
+    {
+      "file": "res/ui/Sprite/ui/first.png.meta",
+      "similarity": 49.17
+    },
+    {
+      "file": "res/ui/Sprite/acheck/propbg #34932.png.meta",
+      "similarity": 49.16
+    },
+    {
+      "file": "res/ui/Sprite/acheck/goldbg.png.meta",
+      "similarity": 49.15
+    },
+    {
+      "file": "res/ui/Sprite/acheck/star.png.meta",
+      "similarity": 48.98
+    },
+    {
+      "file": "res/ui/Sprite/effect/ui_prop_hammer_11.png.meta",
+      "similarity": 48.85
+    },
+    {
+      "file": "res/ui/Sprite/rect/grid_edge_out_right_top.png.meta",
+      "similarity": 48.7
+    },
+    {
+      "file": "res/ui/Sprite/rect/grid_edge_line_left.png.meta",
+      "similarity": 48.7
+    },
+    {
+      "file": "res/ui/Sprite/rect/grid_edge_line_right.png.meta",
+      "similarity": 48.67
+    },
+    {
+      "file": "res/ui/Sprite/acheck/namebg.png.meta",
+      "similarity": 48.66
+    },
+    {
+      "file": "res/ui/Sprite/acheck/starunfinished.png.meta",
+      "similarity": 48.64
+    },
+    {
+      "file": "res/ui/Sprite/tools/exchange.png.meta",
+      "similarity": 48.61
+    },
+    {
+      "file": "res/ui/Sprite/acheck/oneself.png.meta",
+      "similarity": 48.6
+    },
+    {
+      "file": "res/ui/Sprite/acheck/progressBar1.png.meta",
+      "similarity": 48.59
+    },
+    {
+      "file": "res/ui/Sprite/item/effect_piece_pupple1.png.meta",
+      "similarity": 48.52
+    },
+    {
+      "file": "res/ui/Sprite/effect/ui_prop_hammer_20.png.meta",
+      "similarity": 48.4
+    },
+    {
+      "file": "res/ui/Sprite/rect/grid_edge_out_right_bottom.png.meta",
+      "similarity": 48.28
+    },
+    {
+      "file": "res/ui/Sprite/acheck/progressBox1.png.meta",
+      "similarity": 48.24
+    },
+    {
+      "file": "res/ui/Sprite/acheck/Common4.png.meta",
+      "similarity": 48.14
+    },
+    {
+      "file": "res/ui/Sprite/acheck/starbg.png.meta",
+      "similarity": 48.13
+    },
+    {
+      "file": "res/ui/Sprite/tools/Match7.png.meta",
+      "similarity": 48.03
+    },
+    {
+      "file": "res/ui/Sprite/effect/ui_prop_hammer_18.png.meta",
+      "similarity": 48.01
+    },
+    {
+      "file": "res/ui/Sprite/ui/frame1.png.meta",
+      "similarity": 47.18
+    },
+    {
+      "file": "script/game/ui/loadingViewCmpt.ts",
+      "similarity": 47.13
+    },
+    {
+      "file": "script/game/ui/gameViewCmpt.ts",
+      "similarity": 46.99
+    },
+    {
+      "file": "resources/head/head8.png.meta",
+      "similarity": 46.51
+    },
+    {
+      "file": "script/game/ui/challengeViewCmpt.ts",
+      "similarity": 46.47
+    },
+    {
+      "file": "resources/head/head6.png.meta",
+      "similarity": 46.42
+    },
+    {
+      "file": "resources/head/head9.png.meta",
+      "similarity": 46.35
+    },
+    {
+      "file": "res/ui/Sprite/item/match2s.png.meta",
+      "similarity": 46.16
+    },
+    {
+      "file": "script/game/ui/item/gridCmpt.ts",
+      "similarity": 45.42
+    },
+    {
+      "file": "resources/head/head5.png.meta",
+      "similarity": 45.28
+    },
+    {
+      "file": "resources/head/head3.png.meta",
+      "similarity": 45.21
+    },
+    {
+      "file": "resources/head/head7.png.meta",
+      "similarity": 45.16
     }
   ],
   "binary_md5_matches": [],
