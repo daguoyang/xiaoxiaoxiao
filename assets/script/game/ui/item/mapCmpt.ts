@@ -11,7 +11,7 @@ const { ccclass, property } = _decorator;
 @ccclass('mapCmpt')
 export class mapCmpt extends ScrollItemCmpt {
     private index: number = 0;
-    private local: Node = null;
+    private avatarMarker: Node = null;
     onLoad() {
         for (let i = 1; i < 9; i++) {
             this[`onSelectLevel${i}`] = this.activateLevel.bind(this);
@@ -19,7 +19,7 @@ export class mapCmpt extends ScrollItemCmpt {
             this[`onClick_${i}`] = this.activateLevel.bind(this);
         }
         super.onLoad();
-        this.local = this.viewList.get(PathMap.mapItem.local);
+        this.avatarMarker = this.viewList.get(PathMap.mapItem.local);
     }
 
     initData(i: number) {
@@ -52,10 +52,10 @@ export class mapCmpt extends ScrollItemCmpt {
             item.setScale(0.9, 0.9, 1);
             item['_scaleSet'] = true;
         }
-        this.handleStar(item, absIdx);
+        this.updateStars(item, absIdx);
     }
 
-    handleStar(starNode: Node, idx: number) {
+    private updateStars(starNode: Node, idx: number) {
         let lv = App.gameLogic.curLevel;
         let starNum = +LevelConfig.getLevelStar(idx) || 0;
 
@@ -79,8 +79,8 @@ export class mapCmpt extends ScrollItemCmpt {
         // 当前关卡显示头像
         if (idx == lv) {
             let pos = this.node.getComponent(UITransform).convertToNodeSpaceAR(starNode.worldPosition);
-            this.local.active = true;
-            this.local.setPosition(v3(pos.x, pos.y + 60, 1));
+            this.avatarMarker.active = true;
+            this.avatarMarker.setPosition(v3(pos.x, pos.y + 60, 1));
             this.updateLocalAvatar();
         }
     }
@@ -98,8 +98,8 @@ export class mapCmpt extends ScrollItemCmpt {
 
     /** 更新地图标记头像 */
     updateLocalAvatar() {
-        if (this.local && App.user && App.user.rankData) {
-            CocosHelper.updateUserHeadSpriteAsync(this.local, App.user.rankData.icon);
+        if (this.avatarMarker && App.user && App.user.rankData) {
+            CocosHelper.updateUserHeadSpriteAsync(this.avatarMarker, App.user.rankData.icon);
         }
     }
 }

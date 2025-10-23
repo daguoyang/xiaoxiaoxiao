@@ -3,9 +3,9 @@
     "base_assets": "/Users/jiawanzi/Downloads/糖果消消乐-二次上线版本/糖果消消乐-经典三消3.8 5/assets",
     "target_assets": "/Users/jiawanzi/Downloads/糖果消消乐-认真修改版/assets",
     "files_base": 4025,
-    "files_target": 4246,
+    "files_target": 4243,
     "matched_binary_md5": 0,
-    "matched_text_samepath": 278,
+    "matched_text_samepath": 274,
     "uuid_intersection": 0,
     "hint": "若 MD5 命中很多，说明有相同图片/音频；若文本相似度高，说明改动有限。"
   },
@@ -27,32 +27,12 @@
       "similarity": 63.5
     },
     {
-      "file": "compressPng.bat.meta",
-      "similarity": 62.88
-    },
-    {
-      "file": "pngquant.exe.meta",
-      "similarity": 62.64
-    },
-    {
-      "file": "res/anim/exchange.anim.meta",
-      "similarity": 60.97
-    },
-    {
-      "file": "script/game/ui/rankCmpt.ts",
-      "similarity": 60.84
-    },
-    {
       "file": "script/game/ui/tipsViewCmpt.ts",
       "similarity": 60.33
     },
     {
-      "file": "res/anim/startbtn.anim.meta",
-      "similarity": 60.21
-    },
-    {
       "file": "script/game/mainCmpt.ts",
-      "similarity": 59.25
+      "similarity": 59.5
     },
     {
       "file": "resources/material.meta",
@@ -63,24 +43,28 @@
       "similarity": 58.9
     },
     {
-      "file": "resources/prefab/ui.meta",
-      "similarity": 58.88
-    },
-    {
       "file": "script.meta",
       "similarity": 58.88
     },
     {
-      "file": "script/game/ui.meta",
-      "similarity": 58.7
+      "file": "resources/prefab/ui.meta",
+      "similarity": 58.88
     },
     {
       "file": "resources/prefab.meta",
       "similarity": 58.7
     },
     {
+      "file": "script/game/ui.meta",
+      "similarity": 58.7
+    },
+    {
       "file": "script/game.meta",
       "similarity": 58.33
+    },
+    {
+      "file": "script/game/role.meta",
+      "similarity": 58.15
     },
     {
       "file": "script/core.meta",
@@ -91,12 +75,8 @@
       "similarity": 58.15
     },
     {
-      "file": "script/game/role.meta",
-      "similarity": 58.15
-    },
-    {
-      "file": "script/game/ui/item/mapCmpt.ts",
-      "similarity": 57.0
+      "file": "script/game/ui/rankCmpt.ts",
+      "similarity": 56.97
     },
     {
       "file": "resources/material/material.mtl.meta",
@@ -107,11 +87,11 @@
       "similarity": 55.0
     },
     {
-      "file": "script/game/ui/item.meta",
+      "file": "resources/sound.meta",
       "similarity": 54.92
     },
     {
-      "file": "resources/sound.meta",
+      "file": "script/game/ui/item.meta",
       "similarity": 54.92
     },
     {
@@ -119,19 +99,19 @@
       "similarity": 54.73
     },
     {
-      "file": "script/net.meta",
-      "similarity": 54.69
-    },
-    {
       "file": "res/anim.meta",
       "similarity": 54.69
     },
     {
-      "file": "res/ui/Sprite/acheck.meta",
+      "file": "script/wx.meta",
       "similarity": 54.69
     },
     {
-      "file": "script/wx.meta",
+      "file": "script/net.meta",
+      "similarity": 54.69
+    },
+    {
+      "file": "res/ui/Sprite/acheck.meta",
       "similarity": 54.69
     },
     {
@@ -163,11 +143,7 @@
       "similarity": 54.24
     },
     {
-      "file": "res/ui.meta",
-      "similarity": 54.24
-    },
-    {
-      "file": "res/ui/Sprite/item.meta",
+      "file": "res/particles.meta",
       "similarity": 54.24
     },
     {
@@ -175,24 +151,16 @@
       "similarity": 54.24
     },
     {
-      "file": "res/particles.meta",
+      "file": "res/ui/Sprite/item.meta",
+      "similarity": 54.24
+    },
+    {
+      "file": "res/ui.meta",
       "similarity": 54.24
     },
     {
       "file": "res/ui/Sprite/ui/video.png.meta",
       "similarity": 54.23
-    },
-    {
-      "file": "res/font.meta",
-      "similarity": 54.01
-    },
-    {
-      "file": "res/ui/Sprite.meta",
-      "similarity": 54.01
-    },
-    {
-      "file": "res/ui/Sprite/effect.meta",
-      "similarity": 54.01
     },
     {
       "file": "res/ui/Sprite/rect.meta",
@@ -203,8 +171,24 @@
       "similarity": 54.01
     },
     {
+      "file": "res/ui/Sprite/effect.meta",
+      "similarity": 54.01
+    },
+    {
+      "file": "res/font.meta",
+      "similarity": 54.01
+    },
+    {
+      "file": "res/ui/Sprite.meta",
+      "similarity": 54.01
+    },
+    {
       "file": "script/core/audioManager.ts.meta",
       "similarity": 53.94
+    },
+    {
+      "file": "script/game/ui/item/mapCmpt.ts",
+      "similarity": 53.92
     },
     {
       "file": "res/ui/Sprite/acheck/shop.png.meta",
@@ -215,15 +199,15 @@
       "similarity": 53.85
     },
     {
-      "file": "resources/prefab/anim.meta",
-      "similarity": 53.79
-    },
-    {
       "file": "res/ui/Sprite/home.meta",
       "similarity": 53.79
     },
     {
       "file": "res/ui/Sprite/ui.meta",
+      "similarity": 53.79
+    },
+    {
+      "file": "resources/prefab/anim.meta",
       "similarity": 53.79
     },
     {
@@ -239,11 +223,11 @@
       "similarity": 53.54
     },
     {
-      "file": "res/ui/Sprite/item/yellow_piece2.png.meta",
+      "file": "res/ui/Sprite/effect/ui_prop_hammer_09.png.meta",
       "similarity": 53.4
     },
     {
-      "file": "res/ui/Sprite/effect/ui_prop_hammer_09.png.meta",
+      "file": "res/ui/Sprite/item/yellow_piece2.png.meta",
       "similarity": 53.4
     },
     {
@@ -399,11 +383,11 @@
       "similarity": 52.11
     },
     {
-      "file": "res/ui/Sprite/ui/Btn2.png.meta",
+      "file": "res/ui/Sprite/acheck/coin8.png.meta",
       "similarity": 52.06
     },
     {
-      "file": "res/ui/Sprite/acheck/coin8.png.meta",
+      "file": "res/ui/Sprite/ui/Btn2.png.meta",
       "similarity": 52.06
     },
     {
@@ -443,7 +427,7 @@
       "similarity": 51.75
     },
     {
-      "file": "res/ui/Sprite/home/_0004_item.png.meta",
+      "file": "res/ui/Sprite/acheck/headRect2.png.meta",
       "similarity": 51.74
     },
     {
@@ -451,7 +435,7 @@
       "similarity": 51.74
     },
     {
-      "file": "res/ui/Sprite/acheck/headRect2.png.meta",
+      "file": "res/ui/Sprite/home/_0004_item.png.meta",
       "similarity": 51.74
     },
     {
@@ -491,7 +475,7 @@
       "similarity": 51.28
     },
     {
-      "file": "script/game/ui/resultViewCmpt.ts.meta",
+      "file": "script/game/ui/item/blockCmpt.ts.meta",
       "similarity": 51.28
     },
     {
@@ -499,7 +483,7 @@
       "similarity": 51.28
     },
     {
-      "file": "script/game/ui/item/blockCmpt.ts.meta",
+      "file": "script/game/ui/resultViewCmpt.ts.meta",
       "similarity": 51.28
     },
     {
@@ -583,11 +567,11 @@
       "similarity": 49.9
     },
     {
-      "file": "res/ui/Sprite/effect/ui_prop_hammer_17.png.meta",
+      "file": "res/ui/Sprite/acheck/commonpanel.png.meta",
       "similarity": 49.89
     },
     {
-      "file": "res/ui/Sprite/acheck/commonpanel.png.meta",
+      "file": "res/ui/Sprite/effect/ui_prop_hammer_17.png.meta",
       "similarity": 49.89
     },
     {
@@ -599,11 +583,11 @@
       "similarity": 49.84
     },
     {
-      "file": "res/ui/Sprite/rect/grid_edge_out_left_top.png.meta",
+      "file": "res/ui/Sprite/ui/close.png.meta",
       "similarity": 49.76
     },
     {
-      "file": "res/ui/Sprite/ui/close.png.meta",
+      "file": "res/ui/Sprite/rect/grid_edge_out_left_top.png.meta",
       "similarity": 49.76
     },
     {
@@ -611,11 +595,11 @@
       "similarity": 49.74
     },
     {
-      "file": "res/ui/Sprite/rect/grid_fill.png.meta",
+      "file": "res/ui/Sprite/effect/ui_prop_hammer_10.png.meta",
       "similarity": 49.72
     },
     {
-      "file": "res/ui/Sprite/effect/ui_prop_hammer_10.png.meta",
+      "file": "res/ui/Sprite/rect/grid_fill.png.meta",
       "similarity": 49.72
     },
     {
@@ -655,19 +639,19 @@
       "similarity": 49.38
     },
     {
-      "file": "res/ui/Sprite/ui/second.png.meta",
-      "similarity": 49.34
-    },
-    {
       "file": "res/ui/Sprite/ui/frame5.png.meta",
       "similarity": 49.34
     },
     {
-      "file": "res/ui/Sprite/rect/grid_edge_line_top.png.meta",
-      "similarity": 49.32
+      "file": "res/ui/Sprite/ui/second.png.meta",
+      "similarity": 49.34
     },
     {
       "file": "res/ui/Sprite/home/modify.png.meta",
+      "similarity": 49.32
+    },
+    {
+      "file": "res/ui/Sprite/rect/grid_edge_line_top.png.meta",
       "similarity": 49.32
     },
     {
@@ -695,11 +679,11 @@
       "similarity": 48.85
     },
     {
-      "file": "res/ui/Sprite/rect/grid_edge_out_right_top.png.meta",
+      "file": "res/ui/Sprite/rect/grid_edge_line_left.png.meta",
       "similarity": 48.7
     },
     {
-      "file": "res/ui/Sprite/rect/grid_edge_line_left.png.meta",
+      "file": "res/ui/Sprite/rect/grid_edge_out_right_top.png.meta",
       "similarity": 48.7
     },
     {
@@ -809,6 +793,22 @@
     {
       "file": "script/wx/advertise.ts",
       "similarity": 44.83
+    },
+    {
+      "file": "res/ui/Sprite/item/Match1.png.meta",
+      "similarity": 44.65
+    },
+    {
+      "file": "res/ui/Sprite/item/Match2.png.meta",
+      "similarity": 44.17
+    },
+    {
+      "file": "res/ui/Sprite/item/match4s.png.meta",
+      "similarity": 44.14
+    },
+    {
+      "file": "res/ui/Sprite/effect/collect_rocket_blue_up.png.meta",
+      "similarity": 43.44
     }
   ],
   "binary_md5_matches": [],
