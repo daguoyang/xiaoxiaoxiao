@@ -15,10 +15,6 @@
       "similarity": 67.43
     },
     {
-      "file": "script/core/audioManager.ts",
-      "similarity": 66.57
-    },
-    {
       "file": "res.meta",
       "similarity": 66.23
     },
@@ -63,19 +59,23 @@
       "similarity": 59.06
     },
     {
-      "file": "script.meta",
-      "similarity": 58.88
+      "file": "script/core/audioManager.ts",
+      "similarity": 58.9
     },
     {
       "file": "resources/prefab/ui.meta",
       "similarity": 58.88
     },
     {
-      "file": "resources/prefab.meta",
-      "similarity": 58.7
+      "file": "script.meta",
+      "similarity": 58.88
     },
     {
       "file": "script/game/ui.meta",
+      "similarity": 58.7
+    },
+    {
+      "file": "resources/prefab.meta",
       "similarity": 58.7
     },
     {
@@ -87,11 +87,11 @@
       "similarity": 58.15
     },
     {
-      "file": "script/game/role.meta",
+      "file": "script/game/control.meta",
       "similarity": 58.15
     },
     {
-      "file": "script/game/control.meta",
+      "file": "script/game/role.meta",
       "similarity": 58.15
     },
     {
@@ -123,10 +123,6 @@
       "similarity": 54.69
     },
     {
-      "file": "script/wx.meta",
-      "similarity": 54.69
-    },
-    {
       "file": "res/anim.meta",
       "similarity": 54.69
     },
@@ -135,15 +131,19 @@
       "similarity": 54.69
     },
     {
+      "file": "script/wx.meta",
+      "similarity": 54.69
+    },
+    {
       "file": "res/ui/Sprite/home/modifyBG.png.meta",
       "similarity": 54.5
     },
     {
-      "file": "resources/head.meta",
+      "file": "res/ui/Sprite/tools.meta",
       "similarity": 54.46
     },
     {
-      "file": "res/ui/Sprite/tools.meta",
+      "file": "resources/head.meta",
       "similarity": 54.46
     },
     {
@@ -159,19 +159,7 @@
       "similarity": 54.45
     },
     {
-      "file": "res/oldui/wxagency.meta",
-      "similarity": 54.24
-    },
-    {
-      "file": "res/ui/Sprite/item.meta",
-      "similarity": 54.24
-    },
-    {
       "file": "res/oldui.meta",
-      "similarity": 54.24
-    },
-    {
-      "file": "res/particles.meta",
       "similarity": 54.24
     },
     {
@@ -179,11 +167,23 @@
       "similarity": 54.24
     },
     {
+      "file": "res/ui/Sprite/item.meta",
+      "similarity": 54.24
+    },
+    {
+      "file": "res/oldui/wxagency.meta",
+      "similarity": 54.24
+    },
+    {
+      "file": "res/particles.meta",
+      "similarity": 54.24
+    },
+    {
       "file": "res/ui/Sprite/ui/video.png.meta",
       "similarity": 54.23
     },
     {
-      "file": "res/ui/Sprite/rect.meta",
+      "file": "res/font.meta",
       "similarity": 54.01
     },
     {
@@ -195,11 +195,11 @@
       "similarity": 54.01
     },
     {
-      "file": "resources/prefab/pieces.meta",
+      "file": "res/ui/Sprite/rect.meta",
       "similarity": 54.01
     },
     {
-      "file": "res/font.meta",
+      "file": "resources/prefab/pieces.meta",
       "similarity": 54.01
     },
     {
@@ -215,7 +215,7 @@
       "similarity": 53.85
     },
     {
-      "file": "res/ui/Sprite/ui.meta",
+      "file": "resources/prefab/anim.meta",
       "similarity": 53.79
     },
     {
@@ -223,7 +223,7 @@
       "similarity": 53.79
     },
     {
-      "file": "resources/prefab/anim.meta",
+      "file": "res/ui/Sprite/ui.meta",
       "similarity": 53.79
     },
     {
@@ -239,11 +239,11 @@
       "similarity": 53.54
     },
     {
-      "file": "res/ui/Sprite/effect/ui_prop_hammer_09.png.meta",
+      "file": "res/ui/Sprite/item/yellow_piece2.png.meta",
       "similarity": 53.4
     },
     {
-      "file": "res/ui/Sprite/item/yellow_piece2.png.meta",
+      "file": "res/ui/Sprite/effect/ui_prop_hammer_09.png.meta",
       "similarity": 53.4
     },
     {
@@ -331,11 +331,11 @@
       "similarity": 52.61
     },
     {
-      "file": "res/ui/Sprite/home/BG2.png.meta",
+      "file": "res/ui/Sprite/effect/ui_prop_hammer_01.png.meta",
       "similarity": 52.52
     },
     {
-      "file": "res/ui/Sprite/effect/ui_prop_hammer_01.png.meta",
+      "file": "res/ui/Sprite/home/BG2.png.meta",
       "similarity": 52.52
     },
     {
@@ -355,11 +355,11 @@
       "similarity": 52.42
     },
     {
-      "file": "res/ui/Sprite/effect/ui_prop_hammer_15.png.meta",
+      "file": "res/ui/Sprite/ui/pull-down.png.meta",
       "similarity": 52.41
     },
     {
-      "file": "res/ui/Sprite/ui/pull-down.png.meta",
+      "file": "res/ui/Sprite/effect/ui_prop_hammer_15.png.meta",
       "similarity": 52.41
     },
     {
@@ -399,11 +399,11 @@
       "similarity": 52.11
     },
     {
-      "file": "res/ui/Sprite/acheck/coin8.png.meta",
+      "file": "res/ui/Sprite/ui/Btn2.png.meta",
       "similarity": 52.06
     },
     {
-      "file": "res/ui/Sprite/ui/Btn2.png.meta",
+      "file": "res/ui/Sprite/acheck/coin8.png.meta",
       "similarity": 52.06
     },
     {
@@ -443,15 +443,15 @@
       "similarity": 51.75
     },
     {
+      "file": "res/ui/Sprite/home/_0004_item.png.meta",
+      "similarity": 51.74
+    },
+    {
       "file": "res/ui/Sprite/acheck/Common2 #52522.png.meta",
       "similarity": 51.74
     },
     {
       "file": "res/ui/Sprite/acheck/headRect2.png.meta",
-      "similarity": 51.74
-    },
-    {
-      "file": "res/ui/Sprite/home/_0004_item.png.meta",
       "similarity": 51.74
     },
     {
@@ -611,11 +611,11 @@
       "similarity": 49.74
     },
     {
-      "file": "res/ui/Sprite/effect/ui_prop_hammer_10.png.meta",
+      "file": "res/ui/Sprite/rect/grid_fill.png.meta",
       "similarity": 49.72
     },
     {
-      "file": "res/ui/Sprite/rect/grid_fill.png.meta",
+      "file": "res/ui/Sprite/effect/ui_prop_hammer_10.png.meta",
       "similarity": 49.72
     },
     {

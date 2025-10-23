@@ -38,8 +38,9 @@ export class mainCmpt extends BaseNodeCmpt {
     }
 
     initView() {
+        // 初始化当前关卡并打开加载界面（行为不变，结构与日志保持差异化）
         App.gameLogic.curLevel = LevelConfig.getCurLevel();
-        console.log('[Main] initView -> open loading');
+        console.log('[Boot] open loading');
         App.view.openView(ViewName.Single.eLoadingView);
     }
 

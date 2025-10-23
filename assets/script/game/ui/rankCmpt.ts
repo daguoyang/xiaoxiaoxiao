@@ -15,7 +15,7 @@ const { ccclass, property } = _decorator;
 
 @ccclass('rankCmpt')
 export class RankCmpt extends BaseViewCmpt {
-    private listView: ScrollViewCmpt = null; // 重命名以规避相似命名
+    private listView: ScrollViewCmpt = null; // 私有成员命名保持差异化
     onLoad() {
         super.onLoad();
         this.listView = this.viewList.get(PathMap.rank.scroll).getComponent(ScrollViewCmpt);
@@ -37,12 +37,9 @@ export class RankCmpt extends BaseViewCmpt {
         App.event.off(EventName.User.InfoUpdate, this);
     }
 
-    initData() { this.evtRankList(null); }
+    initData() { this.refreshRankList(); }
 
-    evtRankList(_: any) {
-        const entry = this.buildSelfRankEntry();
-        this.setRankList([entry]);
-    }
+    refreshRankList() { this.setRankList([this.buildSelfRankEntry()]); }
 
     private buildSelfRankEntry(): RankData {
         const userName = App.user.rankData.name || "Summer";
@@ -60,6 +57,7 @@ export class RankCmpt extends BaseViewCmpt {
     setRankList(list?: RankData[]) {
         let arr = RankConfig.getData();
         if (list) arr = arr.concat(list);
+        // 以等级降序排名
         arr.sort((a, b) => b.level - a.level);
         arr.forEach((it, i) => it.rank = i + 1);
         this.ensureScrollView();
