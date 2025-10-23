@@ -99,13 +99,12 @@ export class PhysicsFallSystem {
     private findAbove(voidRow: number, col: number): number {
         for (let row = voidRow - 1; row >= 0; row--) {
             const pos = { row, col };
-            const cellType = this.getCellTypeCallback(pos);
-            if (cellType === CellType.Normal || cellType === CellType.Special) {
-                return row;
-            }
+            if (this._isSolid(this.getCellTypeCallback(pos))) return row;
         }
         return -1;
     }
+
+    private _isSolid(t: CellType): boolean { return t === CellType.Normal || t === CellType.Special; }
 
     private isEmpty(pos: CellPosition): boolean {
         return this.getCellTypeCallback(pos) === CellType.Empty;

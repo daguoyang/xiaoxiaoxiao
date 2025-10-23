@@ -528,8 +528,13 @@ export class PlayfieldEngine extends SingletonClass<PlayfieldEngine> {
         await this.removeInitialMatches();
     }
 
+    private _randInt(max: number): number {
+        // 简单封装，便于后续统一替换随机策略（不改变现有分布）
+        return Math.floor(Math.random() * max);
+    }
+
     private createRandomTile(): number {
-        return Math.floor(Math.random() * this.configuration.tileKinds) + 1;
+        return this._randInt(this.configuration.tileKinds) + 1;
     }
 
     private async removeInitialMatches(): Promise<void> {
@@ -625,9 +630,7 @@ export class PlayfieldEngine extends SingletonClass<PlayfieldEngine> {
             await this.fillEmptyCells();
 
             const score = this.calculateMatchScore(currentMatches, chainCount);
-            this.gameMetrics.currentScore += score;
-
-            this.gameMetrics.longestChain = Math.max(this.gameMetrics.longestChain, chainCount);
+            this._applyScoreUpdate(score, chainCount);
 
             currentMatches = this.matchDetector.detectAllMatches();
 
@@ -635,6 +638,11 @@ export class PlayfieldEngine extends SingletonClass<PlayfieldEngine> {
         }
 
         console.log(`✅ 连锁完成 - 总层数: ${chainCount}, 当前得分: ${this.gameMetrics.currentScore}`);
+    }
+
+    private _applyScoreUpdate(scoreDelta: number, chainCount: number) {
+        this.gameMetrics.currentScore += scoreDelta;
+        this.gameMetrics.longestChain = Math.max(this.gameMetrics.longestChain, chainCount);
     }
 
     private async processMatchResults(matches: MatchGroup[]): Promise<void> {
