@@ -19,7 +19,7 @@ export namespace ViewName {
         /** 暂停界面 */
         ePaurseView = 'ui/paurseView',
         /** 加载界面 */
-        eLoadingView = 'ui/startLoading',
+        eLoadingView = 'ui2/startLoading',
         /** 领取奖励界面 */
         eGoldRewrdView = 'ui/goldRewrdView',
         /** 分享界面（已停用，改为广告） */
@@ -36,7 +36,7 @@ export namespace ViewName {
         eChallengeView = 'ui2/challengeView',
         /** 新手引导 */
         eGuideView = 'ui/guideView',
-        eAcrossView = 'ui/crossPromo',
+        eAcrossView = 'ui2/crossPromo',
     }
 
     /** 可以多个同时存在 */

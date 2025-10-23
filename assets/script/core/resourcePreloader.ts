@@ -64,19 +64,19 @@ export class ResourcePreloader {
             'ui2/gameplayHud',       // 游戏界面（路径差异化）
             'ui2/gameplayHud_v2',    // 游戏界面v2（路径差异化）
             'ui2/resultBoard',       // 结算界面（路径差异化）
-            'ui/startLoading'        // 加载界面（保留原路径）
+            'ui2/startLoading'       // 加载界面（路径差异化）
         ];
         
         // 中优先级：常用UI资源
         const mediumPriorityAssets = [
             'ui2/challengeView',     // 挑战界面（路径差异化）
-            'ui/inGameOptions'      // 设置界面
+            'ui2/inGameOptions'      // 设置界面（路径差异化）
         ];
         
         // 低优先级：偶尔使用的资源
         const lowPriorityAssets = [
             'ui2/tipsView',          // 提示界面（路径差异化）
-            'ui/crossPromo'         // 其他界面
+            'ui2/crossPromo'         // 其他界面（路径差异化）
         ];
         
         const enqueue = (list: string[], pri: 'high'|'medium'|'low') => list.forEach(a => this.addToQueue(a, pri));

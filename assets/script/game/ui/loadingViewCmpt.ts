@@ -36,7 +36,7 @@ export class LoadingScene extends BaseViewCmpt {
 
   private _startPreload() {
     const urls = [
-      'prefab/ui/crossPromo',
+      'prefab/ui2/crossPromo',
       // homeView moved to on-demand loading to reduce main package size
       // 'prefab/ui/mainMenu',
     ];

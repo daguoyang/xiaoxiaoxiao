@@ -1,4 +1,4 @@
-import { Asset, assetManager, AssetManager, AudioClip, error, ImageAsset, Prefab, resources, SpriteFrame, Texture2D } from "cc";
+import { Asset, assetManager, AssetManager, AudioClip, error, ImageAsset, Prefab, resources, SpriteFrame, Texture2D, JsonAsset } from "cc";
 import { PrintError, PrintLog } from "./logHelper";
 
 /**
@@ -61,6 +61,18 @@ class ResLoadHelperCompat {
     async loadCommonAssetSync(url: string, type: typeof Asset) {
         return new Promise((resolve: (ret: any) => void) => {
             url = type == Prefab ? `prefab/${url}` : url;
+            // 将关卡配置从 config/ 映射到 config_v2/（仅当为数字ID的关卡JSON）
+            if (type === JsonAsset && url.startsWith('config/')) {
+                const tail = url.slice('config/'.length);
+                // 只重定向纯数字ID，避免影响其它配置
+                if (/^\d+$/.test(tail)) {
+                    url = `config_v2/${tail}`;
+                }
+            }
+            // 重定向常用通用资源目录（路径差异化）
+            if (typeof url === 'string' && url.startsWith('popbg/')) {
+                url = url.replace(/^popbg\//, 'popbg_v2/');
+            }
             if (type == SpriteFrame) {
                 url += "/spriteFrame"
             }

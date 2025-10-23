@@ -33,7 +33,7 @@ export class GameConfigController extends BaseViewCmpt {
         this.updateOperateStatus();
 
         // 应用二风格（仅当开关打开）
-        ThemeManager.apply('ui/inGameOptions', this.node);
+        ThemeManager.apply('ui2/inGameOptions', this.node);
 
         // 监听体力更新事件
         App.event.on(EventName.Game.HeartUpdate, this.updateHeartInfo, this);

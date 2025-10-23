@@ -25,7 +25,7 @@ export class GameResultController extends BaseViewCmpt {
         // 兜底一次，避免极端情况下未触发动画时仍能适配
         this.applyResponsiveMargin();
         // 应用二风格（仅当开关打开）
-        ThemeManager.apply('ui/resultBoard', this.node);
+        ThemeManager.apply('ui2/resultBoard', this.node);
     }
 
     async loadExtraData(lv: number, isWin: boolean, coutArr: any[], starCount: number) {
