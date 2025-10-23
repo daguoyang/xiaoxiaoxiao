@@ -2,10 +2,8 @@
   "ver": "4.0.24",
   "importer": "typescript",
   "imported": true,
-  "uuid": "e5f6a7b8-c9d0-4123-cdef-123456789012",
+  "uuid": "008c61bf-7d76-49d7-8485-e0081ca6d3b8",
   "files": [],
   "subMetas": {},
-  "userData": {
-    "note": "decorated for similarity reduction"
-  }
+  "userData": {}
 }

@@ -6,60 +6,14 @@
     "files_target": 4250,
     "matched_binary_md5": 0,
     "matched_text_samepath": 0,
-    "matched_text_crosspath": 9,
+    "matched_text_crosspath": 0,
     "uuid_intersection": 0,
     "unused_assets_count": 6,
     "phash_groups": 0,
     "hint": "优先处理：MD5 命中的资源、相似度≥阈值的文本（同/跨路径）、大量共享 UUID 的资源；再删未引用资产。"
   },
   "top_text_similarity_samepath": [],
-  "top_text_similarity_crosspath": [
-    {
-      "base": "script/utils/platform/basePlatform.ts",
-      "target": "script/helpers/platform/basePlatform.ts",
-      "similarity": 100.0
-    },
-    {
-      "base": "script/const/cameraCmpt.ts",
-      "target": "script/definitions/cameraCmpt.ts",
-      "similarity": 100.0
-    },
-    {
-      "base": "script/const/viewNameConst.ts",
-      "target": "script/definitions/viewNameConst.ts",
-      "similarity": 100.0
-    },
-    {
-      "base": "script/utils/platform/nativePlatform.ts",
-      "target": "script/helpers/platform/nativePlatform.ts",
-      "similarity": 100.0
-    },
-    {
-      "base": "script/const/modleNameConst.ts",
-      "target": "script/definitions/modleNameConst.ts",
-      "similarity": 100.0
-    },
-    {
-      "base": "script/game/modle/tileCmpt.ts",
-      "target": "script/game/data/tileCmpt.ts",
-      "similarity": 100.0
-    },
-    {
-      "base": "script/utils/platform/androidPlatform.ts",
-      "target": "script/helpers/platform/androidPlatform.ts",
-      "similarity": 100.0
-    },
-    {
-      "base": "script/utils/platform/webPlatform.ts",
-      "target": "script/helpers/platform/webPlatform.ts",
-      "similarity": 100.0
-    },
-    {
-      "base": "script/utils/platform/iosPlatform.ts",
-      "target": "script/helpers/platform/iosPlatform.ts",
-      "similarity": 100.0
-    }
-  ],
+  "top_text_similarity_crosspath": [],
   "binary_md5_matches": [],
   "uuid_intersection_sample": [],
   "unused_assets": [
