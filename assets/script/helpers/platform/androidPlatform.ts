@@ -6,12 +6,9 @@ import { PrintLog } from "../logHelper";
 import { NativePlatform, Native_Operation } from "./nativePlatform";
 
 export class AndroidPlatform extends NativePlatform {
+    private clipboardCb: Function = null;
 
-    private callback: Function = null;
-
-    getUUid(): string {
-        return this.sendNativeMsg(Native_Operation.GetUUid);
-    }
+    getUUid(): string { return this._nativeCall(Native_Operation.GetUUid); }
 
     changeOrientation(isPortrait: boolean) {
         if (isPortrait == this.isPortrait) {
@@ -19,62 +16,44 @@ export class AndroidPlatform extends NativePlatform {
         }
         this.isPortrait = isPortrait;
 
-        let direStr = isPortrait ? "V" : "H";
-        this.sendNativeMsg(Native_Operation.ChangeOrientation, direStr);
+        const direStr = isPortrait ? "V" : "H";
+        this._nativeCall(Native_Operation.ChangeOrientation, direStr);
         super.changeOrientation(isPortrait);
     }
 
-    savePictureToAlbum(data: string) {
-        this.sendNativeMsg(Native_Operation.SavePicture, data);
-    }
+    savePictureToAlbum(data: string) { this._nativeCall(Native_Operation.SavePicture, data); }
 
-    copyToClipboard(content: string): void {
-        this.sendNativeMsg(Native_Operation.CopyToClipboard, content);
-    }
+    copyToClipboard(content: string): void { this._nativeCall(Native_Operation.CopyToClipboard, content); }
 
     getClipboardContent(callback?: Function): Promise<string> {
-        this.callback = callback;
-        return this.sendNativeMsg(Native_Operation.GetClipboardContent);
+        this.clipboardCb = callback;
+        return this._nativeCall(Native_Operation.GetClipboardContent);
     }
 
     getPackageName(): Promise<string> {
-        this.sendNativeMsg(Native_Operation.GetPackageName);
+        this._nativeCall(Native_Operation.GetPackageName);
         return new Promise((r) => {
             App.event.on(EventName.Lobby.GETPACKAGENAME, r, this)
         })
 
     }
-    getAppVersion(): string {
-        return this.sendNativeMsg(Native_Operation.GetAppVersion);
-    }
+    getAppVersion(): string { return this._nativeCall(Native_Operation.GetAppVersion); }
     checkIsEmulator(): boolean {
-        let str = this.sendNativeMsg(Native_Operation.CheckIsEmulator);
-        return !!str;
+        const ret = this._nativeCall(Native_Operation.CheckIsEmulator);
+        return !!ret;
     }
 
-    faceBookLogin(): string {
-        return this.sendNativeMsg(Native_Operation.FaceBookLogin);
-    }
+    faceBookLogin(): string { return this._nativeCall(Native_Operation.FaceBookLogin); }
 
-    faceBookLoginOut(): boolean {
-        return this.sendNativeMsg(Native_Operation.FaceBookOut);
-    }
+    faceBookLoginOut(): boolean { return this._nativeCall(Native_Operation.FaceBookOut); }
 
-    loginGoogle() {
-        return this.sendNativeMsg(Native_Operation.LoginGoogle);
-    }
+    loginGoogle() { return this._nativeCall(Native_Operation.LoginGoogle); }
 
-    loginOutGoogle() {
-        return this.sendNativeMsg(Native_Operation.LoginOutGoogle);
-    }
+    loginOutGoogle() { return this._nativeCall(Native_Operation.LoginOutGoogle); }
 
-    faceBookShare(content: ShareInfo) {
-        return this.sendNativeMsg(Native_Operation.FaceBookShare, JSON.stringify(content));
-    }
+    faceBookShare(content: ShareInfo) { return this._nativeCall(Native_Operation.FaceBookShare, JSON.stringify(content)); }
 
-    whatsAppShare(url: string) {
-        return this.sendNativeMsg(Native_Operation.WhatsAppShare);
-    }
+    whatsAppShare(url: string) { return this._nativeCall(Native_Operation.WhatsAppShare); }
 
     sendNativeMsg(operation: string, args: string = '') {
         PrintLog(` sendJavaMsg opt = ${operation} , args = ${args}`);
@@ -109,7 +88,7 @@ export class AndroidPlatform extends NativePlatform {
                 break;
 
             case Native_Operation.GetClipboardContent:
-                this.callback && this.callback(data);
+                this.clipboardCb && this.clipboardCb(data);
                 break;
 
             case Native_Operation.GetPackageName://android包名

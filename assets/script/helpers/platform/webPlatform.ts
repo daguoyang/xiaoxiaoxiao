@@ -42,19 +42,19 @@ export class WebPlatform extends BasePlatform {
     }
     async getClipboardContent(callback?: Function): Promise<string> {
         try {
-            const clipboardItems = await window.navigator.clipboard.read();
+            const items = await window.navigator.clipboard.read();
             let text = '';
-            for (const clipboardItem of clipboardItems) {
-                for (const type of clipboardItem.types) {
-                    const item = await clipboardItem.getType(type);
-                    if (item && item.type == 'text/plain') {
-                        text = await item.text();
+            for (const it of items) {
+                for (const tp of it.types) {
+                    const data = await it.getType(tp);
+                    if (data && data.type === 'text/plain') {
+                        text = await (data as any).text();
                     }
                 }
             }
             callback && callback(text);
             return text;
-        } catch (error) {
+        } catch (e) {
             callback && callback(null);
         }
     }
@@ -68,12 +68,8 @@ export class WebPlatform extends BasePlatform {
     checkIsEmulator(): boolean {
         return false;
     }
-    sendNativeMsg(operation: string, args: string) {
-        throw new Error("Method not implemented.");
-    }
-    receiveNativeMsg(operation: string) {
-        throw new Error("Method not implemented.");
-    }
+    sendNativeMsg(operation: string, args: string) { throw new Error("Method not implemented."); }
+    receiveNativeMsg(operation: string) { throw new Error("Method not implemented."); }
     loadGame(subGame: number): Promise<AssetManager.Bundle> {
         let gameID = `${subGame}`;
         return new Promise((resolve: (ret: any) => void) => {

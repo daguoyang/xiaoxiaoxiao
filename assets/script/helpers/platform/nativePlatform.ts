@@ -35,34 +35,21 @@ export enum Native_Operation {
 }
 
 export abstract class NativePlatform extends BasePlatform {
-
     protected isPortrait: boolean = false;
+    /** 保存图片到相册（具体平台覆写） */
+    abstract savePictureToAlbum(data: string): any;
 
-    /** 保存图片到相册 */
-    abstract savePictureToAlbum(data: string);
+    /** 统一本地桥调用封装，避免重复样板代码 */
+    protected _nativeCall(op: Native_Operation, args: string = ""): any {
+        return (this as any).sendNativeMsg?.(op, args);
+    }
 
     loadGame(subGame: number): Promise<AssetManager.Bundle> {
-        return new Promise((resolve: (ret: any) => void) => {
-            // let gamePath = (jsb.fileUtils ? jsb.fileUtils.getWritablePath() : '/') + `update/${LobbyConfig.Update_Game_Path}/${subGame}`
-            // assetManager.loadBundle(gamePath, {
-            //     onFileProgress: function (e) {
-            //         PrintLog(` load game progress = ${e.progress}`);
-            //     }
-            // }, (err: Error, bundle: AssetManager.Bundle) => {
-            //     if (err) {
-            //         PrintError(err);
-            //         resolve(null);
-            //         return;
-            //     }
-            //     resolve(bundle);
-            // })
-            resolve("");
-        });
+        // 当前实现占位，保持返回空串的语义
+        return new Promise((resolve) => { resolve(""); });
     }
 
-    savePicture(parentNode: Node): void {
-
-    }
+    savePicture(parentNode: Node): void { /* 由子类实现或忽略 */ }
 
     // savePicture(parentNode: Node) {
     // let node = new Node();
