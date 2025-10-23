@@ -1,0 +1,10 @@
+# Orphan assets/meta candidates (no deletion performed)
+# Move or delete only after manual review in the editor.
+
+## Files missing .meta (assets without meta)
+
+## .meta missing asset (meta without file)
+assets/textures.meta
+assets/audio.meta
+assets/script/wx/advertise.ts.ts.meta
+assets/_deprecated/ui/effect.meta

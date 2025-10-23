@@ -1,0 +1,460 @@
+{
+  "moved": [
+    {
+      "source": "assets/res/ui/Sprite/acheck/add.png",
+      "target": "assets/ui/panels/**/add.png",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/acheck/starcoin.png",
+      "target": "assets/ui/panels/**/starcoin.png",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/acheck/team.png",
+      "target": "assets/ui/panels/**/team.png",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/acheck/progressBar1.png",
+      "target": "assets/ui/panels/**/progressBar1.png",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/acheck/starfield-gamma-1.jpg",
+      "target": "assets/ui/panels/**/starfield-gamma-1.jpg",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/acheck/event.png",
+      "target": "assets/ui/panels/**/event.png",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/acheck/namebg.png",
+      "target": "assets/ui/panels/**/namebg.png",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/acheck/propsBg.png",
+      "target": "assets/ui/panels/**/propsBg.png",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/acheck/starfield-gamma-2.jpg",
+      "target": "assets/ui/panels/**/starfield-gamma-2.jpg",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/acheck/leaderboard.png",
+      "target": "assets/ui/panels/**/leaderboard.png",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/acheck/Steps.png",
+      "target": "assets/ui/panels/**/Steps.png",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/acheck/coin8.png",
+      "target": "assets/ui/panels/**/coin8.png",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/acheck/propbg #34932.png",
+      "target": "assets/ui/panels/**/propbg #34932.png",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/acheck/lock.png",
+      "target": "assets/ui/panels/**/lock.png",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/acheck/headRect1.png",
+      "target": "assets/ui/panels/**/headRect1.png",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/acheck/nowaday.png",
+      "target": "assets/ui/panels/**/nowaday.png",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/acheck/functionbg.png",
+      "target": "assets/ui/panels/**/functionbg.png",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/acheck/Common2 #52522.png",
+      "target": "assets/ui/panels/**/Common2 #52522.png",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/acheck/Common3.png",
+      "target": "assets/ui/panels/**/Common3.png",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/acheck/headRect2.png",
+      "target": "assets/ui/panels/**/headRect2.png",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/acheck/life.png",
+      "target": "assets/ui/panels/**/life.png",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/acheck/ProgressBar.png",
+      "target": "assets/ui/panels/**/ProgressBar.png",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/acheck/home.png",
+      "target": "assets/ui/panels/**/home.png",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/acheck/shop.png",
+      "target": "assets/ui/panels/**/shop.png",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/acheck/BG9.png",
+      "target": "assets/ui/panels/**/BG9.png",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/acheck/starbg.png",
+      "target": "assets/ui/panels/**/starbg.png",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/acheck/oneself.png",
+      "target": "assets/ui/panels/**/oneself.png",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/acheck/Common5.png",
+      "target": "assets/ui/panels/**/Common5.png",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/acheck/Superhardpanel #37122.png",
+      "target": "assets/ui/panels/**/Superhardpanel #37122.png",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/acheck/setbg.png",
+      "target": "assets/ui/panels/**/setbg.png",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/acheck/Common4.png",
+      "target": "assets/ui/panels/**/Common4.png",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/acheck/starfield-alpha-1.jpg",
+      "target": "assets/ui/panels/**/starfield-alpha-1.jpg",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/acheck/commonpanel.png",
+      "target": "assets/ui/panels/**/commonpanel.png",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/acheck/logo1.png",
+      "target": "assets/ui/panels/**/logo1.png",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/acheck/starfield-alpha-2.jpg",
+      "target": "assets/ui/panels/**/starfield-alpha-2.jpg",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/acheck/homebtn.png",
+      "target": "assets/ui/panels/**/homebtn.png",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/acheck/panel.png",
+      "target": "assets/ui/panels/**/panel.png",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/acheck/starfield-delta-2.jpg",
+      "target": "assets/ui/panels/**/starfield-delta-2.jpg",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/acheck/starfield-beta-1.jpg",
+      "target": "assets/ui/panels/**/starfield-beta-1.jpg",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/acheck/NewProgressBar.png",
+      "target": "assets/ui/panels/**/NewProgressBar.png",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/acheck/progressBox1.png",
+      "target": "assets/ui/panels/**/progressBox1.png",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/acheck/red_button_panel.png",
+      "target": "assets/ui/panels/**/red_button_panel.png",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/acheck/starfield-delta-1.jpg",
+      "target": "assets/ui/panels/**/starfield-delta-1.jpg",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/acheck/starfield-beta-2.jpg",
+      "target": "assets/ui/panels/**/starfield-beta-2.jpg",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/acheck/NewProgressBarBG.png",
+      "target": "assets/ui/panels/**/NewProgressBarBG.png",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/acheck/normal.png",
+      "target": "assets/ui/panels/**/normal.png",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/acheck/itemBG4 #44641.png",
+      "target": "assets/ui/panels/**/itemBG4 #44641.png",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/acheck/starunfinished.png",
+      "target": "assets/ui/panels/**/starunfinished.png",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/acheck/functionbg_3btn.png",
+      "target": "assets/ui/panels/**/functionbg_3btn.png",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/acheck/star.png",
+      "target": "assets/ui/panels/**/star.png",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/acheck/a.png",
+      "target": "assets/ui/panels/**/a.png",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/acheck/line.png",
+      "target": "assets/ui/panels/**/line.png",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/acheck/proppenal.png",
+      "target": "assets/ui/panels/**/proppenal.png",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/acheck/coin0.png",
+      "target": "assets/ui/panels/**/coin0.png",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/acheck/set_half.png",
+      "target": "assets/ui/panels/**/set_half.png",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/acheck/ProgressBarBG.png",
+      "target": "assets/ui/panels/**/ProgressBarBG.png",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/acheck/setting.png",
+      "target": "assets/ui/panels/**/setting.png",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/acheck/homebg.png",
+      "target": "assets/ui/panels/**/homebg.png",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/acheck/stepsbg.png",
+      "target": "assets/ui/panels/**/stepsbg.png",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/acheck/goldbg.png",
+      "target": "assets/ui/panels/**/goldbg.png",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/acheck/coins.png",
+      "target": "assets/ui/panels/**/coins.png",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/acheck/bg.png",
+      "target": "assets/ui/panels/**/bg.png",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/morandi/panel_rounded_preview.png",
+      "target": "assets/ui/morandi/**/panel_rounded_preview.png",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/morandi/probg_morandi.png",
+      "target": "assets/ui/morandi/**/probg_morandi.png",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/morandi/bg_morandi.png",
+      "target": "assets/ui/morandi/**/bg_morandi.png",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/morandi/panel_left.png",
+      "target": "assets/ui/morandi/**/panel_left.png",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/morandi/setbg_light.png",
+      "target": "assets/ui/morandi/**/setbg_light.png",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/morandi/panel_small.png",
+      "target": "assets/ui/morandi/**/panel_small.png",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/morandi/panel_right.png",
+      "target": "assets/ui/morandi/**/panel_right.png",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/morandi/panel_white.png",
+      "target": "assets/ui/morandi/**/panel_white.png",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/morandi/propbg_morandi.png",
+      "target": "assets/ui/morandi/**/propbg_morandi.png",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/morandi/panel_rounded.png",
+      "target": "assets/ui/morandi/**/panel_rounded.png",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/morandi/panel_straight.png",
+      "target": "assets/ui/morandi/**/panel_straight.png",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/morandi/panel_capsule.png",
+      "target": "assets/ui/morandi/**/panel_capsule.png",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/morandi/Panel1_morandi.png",
+      "target": "assets/ui/morandi/**/Panel1_morandi.png",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/morandi/functionbg_white.png",
+      "target": "assets/ui/morandi/**/functionbg_white.png",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/morandi/proppenal_morandi.png",
+      "target": "assets/ui/morandi/**/proppenal_morandi.png",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/morandi/functionbg_green.png",
+      "target": "assets/ui/morandi/**/functionbg_green.png",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/morandi/panel_capsule_colored.png",
+      "target": "assets/ui/morandi/**/panel_capsule_colored.png",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/morandi/functionbg_light.png",
+      "target": "assets/ui/morandi/**/functionbg_light.png",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/morandi/panel_morandi.png",
+      "target": "assets/ui/morandi/**/panel_morandi.png",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/v2_hud/steps_frame_new.png",
+      "target": "assets/ui/hud/**/steps_frame_new.png",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/v2_hud/steps_frame_soft.png",
+      "target": "assets/ui/hud/**/steps_frame_soft.png",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/v2_hud/avatar_frame_v2.png",
+      "target": "assets/ui/hud/**/avatar_frame_v2.png",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/v2_hud/target_frame.png",
+      "target": "assets/ui/hud/**/target_frame.png",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/v2_hud/steps_frame_v4.png",
+      "target": "assets/ui/hud/**/steps_frame_v4.png",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/v2_hud/steps_frame_v3.png",
+      "target": "assets/ui/hud/**/steps_frame_v3.png",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/v2_hud/steps_frame.png",
+      "target": "assets/ui/hud/**/steps_frame.png",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/v2_hud/steps_frame_light.png",
+      "target": "assets/ui/hud/**/steps_frame_light.png",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/v2_hud/avatar_frame.png",
+      "target": "assets/ui/hud/**/avatar_frame.png",
+      "via": "plan"
+    },
+    {
+      "source": "assets/res/ui/Sprite/v2_hud/avatar_frame_cat.png",
+      "target": "assets/ui/hud/**/avatar_frame_cat.png",
+      "via": "plan"
+    }
+  ],
+  "skipped": []
+}

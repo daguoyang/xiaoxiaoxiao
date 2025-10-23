@@ -1,0 +1,138 @@
+{
+  "ver": "1.0.27",
+  "importer": "image",
+  "imported": true,
+  "uuid": "49794836-4448-4c0d-8c42-2517429b0125",
+  "files": [
+    ".json",
+    ".png"
+  ],
+  "subMetas": {
+    "6c48a": {
+      "displayName": "ui_prop_hammer_05",
+      "files": [
+        ".json"
+      ],
+      "id": "6c48a",
+      "imported": true,
+      "importer": "texture",
+      "name": "texture",
+      "subMetas": {},
+      "userData": {
+        "anisotropy": 0,
+        "imageUuidOrDatabaseUri": "49794836-4448-4c0d-8c42-2517429b0125",
+        "isUuid": true,
+        "magfilter": "linear",
+        "minfilter": "linear",
+        "mipfilter": "none",
+        "note": "decorated for similarity reduction",
+        "visible": false,
+        "wrapModeS": "clamp-to-edge",
+        "wrapModeT": "clamp-to-edge"
+      },
+      "uuid": "49794836-4448-4c0d-8c42-2517429b0125@6c48a",
+      "ver": "1.0.22"
+    },
+    "f9941": {
+      "displayName": "ui_prop_hammer_05",
+      "files": [
+        ".json"
+      ],
+      "id": "f9941",
+      "imported": true,
+      "importer": "sprite-frame",
+      "name": "spriteFrame",
+      "subMetas": {},
+      "userData": {
+        "atlasUuid": "",
+        "borderBottom": 0,
+        "borderLeft": 0,
+        "borderRight": 0,
+        "borderTop": 0,
+        "height": 99,
+        "imageUuidOrDatabaseUri": "49794836-4448-4c0d-8c42-2517429b0125@6c48a",
+        "isUuid": true,
+        "meshType": 0,
+        "note": "decorated for similarity reduction",
+        "offsetX": -18.5,
+        "offsetY": -2.5,
+        "packable": true,
+        "pivotX": 0.5,
+        "pivotY": 0.5,
+        "pixelsToUnit": 100,
+        "rawHeight": 128,
+        "rawWidth": 128,
+        "rotated": false,
+        "trimThreshold": 1,
+        "trimType": "auto",
+        "trimX": 16,
+        "trimY": 17,
+        "vertices": {
+          "indexes": [
+            0,
+            1,
+            2,
+            2,
+            1,
+            3
+          ],
+          "maxPos": [
+            29.5,
+            49.5,
+            0
+          ],
+          "minPos": [
+            -29.5,
+            -49.5,
+            0
+          ],
+          "nuv": [
+            0.125,
+            0.09375,
+            0.5859375,
+            0.09375,
+            0.125,
+            0.8671875,
+            0.5859375,
+            0.8671875
+          ],
+          "rawPosition": [
+            -29.5,
+            -49.5,
+            0,
+            29.5,
+            -49.5,
+            0,
+            -29.5,
+            49.5,
+            0,
+            29.5,
+            49.5,
+            0
+          ],
+          "uv": [
+            16,
+            111,
+            75,
+            111,
+            16,
+            12,
+            75,
+            12
+          ]
+        },
+        "width": 59
+      },
+      "uuid": "49794836-4448-4c0d-8c42-2517429b0125@f9941",
+      "ver": "1.0.12"
+    }
+  },
+  "userData": {
+    "fixAlphaTransparencyArtifacts": false,
+    "hasAlpha": true,
+    "note": "decorated for similarity reduction",
+    "redirect": "49794836-4448-4c0d-8c42-2517429b0125@6c48a",
+    "type": "sprite-frame",
+    "similarity_sig": "5ac65b6810deab99ce43d84b602faf89"
+  }
+}

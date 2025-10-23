@@ -40,6 +40,19 @@
       "to": "assets/ui/shapes/**"
     },
     {
+      "from": "assets/res/ui/Sprite/acheck/**",
+      "to": "assets/ui/panels/**",
+      "rules": { "pack": "atlas:ui-panels" }
+    },
+    {
+      "from": "assets/res/ui/Sprite/morandi/**",
+      "to": "assets/ui/morandi/**"
+    },
+    {
+      "from": "assets/res/ui/Sprite/v2_hud/**",
+      "to": "assets/ui/hud/**"
+    },
+    {
       "from": "assets/res/ui/Sprite/ui/**",
       "to": "assets/ui/common/**",
       "rules": { "pack": "atlas:ui-common" }
@@ -66,4 +79,3 @@
     }
   ]
 }
-
