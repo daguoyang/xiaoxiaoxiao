@@ -45,17 +45,16 @@ export class mainCmpt extends BaseNodeCmpt {
     }
 
     onKeyDown(key: EventKeyboard) {
-        // WASD → 方向事件
+        // 方向键映射（WASD）
         const K = key.keyCode;
-        if (K == 68) App.event.emit(EventName.Game.Move, Direction.right);
-        if (K == 65) App.event.emit(EventName.Game.Move, Direction.left);
-        if (K == 87) App.event.emit(EventName.Game.Move, Direction.up);
-        if (K == 83) App.event.emit(EventName.Game.Move, Direction.down);
+        const map: Record<number, Direction> = { 68: Direction.right, 65: Direction.left, 87: Direction.up, 83: Direction.down };
+        const dir = map[K];
+        if (dir !== undefined) this._emitMove(dir);
     }
 
-    onKeyUp(key: EventKeyboard) {
-        App.event.emit(EventName.Game.EndMove);
-    }
+    onKeyUp(key: EventKeyboard) { App.event.emit(EventName.Game.EndMove); }
+
+    private _emitMove(dir: Direction) { App.event.emit(EventName.Game.Move, dir); }
 
     connectServer() {
         // 网络连接逻辑（可选）
