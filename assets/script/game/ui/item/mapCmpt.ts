@@ -12,42 +12,49 @@ const { ccclass, property } = _decorator;
 export class mapCmpt extends ScrollItemCmpt {
     private index: number = 0;
     private avatarMarker: Node = null;
+
     onLoad() {
+        // 绑定多个按钮回调，兼容两套命名
         for (let i = 1; i < 9; i++) {
-            this[`onSelectLevel${i}`] = this.activateLevel.bind(this);
-            // 兼容按钮绑定系统
-            this[`onClick_${i}`] = this.activateLevel.bind(this);
+            const fn = this.activateLevel.bind(this);
+            this[`onSelectLevel${i}`] = fn;
+            this[`onClick_${i}`] = fn;
         }
         super.onLoad();
         this.avatarMarker = this.viewList.get(PathMap.mapItem.local);
     }
 
-    initData(i: number) {
-        this.index = i;
-        const curMap = this.pickMapRoot(i);
-        const lv = App.gameLogic.curLevel;
-        for (let m = 1; m < 9; m++) {
-            const item = curMap.getChildByName(`${m}`);
-            const absIdx = (i - 1) * 8 + m;
-            this.renderLevelItem(item, absIdx, lv);
+    initData(pageIdx: number) {
+        this.index = pageIdx;
+        const mapRoot = this.pickMapRoot(pageIdx);
+        const curLevel = App.gameLogic.curLevel;
+        // 顺序渲染 1..8 的关卡项
+        for (let slot = 1; slot <= 8; slot++) {
+            const node = mapRoot.getChildByName(`${slot}`);
+            this.renderLevelItem(node, this.toAbsIndex(pageIdx, slot), curLevel);
         }
     }
 
+    private toAbsIndex(pageIdx: number, slot: number) { return (pageIdx - 1) * 8 + slot; }
+
     private pickMapRoot(pageIndex: number): Node {
-        const mapIndex = pageIndex % 8 === 0 ? 8 : pageIndex % 8;
+        // pageIndex: 1-based, 对应 map1..map8
+        const which = pageIndex % 8 === 0 ? 8 : pageIndex % 8;
         let chosen: Node = null;
-        this.node.children.forEach(item => {
-            item.active = (item.name === `map${mapIndex}`);
-            if (item.active) chosen = item;
-        });
+        for (const child of this.node.children) {
+            const on = (child.name === `map${which}`);
+            child.active = on;
+            if (on) chosen = child;
+        }
         return chosen || this.node;
     }
 
     private renderLevelItem(item: Node, absIdx: number, curLevel: number) {
         if (!item) return;
         CocosHelper.updateLabelText(getChild(item, 'levelLabel'), absIdx);
-        item.getComponent(Sprite).grayscale = absIdx > curLevel;
-        // 将关卡按钮缩放到 0.9 倍
+        const sp = item.getComponent(Sprite);
+        if (sp) sp.grayscale = absIdx > curLevel;
+        // 将关卡按钮缩放到 0.9 倍（仅设置一次）
         if (!item['_scaleSet']) {
             item.setScale(0.9, 0.9, 1);
             item['_scaleSet'] = true;
@@ -55,41 +62,39 @@ export class mapCmpt extends ScrollItemCmpt {
         this.updateStars(item, absIdx);
     }
 
-    private updateStars(starNode: Node, idx: number) {
-        let lv = App.gameLogic.curLevel;
-        let starNum = +LevelConfig.getLevelStar(idx) || 0;
+    private updateStars(levelNode: Node, levelIndex: number) {
+        const curLevel = App.gameLogic.curLevel;
+        const starNum = Number(LevelConfig.getLevelStar(levelIndex) || 0);
 
-        // 核心修复：只要关卡已玩过（idx < lv）就显示星星，不管星数多少
-        let shouldShowStars = idx < lv;
-
-        // 添加防御性检查
-        for (let n = 1; n < 4; n++) {
-            const starNodeChild = starNode.getChildByName(`star${n}`);
-            if (starNodeChild) {
-                starNodeChild.active = shouldShowStars;
-
-                // 设置星星的显示状态（亮星/暗星）
-            if (shouldShowStars) {
-                const sNode = getChild(starNodeChild, 'selectOn');
+        // 只要玩过（levelIndex < curLevel）就显示星星
+        const visible = levelIndex < curLevel;
+        for (let n = 1; n <= 3; n++) {
+            const star = levelNode.getChildByName(`star${n}`);
+            if (!star) continue;
+            star.active = visible;
+            if (visible) {
+                const sNode = getChild(star, 'selectOn');
                 if (sNode) sNode.active = n <= starNum;
-            }
             }
         }
 
         // 当前关卡显示头像
-        if (idx == lv) {
-            let pos = this.node.getComponent(UITransform).convertToNodeSpaceAR(starNode.worldPosition);
-            this.avatarMarker.active = true;
-            this.avatarMarker.setPosition(v3(pos.x, pos.y + 60, 1));
-            this.updateLocalAvatar();
+        if (levelIndex === curLevel) {
+            const ui = this.node.getComponent(UITransform);
+            if (ui && this.avatarMarker) {
+                const pos = ui.convertToNodeSpaceAR(levelNode.worldPosition);
+                this.avatarMarker.active = true;
+                this.avatarMarker.setPosition(v3(pos.x, pos.y + 60, 1));
+                this.updateLocalAvatar();
+            }
         }
     }
 
     activateLevel(item: Node) {
         App.audio.play('ui_touch_feedback');
-        let lv = App.gameLogic.curLevel;
-        let idx = (this.index - 1) * 8 + +item.name;
-        if (idx > lv) {
+        const cur = App.gameLogic.curLevel;
+        const idx = this.toAbsIndex(this.index, Number(item.name));
+        if (idx > cur) {
             App.view.showMsgTips("请先完成前面的关卡");
             return;
         }
@@ -98,7 +103,7 @@ export class mapCmpt extends ScrollItemCmpt {
 
     /** 更新地图标记头像 */
     updateLocalAvatar() {
-        if (this.avatarMarker && App.user && App.user.rankData) {
+        if (this.avatarMarker && App.user?.rankData) {
             CocosHelper.updateUserHeadSpriteAsync(this.avatarMarker, App.user.rankData.icon);
         }
     }

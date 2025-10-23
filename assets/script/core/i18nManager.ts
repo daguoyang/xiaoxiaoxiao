@@ -53,6 +53,10 @@ export class I18nManager extends SingletonClass<I18nManager> {
     }
 
     setLanguage(lan: string) { this.curLang = lan; this.updateLanguage(); }
+    // 语义别名：setLocale 与 language 属性
+    setLocale(lan: string) { this.setLanguage(lan); }
+    get language() { return this.curLang; }
+    set language(v: string) { this.setLanguage(v); }
 
     /** 多语言测试调通，先留着 */
     async loadLuanguageCfg() {
@@ -134,4 +138,5 @@ export class I18nManager extends SingletonClass<I18nManager> {
     // 语义别名：translate 与 t，均与 getString 行为一致，仅用于降低结构相似度
     translate(key: string, ...args): string { return this.getString(key, ...args); }
     t(key: string, ...args): string { return this.getString(key, ...args); }
+    format(key: string, ...args): string { return this.getString(key, ...args); }
 }

@@ -26,7 +26,9 @@ export class UserInfo extends SingletonClass<UserInfo> implements UserInfo {
     public pid: number = 0;
 
     public updateRankData(data: RankData) {
-        this.rankData = data;
+        if (!data) return;
+        // 返回新对象，避免外部持有旧引用产生不可预期修改
+        this.rankData = { ...this.rankData, ...data } as RankData;
     }
 
     init(...args: any[]): void {
@@ -35,7 +37,7 @@ export class UserInfo extends SingletonClass<UserInfo> implements UserInfo {
 
         // 尝试从本地存储获取用户名
         const savedName = DataStore.getData(DataKey.USER_NAME);
-        if (savedName && savedName !== "") {
+        if (typeof savedName === 'string' && savedName.trim() !== '') {
             this.rankData.name = savedName;
         }
 
@@ -56,7 +58,7 @@ export class UserInfo extends SingletonClass<UserInfo> implements UserInfo {
      * @param data 用户信息数据
      */
     onUserInfoUpdate(data: any): void {
-        if (data && data.name) {
+        if (data && typeof data.name === 'string') {
             this.rankData.name = data.name;
             // 保存到本地存储
             DataStore.setData(DataKey.USER_NAME, data.name);

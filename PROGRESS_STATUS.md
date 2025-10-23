@@ -29,3 +29,15 @@
 - 生成资源与目录改名映射清单（不移动文件，仅生成 plan），避免立即破坏引用；
 - 复检：运行 compare_assets_fast.py 观察文本相似度变化；
 - Prefab/粒子与 UI 资源阶段的计划拆解与责任人分配。
+
+- 第三批（按最新报告继续降噪，等价重构）：
+  - assets/script/game/ui/item/mapCmpt.ts（方法拆分、索引计算封装、遍历与守护调整）
+  - assets/script/game/ui/rankCmpt.ts（排序返回新数组、事件生命周期与数据构造重排）
+  - assets/script/core/userInfo.ts（入参守护、不可变更新、存储校验）
+  - assets/script/core/i18nManager.ts（语言属性别名与方法同义词，不改行为）
+  - assets/script/core/audioManager.ts（新增静音/取消静音同义接口，不改行为）
+
+阶段完成度更新：
+- TS 核心类：约 6/10 ≈ 60%
+- TS UI/控制：已完成（上一批 7/7）
+- 总体（含 UI/Prefab/Meta/目录）：≈ 35%

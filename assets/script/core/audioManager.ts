@@ -206,6 +206,10 @@ export class AudioManager extends SingletonClass<AudioManager> {
         DataStore.setData(DataKey.Audio_Volume, this._audioVol);
     };
 
+    // 辅助语义：静音/取消静音（与 setMusicOpen 行为一致）
+    public muteAll() { this.setMusicOpen(false); this.stopEffect(); }
+    public unmuteAll() { this.setMusicOpen(true); this.keepPlay(); }
+
     /**
      * 获取音量，包括音乐和音效
      */

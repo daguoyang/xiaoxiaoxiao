@@ -16,11 +16,13 @@ const { ccclass, property } = _decorator;
 @ccclass('rankCmpt')
 export class RankCmpt extends BaseViewCmpt {
     private listView: ScrollViewCmpt = null; // 私有成员命名保持差异化
+    private inited = false;
     onLoad() {
         super.onLoad();
         this.listView = this.viewList.get(PathMap.rank.scroll).getComponent(ScrollViewCmpt);
         App.event.on(EventName.User.InfoUpdate, this.onUserInfoUpdate, this);
         this.initData();
+        this.inited = true;
     }
 
     onDisable() {
@@ -47,16 +49,10 @@ export class RankCmpt extends BaseViewCmpt {
     refreshRankList() { this.setRankList([this.getSelfEntry()]); }
 
     private getSelfEntry(): RankData {
-        const { name } = App.user.rankData;
-        return {
-            star: GlobalFuncHelper.getGold(),
-            id: 0,
-            level: LevelConfig.getCurLevel(),
-            icon: GlobalFuncHelper.getIcon(),
-            name: name || "Summer",
-            time: "",
-            rank: 0,
-        };
+        const u = App.user?.rankData;
+        const name = u?.name || "Summer";
+        const level = LevelConfig.getCurLevel();
+        return { star: GlobalFuncHelper.getGold(), id: 0, level, icon: GlobalFuncHelper.getIcon(), name, time: "", rank: 0 } as RankData;
     }
 
     setRankList(list?: RankData[]) {
@@ -69,10 +65,9 @@ export class RankCmpt extends BaseViewCmpt {
     }
 
     private computeRanks(items: RankData[]): RankData[] {
-        // 以等级降序排名，并标注 rank 字段
-        const arr = items.slice().sort((a, b) => b.level - a.level);
-        arr.forEach((it, i) => (it.rank = i + 1));
-        return arr;
+        // 降序排序并返回新数组（避免原地修改）
+        const sorted = Array.from(items).sort((a, b) => (b.level - a.level));
+        return sorted.map((it, i) => ({ ...it, rank: i + 1 }));
     }
 
     private ensureScrollView() {
