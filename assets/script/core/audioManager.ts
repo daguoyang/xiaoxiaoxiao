@@ -74,14 +74,9 @@ export class AudioManager extends SingletonClass<AudioManager> {
         this._bgAudio.volume = this._audioVol;
         this._effectCtrlAudio = bindNode.addComponent(AudioSource);
 
-        App.event.on('hide', () => {
-            this._isHide = true;
-            this._bgAudio.stop();
-        }, this);
-        App.event.on('show', () => {
-            this._isHide = false;
-            this._audioVol > 0 && this._bgAudio.play();
-        }, this);
+        // 前后台切换统一管理
+        App.event.on('hide', () => { this._handleAppHide(); }, this);
+        App.event.on('show', () => { this._handleAppShow(); }, this);
 
     }
 
@@ -93,11 +88,7 @@ export class AudioManager extends SingletonClass<AudioManager> {
         delete this._effectCtrlAudio;
     }
 
-    public keepPlay(): void {
-        if (this._bgAudio) {
-            this._audioVol > 0 && !this._bgAudio.playing && this._bgAudio.play();
-        }
-    }
+    public keepPlay(): void { if (this._bgAudio) { this._audioVol > 0 && !this._bgAudio.playing && this._bgAudio.play(); } }
 
     /**
      * 播放声音
@@ -116,11 +107,8 @@ export class AudioManager extends SingletonClass<AudioManager> {
         // 背景音乐先保存下来
         if (isLoop) this._setupBgm(clip);
 
-        // 音乐开关
-        if ((type === SoundType.Music && !DataStore.getBooleanData(DataKey.Music_Status)) ||
-            (type === SoundType.Effect && !DataStore.getBooleanData(DataKey.Music_Eff_Status))) {
-            return;
-        }
+        // 音乐/音效开关
+        if (!this._allowPlay(type)) return;
 
         PrintLog("  播放声音 = " + soundCfg);
         if (isLoop) {
@@ -141,6 +129,22 @@ export class AudioManager extends SingletonClass<AudioManager> {
             if (clip) this._commonClipCache[soundKey] = clip;
         }
         return clip ?? null;
+    }
+
+    private _allowPlay(type: number): boolean {
+        if (type === SoundType.Music && !DataStore.getBooleanData(DataKey.Music_Status)) return false;
+        if (type === SoundType.Effect && !DataStore.getBooleanData(DataKey.Music_Eff_Status)) return false;
+        return true;
+    }
+
+    private _handleAppHide() {
+        this._isHide = true;
+        this._bgAudio.stop();
+    }
+
+    private _handleAppShow() {
+        this._isHide = false;
+        this._audioVol > 0 && this._bgAudio.play();
     }
 
     private _setupBgm(clip: AudioClip) {

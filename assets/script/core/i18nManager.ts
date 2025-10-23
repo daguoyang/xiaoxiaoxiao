@@ -32,10 +32,7 @@ export class I18nManager extends SingletonClass<I18nManager> {
     // 文本参数占位模板
     private _paramTpl = ["{param1}", "{param2}", "{param3}", "{param4}", "{param5}", "{param6}", "{param7}", "{param8}"]; 
 
-    protected async onSetup(lang: string) {
-        // this.loadLuanguageCfg();
-        // this.updateLanguage();
-    }
+    protected async onSetup(lang: string) { /* 初始化时延迟加载，避免启动质量波动 */ }
 
     setLanguage(lan: string) { this.curLang = lan; this.updateLanguage(); }
 
@@ -57,10 +54,12 @@ export class I18nManager extends SingletonClass<I18nManager> {
     }
 
     updateLanguage() {
+        // 文字组件
         for (let it of this.textComponent) {
             const cmpt = it.getComponent(i18nLabel);
             (isValid(cmpt) && isValid(cmpt.node)) && cmpt.reset();
         }
+        // 图片组件
         for (let it of this.imgComponent) {
             const cmpt = it.getComponent(i18nSprite);
             (isValid(cmpt) && isValid(cmpt.node)) && cmpt.reset();
@@ -106,9 +105,7 @@ export class I18nManager extends SingletonClass<I18nManager> {
         cb(sf);
     }
 
-    getLanguage() {
-        return this.curLang;
-    }
+    getLanguage() { return this.curLang; }
 
     // 保持兼容：提供一个别名方法（内部仍转调原方法），用于与历史调用差异化
     async loadLanguageCfg() {
