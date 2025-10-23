@@ -11,6 +11,7 @@ import { ResLoadHelper } from './resLoadHelper';
 import { ToolsHelper } from './toolsHelper';
 
 class CocosHelperCompat {
+    // 统一节流检查
     private _throttle(node: Node, seconds: number): boolean {
         if (!seconds) return false;
         const now = Date.now();
@@ -18,6 +19,20 @@ class CocosHelperCompat {
         if ((now - last) / 1000 < seconds) return true;
         (node as any)._lastClickTime = now;
         return false;
+    }
+
+    // 统一获取 Sprite 组件并校验
+    private _getSprite(node: Node, tag: string): Sprite | null {
+        if (!isValid(node)) {
+            PrintError(`${tag} not node`);
+            return null;
+        }
+        const sp = node.getComponent(Sprite);
+        if (!sp) {
+            PrintError(`${tag} not sprite`);
+            return null;
+        }
+        return sp;
     }
 
     addButtonLister(n: Node, event: string, callback: Function, target: any, waitTimeSec = 0, ...args) {
@@ -46,20 +61,10 @@ class CocosHelperCompat {
     }
 
     async updateCommonSpriteSync(node: Node, url: string) {
-        if (!isValid(node)) {
-            PrintError(`updateCommonSpriteSync not node = ${url}`);
-            return;
-        }
-        let sprite: Sprite = node.getComponent(Sprite);
-        if (!sprite) {
-            PrintError(`updateCommonSpriteSync not sprite = ${url}`);
-            return;
-        }
-        let sf: SpriteFrame = await ResLoadHelper.loadAssetSync(`sprite/${url}`, SpriteFrame);
-        if (!sf) {
-            PrintError(`updateCommonSpriteSync not SpriteFrame = ${url}`);
-            return;
-        }
+        const sprite = this._getSprite(node, 'updateCommonSpriteSync');
+        if (!sprite) return;
+        const sf: SpriteFrame = await ResLoadHelper.loadAssetSync(`sprite/${url}`, SpriteFrame);
+        if (!sf) { PrintError(`updateCommonSpriteSync not SpriteFrame = ${url}`); return; }
         sprite.spriteFrame = sf;
     }
 
@@ -96,54 +101,27 @@ class CocosHelperCompat {
     }
 
     async updateSpriteSync(node: Node, url: string) {
-        if (!isValid(node)) {
-            PrintError(`updateSpriteSync not node = ${url}`);
-            return;
-        }
-        let sprite: Sprite = node.getComponent(Sprite);
-        if (!sprite) {
-            PrintError(`updateSpriteSync not sprite = ${url}`);
-            return;
-        }
-        let spr = await ResLoadHelper.loadCommonAssetSync(`${url}`, SpriteFrame);
-        if (!spr) {
-            PrintError(`updateSpriteSync not SpriteFrame = ${url}`);
-            return;
-        }
+        const sprite = this._getSprite(node, 'updateSpriteSync');
+        if (!sprite) return;
+        const spr = await ResLoadHelper.loadCommonAssetSync(`${url}`, SpriteFrame);
+        if (!spr) { PrintError(`updateSpriteSync not SpriteFrame = ${url}`); return; }
         sprite.spriteFrame = spr;
     }
 
     updateSpriteAsync(node: Node, url: string) {
-        if (!isValid(node)) {
-            PrintError(`updateSpriteAsync not node = ${url}`);
-            return;
-        }
-        let sprite: Sprite = node.getComponent(Sprite);
-        if (!sprite) {
-            PrintError(`updateSpriteAsync not sprite = ${url}`);
-            return;
-        }
-        ResLoadHelper.loadAssetAsync(`${url}`, SpriteFrame, (sf: SpriteFrame) => {
-            sprite.spriteFrame = sf;
-        }, false, true);
+        const sprite = this._getSprite(node, 'updateSpriteAsync');
+        if (!sprite) return;
+        ResLoadHelper.loadAssetAsync(`${url}`, SpriteFrame, (sf: SpriteFrame) => { sprite.spriteFrame = sf; }, false, true);
     }
 
     async updateUserHeadSpriteAsync(node: Node, logo: string | number) {
-        if (!isValid(node)) {
-            PrintError(`updateUserHeadSpriteAsync not node = ${logo}`);
-            return;
-        }
-        let sprite: Sprite = node.getComponent(Sprite);
-        if (!sprite) {
-            PrintError(`updateUserHeadSpriteAsync not sprite = ${logo}`);
-            return;
-        }
-
+        const sprite = this._getSprite(node, 'updateUserHeadSpriteAsync');
+        if (!sprite) return;
         let defaultLogo = '1';
         if (!logo) logo = defaultLogo;
         let url = `head/head${logo}`;
         let spr = await ResLoadHelper.loadCommonAssetSync(url, SpriteFrame);
-        node.getComponent(Sprite).spriteFrame = spr;
+        sprite.spriteFrame = spr;
     }
 
     convertToNodeSpaceAR(curNode: Node, targetNode: Node) {
