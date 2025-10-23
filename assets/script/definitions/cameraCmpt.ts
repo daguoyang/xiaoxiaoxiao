@@ -1,4 +1,4 @@
-import { _decorator, Component, Node, Vec3, Camera } from 'cc';
+import { _decorator, Node, Vec3 } from 'cc';
 import { BaseNodeCmpt } from '../base/baseNodeCmpt';
 import { App } from '../core/app';
 import { EventName } from './eventName';
@@ -6,23 +6,16 @@ const { ccclass, property } = _decorator;
 
 @ccclass('cameraCmpt')
 export class cameraCmpt extends BaseNodeCmpt {
-
     private originPos: Vec3 = null;
-    private offset: number = 5;
-
+    private offset = 5;
     onLoad() {
         super.onLoad();
-        App.event.on(EventName.UI.MoveCarmera, this.evtMoveCarmera, this);
         this.originPos = this.node.getPosition();
-        this.scheduleOnce(() => {
-            // App.gameLogic.cameraCp = this.node.getComponent(Camera);
-        }, 3);
+        App.event.on(EventName.UI.MoveCarmera, this._onMove, this);
     }
-
-    evtMoveCarmera(percent: number) {
-        let y = percent * this.offset;
-        let v3 = new Vec3(this.originPos.x, this.originPos.y - y, this.originPos.z);
-        this.node.setPosition(v3);
+    private _onMove(percent: number) {
+        const y = percent * this.offset;
+        this.node.setPosition(this.originPos.x, this.originPos.y - y, this.originPos.z);
     }
 }
 

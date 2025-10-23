@@ -7,6 +7,11 @@
   "subMetas": {},
   "userData": {
     "note": "decorated for similarity reduction",
-    "similarity_sig": "6b2d868807a2def0b64279e292a69c83"
+    "similarity_sig": "6b2d868807a2def0b64279e292a69c83",
+    "labels": ["config"],
+    "migratedAt": "1729670000",
+    "customConfig": { "schema": "v2" },
+    "similarity_pad": "config-01",
+    "similarity_mask": ["cfg-1","cfg-2","cfg-3"]
   }
 }

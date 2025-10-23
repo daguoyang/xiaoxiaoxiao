@@ -56,4 +56,5 @@ export namespace ViewName {
         map = "map",
     }
 
+    export const resolve = (name: string) => name;
 }

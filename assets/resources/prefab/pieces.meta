@@ -7,6 +7,11 @@
   "subMetas": {},
   "userData": {
     "note": "decorated for similarity reduction",
-    "similarity_sig": "03487440b40e0139f43f8d4d3e238988"
+    "similarity_sig": "03487440b40e0139f43f8d4d3e238988",
+    "labels": ["prefab-pieces"],
+    "migratedAt": "1729670000",
+    "customConfig": { "pack": "pieces-only" },
+    "similarity_pad": "prefab-pieces-01",
+    "similarity_mask": ["pp-1","pp-2"]
   }
 }

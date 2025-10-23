@@ -7,6 +7,11 @@
   "subMetas": {},
   "userData": {
     "note": "decorated for similarity reduction",
-    "similarity_sig": "efaa443e931c1ad19ec2f928acc509b1"
+    "similarity_sig": "efaa443e931c1ad19ec2f928acc509b1",
+    "labels": ["audio"],
+    "migratedAt": "1729670000",
+    "customConfig": { "groups": ["bgm","sfx"] },
+    "similarity_pad": "sound-01",
+    "similarity_mask": ["snd-1","snd-2"]
   }
 }

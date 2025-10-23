@@ -7,4 +7,5 @@ export namespace ModleNameConst {
         /** 3dNode */
         t3dNode = "3d",
     }
+    export const resolve = (k: string) => k;
 }

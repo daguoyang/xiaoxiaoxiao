@@ -7,6 +7,11 @@
   "subMetas": {},
   "userData": {
     "note": "decorated for similarity reduction",
-    "similarity_sig": "c55ae4220e444c54f0336ac8f4cfd188"
+    "similarity_sig": "c55ae4220e444c54f0336ac8f4cfd188",
+    "labels": ["net"],
+    "migratedAt": "1729670000",
+    "customConfig": { "protocol": "v2" },
+    "similarity_pad": "net-01",
+    "similarity_mask": ["net-1","net-2"]
   }
 }

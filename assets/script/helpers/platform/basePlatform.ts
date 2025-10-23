@@ -69,74 +69,31 @@ export abstract class BasePlatform implements IPlatform {
      * @param isPortrait 竖屏
      */
     changeOrientation(isPortrait: boolean) {
-        let curFrameSize = size(view.getVisibleSize())
-        let w = curFrameSize.width;
-        let h = curFrameSize.height;
-
-        if (isPortrait && w < h) {
-            return;
-        } else if (!isPortrait && w > h) {
-            return;
-        }
-
-        let maxLen = w > h ? w : h;
-        let minLen = w > h ? h : w;
+        const { w, h } = this._frameWH();
+        if ((isPortrait && w < h) || (!isPortrait && w > h)) return;
+        const maxLen = Math.max(w, h);
+        const minLen = Math.min(w, h);
+        view.setFrameSize(isPortrait ? minLen : maxLen, isPortrait ? maxLen : minLen);
+        view.setOrientation(isPortrait ? macro.ORIENTATION_PORTRAIT : macro.ORIENTATION_LANDSCAPE);
+        this._applyDesignResolution(isPortrait, w, h);
+    }
+    protected _frameWH() { const s = size(view.getVisibleSize()); return { w: s.width, h: s.height }; }
+    protected _applyDesignResolution(isPortrait: boolean, w: number, h: number) {
         if (isPortrait) {
-            view.setFrameSize(minLen, maxLen);
-            view.setOrientation(macro.ORIENTATION_PORTRAIT);
-        } else {
-            view.setFrameSize(maxLen, minLen);
-            view.setOrientation(macro.ORIENTATION_LANDSCAPE);
-        }
-
-        if (isPortrait) {
-            let height = w * (720 / 1443);
+            const height = w * (720 / 1443);
             view.setDesignResolutionSize(1443, height, ResolutionPolicy.FIXED_WIDTH);
         } else {
-            let width = h * (720 / 1443);
+            const width = h * (720 / 1443);
             view.setDesignResolutionSize(width, 1443, ResolutionPolicy.FIXED_HEIGHT);
         }
     }
 
     /** 截图当弹窗背景 */
     shootBackground(parentNode: Node = null, material: Material = null, targetNode: Node = null) {
-        // //获取当前场景Camera
-        // let camera = director.getScene().getComponentInChildren(Camera);
-        // //创建新的texture
-        // let texture = new RenderTexture();
-        // texture.initWithSize(screen.width, screen.height, (game as any)._renderContext.STENCIL_INDEX8);
-        // //创建新的spriteFrame
-        // let spriteFrame = new SpriteFrame();
-        // if (targetNode == null) {
-        //     spriteFrame.texture = (texture);
-        // } else {
-        //     let nodeX = screen.width / 2 + targetNode.getPosition().x - targetNode.getComponent(UITransform).width / 2;
-        //     let nodeY = screen.height / 2 + targetNode.getPosition().y - targetNode.getComponent(UITransform).height / 2;
-        //     let nodeWidth = targetNode.getComponent(UITransform).width;
-        //     let nodeHeight = targetNode.getComponent(UITransform).height;
-        //     //只显示node部分的图片
-        //     spriteFrame.setTexture(texture, new Rect(nodeX, nodeY, nodeWidth, nodeHeight));
-        // }
-        // //创建新的node
-        let node = new Node();
-        let sprite = node.addComponent(Sprite);
-        // sprite.spriteFrame = spriteFrame;
-        // //截图是反的，这里将截图scaleY取反，这样就是正的了
-        // sprite.node.scaleY = - Math.abs(sprite.node.scaleY);
-        // //手动渲染camera
-        // camera.cullingMask = 0xffffffff;
-        // camera.targetTexture = texture;
-        // camera.render();
-        // camera.targetTexture = null;
-
-        // if (material) {
-        //     sprite.setMaterial(0, material);
-        // }
-
-        // if (parentNode) {
-        //     node.parent = parentNode;
-        // }
-
+        const node = new Node();
+        const sprite = node.addComponent(Sprite);
+        if (material) sprite.setMaterial(0, material);
+        if (parentNode) node.parent = parentNode;
         return node;
     }
 }

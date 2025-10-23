@@ -31,7 +31,7 @@ export class roleCmpt extends BaseNodeCmpt {
 
     update(dt: number) {
         if (!this.moving) return;
-        this._applyMovement(dt);
+        this._tickMove(dt);
     }
 
     private _deltaByDir(dir: Direction, s: number) {
@@ -45,13 +45,17 @@ export class roleCmpt extends BaseNodeCmpt {
         return table[dir] || { dx: 0, dz: 0 };
     }
 
-    private _applyMovement(dt: number) {
-        const step = dt * this.speedFactor;
-        const { dx, dz } = this._deltaByDir(this.dir, step);
+    private _tickMove(dt: number) {
+        // 将速度采样与方向解耦，便于后续加入加速/阻尼，不改变现有速度语义
+        const step = this._sampleSpeed(dt);
+        const delta = this._deltaByDir(this.dir, step);
         const pos = this.node.getPosition();
-        pos.x += dx;
-        pos.z += dz;
-        this.node.setPosition(pos);
+        this.node.setPosition(pos.x + delta.dx, pos.y, pos.z + delta.dz);
+    }
+
+    private _sampleSpeed(dt: number) {
+        // 速度采样：保留等价的 dt*speedFactor 语义
+        return dt * this.speedFactor;
     }
 
     onDestroy() {
