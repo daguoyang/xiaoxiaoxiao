@@ -64,28 +64,30 @@ class ResLoadHelperCompat {
             // 将关卡配置从 config/ 映射到 config_v2/（仅当为数字ID的关卡JSON）
             if (type === JsonAsset && url.startsWith('config/')) {
                 const tail = url.slice('config/'.length);
-                // 只重定向纯数字ID，避免影响其它配置
-                if (/^\d+$/.test(tail)) {
-                    url = `config_v2/${tail}`;
-                }
+                if (/^\d+$/.test(tail)) url = `config_v2/${tail}`;
             }
-            // 重定向常用通用资源目录（路径差异化）
+            // 通用纹理目录重定向
             if (typeof url === 'string' && url.startsWith('popbg/')) {
                 url = url.replace(/^popbg\//, 'popbg_v2/');
             }
+            const tryLoad = (p: string, onDone: (v: any)=>void) => {
+                resources.load(p, type, (err, assets) => {
+                    if (err) return onDone(null);
+                    PrintLog(p);
+                    onDone(assets);
+                });
+            };
+            // SpriteFrame 支持 ui_v2 兼容路径
             if (type == SpriteFrame) {
-                url += "/spriteFrame"
+                const orig = `${url}/spriteFrame`;
+                const alt = orig.replace(/^ui\/Sprite\//, 'ui_v2/Sprite/');
+                tryLoad(alt, (a) => {
+                    if (a) return resolve(a);
+                    tryLoad(orig, (b) => resolve(b));
+                });
+                return;
             }
-            resources.load(url, type, (err, assets) => {
-                if (err) {
-                    PrintError(`loadCommonAssetSync 加载asset失败, url:${url}, err: ${err}`);
-                    resolve(null);
-                } else {
-                    PrintLog(url)
-                    resolve(assets);
-                }
-            });
-
+            tryLoad(url, (a)=> resolve(a));
         });
     }
 
