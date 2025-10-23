@@ -39,16 +39,16 @@ export class RankCmpt extends BaseViewCmpt {
 
     initData() { this.refreshRankList(); }
 
-    refreshRankList() { this.setRankList([this.buildSelfRankEntry()]); }
+    refreshRankList() { this.setRankList([this.getSelfEntry()]); }
 
-    private buildSelfRankEntry(): RankData {
-        const userName = App.user.rankData.name || "Summer";
+    private getSelfEntry(): RankData {
+        const { name } = App.user.rankData;
         return {
             star: GlobalFuncHelper.getGold(),
             id: 0,
             level: LevelConfig.getCurLevel(),
             icon: GlobalFuncHelper.getIcon(),
-            name: userName,
+            name: name || "Summer",
             time: "",
             rank: 0,
         };
@@ -57,12 +57,17 @@ export class RankCmpt extends BaseViewCmpt {
     setRankList(list?: RankData[]) {
         let arr = RankConfig.getData();
         if (list) arr = arr.concat(list);
-        // 以等级降序排名
-        arr.sort((a, b) => b.level - a.level);
-        arr.forEach((it, i) => it.rank = i + 1);
+        arr = this.computeRanks(arr);
         this.ensureScrollView();
         this.listView.initData({ list: arr, target: this });
         this.listView.scrollToTop(1);
+    }
+
+    private computeRanks(items: RankData[]): RankData[] {
+        // 以等级降序排名，并标注 rank 字段
+        const arr = items.slice().sort((a, b) => b.level - a.level);
+        arr.forEach((it, i) => (it.rank = i + 1));
+        return arr;
     }
 
     private ensureScrollView() {
