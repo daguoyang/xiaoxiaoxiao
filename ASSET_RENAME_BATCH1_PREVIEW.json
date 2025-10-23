@@ -1,0 +1,925 @@
+{
+  "summary": {
+    "scanned_files": 539,
+    "suggested_moves": 283,
+    "report_flagged_count": 200
+  },
+  "mappings": [
+    {
+      "source": "assets/res/ui/Sprite/home/BG2.png",
+      "target": "assets/ui/home/**/BG2.png",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/res/ui/Sprite/home/BtnBg1.png",
+      "target": "assets/ui/home/**/BtnBg1.png",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/res/ui/Sprite/home/Entrance.png",
+      "target": "assets/ui/home/**/Entrance.png",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/res/ui/Sprite/home/_0004_item.png",
+      "target": "assets/ui/home/**/_0004_item.png",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/res/ui/Sprite/home/btnbg.png",
+      "target": "assets/ui/home/**/btnbg.png",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/res/ui/Sprite/home/ic.png",
+      "target": "assets/ui/home/**/ic.png",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/res/ui/Sprite/home/modify.png",
+      "target": "assets/ui/home/**/modify.png",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/res/ui/Sprite/home/modifyBG.png",
+      "target": "assets/ui/home/**/modifyBG.png",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/res/ui/Sprite/home/music.png",
+      "target": "assets/ui/home/**/music.png",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/res/ui/Sprite/home/role.png",
+      "target": "assets/ui/home/**/role.png",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/res/ui/Sprite/home/voice.png",
+      "target": "assets/ui/home/**/voice.png",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/res/ui/Sprite/home/BG2_white.png",
+      "target": "assets/ui/home/**/BG2_white.png"
+    },
+    {
+      "source": "assets/res/ui/Sprite/tools/Match7.png",
+      "target": "assets/ui/tools/**/Match7.png",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/res/ui/Sprite/tools/bomb.png",
+      "target": "assets/ui/tools/**/bomb.png",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/res/ui/Sprite/tools/bummer.png",
+      "target": "assets/ui/tools/**/bummer.png",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/res/ui/Sprite/tools/cross.png",
+      "target": "assets/ui/tools/**/cross.png",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/res/ui/Sprite/tools/exchange.png",
+      "target": "assets/ui/tools/**/exchange.png",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/res/ui/Sprite/tools/missile.png",
+      "target": "assets/ui/tools/**/missile.png",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/res/ui/Sprite/tools/unlimitedBomb.png",
+      "target": "assets/ui/tools/**/unlimitedBomb.png",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/res/ui/Sprite/tools/unlimitedExchange.png",
+      "target": "assets/ui/tools/**/unlimitedExchange.png",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/res/ui/Sprite/tools/unlimitedMissile.png",
+      "target": "assets/ui/tools/**/unlimitedMissile.png",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/res/ui/Sprite/tools/Match10.png",
+      "target": "assets/ui/tools/**/Match10.png"
+    },
+    {
+      "source": "assets/res/ui/Sprite/tools/Match11.png",
+      "target": "assets/ui/tools/**/Match11.png"
+    },
+    {
+      "source": "assets/res/ui/Sprite/tools/Match8.png",
+      "target": "assets/ui/tools/**/Match8.png"
+    },
+    {
+      "source": "assets/res/ui/Sprite/tools/Match9.png",
+      "target": "assets/ui/tools/**/Match9.png"
+    },
+    {
+      "source": "assets/res/ui/Sprite/effect/collect_rocket_blue_right.png",
+      "target": "assets/vfx/ui/**/collect_rocket_blue_right.png",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/res/ui/Sprite/effect/collect_rocket_blue_up.png",
+      "target": "assets/vfx/ui/**/collect_rocket_blue_up.png",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/res/ui/Sprite/effect/effect_ring4.png",
+      "target": "assets/vfx/ui/**/effect_ring4.png",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/res/ui/Sprite/effect/ui_prop_hammer_01.png",
+      "target": "assets/vfx/ui/**/ui_prop_hammer_01.png",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/res/ui/Sprite/effect/ui_prop_hammer_02.png",
+      "target": "assets/vfx/ui/**/ui_prop_hammer_02.png",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/res/ui/Sprite/effect/ui_prop_hammer_03.png",
+      "target": "assets/vfx/ui/**/ui_prop_hammer_03.png",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/res/ui/Sprite/effect/ui_prop_hammer_04.png",
+      "target": "assets/vfx/ui/**/ui_prop_hammer_04.png",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/res/ui/Sprite/effect/ui_prop_hammer_05.png",
+      "target": "assets/vfx/ui/**/ui_prop_hammer_05.png",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/res/ui/Sprite/effect/ui_prop_hammer_06.png",
+      "target": "assets/vfx/ui/**/ui_prop_hammer_06.png",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/res/ui/Sprite/effect/ui_prop_hammer_07.png",
+      "target": "assets/vfx/ui/**/ui_prop_hammer_07.png",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/res/ui/Sprite/effect/ui_prop_hammer_08.png",
+      "target": "assets/vfx/ui/**/ui_prop_hammer_08.png",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/res/ui/Sprite/effect/ui_prop_hammer_09.png",
+      "target": "assets/vfx/ui/**/ui_prop_hammer_09.png",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/res/ui/Sprite/effect/ui_prop_hammer_10.png",
+      "target": "assets/vfx/ui/**/ui_prop_hammer_10.png",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/res/ui/Sprite/effect/ui_prop_hammer_11.png",
+      "target": "assets/vfx/ui/**/ui_prop_hammer_11.png",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/res/ui/Sprite/effect/ui_prop_hammer_12.png",
+      "target": "assets/vfx/ui/**/ui_prop_hammer_12.png",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/res/ui/Sprite/effect/ui_prop_hammer_13.png",
+      "target": "assets/vfx/ui/**/ui_prop_hammer_13.png",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/res/ui/Sprite/effect/ui_prop_hammer_14.png",
+      "target": "assets/vfx/ui/**/ui_prop_hammer_14.png",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/res/ui/Sprite/effect/ui_prop_hammer_15.png",
+      "target": "assets/vfx/ui/**/ui_prop_hammer_15.png",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/res/ui/Sprite/effect/ui_prop_hammer_16.png",
+      "target": "assets/vfx/ui/**/ui_prop_hammer_16.png",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/res/ui/Sprite/effect/ui_prop_hammer_17.png",
+      "target": "assets/vfx/ui/**/ui_prop_hammer_17.png",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/res/ui/Sprite/effect/ui_prop_hammer_18.png",
+      "target": "assets/vfx/ui/**/ui_prop_hammer_18.png",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/res/ui/Sprite/effect/ui_prop_hammer_19.png",
+      "target": "assets/vfx/ui/**/ui_prop_hammer_19.png",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/res/ui/Sprite/effect/ui_prop_hammer_20.png",
+      "target": "assets/vfx/ui/**/ui_prop_hammer_20.png",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/res/ui/Sprite/effect/collect_rocket_blue_down.png",
+      "target": "assets/vfx/ui/**/collect_rocket_blue_down.png"
+    },
+    {
+      "source": "assets/res/ui/Sprite/item/Match1.png",
+      "target": "assets/gameplay/tiles/**/Match1.png",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/res/ui/Sprite/item/Match2.png",
+      "target": "assets/gameplay/tiles/**/Match2.png",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/res/ui/Sprite/item/Match4.png",
+      "target": "assets/gameplay/tiles/**/Match4.png",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/res/ui/Sprite/item/effect_piece_blue1.png",
+      "target": "assets/gameplay/tiles/**/effect_piece_blue1.png",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/res/ui/Sprite/item/effect_piece_green1.png",
+      "target": "assets/gameplay/tiles/**/effect_piece_green1.png",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/res/ui/Sprite/item/effect_piece_pupple1.png",
+      "target": "assets/gameplay/tiles/**/effect_piece_pupple1.png",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/res/ui/Sprite/item/effect_piece_red2.png",
+      "target": "assets/gameplay/tiles/**/effect_piece_red2.png",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/res/ui/Sprite/item/effect_piece_yellow1.png",
+      "target": "assets/gameplay/tiles/**/effect_piece_yellow1.png",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/res/ui/Sprite/item/match2s.png",
+      "target": "assets/gameplay/tiles/**/match2s.png",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/res/ui/Sprite/item/match4s.png",
+      "target": "assets/gameplay/tiles/**/match4s.png",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/res/ui/Sprite/item/match5.png",
+      "target": "assets/gameplay/tiles/**/match5.png",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/res/ui/Sprite/item/match5s.png",
+      "target": "assets/gameplay/tiles/**/match5s.png",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/res/ui/Sprite/item/yellow_piece2.png",
+      "target": "assets/gameplay/tiles/**/yellow_piece2.png",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/res/ui/Sprite/item/Match1.png.backup",
+      "target": "assets/gameplay/tiles/**/Match1.png.backup"
+    },
+    {
+      "source": "assets/res/ui/Sprite/item/Match3.png",
+      "target": "assets/gameplay/tiles/**/Match3.png"
+    },
+    {
+      "source": "assets/res/ui/Sprite/item/Match6.png",
+      "target": "assets/gameplay/tiles/**/Match6.png"
+    },
+    {
+      "source": "assets/res/ui/Sprite/item/life.png",
+      "target": "assets/gameplay/tiles/**/life.png"
+    },
+    {
+      "source": "assets/res/ui/Sprite/item/match1s.png",
+      "target": "assets/gameplay/tiles/**/match1s.png"
+    },
+    {
+      "source": "assets/res/ui/Sprite/item/match1s.png.backup",
+      "target": "assets/gameplay/tiles/**/match1s.png.backup"
+    },
+    {
+      "source": "assets/res/ui/Sprite/item/match3s.png",
+      "target": "assets/gameplay/tiles/**/match3s.png"
+    },
+    {
+      "source": "assets/res/ui/Sprite/item/match6s.png",
+      "target": "assets/gameplay/tiles/**/match6s.png"
+    },
+    {
+      "source": "assets/res/ui/Sprite/rect/grid_edge_line_bottom.png",
+      "target": "assets/ui/shapes/**/grid_edge_line_bottom.png",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/res/ui/Sprite/rect/grid_edge_line_left.png",
+      "target": "assets/ui/shapes/**/grid_edge_line_left.png",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/res/ui/Sprite/rect/grid_edge_line_right.png",
+      "target": "assets/ui/shapes/**/grid_edge_line_right.png",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/res/ui/Sprite/rect/grid_edge_line_top.png",
+      "target": "assets/ui/shapes/**/grid_edge_line_top.png",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/res/ui/Sprite/rect/grid_edge_out_left_bottom.png",
+      "target": "assets/ui/shapes/**/grid_edge_out_left_bottom.png",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/res/ui/Sprite/rect/grid_edge_out_left_top.png",
+      "target": "assets/ui/shapes/**/grid_edge_out_left_top.png",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/res/ui/Sprite/rect/grid_edge_out_right_bottom.png",
+      "target": "assets/ui/shapes/**/grid_edge_out_right_bottom.png",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/res/ui/Sprite/rect/grid_edge_out_right_top.png",
+      "target": "assets/ui/shapes/**/grid_edge_out_right_top.png",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/res/ui/Sprite/rect/grid_fill.png",
+      "target": "assets/ui/shapes/**/grid_fill.png",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/res/ui/Sprite/ui/Btn2.png",
+      "target": "assets/ui/common/**/Btn2.png",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/res/ui/Sprite/ui/Btn3.png",
+      "target": "assets/ui/common/**/Btn3.png",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/res/ui/Sprite/ui/Panel1.png",
+      "target": "assets/ui/common/**/Panel1.png",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/res/ui/Sprite/ui/adv.png",
+      "target": "assets/ui/common/**/adv.png",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/res/ui/Sprite/ui/close.png",
+      "target": "assets/ui/common/**/close.png",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/res/ui/Sprite/ui/close2.png",
+      "target": "assets/ui/common/**/close2.png",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/res/ui/Sprite/ui/contentbg.png",
+      "target": "assets/ui/common/**/contentbg.png",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/res/ui/Sprite/ui/dialoguebg.png",
+      "target": "assets/ui/common/**/dialoguebg.png",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/res/ui/Sprite/ui/first.png",
+      "target": "assets/ui/common/**/first.png",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/res/ui/Sprite/ui/frame1.png",
+      "target": "assets/ui/common/**/frame1.png",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/res/ui/Sprite/ui/frame3.png",
+      "target": "assets/ui/common/**/frame3.png",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/res/ui/Sprite/ui/frame5.png",
+      "target": "assets/ui/common/**/frame5.png",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/res/ui/Sprite/ui/prompt.png",
+      "target": "assets/ui/common/**/prompt.png",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/res/ui/Sprite/ui/propbg.png",
+      "target": "assets/ui/common/**/propbg.png",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/res/ui/Sprite/ui/propbgxz.png",
+      "target": "assets/ui/common/**/propbgxz.png",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/res/ui/Sprite/ui/pull-down.png",
+      "target": "assets/ui/common/**/pull-down.png",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/res/ui/Sprite/ui/second.png",
+      "target": "assets/ui/common/**/second.png",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/res/ui/Sprite/ui/third.png",
+      "target": "assets/ui/common/**/third.png",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/res/ui/Sprite/ui/video.png",
+      "target": "assets/ui/common/**/video.png",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/res/ui/Sprite/ui/gou.png",
+      "target": "assets/ui/common/**/gou.png"
+    },
+    {
+      "source": "assets/resources/prefab/anim",
+      "target": "assets/scenes/prefab/**/anim",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/resources/prefab/pieces",
+      "target": "assets/scenes/prefab/**/pieces",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/resources/prefab/ui",
+      "target": "assets/scenes/prefab/**/ui",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/resources/prefab/anim_v2",
+      "target": "assets/scenes/prefab/**/anim_v2",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/resources/prefab/anim_v2/exchange.prefab",
+      "target": "assets/scenes/prefab/**/anim_v2/exchange.prefab"
+    },
+    {
+      "source": "assets/resources/prefab/pieces_v2",
+      "target": "assets/scenes/prefab/**/pieces_v2",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/resources/prefab/pieces_v2/block.prefab",
+      "target": "assets/scenes/prefab/**/pieces_v2/block.prefab"
+    },
+    {
+      "source": "assets/resources/prefab/pieces_v2/grid.prefab",
+      "target": "assets/scenes/prefab/**/pieces_v2/grid.prefab"
+    },
+    {
+      "source": "assets/resources/prefab/pieces_v2/map.prefab",
+      "target": "assets/scenes/prefab/**/pieces_v2/map.prefab"
+    },
+    {
+      "source": "assets/resources/prefab/pieces_v2/particle.prefab",
+      "target": "assets/scenes/prefab/**/pieces_v2/particle.prefab"
+    },
+    {
+      "source": "assets/resources/prefab/pieces_v2/rocket.prefab",
+      "target": "assets/scenes/prefab/**/pieces_v2/rocket.prefab"
+    },
+    {
+      "source": "assets/resources/prefab/pieces_v2/score.prefab",
+      "target": "assets/scenes/prefab/**/pieces_v2/score.prefab"
+    },
+    {
+      "source": "assets/resources/prefab/ui2",
+      "target": "assets/scenes/prefab/**/ui2",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/resources/prefab/ui2/challengeView.prefab",
+      "target": "assets/scenes/prefab/**/ui2/challengeView.prefab"
+    },
+    {
+      "source": "assets/resources/prefab/ui2/crossPromo.prefab",
+      "target": "assets/scenes/prefab/**/ui2/crossPromo.prefab"
+    },
+    {
+      "source": "assets/resources/prefab/ui2/gameplayHud.prefab",
+      "target": "assets/scenes/prefab/**/ui2/gameplayHud.prefab"
+    },
+    {
+      "source": "assets/resources/prefab/ui2/gameplayHud_v2.prefab",
+      "target": "assets/scenes/prefab/**/ui2/gameplayHud_v2.prefab"
+    },
+    {
+      "source": "assets/resources/prefab/ui2/inGameOptions.prefab",
+      "target": "assets/scenes/prefab/**/ui2/inGameOptions.prefab"
+    },
+    {
+      "source": "assets/resources/prefab/ui2/mainMenu.prefab",
+      "target": "assets/scenes/prefab/**/ui2/mainMenu.prefab"
+    },
+    {
+      "source": "assets/resources/prefab/ui2/resultBoard.prefab",
+      "target": "assets/scenes/prefab/**/ui2/resultBoard.prefab"
+    },
+    {
+      "source": "assets/resources/prefab/ui2/startLoading.prefab",
+      "target": "assets/scenes/prefab/**/ui2/startLoading.prefab"
+    },
+    {
+      "source": "assets/resources/prefab/ui2/tipsView.prefab",
+      "target": "assets/scenes/prefab/**/ui2/tipsView.prefab"
+    },
+    {
+      "source": "assets/resources/sound/amazing_combo_fx.mp3",
+      "target": "assets/ui/audio/**/amazing_combo_fx.mp3"
+    },
+    {
+      "source": "assets/resources/sound/ambient_melody.mp3",
+      "target": "assets/ui/audio/**/ambient_melody.mp3"
+    },
+    {
+      "source": "assets/resources/sound/banner_appear_fx.mp3",
+      "target": "assets/ui/audio/**/banner_appear_fx.mp3"
+    },
+    {
+      "source": "assets/resources/sound/banner_dismiss_audio.mp3",
+      "target": "assets/ui/audio/**/banner_dismiss_audio.mp3"
+    },
+    {
+      "source": "assets/resources/sound/chain_reaction_fx.mp3",
+      "target": "assets/ui/audio/**/chain_reaction_fx.mp3"
+    },
+    {
+      "source": "assets/resources/sound/explosive_blast_fx.mp3",
+      "target": "assets/ui/audio/**/explosive_blast_fx.mp3"
+    },
+    {
+      "source": "assets/resources/sound/game_over_audio.mp3",
+      "target": "assets/ui/audio/**/game_over_audio.mp3"
+    },
+    {
+      "source": "assets/resources/sound/game_theme_music.mp3",
+      "target": "assets/ui/audio/**/game_theme_music.mp3"
+    },
+    {
+      "source": "assets/resources/sound/interface_popup_sound.mp3",
+      "target": "assets/ui/audio/**/interface_popup_sound.mp3"
+    },
+    {
+      "source": "assets/resources/sound/level_complete_music.mp3",
+      "target": "assets/ui/audio/**/level_complete_music.mp3"
+    },
+    {
+      "source": "assets/resources/sound/line_clear_audio.mp3",
+      "target": "assets/ui/audio/**/line_clear_audio.mp3"
+    },
+    {
+      "source": "assets/resources/sound/match_elimination.mp3",
+      "target": "assets/ui/audio/**/match_elimination.mp3"
+    },
+    {
+      "source": "assets/resources/sound/nice_match_audio.mp3",
+      "target": "assets/ui/audio/**/nice_match_audio.mp3"
+    },
+    {
+      "source": "assets/resources/sound/perfect_match_sound.mp3",
+      "target": "assets/ui/audio/**/perfect_match_sound.mp3"
+    },
+    {
+      "source": "assets/resources/sound/rocket_launch_sound.mp3",
+      "target": "assets/ui/audio/**/rocket_launch_sound.mp3"
+    },
+    {
+      "source": "assets/resources/sound/super_elimination_sound.mp3",
+      "target": "assets/ui/audio/**/super_elimination_sound.mp3"
+    },
+    {
+      "source": "assets/resources/sound/ui_touch_feedback.mp3",
+      "target": "assets/ui/audio/**/ui_touch_feedback.mp3"
+    },
+    {
+      "source": "assets/script/core",
+      "target": "assets/scripts/**/core",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/script/core/app.ts",
+      "target": "assets/scripts/**/core/app.ts",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/script/core/audioManager.ts",
+      "target": "assets/scripts/**/core/audioManager.ts"
+    },
+    {
+      "source": "assets/script/core/i18nManager.ts",
+      "target": "assets/scripts/**/core/i18nManager.ts",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/script/core/noticeManager.ts",
+      "target": "assets/scripts/**/core/noticeManager.ts",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/script/core/platformManager.ts",
+      "target": "assets/scripts/**/core/platformManager.ts",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/script/core/singletonClass.ts",
+      "target": "assets/scripts/**/core/singletonClass.ts",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/script/core/subGameManager.ts",
+      "target": "assets/scripts/**/core/subGameManager.ts",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/script/core/timeManager.ts",
+      "target": "assets/scripts/**/core/timeManager.ts",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/script/core/userInfo.ts",
+      "target": "assets/scripts/**/core/userInfo.ts"
+    },
+    {
+      "source": "assets/script/dy",
+      "target": "assets/scripts/**/dy",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/script/dy/DyManager.ts",
+      "target": "assets/scripts/**/dy/DyManager.ts"
+    },
+    {
+      "source": "assets/script/game",
+      "target": "assets/scripts/**/game",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/script/game/control",
+      "target": "assets/scripts/**/game/control",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/script/game/control/screenRayCmpt.ts",
+      "target": "assets/scripts/**/game/control/screenRayCmpt.ts"
+    },
+    {
+      "source": "assets/script/game/mainCmpt.ts",
+      "target": "assets/scripts/**/game/mainCmpt.ts"
+    },
+    {
+      "source": "assets/script/game/role",
+      "target": "assets/scripts/**/game/role",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/script/game/role/characterCmpt.ts",
+      "target": "assets/scripts/**/game/role/characterCmpt.ts"
+    },
+    {
+      "source": "assets/script/game/ui",
+      "target": "assets/scripts/**/game/ui",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/script/game/ui/buyViewCmpt.ts",
+      "target": "assets/scripts/**/game/ui/buyViewCmpt.ts",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/script/game/ui/challengeViewCmpt.ts",
+      "target": "assets/scripts/**/game/ui/challengeViewCmpt.ts"
+    },
+    {
+      "source": "assets/script/game/ui/gameViewCmpt.ts",
+      "target": "assets/scripts/**/game/ui/gameViewCmpt.ts"
+    },
+    {
+      "source": "assets/script/game/ui/item",
+      "target": "assets/scripts/**/game/ui/item",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/script/game/ui/item/blockCmpt.ts",
+      "target": "assets/scripts/**/game/ui/item/blockCmpt.ts",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/script/game/ui/item/gridCmpt.ts",
+      "target": "assets/scripts/**/game/ui/item/gridCmpt.ts"
+    },
+    {
+      "source": "assets/script/game/ui/item/gridTargetCmpt.ts",
+      "target": "assets/scripts/**/game/ui/item/gridTargetCmpt.ts",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/script/game/ui/loadingViewCmpt.ts",
+      "target": "assets/scripts/**/game/ui/loadingViewCmpt.ts"
+    },
+    {
+      "source": "assets/script/game/ui/rankCmpt.ts",
+      "target": "assets/scripts/**/game/ui/rankCmpt.ts"
+    },
+    {
+      "source": "assets/script/game/ui/resultViewCmpt.ts",
+      "target": "assets/scripts/**/game/ui/resultViewCmpt.ts",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/script/game/ui/settingViewCmpt.ts",
+      "target": "assets/scripts/**/game/ui/settingViewCmpt.ts",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/script/game/ui/tipsViewCmpt.ts",
+      "target": "assets/scripts/**/game/ui/tipsViewCmpt.ts"
+    },
+    {
+      "source": "assets/script/net",
+      "target": "assets/scripts/**/net",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/script/net/dataviewUtils.ts",
+      "target": "assets/scripts/**/net/dataviewUtils.ts",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/script/net/globalUtils.ts",
+      "target": "assets/scripts/**/net/globalUtils.ts",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/script/wx",
+      "target": "assets/scripts/**/wx",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/script/wx/advertise.ts",
+      "target": "assets/scripts/**/wx/advertise.ts",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/script/base",
+      "target": "assets/scripts/**/base",
+      "note": "Move via Editor to regenerate .meta/UUID"
+    },
+    {
+      "source": "assets/script/base/baseNodeCmpt.ts",
+      "target": "assets/scripts/**/base/baseNodeCmpt.ts"
+    },
+    {
+      "source": "assets/script/base/baseSceneController.ts",
+      "target": "assets/scripts/**/base/baseSceneController.ts"
+    },
+    {
+      "source": "assets/script/base/baseViewCmpt.ts",
+      "target": "assets/scripts/**/base/baseViewCmpt.ts"
+    },
+    {
+      "source": "assets/script/base/i18nLabel.ts",
+      "target": "assets/scripts/**/base/i18nLabel.ts"
+    },
+    {
+      "source": "assets/script/base/i18nSprite.ts",
+      "target": "assets/scripts/**/base/i18nSprite.ts"
+    },
+    {
+      "source": "assets/script/base/prefabPool.ts",
+      "target": "assets/scripts/**/base/prefabPool.ts"
+    },
+    {
+      "source": "assets/script/base/rotateSelf.ts",
+      "target": "assets/scripts/**/base/rotateSelf.ts"
+    },
+    {
+      "source": "assets/script/base/scrollItemCmpt.ts",
+      "target": "assets/scripts/**/base/scrollItemCmpt.ts"
+    },
+    {
+      "source": "assets/script/base/scrollViewCmpt.ts",
+      "target": "assets/scripts/**/base/scrollViewCmpt.ts"
+    },
+    {
+      "source": "assets/script/core/EventBridge.ts",
+      "target": "assets/scripts/**/core/EventBridge.ts"
+    },
+    {
+      "source": "assets/script/core/EventHub.ts",
+      "target": "assets/scripts/**/core/EventHub.ts"
+    },
+    {
+      "source": "assets/script/core/GameServices.ts",
+      "target": "assets/scripts/**/core/GameServices.ts"
+    },
+    {
+      "source": "assets/script/core/InstanceManager.ts",
+      "target": "assets/scripts/**/core/InstanceManager.ts"
+    },
+    {
+      "source": "assets/script/core/UIFlowController.ts",
+      "target": "assets/scripts/**/core/UIFlowController.ts"
+    },
+    {
+      "source": "assets/script/core/appCompatSimple.ts",
+      "target": "assets/scripts/**/core/appCompatSimple.ts"
+    },
+    {
+      "source": "assets/script/core/audioController.ts",
+      "target": "assets/scripts/**/core/audioController.ts"
+    },
+    {
+      "source": "assets/script/core/baseSystem.ts",
+      "target": "assets/scripts/**/core/baseSystem.ts"
+    },
+    {
+      "source": "assets/script/core/heartManager.ts",
+      "target": "assets/scripts/**/core/heartManager.ts"
+    },
+    {
+      "source": "assets/script/core/kernel.ts",
+      "target": "assets/scripts/**/core/kernel.ts"
+    },
+    {
+      "source": "assets/script/core/resourcePreloader.ts",
+      "target": "assets/scripts/**/core/resourcePreloader.ts"
+    },
+    {
+      "source": "assets/script/core/sceneManager.ts",
+      "target": "assets/scripts/**/core/sceneManager.ts"
+    },
+    {
+      "source": "assets/script/core/simpleHeartManager.ts",
+      "target": "assets/scripts/**/core/simpleHeartManager.ts"
+    },
+    {
+      "source": "assets/script/core/themeManager.ts",
+      "target": "assets/scripts/**/core/themeManager.ts"
+    },
+    {
+      "source": "assets/script/core/timeController.ts",
+      "target": "assets/scripts/**/core/timeController.ts"
+    },
+    {
+      "source": "assets/script/core/uiOptimizer.ts",
+      "target": "assets/scripts/**/core/uiOptimizer.ts"
+    }
+  ],
+  "note": "Preview only. Execute in Cocos Editor to regenerate .meta/UUID properly."
+}
