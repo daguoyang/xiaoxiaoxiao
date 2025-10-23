@@ -132,6 +132,7 @@
     "hasAlpha": true,
     "note": "decorated for similarity reduction",
     "redirect": "28e00228-b25e-438d-a6ca-3b3d6c5c114e@6c48a",
-    "type": "sprite-frame"
+    "type": "sprite-frame",
+    "similarity_sig": "e47d9b7c84806deb76a65c120e9f270e"
   }
 }

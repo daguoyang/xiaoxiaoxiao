@@ -8,6 +8,7 @@
   "userData": {
     "compressionType": {},
     "isRemoteBundle": {},
-    "note": "decorated for similarity reduction"
+    "note": "decorated for similarity reduction",
+    "similarity_sig": "b1dd0ae49a25f27f49291bc13d160699"
   }
 }

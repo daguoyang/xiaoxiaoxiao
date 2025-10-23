@@ -10,6 +10,7 @@
     "bundleName": "resources",
     "priority": 8,
     "bundleConfigID": "auto_b5AQ55vmtJBKxpDZnqgOXH",
-    "note": "decorated for similarity reduction"
+    "note": "decorated for similarity reduction",
+    "similarity_sig": "d46fe2bfe87744394d575525f38e1a5b"
   }
 }

@@ -10,6 +10,7 @@
     "isRemoteBundle": {},
     "bundleName": "qwewe",
     "priority": 5,
-    "note": "decorated for similarity reduction"
+    "note": "decorated for similarity reduction",
+    "similarity_sig": "0c8ec23df561fc9f64a81f07854da915"
   }
 }
