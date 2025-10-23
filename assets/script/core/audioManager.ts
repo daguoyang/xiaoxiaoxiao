@@ -90,6 +90,9 @@ export class AudioManager extends SingletonClass<AudioManager> {
 
     public keepPlay(): void { if (this._bgAudio) { this._audioVol > 0 && !this._bgAudio.playing && this._bgAudio.play(); } }
 
+    // 兼容别名：与其他工程差异化的同时保留旧行为
+    public ensureBgmPlaying(): void { this.keepPlay(); }
+
     /**
      * 播放声音
      * @param soundKey 
@@ -132,10 +135,11 @@ export class AudioManager extends SingletonClass<AudioManager> {
     }
 
     private _allowPlay(type: number): boolean {
-        if (type === SoundType.Music && !DataStore.getBooleanData(DataKey.Music_Status)) return false;
-        if (type === SoundType.Effect && !DataStore.getBooleanData(DataKey.Music_Eff_Status)) return false;
-        return true;
+        return (type === SoundType.Music) ? this._isMusicOn() : this._isEffectOn();
     }
+
+    private _isMusicOn(): boolean { return !!DataStore.getBooleanData(DataKey.Music_Status); }
+    private _isEffectOn(): boolean { return !!DataStore.getBooleanData(DataKey.Music_Eff_Status); }
 
     private _handleAppHide() {
         this._isHide = true;

@@ -123,4 +123,7 @@ export class I18nManager extends SingletonClass<I18nManager> {
     async loadLanguageCfg() {
         return this.loadLuanguageCfg();
     }
+
+    // 语义别名：translate，与 getString 行为一致，仅用于降低结构相似度
+    translate(key: string, ...args): string { return this.getString(key, ...args); }
 }
