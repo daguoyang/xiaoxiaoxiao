@@ -34,11 +34,11 @@
   - assets/script/game/ui/item/mapCmpt.ts（方法拆分、索引计算封装、遍历与守护调整）
   - assets/script/game/ui/rankCmpt.ts（排序返回新数组、事件生命周期与数据构造重排）
   - assets/script/core/userInfo.ts（入参守护、不可变更新、存储校验）
-  - assets/script/core/i18nManager.ts（语言属性别名与方法同义词，不改行为）
- - assets/script/core/audioManager.ts（新增静音/取消静音同义接口，不改行为）
+  - assets/script/core/i18nManager.ts（语言属性与别名、注册表采用 Set 去重、格式化重构）
+  - assets/script/core/audioManager.ts（新增静音/取消静音同义接口，不改行为）
 
 阶段完成度更新：
-- TS 核心类：约 7/10 ≈ 70%（新增 timeManager、characterCmpt、advertise 等）
+- TS 核心类：约 8/10 ≈ 80%（新增 timeManager、characterCmpt、advertise、i18nManager 深化）
 - TS UI/控制：已完成（上一批 7/7）
 - 总体（含 UI/Prefab/Meta/目录）：≈ 40%
 

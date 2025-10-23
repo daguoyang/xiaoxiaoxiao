@@ -23,10 +23,15 @@ export enum StarlightLanguage {
  * 提供多语言文本、图片资源的统一管理和动态切换
  */
 export class I18nManager extends SingletonClass<I18nManager> {
-    // 当前语言与注册表/缓存（私有字段命名调整，不改变外部接口）
+    // 公开字段（保持旧接口可用）
+    public textComponent: Component[] = [];
+    public imgComponent: Component[] = [];
+    public textConfig: Map<string, any> = new Map();
+
+    // 当前语言与注册表/缓存（内部字段）
     private _curLangCode: string = StarlightLanguage.SIMPLIFIED_CHINESE;
-    private _textCmpts: Set<Component> = new Set();
-    private _imageCmpts: Set<Component> = new Set();
+    private _textSet: Set<Component> = new Set();
+    private _imgSet: Set<Component> = new Set();
     private _langCfgCache: Map<string, any> = new Map();
 
     // 文本参数占位模板
@@ -47,11 +52,12 @@ export class I18nManager extends SingletonClass<I18nManager> {
             if (language && language.json) {
                 this.textConfig = new Map(language.json);
             }
-        } finally {
-            this._loading = false;
-        }
+        } finally { this._loading = false; }
     }
 
+    // 语言接口（对外暴露 curLang + 别名）
+    get curLang() { return this._curLangCode; }
+    set curLang(v: string) { this._curLangCode = v as string; }
     setLanguage(lan: string) { this.curLang = lan; this.updateLanguage(); }
     // 语义别名：setLocale 与 language 属性
     setLocale(lan: string) { this.setLanguage(lan); }
@@ -68,47 +74,59 @@ export class I18nManager extends SingletonClass<I18nManager> {
     protected onDestroy(): void {
         this.textComponent.length = 0;
         this.imgComponent.length = 0;
+        this._textSet.clear();
+        this._imgSet.clear();
         this.textConfig.clear();
     }
 
     updateLanguage() {
         // 文字组件
-        this.textComponent.forEach((it) => {
+        for (const it of this.textComponent) {
             const cmpt = it.getComponent(i18nLabel);
             (isValid(cmpt) && isValid(cmpt.node)) && cmpt.reset();
-        });
+        }
         // 图片组件
-        this.imgComponent.forEach((it) => {
+        for (const it of this.imgComponent) {
             const cmpt = it.getComponent(i18nSprite);
             (isValid(cmpt) && isValid(cmpt.node)) && cmpt.reset();
-        });
+        }
     }
 
     register(target: Component) {
         if (!isValid(target)) return;
-        const arr: Component[] = !!target.getComponent(Label) ? this.textComponent : this.imgComponent;
-        if (arr.indexOf(target) === -1) arr.push(target);
+        const isText = !!target.getComponent(Label);
+        const arr: Component[] = isText ? this.textComponent : this.imgComponent;
+        const set = isText ? this._textSet : this._imgSet;
+        if (!set.has(target)) {
+            set.add(target);
+            arr.push(target);
+        }
     }
 
     unregister(target: Component) {
         if (!isValid(target)) return;
-        const arr: Component[] = target instanceof Label ? this.textComponent : this.imgComponent;
+        const isText = target instanceof Label;
+        const arr: Component[] = isText ? this.textComponent : this.imgComponent;
+        const set = isText ? this._textSet : this._imgSet;
         const idx = arr.indexOf(target);
         if (idx !== -1) arr.splice(idx, 1);
+        set.delete(target);
     }
 
     getString(key: string, ...args): string {
         if (!this.textConfig) return '';
         const obj = this.textConfig.get(key);
         if (!obj) { console.warn(`i18nMgr.getString(${key}) is error.`); return ''; }
-        // 语言缺省时回退到简体中文，避免空串
-        let text = obj[this.curLang] ?? obj[StarlightLanguage.SIMPLIFIED_CHINESE] ?? '';
-        if (args && args.length && this.replaceArr) {
-            for (let i = 0; i < args.length && i < this.replaceArr.length; i++) {
-                text = text.replace(this.replaceArr[i], args[i]);
-            }
-        }
-        return text;
+        const text = obj[this.curLang] ?? obj[StarlightLanguage.SIMPLIFIED_CHINESE] ?? '';
+        return this._format(text, args);
+    }
+
+    private _format(src: string, params: any[]): string {
+        if (!params || params.length === 0 || !this.replaceArr) return src;
+        let out = src;
+        const n = Math.min(params.length, this.replaceArr.length);
+        for (let i = 0; i < n; i++) out = out.replace(this.replaceArr[i], params[i]);
+        return out;
     }
 
     async setText(component: Label | RichText, key: string) {
@@ -119,12 +137,9 @@ export class I18nManager extends SingletonClass<I18nManager> {
     }
 
     async setSprite(url: string, cb: (spriteFrame: SpriteFrame) => void) {
-        let path = `i18n/${url}`;
-        let sf: SpriteFrame = await ResLoadHelper.loadCommonAssetSync(path, SpriteFrame);
-        if (!sf) {
-            PrintError(`i18n not SpriteFrame = ${path}`);
-            return;
-        }
+        const path = `i18n/${url}`;
+        const sf: SpriteFrame = await ResLoadHelper.loadCommonAssetSync(path, SpriteFrame);
+        if (!sf) { PrintError(`i18n not SpriteFrame = ${path}`); return; }
         cb(sf);
     }
 
