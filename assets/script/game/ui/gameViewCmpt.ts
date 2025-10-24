@@ -1,4 +1,4 @@
-import { _decorator, Node, v3, UITransform, instantiate, Vec3, tween, Prefab, Vec2, Sprite, isValid, SpriteFrame, assetManager, Color } from 'cc';
+import { _decorator, Node, v3, UITransform, instantiate, Vec3, tween, Prefab, Vec2, Sprite, isValid, SpriteFrame, assetManager, Color, ParticleSystem2D } from 'cc';
 import { BaseViewCmpt } from '../../base/baseViewCmpt';
 import { PowerUpType, Bomb, Constant, LevelData, NavigationIndex, PageIndex } from '../../definitions/enumConst';
 import { EventName } from '../../definitions/eventName';
@@ -20,6 +20,7 @@ import { gridCmpt } from './item/gridCmpt';
 import { getChild, buildTypeSpriteName } from '../../definitions/nodeNames';
 import { rocketCmpt } from './item/rocketCmpt';
 import { SelfRotatingComponent } from '../../base/rotateSelf';
+import { SHARD_TINT_BY_TYPE, DEFAULT_ORANGE_COLOR } from '../../definitions/shardTintConfig';
 const { ccclass, property } = _decorator;
 
 @ccclass('gameViewCmpt')
@@ -76,6 +77,9 @@ export class StarlightBoardView extends BaseViewCmpt {
     private hintElements: {pos1: {h: number, v: number}, pos2: {h: number, v: number}} | null = null;
     private readonly IDLE_TIME = 30000; // 30 seconds idle time
     private readonly HINT_INTERVAL = 1500; // Hint interval 1.5 seconds
+
+    // 仅用于记录每个类型（type）是否已输出过一次日志，方便定位胡萝卜的 type
+    private _loggedTypes = new Set<number>();
     onLoad() {
         for (let i = 1; i < 5; i++) {
             this[`onAddTool${i}`] = this.onClickAddButton.bind(this);
@@ -1113,6 +1117,8 @@ export class StarlightBoardView extends BaseViewCmpt {
                     particle.children.forEach(item => {
                         item.active = +item.name == ele.type;
                     })
+                    // 应用胡萝卜（或其它指定类型）碎片橙色着色
+                    this.applyShardTintForElement(particle, ele);
                     let tp = ele.type;
                     let worldPosition = ele.node.worldPosition
                     this.flyItem(tp, worldPosition);
@@ -1151,6 +1157,8 @@ export class StarlightBoardView extends BaseViewCmpt {
                 particle.children.forEach(item => {
                     item.active = +item.name == ele.type;
                 })
+                // 应用胡萝卜（或其它指定类型）碎片橙色着色
+                this.applyShardTintForElement(particle, ele);
                 let tp = ele.type;
                 if (!ele || !ele.node) continue;
                 let worldPosition = ele.node.worldPosition
@@ -1392,6 +1400,35 @@ export class StarlightBoardView extends BaseViewCmpt {
                 }
             }
             samelist[i] = uniq;
+        }
+    }
+
+    /**
+     * 根据棋子类型对碎片粒子上色（不改动贴图资源）。
+     * - 从 SHARD_TINT_BY_TYPE 读取映射；若无映射，保持默认白色（不改变颜色）。
+     * - 仅修改本次实例化的粒子系统，不影响预制或其它元素。
+     */
+    private applyShardTintForElement(particleNode: Node, ele: gridCmpt) {
+        if (!ele) return;
+        const t = ele.type;
+        // 首次遇到某个类型时打一条日志，方便你确认胡萝卜的 type
+        if (!this._loggedTypes.has(t)) {
+            this._loggedTypes.add(t);
+            console.log(`[ShardTint] encounter type=${t}. Set SHARD_TINT_BY_TYPE[${t}] = DEFAULT_ORANGE_COLOR to tint orange if this is carrot.`);
+        }
+
+        const tint = SHARD_TINT_BY_TYPE[t];
+        if (!tint) return; // 未配置映射则不处理
+
+        // 只对当前被激活的子节点的粒子系统生效（该子名等于 type）
+        const activeChild = particleNode.getChildByName(String(t));
+        if (activeChild) {
+            const ps = activeChild.getComponent(ParticleSystem2D);
+            if (ps) {
+                // 设置起止颜色为橙色，从而给碎片上色
+                ps.startColor = tint ?? DEFAULT_ORANGE_COLOR;
+                ps.endColor = tint ?? DEFAULT_ORANGE_COLOR;
+            }
         }
     }
     /**
