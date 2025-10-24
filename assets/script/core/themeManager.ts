@@ -1,4 +1,4 @@
-import { Color, Node } from 'cc';
+import { Color, Label, Node } from 'cc';
 import { DataStore } from '../helpers/dataStore';
 import { PathMap } from '../definitions/pathMap';
 
@@ -21,6 +21,9 @@ const THEME_KEY = 'Theme_Variant';
 
 export class ThemeManager {
   private static _config: ThemeConfig | null = null;
+  // 全局字体策略：中文优先使用思源黑体/Noto Sans SC，英文/数字使用 Inter
+  static CN_FONT_FAMILY = 'Noto Sans SC';
+  static EN_FONT_FAMILY = 'Inter';
 
   static getVariant(): ThemeVariant {
     return (DataStore.getData(THEME_KEY, 'A') as ThemeVariant) || 'A';
@@ -37,6 +40,13 @@ export class ThemeManager {
     const variant = this.getVariant();
     console.log(`[ThemeManager] apply() called for ${viewId}, variant: ${variant}`);
 
+    // 无论主题变体如何，先统一应用字体策略
+    try {
+      this.applyGlobalFonts(root);
+    } catch (e) {
+      console.warn('[ThemeManager] applyGlobalFonts error:', e);
+    }
+
     if (variant !== 'B') {
       console.log(`[ThemeManager] Skipping (variant is not B)`);
       return; // 默认 A：不做任何视觉改动
@@ -50,6 +60,34 @@ export class ThemeManager {
 
     for (const r of rules) this.applyRule(root, r);
     console.log(`[ThemeManager] Applied ${rules.length} rules for ${viewId}`);
+  }
+
+  /**
+   * 递归遍历 root，将所有 Label 的字体按文本内容切换：
+   * - 包含 CJK 文字 → CN_FONT_FAMILY（思源黑体/Noto Sans SC）
+   * - 否则 → EN_FONT_FAMILY（Inter）
+   * 注意：依赖目标平台已安装对应系统字体；若未安装会回退系统默认。
+   */
+  private static applyGlobalFonts(root: Node) {
+    const stack: Node[] = [root];
+    const isCJK = (s: string): boolean => {
+      if (!s) return false;
+      // 简体中文常见范围 + 全角标点的一部分
+      return /[\u4e00-\u9fff\u3000-\u303f\uff00-\uff60]/.test(s);
+    };
+    while (stack.length) {
+      const n = stack.pop()!;
+      // Label 字体切换
+      const label = n.getComponent(Label);
+      if (label) {
+        label.useSystemFont = true;
+        const txt = label.string || '';
+        label.fontFamily = isCJK(txt) ? this.CN_FONT_FAMILY : this.EN_FONT_FAMILY;
+      }
+      // 递归子节点
+      const children = n.children;
+      if (children && children.length) for (let i = 0; i < children.length; i++) stack.push(children[i]);
+    }
   }
 
   private static applyRule(root: Node, r: ThemeNodeRule) {
