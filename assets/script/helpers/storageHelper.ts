@@ -32,6 +32,15 @@ class LocalStorageKeys {
     readonly BombAllSame = "BombAllSame";
 
     readonly HeartRecoverTime = "HeartRecoverTime";
+
+    // Daily task keys
+    readonly Task_LastReset = 'Task_LastReset';
+    readonly Task_Sign_Done = 'Task_Sign_Done';
+    readonly Task_Level_Count = 'Task_Level_Count';
+    readonly Task_Level_Done = 'Task_Level_Done';
+    readonly Task_Tool_Count = 'Task_Tool_Count';
+    readonly Task_Tool_Done = 'Task_Tool_Done';
+    readonly Task_Share_Done = 'Task_Share_Done';
 }
 
 class StorageHelperCompat {

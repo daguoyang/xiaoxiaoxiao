@@ -353,17 +353,11 @@ export class MainMenuController extends BaseViewCmpt {
         this.gotoPage(Pages.rank);
     }
     shareGameResult(node: Node) {
-        // 分享页面已停用：改为展示广告或轻提示
         App.audio.play('ui_touch_feedback');
         this.showSelectedBtn(node.name);
         (async () => {
-            try {
-                const { Advertise } = await import('../../wx/advertise');
-                Advertise.showVideoAds();
-            } catch (e) {
-                console.warn('lazy load advertise failed:', e);
-                App.view.showMsgTips('感谢支持，分享功能已移除');
-            }
+            try { const { WxMgr } = await import('../../wx/wxManager'); WxMgr.shareForTask(); }
+            catch (e) { console.warn('shareForTask failed:', e); }
         })();
     }
 

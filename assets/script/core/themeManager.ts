@@ -96,6 +96,11 @@ export class ThemeManager {
       console.log(`[ThemeManager] ⚠️  Node not found: ${r.path}`);
       return;
     }
+    // 允许节点声明跳过主题覆盖
+    if ((target as any).__skipTheme) {
+      console.log(`[ThemeManager] ⏭️  Skip theme for ${r.path}`);
+      return;
+    }
 
     // 颜色：Sprite/Label 的统一 color 属性
     if (r.color) {

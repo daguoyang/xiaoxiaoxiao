@@ -201,12 +201,16 @@ export class LevelSelectController extends BaseViewCmpt {
         
         App.gameLogic.toolsArr = [];
         for (let i = 1; i < 4; i++) {
-            let s = this.viewList.get(PathMap.challenge.toolBtn(i)).getChildByName(NodeAlias.selectOn);
-            if (s.active) {
-                // Map button index to concrete power-up code
-                const code = (i === 1) ? Bomb.bomb : (i === 2 ? Bomb.hor : Bomb.ver);
+            const btn = this.viewList.get(PathMap.challenge.toolBtn(i));
+            if (!btn) continue;
+            const selected = btn.getChildByName(NodeAlias.selectOn)?.active;
+            if (selected) {
+                // 与 UI 显示一致的映射：1-横导弹、2-炸弹、3-五消/同色
+                const code = (i === 1) ? Bomb.hor : (i === 2 ? Bomb.bomb : Bomb.allSame);
                 App.gameLogic.toolsArr.push(code);
+                // 扣减库存并记一次“使用道具”到任务系统
                 GlobalFuncHelper.setBomb(code, -1);
+                try { (async () => { (await import('../../core/taskManager')).Tasks.onToolUsed(); })(); } catch {}
             }
         }
         this.handleClosePanel();

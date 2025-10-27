@@ -1911,6 +1911,8 @@ export class StarlightBoardView extends BaseViewCmpt {
         let pos = btnNode.worldPosition;
         this.throwTools(type, pos);
         this.updateToolsInfo();
+        // 任务：使用道具计数
+        (async () => { try { (await import('../../core/taskManager')).Tasks.onToolUsed(); } catch {} })();
     }
 
     /** Watch ad when tool is insufficient during gameplay */

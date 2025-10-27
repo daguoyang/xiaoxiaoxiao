@@ -19,16 +19,22 @@ export class GameResultController extends BaseViewCmpt {
     private starCount: number = 0;
     private star: Node = null;
 
-    onLoad() {
-        super.onLoad();
-        this.star = this.viewList.get(PathMap.result.star);
+  onLoad() {
+    super.onLoad();
+    this.star = this.viewList.get(PathMap.result.star);
         // 兜底一次，避免极端情况下未触发动画时仍能适配
         this.applyResponsiveMargin();
         // 应用二风格（仅当开关打开）
-        ThemeManager.apply('ui2/resultBoard', this.node);
-    }
+    ThemeManager.apply('ui2/resultBoard', this.node);
 
-    async loadExtraData(lv: number, isWin: boolean, coutArr: any[], starCount: number) {
+    // 去掉结果页的“分享”按钮（只保留任务里的分享）
+    const shareLose = this.viewList.get(`${PathMap.result.loseBtnRoot}/shareBtn`);
+    if (shareLose) shareLose.active = false;
+    const shareWin = this.viewList.get(`${PathMap.result.winRoot}/shareBtn`);
+    if (shareWin) shareWin.active = false;
+  }
+
+  async loadExtraData(lv: number, isWin: boolean, coutArr: any[], starCount: number) {
         console.log(`结果弹窗加载数据 - 关卡:${lv}, 胜利:${isWin}, 星数:${starCount}, 目标状态:`, coutArr);
         
         if (isWin) {
@@ -64,6 +70,8 @@ export class GameResultController extends BaseViewCmpt {
             App.heartManager.addHeart(1);
             // 通知UI更新体力显示
             App.event.emit(EventName.Game.HeartUpdate);
+            // 任务：关卡完成计数
+            try { (await import('../../core/taskManager')).Tasks.onLevelCompleted(); } catch {}
         }
         else {
             this.handleLose();
@@ -209,15 +217,9 @@ export class GameResultController extends BaseViewCmpt {
     /** 获取奖励 - 观看广告 */
     handleShareResult() {
         App.audio.play('ui_touch_feedback');
-        
-        // 直接播放广告，不触发微信分享
         (async () => {
-            try {
-                const { Advertise } = await import('../../wx/advertise');
-                Advertise.showVideoAds();
-            } catch (e) {
-                console.warn('lazy load advertise failed:', e);
-            }
+            try { const { WxMgr } = await import('../../wx/wxManager'); WxMgr.shareForTask(); }
+            catch (e) { console.warn('shareForTask failed:', e); }
         })();
     }
     /** 继续游戏按钮 */

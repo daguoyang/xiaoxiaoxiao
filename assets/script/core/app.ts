@@ -9,6 +9,7 @@ import { UserInfo } from "./userInfo";
 import { NoticeManager } from "./noticeManager";
 import { DataStore } from "../helpers/dataStore";
 import TimeManager from "./timeManager";
+import { Tasks } from './taskManager';
 import { SimpleHeartManager } from './simpleHeartManager';
 import { PlayfieldEngine } from "../game/engine/PlayfieldEngine";
 import { WxMgr } from "../wx/wxManager";
@@ -22,6 +23,8 @@ class GameApplication extends SingletonClass<GameApplication> {
         const { timerToken, heartToken } = this._registerAuxServices();
         this._setupSubsystems(canvas, timerToken, heartToken);
         DataStore.initData();
+        // Initialize daily tasks (reset at local midnight)
+        try { Tasks.setup(); } catch {}
         // 切换主题到 B 变体，便于可视验证（不影响 A 方案数据，可随时改回）
         try { DataStore.setData('Theme_Variant', 'B'); } catch {}
         WxMgr.init();

@@ -2,7 +2,7 @@
  * WeChat integration helpers and manager.
  * 保持对外接口与行为一致，内部结构重构以降低相似度。
  */
-import { _decorator, sys } from 'cc';
+import { _decorator, sys, resources, ImageAsset } from 'cc';
 import { PowerUpType, Bomb } from '../definitions/enumConst';
 import { EventName } from '../definitions/eventName';
 import { App } from '../core/app';
@@ -19,12 +19,36 @@ const wxCall = <T>(fn: () => T | void): T | void => {
 
 export class WxManager {
   private wxCode = '';
+  private _sharePending = false;
+  private _shareImageUrl: string | null = null;
 
   public init() {
-    // 分享功能已停用：不再注册分享事件监听，避免误触发
-    // App.event.on(EventName.Game.Share, this._handleShareToOthers, this);
     // 登录流程
     this._doLogin();
+    // 启用分享菜单（在微信环境下）
+    this._setupShareMenu();
+    // 预加载固定分享图（assets/resources/share/bg.png）
+    this._prepareShareImage();
+    // 监听切回前台：用于开发者工具或部分机型无法回调 success 的情况
+    wxCall(() => {
+      // @ts-ignore
+      wx.onShow(() => {
+        if (this._sharePending) {
+          this._finalizeShare();
+        }
+      });
+    });
+  }
+
+  private _prepareShareImage() {
+    try {
+      // 加载 assets/resources/share/share.jpg（路径写成 share/share，不要扩展名）
+      resources.load('share/share', ImageAsset, (err: any, img: ImageAsset) => {
+        if (!err && img) {
+          this._shareImageUrl = (img as any).nativeUrl || '';
+        }
+      });
+    } catch {}
   }
 
   /** 登录 */
@@ -156,34 +180,95 @@ export class WxManager {
   }
 
   /** 初始化分享配置与回调 */
-  private _shareFunc() {
-    // 分享已停用：保持接口存在但不触发微信分享菜单
-    return;
-  }
-
-  private _snapshotShareImage() {
-    // @ts-ignore
-    return canvas.toTempFilePathSync({
-      x: 10,
-      y: 10,
-      width: 700,
-      height: 1100,
-      destWidth: 400,
-      destHeight: 300
+  private _setupShareMenu() {
+    wxCall(() => {
+      // @ts-ignore
+      wx.showShareMenu({ withShareTicket: false, menus: ['shareAppMessage','shareTimeline','favorite'] });
+      // @ts-ignore
+      wx.onShareAppMessage(() => {
+        return {
+          title: '来和我一起闯关吧！',
+          imageUrl: this._snapshotShareImage?.() || undefined,
+        };
+      });
     });
   }
 
-  /** 触发分享 */
-  private _handleShareToOthers(lv: number, isAdd: boolean = true) {
-    // 分享已停用：直接给奖励或提示，不调用微信分享接口
-    App.view.showMsgTips('分享功能已停用');
-    if (isAdd) this.addReward();
+  private _snapshotShareImage() {
+    // 优先使用固定分享图
+    if (this._shareImageUrl) return this._shareImageUrl;
+    // 生成 800x640（5:4）的截图；若在开发者工具中尺寸不同，按中心裁切
+    try {
+      // @ts-ignore
+      const c: any = canvas;
+      const cw = c?.width || 800, ch = c?.height || 640;
+      const targetW = Math.min(cw, Math.floor(ch * 1.25)); // 5:4 比例 => w = h*1.25
+      const targetH = Math.min(ch, Math.floor(cw * 0.8));  // 5:4 比例 => h = w*0.8
+      const w = Math.min(cw, targetW);
+      const h = Math.min(ch, targetH);
+      const x = Math.max(0, Math.floor((cw - w) / 2));
+      const y = Math.max(0, Math.floor((ch - h) / 2));
+      return c.toTempFilePathSync({
+        x, y, width: w, height: h,
+        destWidth: 800, destHeight: 640
+      });
+    } catch (e) {
+      console.warn('snapshotShareImage fallback:', e);
+      return '';
+    }
   }
 
-  /** 对外分享接口：附带奖励 */
-  public ShareToOthers(lv: number) {
-    // 分享已停用：仅保留奖励发放
-    this.addReward();
+  /** 发起分享；成功后用于每日任务的“分享一下” */
+  public async shareForTask(): Promise<void> {
+    return new Promise<void>((resolve) => {
+      if (isWX()) {
+        try {
+          // @ts-ignore
+          this._sharePending = true;
+          wx.shareAppMessage({
+            title: '来和我一起闯关吧！',
+            imageUrl: this._snapshotShareImage?.() || undefined,
+            success: async () => {
+              await this._finalizeShare();
+              resolve();
+            },
+            fail: async () => {
+              // 用户取消或失败，退回到广告奖励逻辑
+              await this._fallbackAdForShare();
+              resolve();
+            }
+          });
+          return;
+        } catch (e) {
+          console.warn('wx.shareAppMessage error:', e);
+        }
+      }
+      // 非微信环境或异常，使用退回方案
+      this._fallbackAdForShare().then(() => resolve());
+    });
+  }
+
+  private async _finalizeShare() {
+    this._sharePending = false;
+    try { (await import('../core/taskManager')).Tasks.onShare(); } catch {}
+    App.view.showMsgTips('分享成功，可领取奖励');
+    // 通知任务页刷新
+    try {
+      App.event.emit('Task.Updated');
+      App.event.emit('Task.ShareDone');
+    } catch {}
+  }
+
+  private async _fallbackAdForShare() {
+    try {
+      const { Advertise } = await import('./advertise');
+      Advertise.showVideoAds();
+      try { (await import('../core/taskManager')).Tasks.onShare(); } catch {}
+      App.view.showMsgTips('已完成分享任务');
+      try { App.event.emit('Task.Updated'); } catch {}
+    } catch (e) {
+      console.warn('fallback ad for share failed:', e);
+    }
   }
 
   /** 分享奖励（只发放金币） */
