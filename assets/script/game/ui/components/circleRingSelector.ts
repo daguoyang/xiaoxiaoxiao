@@ -1,4 +1,4 @@
-import { _decorator, Component, Node, UITransform, Vec3, tween, easing, isValid, input, Widget, Layout, Color, Graphics, view } from 'cc';
+import { _decorator, Component, Node, UITransform, Vec3, tween, easing, isValid, input, Widget, Layout, Color, Graphics, view, sys, Sprite, SpriteFrame, Texture2D, ImageAsset } from 'cc';
 const { ccclass, property, executeInEditMode } = _decorator;
 
 /**
@@ -28,6 +28,10 @@ export class CircleRingSelector extends Component {
   angleOffsetDeg: number = -90;
   @property({ tooltip: '是否使用等弧长分布（更均匀的视觉间距）' })
   equalByArc: boolean = false;
+  @property({ tooltip: '头像外边框粗细(屏幕像素)' })
+  frameBorderPx: number = 5;
+  @property({ tooltip: '头像外边框颜色' })
+  frameColor: Color = new Color(0,0,0,255);
 
   @property({ tooltip: '是否使用上半弧布局（只显示 [-range/2, +range/2]）' })
   useHalfArc: boolean = false;
@@ -58,6 +62,8 @@ export class CircleRingSelector extends Component {
   private _eqAnglesRad: number[] = [];
   private _eqRx: number = 0;
   private _eqRy: number = 0;
+  private static _tempScale: Vec3 = new Vec3();
+  private static _frameSF: SpriteFrame | null = null;
 
   private _geomCache(ui?: UITransform): {W:number,H:number,rx:number,ry:number} {
     const uiComp = ui || this.node.getComponent(UITransform);
@@ -109,6 +115,14 @@ export class CircleRingSelector extends Component {
 
   /** 对外：返回当前选中下标 */
   public get index(): number { return this._focusIndex; }
+  /** 对外：根据子节点名获取索引（过滤槽位并按内部排序规则） */
+  public getIndexByName(name: string): number {
+    this._ensureItems();
+    for (let i = 0; i < this._items.length; i++) {
+      if (this._items[i].name === name) return i;
+    }
+    return -1;
+  }
 
   /** 选择上一个 */
   public selectPrev() { this.selectIndex((this._focusIndex - 1 + this._items.length) % this._items.length); }
@@ -217,6 +231,8 @@ export class CircleRingSelector extends Component {
       const t = Math.min(1, dist / range);
       const s = this.sideScale + (this.focusScale - this.sideScale) * (1 - Math.pow(t, this.falloffPower));
       node.setScale(s, s, 1);
+      // 更新通用外边框，使线宽不随缩放变化
+      this._ensureOuterFrame(node);
       // 调整前后层次：y 越大（越靠上）越在上层
       try { node.setSiblingIndex(y >= 0 ? 9999 - Math.floor(y) : Math.floor(-y)); } catch {}
     }
@@ -295,6 +311,9 @@ export class CircleRingSelector extends Component {
       } else if (stroke) {
         stroke.active = false;
       }
+
+      // 外边框可选
+      if (this.enableOuterFrame) this._ensureOuterFrame(n);
     }
   }
 
@@ -348,5 +367,69 @@ export class CircleRingSelector extends Component {
     g.lineWidth = 6; g.strokeColor = new Color(255,255,255,66); g.roundRect(-w/2+3,-h/2+3,w-6,h-6,r); g.stroke();
     // 1px 内描边
     g.lineWidth = 1; g.strokeColor = new Color(255,255,255,255); g.roundRect(-w/2+0.5,-h/2+0.5,w-1,h-1,r); g.stroke();
+  }
+
+  // 为每个头像添加一圈通用外描边（线宽在屏幕上保持一致）
+  private _ensureOuterFrame(item: Node) {
+    let frame = item.getChildByName('OuterFrame');
+    if (!frame) {
+      frame = new Node('OuterFrame');
+      item.addChild(frame);
+      frame.addComponent(UITransform);
+      frame.addComponent(Graphics);
+    }
+    const itemUI = item.getComponent(UITransform);
+    const frameUI = frame.getComponent(UITransform)!;
+    let g = frame.getComponent(Graphics);
+
+    const w = (itemUI?.width || 100);
+    const h = (itemUI?.height || 100);
+    frameUI.setContentSize(w, h);
+
+    // 让描边不受父节点缩放影响：反向缩放
+    const ws = item.getWorldScale(CircleRingSelector._tempScale);
+    const scaleAvg = Math.max(0.001, (Math.abs(ws.x) + Math.abs(ws.y)) * 0.5);
+    const line = Math.max(1, this.frameBorderPx / scaleAvg);
+
+    // WeChat 小游戏环境下，个别设备对 Graphics 的细描边渲染不稳定；
+    // 提供 Sprite 4 边 fallback 方案，保证可见。
+    const useSpriteFallback = (sys.platform === sys.Platform.WECHAT_GAME);
+    if (useSpriteFallback) {
+      // 准备 1x1 纯色 SpriteFrame（缓存）
+      if (!CircleRingSelector._frameSF) {
+        const img = new ImageAsset(new Uint8Array([0,0,0,255]));
+        img.reset({ _data: new Uint8Array([this.frameColor.r, this.frameColor.g, this.frameColor.b, this.frameColor.a]), width:1, height:1 });
+        const tex = new Texture2D(); tex.image = img; const sf = new SpriteFrame(); sf.texture = tex; CircleRingSelector._frameSF = sf;
+      }
+      // 移除 Graphics
+      if (g) { frame.removeComponent(Graphics); g = null; }
+      // 创建四条边
+      const names = ['top','bottom','left','right'];
+      for (const nm of names) {
+        let e = frame.getChildByName(nm);
+        if (!e) { e = new Node(nm); frame.addChild(e); e.addComponent(UITransform); e.addComponent(Sprite); }
+        const eUI = e.getComponent(UITransform)!; const sp = e.getComponent(Sprite)!;
+        sp.spriteFrame = CircleRingSelector._frameSF; sp.color = this.frameColor;
+      }
+      const innerW = w - 2; const innerH = h - 2;
+      const top = frame.getChildByName('top')!, bottom = frame.getChildByName('bottom')!;
+      const left = frame.getChildByName('left')!, right = frame.getChildByName('right')!;
+      top.getComponent(UITransform)!.setContentSize(innerW, line); top.setPosition(0, innerH/2, 0);
+      bottom.getComponent(UITransform)!.setContentSize(innerW, line); bottom.setPosition(0, -innerH/2, 0);
+      left.getComponent(UITransform)!.setContentSize(line, innerH); left.setPosition(-innerW/2, 0, 0);
+      right.getComponent(UITransform)!.setContentSize(line, innerH); right.setPosition(innerW/2, 0, 0);
+    } else {
+      // 使用 Graphics 画描边
+      if (!g) g = frame.addComponent(Graphics);
+      g.clear();
+      const r = Math.min(w, h) * 0.12;
+      g.lineWidth = line;
+      g.strokeColor = this.frameColor;
+      g.fillColor = new Color(0,0,0,0);
+      g.roundRect(-w/2 + 1, -h/2 + 1, w - 2, h - 2, r);
+      g.stroke();
+    }
+    // 确保边框渲染在最上层
+    try { frame.setSiblingIndex(999); } catch {}
   }
 }

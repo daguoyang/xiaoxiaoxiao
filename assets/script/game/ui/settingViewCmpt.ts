@@ -1,4 +1,4 @@
-import { _decorator, Node, isValid, UITransform, ScrollView, Layout, Widget, Vec3, Mask } from 'cc';
+import { _decorator, Node, isValid, UITransform, ScrollView, Layout, Widget, Vec3, Mask, Sprite } from 'cc';
 import { EDITOR } from 'cc/env';
 import { BaseViewCmpt } from '../../base/baseViewCmpt';
 import { PathMap } from '../../definitions/pathMap';
@@ -80,6 +80,9 @@ export class GameConfigController extends BaseViewCmpt {
     private content: Node = null;
     private _layoutApplied = false;
     private _ringRoot: Node | null = null;
+    private _ringBoard: Node | null = null;
+    @property({ tooltip: '编辑器：强制立即重新搭建椭圆与背景板（勾一次即可）' })
+    forceSetupNow: boolean = false;
     onLoad() {
         for (let i = 1; i < 10; i++) {
             this[`onSelectHead${i}`] = this.onClickHead.bind(this);
@@ -127,6 +130,15 @@ export class GameConfigController extends BaseViewCmpt {
         if (EDITOR && this.convertToRingOnce) {
             try { this.editorConvertChildrenToRingRoot(); }
             finally { this.convertToRingOnce = false; }
+        }
+        // 若编辑器中看不到 RingRoot/背景板，可勾选 forceSetupNow 或自动补建
+        if (EDITOR && (this.forceSetupNow || !this.node.getChildByName('RingRoot'))) {
+            try {
+                this._createRingRootIfMissing();
+                if (this._ringRoot) this._ensureRingBoard(this._ringRoot);
+            } finally {
+                this.forceSetupNow = false;
+            }
         }
     }
 
@@ -368,35 +380,88 @@ export class GameConfigController extends BaseViewCmpt {
         (ring as any).radiusYPercent = 0.26;
         (ring as any).perspectiveY = 1.0;
         (ring as any).falloffPower = 1.6;
+        (ring as any).enableOuterFrame = false;
+
+        // 背景板：样式参考顶部 functionbg-004
+        this._ensureRingBoard(ringRoot);
 
         // 初始刷新一次高亮
         this.scheduleOnce(() => {
             ring.relayout();
-            // 读取当前用户头像，让其直接位于顶部
             const curIcon = (App as any)?.user?.rankData?.icon ?? 1;
             const name = `head${curIcon}`;
-            const items = ringRoot.children;
-            const idx = items.findIndex(n => n.name === name);
+            // 使用组件内部的排序与过滤获取索引，避免 SelectionSlot 干扰
+            const idx = ring.getIndexByName ? (ring as any).getIndexByName(name) : -1;
             if (idx >= 0) {
-                // 设置选中态并直接放到顶部
                 this.updateHeadInfo(name);
                 ring.setIndexImmediate(idx);
-                // 同步大头像与用户数据，确保首次进入一致
                 const iconNum = this._parseIconName(name);
                 try { (App as any).user = (App as any).user || {}; (App as any).user.rankData = (App as any).user.rankData || {}; (App as any).user.rankData.icon = iconNum; } catch {}
                 this.updateHead();
             } else {
-                // 没找到时，默认第一个在顶部
+                // 没找到时，默认第一个
                 ring.setIndexImmediate(0);
-                const first = items[0];
-                if (first) {
-                    const iconNum = this._parseIconName(first.name);
-                    try { (App as any).user = (App as any).user || {}; (App as any).user.rankData = (App as any).user.rankData || {}; (App as any).user.rankData.icon = iconNum; } catch {}
-                    this.updateHeadInfo(first.name);
-                    this.updateHead();
-                }
+                const internalIdx0Name = ((ringRoot.children.find(n=>n.name.startsWith('head')))?.name) || 'head1';
+                const iconNum = this._parseIconName(internalIdx0Name);
+                try { (App as any).user = (App as any).user || {}; (App as any).user.rankData = (App as any).user.rankData || {}; (App as any).user.rankData.icon = iconNum; } catch {}
+                this.updateHeadInfo(internalIdx0Name);
+                this.updateHead();
             }
         }, 0);
+    }
+
+    private _ensureRingBoard(ringRoot: Node) {
+        const rootUi = this.node.getComponent(UITransform);
+        if (!rootUi) return;
+        let board = this._ringBoard || this.node.getChildByName('ringBoard');
+        if (!board) { board = new Node('ringBoard'); this.node.addChild(board); }
+        this._ringBoard = board;
+        const ui = board.getComponent(UITransform) || board.addComponent(UITransform);
+        const sp = board.getComponent(Sprite) || board.addComponent(Sprite);
+        sp.type = Sprite.Type.SLICED; sp.sizeMode = Sprite.SizeMode.CUSTOM;
+
+        // 取顶部板子的 spriteFrame 作为样式
+        const topBg = this.node.getChildByName('functionbg-004');
+        const topSp = topBg?.getComponent(Sprite);
+        if (topSp?.spriteFrame) sp.spriteFrame = topSp.spriteFrame;
+        else {
+            // 兜底：通用 pop 背景
+            try { CocosHelper.updateCommonSpriteSync(board, 'popbg/common'); } catch {}
+        }
+
+        // 尺寸与位置：包裹住 ringRoot，左右留白 40，上下留白 28
+        const rui = ringRoot.getComponent(UITransform);
+        const padX = 40, padY = 28;
+        if (rui) {
+            ui.width = Math.floor(rui.width + padX * 2);
+            ui.height = Math.floor(rui.height + padY * 2);
+            const p = ringRoot.position;
+            board.setPosition(new Vec3(p.x, p.y, 0));
+        }
+        // 背在 ringRoot 之下
+        try { board.setSiblingIndex(Math.max(0, ringRoot.getSiblingIndex() - 1)); } catch {}
+    }
+
+    // 在编辑器或运行时，若没有旧 ScrollView，也创建一个基本的 RingRoot 供你实时预览
+    private _createRingRootIfMissing() {
+        let ringRoot = this.node.getChildByName('RingRoot');
+        if (!ringRoot) {
+            ringRoot = new Node('RingRoot');
+            this.node.addChild(ringRoot);
+            ringRoot.addComponent(UITransform);
+        }
+        this._ringRoot = ringRoot;
+        const ringUi = ringRoot.getComponent(UITransform)!;
+        const rootUi = this.node.getComponent(UITransform);
+        const W = rootUi?.width || 720;
+        const H = rootUi?.height || 1280;
+        if (ringUi.width <= 1) ringUi.width = Math.max(600, Math.floor(W * 0.9));
+        if (ringUi.height <= 1) ringUi.height = Math.max(280, Math.floor(H * 0.32));
+        if (ringRoot.position.equals(new Vec3(0,0,0))) {
+            ringRoot.setPosition(new Vec3(0, H * 0.06, 0));
+        }
+        // 安装组件以便可视化
+        if (!ringRoot.getComponent(CircleRingSelector)) ringRoot.addComponent(CircleRingSelector);
     }
 
     /** 编辑器：把 content 的子节点迁移到 RingRoot 并隐藏 ScrollView（保存后即固化到 prefab） */
