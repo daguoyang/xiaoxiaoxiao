@@ -27,11 +27,12 @@ export class GameResultController extends BaseViewCmpt {
         // 应用二风格（仅当开关打开）
     ThemeManager.apply('ui2/resultBoard', this.node);
 
-    // 去掉结果页的“分享”按钮（只保留任务里的分享）
-    const shareLose = this.viewList.get(`${PathMap.result.loseBtnRoot}/shareBtn`);
-    if (shareLose) shareLose.active = false;
+    // 注意：失败面板的 shareBtn 已改为"获取🎬"按钮（广告获取5步），需要保持显示
+    // 只隐藏胜利面板的分享按钮
     const shareWin = this.viewList.get(`${PathMap.result.winRoot}/shareBtn`);
     if (shareWin) shareWin.active = false;
+
+    // 失败面板的 shareBtn 通过 onClick_shareBtn() 自动绑定，会根据 isWin 状态调用对应功能
   }
 
   async loadExtraData(lv: number, isWin: boolean, coutArr: any[], starCount: number) {
@@ -222,7 +223,52 @@ export class GameResultController extends BaseViewCmpt {
             catch (e) { console.warn('shareForTask failed:', e); }
         })();
     }
-    /** 继续游戏按钮 */
+
+    /**
+     * "获取🎬"按钮：失败状态下看广告获取5步继续游戏
+     * - 只看广告，不扣金币
+     * - 成功后直接 +5 步并关闭失败弹窗
+     */
+    async handleAdGet() {
+        App.audio.play('ui_touch_feedback');
+
+        // 取消自动关闭定时器
+        this.unscheduleAllCallbacks();
+
+        console.log(`点击"获取"按钮 - 准备播放广告，当前 isWin=${this.isWin}`);
+
+        try {
+            const { Advertise } = await import('../../wx/advertise');
+
+            // 保存 this 引用，确保回调中能访问到
+            const self = this;
+
+            // 成功回调：+5 步并关闭失败弹窗
+            const onSuccess = () => {
+                console.log('[Get-AD] 广告播放成功回调被触发');
+                try {
+                    self._continueWithExtraSteps(5);
+                } catch (err) {
+                    console.error('[Get-AD] 执行 _continueWithExtraSteps 失败:', err);
+                }
+            };
+
+            const onFail = () => {
+                console.warn('[Get-AD] 广告播放失败或取消');
+                App.view.showMsgTips("广告播放失败或取消");
+            };
+
+            Advertise.showVideoAds(onSuccess, onFail);
+        } catch (e) {
+            console.warn('lazy load advertise failed:', e);
+            App.view.showMsgTips("广告加载失败");
+        }
+    }
+    /**
+     * 继续游戏按钮：失败状态下 +5 步继续当前关卡
+     * - 金币足够：扣 200 金币，直接执行 +5 步并关闭失败弹窗
+     * - 金币不足：拉起激励视频，成功后直接执行 +5 步并关闭失败弹窗
+     */
     async handleGoOn() {
         App.audio.play('ui_touch_feedback');
         
@@ -252,14 +298,20 @@ export class GameResultController extends BaseViewCmpt {
             App.view.closeView(ViewName.Single.eGameView);
             App.view.openView(ViewName.Single.eHomeView, true);
         } else {
-            // 失败状态：购买道具继续当前关卡
+            // 失败状态：购买步数继续当前关卡
             let count = +GlobalFuncHelper.getGold();
             if (count < 200) {
                 App.view.showMsgTips("金币不足")
                 ;(async () => {
                     try {
                         const { Advertise } = await import('../../wx/advertise');
-                        Advertise.showVideoAds();
+                        // 成功回调：只走一次 +5 步并关闭失败弹窗（不再发事件，避免叠加）
+                        Advertise.showVideoAds(() => {
+                            console.log('[Continue-AD] success, add +5 steps and close dialog');
+                            this._continueWithExtraSteps(5);
+                        }, () => {
+                            console.warn('[Continue-AD] failed/canceled');
+                        });
                     } catch (e) {
                         console.warn('lazy load advertise failed:', e);
                     }
@@ -269,8 +321,41 @@ export class GameResultController extends BaseViewCmpt {
             
             GlobalFuncHelper.setGold(-200);
             App.event.emit(EventName.Game.UpdataGold);
-            App.event.emit('GoOn');
+            // 直接 +5 步并关闭弹窗（不再发事件，避免叠加）
+            console.log('[Continue-Coin] cost 200, add +5 steps and close dialog');
+            this._continueWithExtraSteps(5);
         }
+    }
+
+    /**
+     * 直接给当前关卡 +steps 并关闭失败弹窗（不依赖事件消息链，避免丢失）
+     */
+    private _continueWithExtraSteps(steps: number) {
+        console.log(`[_continueWithExtraSteps] 开始执行，steps=${steps}`);
+        try {
+            const gameView = App.view.getViewByName(ViewName.Single.eGameView);
+            console.log(`[_continueWithExtraSteps] gameView 存在: ${!!gameView}`);
+
+            const comp = gameView?.getComponent(StarlightBoardView);
+            console.log(`[_continueWithExtraSteps] StarlightBoardView 组件存在: ${!!comp}`);
+
+            if (comp && steps > 0) {
+                console.log(`[_continueWithExtraSteps] 当前步数: ${comp.stepCount}, 即将增加: ${steps}`);
+                comp.stepCount += steps;
+                console.log(`[_continueWithExtraSteps] 新步数: ${comp.stepCount}`);
+                comp.updateStep();
+                comp.shouldStartChange = false;
+                comp.hasStartedTouch = false;
+                console.log(`[_continueWithExtraSteps] 步数更新完成`);
+            } else {
+                console.warn(`[_continueWithExtraSteps] 无法增加步数: comp=${!!comp}, steps=${steps}`);
+            }
+        } catch (e) {
+            console.error('[_continueWithExtraSteps] 发生错误:', e);
+        }
+        console.log(`[_continueWithExtraSteps] 准备关闭结果弹窗`);
+        App.view.closeView(ViewName.Single.eResultView);
+        console.log(`[_continueWithExtraSteps] 执行完成`);
     }
 
     /** 关闭按钮 - 返回主页面 */
@@ -337,11 +422,27 @@ export class GameResultController extends BaseViewCmpt {
     
     // 兼容旧的按钮绑定系统
     async onClick_nextBtn() { await this.handleNextLevel(); }
-    onClick_shareBtn() { this.handleShareResult(); }
+
+    /**
+     * shareBtn 点击处理：
+     * - 失败面板的 shareBtn 已改为"获取🎬"按钮（看广告获取5步）
+     * - 胜利面板的 shareBtn 是分享按钮（但已隐藏）
+     */
+    onClick_shareBtn() {
+        // 根据当前状态判断是获取还是分享
+        if (this.isWin) {
+            // 胜利状态：分享功能（虽然按钮已隐藏）
+            this.handleShareResult();
+        } else {
+            // 失败状态：获取功能（看广告+5步）
+            this.handleAdGet();
+        }
+    }
+
     async onClick_continueBtn() { await this.handleGoOn(); }
     async onClick_guanbiBtn() { await this.handleCloseDialog(); }
-    onClick_closeBtn() { 
+    onClick_closeBtn() {
         // 通过视图管理器正确关闭，确保从allView Map中删除
-        App.view.closeView(ViewName.Single.eResultView); 
+        App.view.closeView(ViewName.Single.eResultView);
     }
 }

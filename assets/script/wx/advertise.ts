@@ -87,32 +87,46 @@ export class Ads {
         this.bannerAdv.hide();
     }
 
-    //显示视频广告
-    showVideoAds() {
+    //显示视频广告（可选自定义成功回调）
+    showVideoAds(onSuccess?: () => void, onFail?: () => void) {
         if (!this.isWX) {
             console.log("非微信小游戏环境，模拟广告播放完成");
             // 非微信环境下模拟广告播放成功
             setTimeout(() => {
                 console.log("模拟广告播放完成，给予奖励");
+                if (onSuccess) onSuccess(); else WxMgr.addReward();
             }, 1000);
             return;
         }
 
         console.log("开始显示激励视频广告，ID:", this.videoId);
-        
+
         if (!this.videoAdv) {
             console.error("视频广告实例未初始化");
+            onFail && onFail();
             return;
         }
 
         // @ts-ignore
         let videoAdv = this.videoAdv;
-        
-        this._attachVideoHandlers(videoAdv, () => WxMgr.addReward());
+
+        // 检查是否有广告正在播放
+        if (this._rewarding) {
+            console.warn('激励视频广告正在显示，忽略重复请求');
+            onFail && onFail();
+            return;
+        }
+
+        // 设置标志位，防止重复播放
+        this._rewarding = true;
+        console.log('[showVideoAds] 设置 _rewarding = true');
+
+        const success = onSuccess ? onSuccess : () => WxMgr.addReward();
+        this._attachVideoHandlers(videoAdv, success, onFail);
 
         // 用户触发广告后，显示激励视频广告
         // @ts-ignore
-        this._showWithRetry(videoAdv);
+        this._showWithRetry(videoAdv, onFail);
     }
 
     /** 显示视频广告获取体力 */
@@ -260,12 +274,54 @@ export class Ads {
             // @ts-ignore
             try { videoAdv.offClose(); } catch {}
             console.log("广告关闭，结果:", res);
-            const finished = (res && res.isEnded) || res === undefined;
+
+            // 判断广告是否播放完成
+            // 注意：微信小游戏的 res.isEnded 可能是 getter 属性或普通属性
+            let finished = false;
+            let isEndedValue = undefined;
+
+            try {
+                // 尝试获取 isEnded 的实际值
+                if (res === undefined || res === null) {
+                    finished = true; // 无返回值视为成功
+                    console.log(`广告播放完成判断: res 为空，视为播放完成`);
+                } else if ('isEnded' in res) {
+                    // res 对象中存在 isEnded 属性
+                    try {
+                        isEndedValue = res.isEnded; // 尝试读取（可能触发 getter）
+                        if (typeof isEndedValue === 'boolean') {
+                            finished = isEndedValue;
+                        } else if (typeof isEndedValue === 'function') {
+                            finished = isEndedValue(); // 如果是函数，调用它
+                        } else {
+                            // isEnded 存在但值不明确，默认为 true
+                            finished = true;
+                        }
+                    } catch (getterError) {
+                        console.warn('读取 res.isEnded 时出错:', getterError);
+                        finished = true; // getter 出错时默认视为成功
+                    }
+                    console.log(`广告播放完成判断: isEnded=${isEndedValue} (${typeof isEndedValue}), finished=${finished}`);
+                } else {
+                    // res 是空对象 {}，没有 isEnded 属性，视为播放完成
+                    finished = true;
+                    console.log(`广告播放完成判断: res 是空对象，视为播放完成`);
+                }
+            } catch (e) {
+                console.warn('判断广告播放状态时出错:', e);
+                finished = true; // 出错时默认视为播放完成
+            }
+
             const cb = finished ? onSuccess : onFail;
+            console.log(`准备执行回调: finished=${finished}, _rewarding=${this._rewarding}, cb存在=${!!cb}`);
+
             // 防止重复回调造成重复加奖励
             if (this._rewarding) {
+                console.log(`执行广告回调: ${finished ? 'onSuccess' : 'onFail'}`);
                 this._rewarding = false;
                 cb && cb();
+            } else {
+                console.warn(`_rewarding 为 false，跳过回调执行！这是一个 BUG！`);
             }
         });
     }
