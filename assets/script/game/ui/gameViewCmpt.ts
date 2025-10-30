@@ -565,6 +565,20 @@ export class StarlightBoardView extends BaseViewCmpt {
             this.isUsingHammer = false;
             if (bc && !this.isBomb(bc)) {
                 GlobalFuncHelper.setHammerTool(-1);
+
+                // 播放消除音效（与普通消除相同）
+                App.audio.play('match_elimination');
+
+                // 创建碎片粒子特效
+                let particle = instantiate(this.particlePre);
+                this.effNode.addChild(particle);
+                particle.children.forEach(item => {
+                    item.active = +item.name == bc.type;
+                })
+                // 应用碎片着色（胡萝卜等特殊类型）
+                this.applyShardTintForElement(particle, bc);
+                particle.setPosition(this.blockPosArr[bc.h][bc.v]);
+
                 const node = this.blockArr[bc.h][bc.v];
                 this.blockArr[bc.h][bc.v] = null;
                 if (node) tween(node).to(0.15, { scale: v3(0.1,0.1,1) }).call(()=> node.destroy()).start();
