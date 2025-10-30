@@ -26,6 +26,10 @@ class LocalStorageKeys {
     readonly ToolTime = "ToolTime";
     readonly ToolReturn = "ToolReturn";
 
+    // 新增：刷新与锤子道具计数
+    readonly ToolRefresh = "ToolRefresh";
+    readonly ToolHammer = "ToolHammer";
+
     readonly BombHor = "BombHor";
     readonly BombVer = "BombVer";
     readonly BombBomb = "BombBomb";
@@ -69,6 +73,9 @@ class StorageHelperCompat {
         }
 
         [SK.RefreshTools, SK.ToolTime, SK.ToolReturn].forEach(k => ensure(k, 4));
+        // 新增道具默认值（可按需调整）
+        ensure(SK.ToolRefresh, 2);
+        ensure(SK.ToolHammer, 2);
         [SK.BombHor, SK.BombVer, SK.BombBomb, SK.BombAllSame].forEach(k => ensure(k, 3));
     }
 

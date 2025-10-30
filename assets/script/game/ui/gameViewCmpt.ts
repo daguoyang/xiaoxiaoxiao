@@ -1,4 +1,4 @@
-import { _decorator, Node, v3, UITransform, instantiate, Vec3, tween, Prefab, Vec2, Sprite, isValid, SpriteFrame, assetManager, Color, ParticleSystem2D } from 'cc';
+import { _decorator, Node, v3, UITransform, instantiate, Vec3, tween, Prefab, Vec2, Sprite, isValid, SpriteFrame, assetManager, Color, ParticleSystem2D, Button, Label, Widget, Texture2D, ImageAsset } from 'cc';
 import { BaseViewCmpt } from '../../base/baseViewCmpt';
 import { PowerUpType, Bomb, Constant, LevelData, NavigationIndex, PageIndex } from '../../definitions/enumConst';
 import { EventName } from '../../definitions/eventName';
@@ -25,6 +25,10 @@ const { ccclass, property } = _decorator;
 
 @ccclass('gameViewCmpt')
 export class StarlightBoardView extends BaseViewCmpt {
+    // 临时开关：用现有底栏按钮替换为“锤子/刷新”以便测试（不改预制）
+    private readonly debugNewTools: boolean = false;
+    // 临时开关：是否在运行时动态往底栏注入两个测试按钮
+    private readonly injectTestingButtons: boolean = false;
     /**  ui */
     private gridMgr: GameGridManager = null;
     private gridNode: Node = null;
@@ -69,6 +73,8 @@ export class StarlightBoardView extends BaseViewCmpt {
     private resultShown: boolean = false; // 标记结果弹窗是否已经显示并处理过
     private flyingAnimationCount: number = 0; // 正在飞行的动画数量
     private needCheckAfterAnimation: boolean = false; // Check game state after animation completes
+    // 防止抽屉点击被多次触发（出现后立刻消失）
+    private _drawerToggling: boolean = false;
 
     // Hint system related variables
     private idleTimer: any = null;
@@ -119,6 +125,60 @@ export class StarlightBoardView extends BaseViewCmpt {
         App.event.on('PointerEnd', this.evtPointerEnd, this);
         App.event.on('GoOn', this.evtGoOn, this);
         App.event.on('Replay', this.evtReplay, this);
+        // 新增：监听道具数量刷新事件（广告奖励、其他视图改变数量时触发）
+        App.event.on(EventName.Game.ToolCountRefresh, this.updateToolsInfo, this);
+    }
+
+    // ===================== 新增：刷新与锤子道具 =====================
+    private isUsingHammer: boolean = false;
+    private _usingRefresh: boolean = false;
+
+    // UI 绑定入口（预制上把按钮命名为 refreshBtn / hammerBtn 并绑定）
+    onClick_refreshBtn() { this.useRefreshTool(); }
+    onClick_hammerBtn() { this.prepareHammerTool(); }
+    // 观看广告获取：刷新/锤子
+    async onClick_addRefreshBtn() {
+        App.audio.play('ui_touch_feedback');
+        try {
+            const { Advertise } = await import('../../wx/advertise');
+            Advertise.showVideoAdsForRefresh(() => {
+                App.view.showMsgTips('获得刷新道具');
+                this.updateToolsInfo();
+            });
+        } catch (e) { console.warn('add refresh failed', e); }
+    }
+    async onClick_addHammerBtn() {
+        App.audio.play('ui_touch_feedback');
+        try {
+            const { Advertise } = await import('../../wx/advertise');
+            Advertise.showVideoAdsForHammer(() => {
+                App.view.showMsgTips('获得锤子道具');
+                this.updateToolsInfo();
+            });
+        } catch (e) { console.warn('add hammer failed', e); }
+    }
+
+    private async useRefreshTool() {
+        if (this._usingRefresh) return;
+        const count = GlobalFuncHelper.getRefreshTool();
+        if (count <= 0) { App.view.showMsgTips('刷新道具不足'); return; }
+        this._usingRefresh = true;
+        GlobalFuncHelper.setRefreshTool(-1);
+        try {
+            await this.shuffleBoard();
+            await this.scanAndEliminateCombos();
+            this.resetHintTimer();
+        } finally {
+            this._usingRefresh = false;
+            try { this.updateToolsInfo(); } catch {}
+        }
+    }
+
+    private prepareHammerTool() {
+        const count = GlobalFuncHelper.getHammerTool();
+        if (count <= 0) { App.view.showMsgTips('锤子道具不足'); return; }
+        this.isUsingHammer = true;
+        App.view.showMsgTips('请选择一个方块进行敲除');
     }
     /** Initialize */
     async loadExtraData(lv: number) {
@@ -146,6 +206,32 @@ export class StarlightBoardView extends BaseViewCmpt {
             this.rocketPre = await ResLoadHelper.loadPieces(ViewName.Pieces.rocket);
         }
         await this.initLayout();
+        // UI: 4 + 更多抽屉；设置悬浮到右上角
+        try {
+            this.setupMoreDrawerUI();
+            this.setupFloatingSettingBtn();
+            this.forceSetupMoreUIHard();
+            // 再次延迟一次，防止其他异步逻辑（皮肤/主题）晚于本次修改覆盖
+            this.scheduleOnce(() => {
+                try {
+                    this.setupMoreDrawerUI();
+                    this.setupFloatingSettingBtn();
+                    this.forceSetupMoreUIHard();
+                } catch (e) { console.warn('deferred setup UI error', e); }
+            }, 0.1);
+            // 第三次更晚的兜底
+            this.scheduleOnce(() => {
+                try {
+                    this.setupMoreDrawerUI();
+                    this.setupFloatingSettingBtn();
+                    this.forceSetupMoreUIHard();
+                    const drawer = this.node.getChildByName('toolDrawer') || this.node.getChildByPath('bottom/toolDrawer');
+                    console.log('[debug] drawer:', !!drawer, drawer?.position);
+                } catch (e) { console.warn('deferred2 setup UI error', e); }
+            }, 0.35);
+        } catch (e) {
+            console.warn('setup UI (more drawer / floating setting) error', e);
+        }
     }
     /*********************************************  UI information *********************************************/
     /*********************************************  UI information *********************************************/
@@ -200,6 +286,44 @@ export class StarlightBoardView extends BaseViewCmpt {
         this.addBtn2.active = horCount <= 0;
         this.addBtn3.active = verCount <= 0;
         this.addBtn4.active = allCount <= 0;
+
+        // 同步抽屉里的 刷新/锤子 数量显示
+        try { this.updateDrawerToolCounts(); } catch {}
+    }
+
+    // 为抽屉按钮创建/更新右上角数量角标，缩放风格与底部一致
+    private updateDrawerToolCounts() {
+        const drawer = this.node.getChildByName('toolDrawer');
+        if (!drawer || !drawer.isValid) return;
+        // 参考底栏角标位置和字体大小，保持风格一致
+        const refPrompt = this.viewList?.get?.(PathMap.gameView.toolPrompt(1));
+        const refLb = refPrompt?.getComponentInChildren(Label);
+        const refPos = refPrompt?.position?.clone?.() || v3(38.544, 47.267, 0);
+        const refFont = refLb?.fontSize || 26;
+        const sync = (btnName: string, count: number) => {
+            const btn = drawer.getChildByName(btnName);
+            if (!btn) return;
+            let prompt = btn.getChildByName('prompt');
+            if (!prompt) {
+                prompt = new Node('prompt');
+                btn.addChild(prompt);
+                const ui = prompt.addComponent(UITransform); ui.setContentSize(14.46, 37.8);
+                prompt.setPosition(refPos);
+                const labNode = new Node('lb');
+                prompt.addChild(labNode);
+                const lui = labNode.addComponent(UITransform); lui.setContentSize(14.46, 37.8);
+                const lb = labNode.addComponent(Label); lb.fontSize = refFont; lb.cacheMode = Label.CacheMode.BITMAP;
+            }
+            const lab = prompt.getComponentInChildren(Label);
+            if (lab) lab.string = String(Math.max(0, count));
+            // 显示控制：有数量则展示数字，没数量展示+号
+            const addN = btn.getChildByName('addBtn') || btn.getChildByName('addBtn1') || btn.getChildByName('addBtn5') || btn.getChildByName('addBtn6')
+                || prompt.getChildByName('addBtn') || prompt.getChildByName('addBtn1') || prompt.getChildByName('addBtn5') || prompt.getChildByName('addBtn6');
+            if (prompt) prompt.active = count > 0;
+            if (addN) addN.active = count <= 0;
+        };
+        sync('refreshBtn', GlobalFuncHelper.getRefreshTool());
+        sync('hammerBtn', GlobalFuncHelper.getHammerTool());
     }
 
     /** Update elimination target count */
@@ -436,6 +560,22 @@ export class StarlightBoardView extends BaseViewCmpt {
         this.resetHintTimer();
         let pos = this.gridNode.getComponent(UITransform).convertToNodeSpaceAR(new Vec3(p.x, p.y, 1));
         let bc = this.checkClickOnBlock(pos);
+        // 若处于锤子模式：敲除单个非特效块（只执行一次）
+        if (this.isUsingHammer) {
+            this.isUsingHammer = false;
+            if (bc && !this.isBomb(bc)) {
+                GlobalFuncHelper.setHammerTool(-1);
+                const node = this.blockArr[bc.h][bc.v];
+                this.blockArr[bc.h][bc.v] = null;
+                if (node) tween(node).to(0.15, { scale: v3(0.1,0.1,1) }).call(()=> node.destroy()).start();
+                await this.checkMoveDown();
+                try { this.updateToolsInfo(); } catch {}
+                return; // 本次点击消耗掉锤子，不进入交换逻辑
+            } else {
+                App.view.showMsgTips('请选择普通方块');
+                return;
+            }
+        }
         this.curTwo = [];
         if (bc) {
             bc.setSelected(true);
@@ -1580,6 +1720,486 @@ export class StarlightBoardView extends BaseViewCmpt {
         })
     }
 
+    /**
+     * 在 bottom 下创建一个固定停靠区 newToolsDock，放置“刷新/锤子”两个按钮，避免影响 proppenal 的 Layout。
+     */
+    private ensureToolDock() {
+        // 如果已经有抽屉（新方案），不再注入测试停靠按钮
+        const existingDrawer = this.node.getChildByPath('bottom/toolDrawer');
+        if (existingDrawer) return;
+        const bottom = this.node.getChildByName('bottom');
+        if (!bottom) { console.warn('[ensureToolDock] bottom not found'); return; }
+        let dock = bottom.getChildByName('newToolsDock');
+        if (!dock) {
+            dock = new Node('newToolsDock');
+            bottom.addChild(dock);
+            dock.addComponent(UITransform).setContentSize(320, 140);
+            const wg = dock.addComponent(Widget);
+            wg.isAlignBottom = true; wg.bottom = 8;
+            wg.isAlignRight = true; wg.right = 12;
+            wg.updateAlignment();
+        }
+        const makeBtn = (name: string, labelText: string, offsetX: number) => {
+            let n = dock.getChildByName(name);
+            if (!n) {
+                n = new Node(name);
+                dock.addChild(n);
+                n.addComponent(UITransform).setContentSize(120, 120);
+                const sp = n.addComponent(Sprite); sp.color = new Color(230,240,255,255); sp.sizeMode = Sprite.SizeMode.CUSTOM;
+                const btn = n.addComponent(Button); btn.transition = Button.Transition.SCALE; btn.zoomScale = 0.95;
+                const labNode = new Node('Label'); n.addChild(labNode);
+                labNode.addComponent(UITransform).setContentSize(120,30);
+                labNode.setPosition(0,-70);
+                const lab = labNode.addComponent(Label); lab.string = labelText; lab.fontSize = 24; lab.color = new Color(60,60,60,255);
+                if (name === 'refreshBtn') n.on(Node.EventType.TOUCH_END, () => this.onClick_refreshBtn(), this);
+                if (name === 'hammerBtn') n.on(Node.EventType.TOUCH_END, () => this.onClick_hammerBtn(), this);
+                // 尝试加载资源图
+                (async () => {
+                    const tryLoad = async (paths: string[], uuid?: string) => {
+                        if (uuid) {
+                            const sfUuid = await ResLoadHelper.loadUuidAssetSync(uuid, SpriteFrame);
+                            if (sfUuid) return sfUuid;
+                        }
+                        for (const p of paths) {
+                            try { const sf1 = await ResLoadHelper.loadAssetSync(p + '/spriteFrame', SpriteFrame); if (sf1) return sf1; } catch {}
+                            try { const sf2 = await ResLoadHelper.loadAssetSync(p, SpriteFrame); if (sf2) return sf2; } catch {}
+                            try {
+                                const tex: Texture2D = await ResLoadHelper.loadAssetSync(p, Texture2D);
+                                if (tex) { const sf = new SpriteFrame(); sf.texture = tex; return sf; }
+                            } catch {}
+                        }
+                        return null;
+                    };
+                    const cands = name === 'refreshBtn'
+                        ? ['powerups/shuaxin','shuaxin','ui2/tools/shuaxin','powerups/refresh','ui2/tools/refresh','ui2/refresh','tools/refresh','refresh']
+                        : ['powerups/chuizi','chuizi','ui2/tools/chuizi','powerups/hammer','ui2/tools/hammer','ui2/hammer','tools/hammer','hammer'];
+                    const uuid = name === 'refreshBtn'
+                        ? 'b65b55f9-85a2-4b72-b899-3b105b5a6a62@f9941'
+                        : '00e2ebb8-6330-4257-9c77-fe9c45885418@f9941';
+                    const sf = await tryLoad(cands, uuid);
+                    if (sf) { const sp2 = n.getComponent(Sprite)!; sp2.spriteFrame = sf; sp2.color = new Color(255,255,255,255); labNode.active = false; }
+                })();
+            }
+            n.setPosition(offsetX, 0, 0);
+            return n;
+        };
+        makeBtn('refreshBtn', '刷新', -70);
+        makeBtn('hammerBtn', '锤子', 70);
+    }
+
+    /**
+     * 初始化“更多”抽屉与按钮（不影响原4个底栏按钮布局）
+     * 结构：bottom/proppenal（原4个） + bottom/toolDrawer（抽屉容器，默认隐藏）
+     * 交互：底栏最右侧 setBtn 改为“更多”按钮，点击展开/收起抽屉
+     */
+    private async setupMoreDrawerUI() {
+        const root = this.node;
+        const bottom = root.getChildByName('bottom');
+        const proPanel = this.viewList.get(PathMap.gameView.proPanel) || bottom?.getChildByName('proppenal');
+        if (!bottom || !proPanel) { console.warn('[setupMoreDrawerUI] missing bottom/proPanel'); return; }
+
+        // 工具：深度查找某名字的子节点
+        const findChildDeep = (root: Node, name: string): Node | null => {
+            if (!root) return null;
+            if (root.name === name) return root;
+            for (const ch of root.children) {
+                const r = findChildDeep(ch, name);
+                if (r) return r;
+            }
+            return null;
+        };
+
+        // 1) 复用原底栏最右侧的 setBtn 作为“更多”按钮（深度查找）
+        let moreBtn = findChildDeep(proPanel, 'setBtn');
+        if (moreBtn) {
+            // 清理既有点击绑定，重新绑定为 onClick_moreBtn
+            try {
+                const btn = moreBtn.getComponent(Button);
+                if (btn) {
+                    // 清空 clickEvents（避免触发打开设置）
+                    (btn as any).clickEvents = [];
+                    moreBtn.off(Node.EventType.TOUCH_END);
+                }
+            } catch {}
+            moreBtn.on(Node.EventType.TOUCH_END, (evt: any) => { try{evt?.stopPropagation?.();}catch{} this.onClick_moreBtn(); }, this);
+            
+            // 不改你的现有背景图，不再替换 spriteFrame
+        } else {
+            console.warn('[setupMoreDrawerUI] setBtn not found under proPanel');
+            // 找不到就创建一个独立 moreBtn（不放在 proppenal 内，避免Layout）
+            moreBtn = new Node('moreBtn');
+            bottom.addChild(moreBtn);
+            const ui = moreBtn.addComponent(UITransform); ui.setContentSize(90, 90);
+            const sp = moreBtn.addComponent(Sprite); sp.sizeMode = Sprite.SizeMode.CUSTOM;
+            const bt = moreBtn.addComponent(Button); bt.transition = Button.Transition.SCALE; bt.zoomScale = 0.95;
+            // 直接用坐标放置到底栏右侧，避免依赖 Widget 和父节点高度为0的问题
+            try {
+                const pp = proPanel.getComponent(UITransform);
+                // 放到底栏坐标系中，靠右，y对齐proPanel
+                const rightX = 320; // 约等于屏幕右侧内缩
+                const py = proPanel.position.y || 70;
+                moreBtn.setPosition(rightX, py, 0);
+            } catch {
+                moreBtn.setPosition(320, 70, 0);
+            }
+            moreBtn.on(Node.EventType.TOUCH_END, () => this.onClick_moreBtn(), this);
+            // 文案兜底
+            const lblNode = new Node('lblMore');
+            moreBtn.addChild(lblNode);
+            const lui = lblNode.addComponent(UITransform); lui.setContentSize(80, 30);
+            lblNode.setPosition(0, -40);
+            const lab = lblNode.addComponent(Label); lab.string = '更多'; lab.fontSize = 24; lab.color = new Color(255,255,255,255);
+        }
+
+        // 2) 创建抽屉容器 bottom/toolDrawer（默认隐藏，不参加 Layout）
+        // 背景获取方法：优先使用 proppenal 下的 propbg 节点的 spriteFrame，其次回退 setBtn 的背景
+        const getBottomBgSpriteFrame = (): SpriteFrame | null => {
+            try {
+                let bgNode = proPanel.getChildByName('propbg #34932');
+                if (!bgNode) {
+                    for (const ch of proPanel.children) {
+                        if (/^propbg/i.test(ch.name)) { bgNode = ch; break; }
+                    }
+                }
+                const sp1 = bgNode?.getComponent(Sprite);
+                if (sp1?.spriteFrame) return sp1.spriteFrame;
+            } catch {}
+            try {
+                const sb = proPanel.getChildByName('setBtn');
+                const sp2 = sb?.getComponent(Sprite);
+                if (sp2?.spriteFrame) return sp2.spriteFrame;
+            } catch {}
+            return null;
+        };
+        const commonBgSF = getBottomBgSpriteFrame();
+
+        // 若 prefab 已存在 drawer，则尊重 prefab，不做任何位置/尺寸/Widget 改动
+        let drawer = root.getChildByName('toolDrawer');
+        if (drawer) {
+            // 仅保证按钮已绑定事件与角标刷新，不改位置
+            try {
+                this.bindDrawerAddButtons(drawer);
+                this.updateDrawerToolCounts();
+                // 解绑其它按钮上错误绑定的 onClick_moreBtn
+                this.sanitizeMoreClickBindings(proPanel);
+            } catch {}
+            return;
+        }
+        // 改为添加到根节点，避免 bottom 尺寸/布局影响可见性
+        // 若不存在才按代码创建
+        if (!drawer) {
+            drawer = new Node('toolDrawer');
+            root.addChild(drawer);
+            const ui = drawer.addComponent(UITransform);
+            ui.setContentSize(160, 300); // 竖排容器
+            // 使用 Widget 贴合屏幕右下角（根节点有完整尺寸）
+            const wg = drawer.addComponent(Widget);
+            wg.isAlignBottom = true; wg.bottom = 145; // 紧贴底栏之上
+            wg.isAlignRight = true; wg.right = 12;
+            wg.updateAlignment();
+            drawer.setSiblingIndex(9999); // 显示在最上层
+            // 图层统一为 UI_2D，避免不可见
+            drawer.layer = root.layer;
+            drawer.active = false;
+        }
+
+        // 3) 构建两个按钮（刷新/锤子）- 竖排（包含与底栏一致的背景）
+        const ensureToolButton = async (name: 'refreshBtn'|'hammerBtn', labelText: string, offsetY: number, uuid: string, pathFallbacks: string[]) => {
+            let n = drawer.getChildByName(name);
+            if (!n) {
+                n = new Node(name);
+                drawer.addChild(n);
+                const ui = n.addComponent(UITransform); ui.setContentSize(120, 120);
+                // 背景放在父节点上
+                const spBg = n.addComponent(Sprite); spBg.sizeMode = Sprite.SizeMode.CUSTOM; spBg.color = new Color(255,255,255,255);
+                if (commonBgSF) { spBg.spriteFrame = commonBgSF; ui.setContentSize(118,121); }
+                const btn = n.addComponent(Button); btn.transition = Button.Transition.SCALE; btn.zoomScale = 0.95;
+                // 图标用子节点
+                const iconNode = new Node('icon'); n.addChild(iconNode);
+                const iconUI = iconNode.addComponent(UITransform); iconUI.setContentSize(78, 78);
+                const sp = iconNode.addComponent(Sprite); sp.sizeMode = Sprite.SizeMode.CUSTOM; sp.color = new Color(255,255,255,255);
+                const labNode = new Node('Label'); n.addChild(labNode);
+                labNode.addComponent(UITransform).setContentSize(120, 28);
+                labNode.setPosition(0, -70);
+                const lab = labNode.addComponent(Label); lab.string = labelText; lab.fontSize = 22;
+                if (name === 'refreshBtn') n.on(Node.EventType.TOUCH_END, () => this.onClick_refreshBtn(), this);
+                if (name === 'hammerBtn') n.on(Node.EventType.TOUCH_END, () => this.onClick_hammerBtn(), this);
+                // 确保子节点也在 UI_2D 图层
+                n.layer = this.node.layer;
+                labNode.layer = this.node.layer; iconNode.layer = this.node.layer;
+
+                // 绑定图标（优先路径，再兜底 UUID，再兜底 Texture）
+                let sf: SpriteFrame = null;
+                for (const p of pathFallbacks) {
+                    try { sf = await ResLoadHelper.loadAssetSync(`${p}/spriteFrame`, SpriteFrame) as SpriteFrame; } catch {}
+                    if (sf) break;
+                    try { sf = await ResLoadHelper.loadCommonAssetSync(p, SpriteFrame) as SpriteFrame; } catch {}
+                    if (sf) break;
+                }
+                if (!sf) {
+                    // UUID 方式兜底（可能受分包限制）
+                    try { sf = await ResLoadHelper.loadUuidAssetSync(uuid, SpriteFrame) as SpriteFrame; } catch {}
+                }
+                if (sf) {
+                    sp.spriteFrame = sf;
+                    // 有图标就隐藏文字
+                    labNode.active = false;
+                }
+            }
+            n.setPosition(0, offsetY);
+        };
+
+        await ensureToolButton(
+            'refreshBtn', '刷新', 60,
+            'b65b55f9-85a2-4b72-b899-3b105b5a6a62@f9941',
+            ['powerups/shuaxin', 'ui2/tools/shuaxin', 'ui2/refresh', 'tools/refresh', 'refresh']
+        );
+        await ensureToolButton(
+            'hammerBtn', '锤子', -60,
+            '00e2ebb8-6330-4257-9c77-fe9c45885418@f9941',
+            ['powerups/chuizi', 'ui2/tools/chuizi', 'ui2/hammer', 'tools/hammer', 'hammer']
+        );
+        this.bindDrawerAddButtons(drawer);
+        this.sanitizeMoreClickBindings(proPanel);
+    }
+
+    // 移除除了 setBtn/moreBtn 之外任何节点上错误绑定的 onClick_moreBtn（避免点击 tool1 打开抽屉）
+    private sanitizeMoreClickBindings(proPanel: Node) {
+        const isMoreNode = (n: Node) => n?.name === 'setBtn' || n?.name === 'moreBtn';
+        const stack: Node[] = [proPanel];
+        while (stack.length) {
+            const n = stack.pop(); if (!n) continue;
+            const btn = n.getComponent(Button);
+            if (btn && !isMoreNode(n) && Array.isArray((btn as any).clickEvents)) {
+                (btn as any).clickEvents = (btn as any).clickEvents.filter((ev: any) => ev?.handler !== 'onClick_moreBtn');
+            }
+            n.children.forEach(c => stack.push(c));
+        }
+    }
+
+    // 绑定抽屉内加号按钮（支持 addBtn 或 addBtn1；也支持位于 prompt 下的 addBtn）
+    private bindDrawerAddButtons(drawer: Node) {
+        const bindOne = (btnName: 'refreshBtn'|'hammerBtn') => {
+            const btn = drawer.getChildByName(btnName);
+            if (!btn) return;
+            const prompt = btn.getChildByName('prompt');
+            const addNode = btn.getChildByName('addBtn') || btn.getChildByName('addBtn1') || btn.getChildByName('addBtn5') || btn.getChildByName('addBtn6')
+                || prompt?.getChildByName('addBtn') || prompt?.getChildByName('addBtn1') || prompt?.getChildByName('addBtn5') || prompt?.getChildByName('addBtn6');
+            if (!addNode) return;
+            addNode.off(Node.EventType.TOUCH_END);
+            if (btnName === 'refreshBtn') addNode.on(Node.EventType.TOUCH_END, () => this.onClick_addRefreshBtn(), this);
+            if (btnName === 'hammerBtn') addNode.on(Node.EventType.TOUCH_END, () => this.onClick_addHammerBtn(), this);
+        };
+        bindOne('refreshBtn');
+        bindOne('hammerBtn');
+    }
+
+    /**
+     * 展开/收起“更多”抽屉
+     */
+    private onClick_moreBtn() {
+        if (this._drawerToggling) return;
+        this._drawerToggling = true;
+        // 兼容多位置：根节点、bottom 下、或 proppenal/proppenal-005 下
+        let drawer = this.node.getChildByName('toolDrawer')
+            || this.node.getChildByPath('bottom/toolDrawer')
+            || this.node.getChildByPath('bottom/proppenal/toolDrawer')
+            || this.node.getChildByPath('bottom/proppenal-005/toolDrawer')
+            || this.node.getChildByPath('bottom/proppenal/proppenal-005/toolDrawer');
+        if (!drawer) { console.warn('[onClick_moreBtn] toolDrawer missing'); return; }
+        if (!drawer.active) {
+            drawer.active = true;
+            // 简化动画：只做缩放，避免引擎版本差异（无 UIOpacity）
+            drawer.setScale(1, 0.6, 1);
+            tween(drawer)
+                .to(0.18, { scale: v3(1, 1, 1) }, { easing: 'backOut' })
+                .call(()=>{ this._drawerToggling = false; })
+                .start();
+            // 打开时仅更新一次数量（不做缩放动效）
+            try {
+                this.updateDrawerToolCounts();
+            } catch {}
+        } else {
+            // 收起并隐藏
+            tween(drawer)
+                .to(0.12, { scale: v3(1, 0.6, 1) })
+                .call(() => { if (drawer && drawer.isValid) drawer.active = false; this._drawerToggling = false; })
+                .start();
+        }
+    }
+
+    /**
+     * 在右上角放置设置悬浮按钮，点击打开设置
+     */
+    private setupFloatingSettingBtn() {
+        const root = this.node;
+        // 放在根节点，避免被 top 子节点遮挡；使用 Widget 对齐到右上角
+        let btn = root.getChildByName('settingFloatBtn');
+        if (!btn) {
+            btn = new Node('settingFloatBtn');
+            root.addChild(btn);
+            btn.layer = root.layer;
+            const ui = btn.addComponent(UITransform); ui.setContentSize(72, 72);
+            const sp = btn.addComponent(Sprite); sp.sizeMode = Sprite.SizeMode.CUSTOM;
+            const bt = btn.addComponent(Button); bt.transition = Button.Transition.SCALE; bt.zoomScale = 0.95;
+            const wg = btn.addComponent(Widget);
+            wg.isAlignTop = true; wg.top = 16;
+            wg.isAlignRight = true; wg.right = 16;
+            wg.updateAlignment();
+            btn.setSiblingIndex(99999);
+            btn.on(Node.EventType.TOUCH_END, () => this.onClick_setBtn(), this);
+
+            // 沿用底部 setBtn 的齿轮图标
+            const proPanel = this.viewList.get(PathMap.gameView.proPanel) || this.node.getChildByPath('bottom/proppenal');
+            try {
+                const bottomSet = proPanel?.getChildByName('setBtn');
+                const bottomSp = bottomSet?.getComponent(Sprite);
+                if (bottomSp?.spriteFrame) sp.spriteFrame = bottomSp.spriteFrame;
+            } catch {}
+            console.log('[floating-setting] created');
+        }
+    }
+
+    /**
+     * 终极兜底：强制创建抽屉与按钮，并为任意层级的 setBtn 绑定点击事件。
+     */
+    private forceSetupMoreUIHard() {
+        const root = this.node;
+        const findByNameDeep = (n: Node, name: string): Node[] => {
+            const out: Node[] = [];
+            const dfs = (x: Node) => { if (!x) return; if (x.name === name) out.push(x); x.children.forEach(dfs); };
+            dfs(n); return out;
+        };
+        // 1) 绑定 setBtn 点击（只绑定到自身，避免二次触发）
+        const allSetBtns = findByNameDeep(root, 'setBtn');
+        for (const sb of allSetBtns) {
+            const b = sb.getComponent(Button);
+            if (b) { try { (b as any).clickEvents = []; } catch {} }
+            sb.off(Node.EventType.TOUCH_END, this.onClick_moreBtn, this);
+            sb.on(Node.EventType.TOUCH_END, (evt: any)=>{ try{evt?.stopPropagation?.();}catch{} this.onClick_moreBtn(); }, this);
+        }
+        // 2) 若没有抽屉，则创建在根节点
+        let drawer = root.getChildByName('toolDrawer');
+        if (!drawer) {
+            drawer = new Node('toolDrawer');
+            root.addChild(drawer);
+            const ui = drawer.addComponent(UITransform); ui.setContentSize(160, 300);
+            const wg = drawer.addComponent(Widget); wg.isAlignBottom = true; wg.bottom = 145; wg.isAlignRight = true; wg.right = 12; wg.updateAlignment();
+            drawer.setSiblingIndex(9999);
+            const proPanel = this.viewList.get(PathMap.gameView.proPanel) || this.node.getChildByPath('bottom/proppenal');
+            const getBottomBgSpriteFrame = (): SpriteFrame | null => {
+                try {
+                    let bgNode = proPanel?.getChildByName('propbg #34932');
+                    if (!bgNode) {
+                        for (const ch of proPanel?.children || []) { if (/^propbg/i.test(ch.name)) { bgNode = ch; break; } }
+                    }
+                    const sp1 = bgNode?.getComponent(Sprite);
+                    if (sp1?.spriteFrame) return sp1.spriteFrame;
+                } catch {}
+                try {
+                    const sb = proPanel?.getChildByName('setBtn');
+                    const sp2 = sb?.getComponent(Sprite);
+                    if (sp2?.spriteFrame) return sp2.spriteFrame;
+                } catch {}
+                return null;
+            };
+            const commonBgSF = getBottomBgSpriteFrame();
+
+            const makeBtn = async (name: string, labelText: string, y: number, uuid: string, paths: string[]) => {
+                const n = new Node(name); drawer.addChild(n);
+                const ui2 = n.addComponent(UITransform); ui2.setContentSize(120,120);
+                const spBg = n.addComponent(Sprite); spBg.sizeMode = Sprite.SizeMode.CUSTOM; if (commonBgSF) { spBg.spriteFrame = commonBgSF; ui2.setContentSize(118,121); }
+                const bt = n.addComponent(Button); bt.transition = Button.Transition.SCALE; bt.zoomScale = 0.95;
+                const icon = new Node('icon'); n.addChild(icon);
+                const iconUI = icon.addComponent(UITransform); iconUI.setContentSize(78,78);
+                const sp = icon.addComponent(Sprite); sp.sizeMode = Sprite.SizeMode.CUSTOM;
+                const labNode = new Node('Label'); n.addChild(labNode);
+                labNode.addComponent(UITransform).setContentSize(120,28); labNode.setPosition(0,-70);
+                const lab = labNode.addComponent(Label); lab.string = labelText; lab.fontSize = 22;
+                n.setPosition(0, y);
+                if (name === 'refreshBtn') n.on(Node.EventType.TOUCH_END, () => this.onClick_refreshBtn(), this);
+                if (name === 'hammerBtn') n.on(Node.EventType.TOUCH_END, () => this.onClick_hammerBtn(), this);
+                let sf: SpriteFrame = null;
+                for (const p of paths) {
+                    try { sf = await ResLoadHelper.loadAssetSync(`${p}/spriteFrame`, SpriteFrame) as SpriteFrame; } catch {}
+                    if (sf) break;
+                    try { sf = await ResLoadHelper.loadCommonAssetSync(p, SpriteFrame) as SpriteFrame; } catch {}
+                    if (sf) break;
+                }
+                if (!sf) { try { sf = await ResLoadHelper.loadUuidAssetSync(uuid, SpriteFrame) as SpriteFrame; } catch {} }
+                if (sf) { sp.spriteFrame = sf; labNode.active = false; }
+            };
+            // 刷新/锤子
+            // 竖排：刷新在上、锤子在下
+            makeBtn('refreshBtn','刷新', 60,'b65b55f9-85a2-4b72-b899-3b105b5a6a62@f9941',['powerups/shuaxin','ui2/tools/shuaxin','ui2/refresh','tools/refresh','refresh']);
+            makeBtn('hammerBtn','锤子',-60,'00e2ebb8-6330-4257-9c77-fe9c45885418@f9941',['powerups/chuizi','ui2/tools/chuizi','ui2/hammer','tools/hammer','hammer']);
+            drawer.active = true; // 首次创建直接显示，方便你立刻看见
+        }
+    }
+    /**
+     * 在底栏动态创建刷新/锤子按钮，便于测试新功能，不修改 prefab
+     */
+    private ensureExtraToolButtons() {
+        console.log('[ensureExtraToolButtons] enter');
+        // 1) 找到底栏容器：优先 PathMap，找不到时回退 proppenal-005
+        let panel = this.viewList.get(PathMap.gameView.proPanel);
+        if (!panel || !panel.active) {
+            try {
+                const alt = this.node.getChildByPath('bottom/proppenal-005');
+                if (alt && alt.active) panel = alt;
+            } catch {}
+        }
+        // 再次兜底：在 bottom 下找名字含 proppenal 的且包含 tool1 的容器
+        if (!panel) {
+            const bottom = this.node.getChildByName('bottom');
+            if (bottom) {
+                for (const ch of bottom.children) {
+                    if (/proppenal/i.test(ch.name) && ch.getChildByName('tool1')) { panel = ch; break; }
+                }
+            }
+        }
+        if (!panel) { console.warn('[ensureExtraToolButtons] 未找到底栏容器'); return; }
+        console.log('[ensureExtraToolButtons] using panel:', panel?.name);
+        const makeBtn = (name: string, labelText: string, x: number) => {
+            let n = panel.getChildByName(name);
+            if (n) return n;
+            n = new Node(name);
+            panel.addChild(n);
+            const ui = n.addComponent(UITransform); ui.setContentSize(120, 120);
+            const sp = n.addComponent(Sprite); sp.color = new Color(230, 240, 255, 255);
+            const btn = n.addComponent(Button); btn.transition = Button.Transition.SCALE; btn.zoomScale = 0.95;
+            const labNode = new Node('Label'); n.addChild(labNode);
+            const labUI = labNode.addComponent(UITransform); labUI.setContentSize(120, 30);
+            labNode.setPosition(0, -70);
+            const lab = labNode.addComponent(Label); lab.string = labelText; lab.fontSize = 24; lab.color = new Color(60, 60, 60, 255);
+            n.setPosition(x, panel.position.y, 0);
+            if (name === 'refreshBtn') n.on(Node.EventType.TOUCH_END, () => this.onClick_refreshBtn(), this);
+            if (name === 'hammerBtn') n.on(Node.EventType.TOUCH_END, () => this.onClick_hammerBtn(), this);
+            (async () => {
+                const tryLoad = async (paths: string[]) => {
+                    for (const p of paths) {
+                        try { const sf = await ResLoadHelper.loadAssetSync(p + '/spriteFrame', SpriteFrame); if (sf) return sf; } catch {}
+                    }
+                    return null;
+                };
+                const cands = name === 'refreshBtn'
+                    ? ['ui2/tools/refresh', 'powerups/refresh', 'ui2/refresh', 'tools/refresh', 'refresh']
+                    : ['ui2/tools/hammer', 'powerups/hammer', 'ui2/hammer', 'tools/hammer', 'hammer'];
+                const sf = await tryLoad(cands);
+                if (sf) { const sp2 = n.getComponent(Sprite)!; sp2.spriteFrame = sf; sp2.color = new Color(255,255,255,255); labNode.active = false; }
+            })();
+            return n;
+        };
+        const tool1 = panel.getChildByName('tool1') || panel.getChildByName('toolBtn1') || panel.getChildByName('tool-001');
+        const tool4 = panel.getChildByName('tool4') || panel.getChildByName('toolBtn4') || panel.getChildByName('tool-004');
+        const baseX1 = tool1 ? tool1.position.x : -288;
+        const baseX4 = tool4 ? tool4.position.x : 288;
+        const step = (baseX4 - baseX1) / 3; // 四个的步进
+        makeBtn('refreshBtn', '刷新', baseX4 + step);
+        makeBtn('hammerBtn', '锤子', baseX4 + step * 2);
+        console.log('[ensureExtraToolButtons] done.');
+    }
+
     /** Replenish new blocks to fill gaps */
     async checkReplenishBlock() {
         return new Promise(async resolve => {
@@ -1831,6 +2451,11 @@ export class StarlightBoardView extends BaseViewCmpt {
     /** Add tool, ad slot */
     onClickAddButton(btnNode: Node) {
         App.audio.play('ui_touch_feedback');
+        // 临时调试：把 toolBtn3/4 映射为“锤子/刷新”，便于你直接测试
+        if (this.debugNewTools) {
+            if (btnNode.name === 'toolBtn3') { this.prepareHammerTool(); return; }
+            if (btnNode.name === 'toolBtn4') { this.useRefreshTool(); return; }
+        }
         let type: number = -1;
         switch (btnNode.name) {
             case "addBtn1":
@@ -1976,6 +2601,38 @@ export class StarlightBoardView extends BaseViewCmpt {
                 resolve(false);
             }
         });
+    }
+
+    /**
+     * 在底栏动态创建刷新/锤子按钮，便于测试新功能，不修改 prefab
+     */
+    private ensureExtraToolButtons() {
+        const panel = this.viewList.get(PathMap.gameView.proPanel);
+        if (!panel) return;
+        const makeBtn = (name: string, labelText: string, x: number) => {
+            let n = panel.getChildByName(name);
+            if (n) return n;
+            n = new Node(name);
+            panel.addChild(n);
+            const ui = n.addComponent(UITransform); ui.setContentSize(120, 120);
+            const sp = n.addComponent(Sprite); sp.color = new Color(230, 240, 255, 255);
+            const btn = n.addComponent(Button); btn.transition = Button.Transition.SCALE; btn.zoomScale = 0.95;
+            const labNode = new Node('Label'); n.addChild(labNode);
+            const labUI = labNode.addComponent(UITransform); labUI.setContentSize(120, 30);
+            labNode.setPosition(0, -70);
+            const lab = labNode.addComponent(Label); lab.string = labelText; lab.fontSize = 24; lab.color = new Color(60, 60, 60, 255);
+            n.setPosition(x, 0, 0);
+            if (name === 'refreshBtn') n.on(Node.EventType.TOUCH_END, () => this.onClick_refreshBtn(), this);
+            if (name === 'hammerBtn') n.on(Node.EventType.TOUCH_END, () => this.onClick_hammerBtn(), this);
+            return n;
+        };
+        const tool1 = panel.getChildByName('tool1');
+        const tool4 = panel.getChildByName('tool4');
+        const baseX1 = tool1 ? tool1.position.x : -288;
+        const baseX4 = tool4 ? tool4.position.x : 288;
+        const step = (baseX4 - baseX1) / 3;
+        makeBtn('refreshBtn', '刷新', baseX4 + step);
+        makeBtn('hammerBtn', '锤子', baseX4 + step * 2);
     }
 
     /**
@@ -2756,6 +3413,7 @@ export class StarlightBoardView extends BaseViewCmpt {
         super.onDestroy();
         this.clearAllHintTimers();
         this.stopHintAnimation();
+        App.event.off(EventName.Game.ToolCountRefresh, this.updateToolsInfo, this);
     }
     
     // 兼容旧的按钮绑定系统

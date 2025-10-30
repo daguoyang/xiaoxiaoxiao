@@ -1,6 +1,7 @@
 import { sys } from "cc";
 import { EventName } from "../definitions/eventName";
 import { App } from "../core/app";
+import { GlobalFuncHelper } from "../helpers/globalFuncHelper";
 import { WxMgr } from "./wxManager";
 import { WXAdConfig } from './adConfig';
 
@@ -12,6 +13,7 @@ export class Ads {
     private bannerId: string = WXAdConfig.bannerId;// banner广告id
     private videoId: string = WXAdConfig.rewardedVideoId;// 激励式视频广告id
     private interstitialId: string = WXAdConfig.interstitialId;// 插屏广告id
+    private _rewarding: boolean = false; // 防止并发显示/重复回调
     constructor() {
         this.init();
     }
@@ -167,11 +169,49 @@ export class Ads {
 
         // @ts-ignore
         let videoAdv = this.videoAdv;
+        if (this._rewarding) {
+            console.warn('激励视频广告正在显示，忽略重复请求');
+            onFail && onFail();
+            return;
+        }
+        this._rewarding = true;
         this._attachVideoHandlers(videoAdv, onSuccess, onFail);
 
         // 用户触发广告后，显示激励视频广告
         // @ts-ignore
         this._showWithRetry(videoAdv, onFail);
+    }
+
+    /** 显示视频广告获取刷新道具（新） */
+    showVideoAdsForRefresh(onSuccess?: () => void, onFail?: () => void) {
+        if (!this.isWX) {
+            console.log("非微信小游戏环境，模拟广告播放完成 - 刷新奖励");
+            setTimeout(() => {
+                GlobalFuncHelper.setRefreshTool(1);
+                onSuccess && onSuccess();
+            }, 500);
+            return;
+        }
+        this.showVideoAdsWithCallback(
+            () => { GlobalFuncHelper.setRefreshTool(1); App.event.emit(EventName.Game.ToolCountRefresh); onSuccess && onSuccess(); },
+            onFail
+        );
+    }
+
+    /** 显示视频广告获取锤子道具（新） */
+    showVideoAdsForHammer(onSuccess?: () => void, onFail?: () => void) {
+        if (!this.isWX) {
+            console.log("非微信小游戏环境，模拟广告播放完成 - 锤子奖励");
+            setTimeout(() => {
+                GlobalFuncHelper.setHammerTool(1);
+                onSuccess && onSuccess();
+            }, 500);
+            return;
+        }
+        this.showVideoAdsWithCallback(
+            () => { GlobalFuncHelper.setHammerTool(1); App.event.emit(EventName.Game.ToolCountRefresh); onSuccess && onSuccess(); },
+            onFail
+        );
     }
 
     // 显示插件广告
@@ -202,25 +242,30 @@ export class Ads {
 
     private _attachVideoHandlers(videoAdv: any, onSuccess?: () => void, onFail?: () => void) {
         if (!videoAdv) return;
+        // 先解绑旧的，避免多次重复回调
+        try { /* @ts-ignore */ videoAdv.offClose(); } catch {}
+        try { /* @ts-ignore */ videoAdv.offError(); } catch {}
         // @ts-ignore
         videoAdv.onError((err: any) => {
             try { console.error("激励视频广告错误:", JSON.stringify(err)); } catch (_) { console.error("激励视频广告错误:", err); }
             if (!this.videoId) {
                 console.warn('激励视频广告位未配置，请在 assets/script/wx/adConfig.ts 中填写 rewardedVideoId');
             }
+            this._rewarding = false;
             onFail && onFail();
         });
         // @ts-ignore
         videoAdv.onClose((res: any) => {
             if (!videoAdv) return;
             // @ts-ignore
-            videoAdv.offClose(); // 解除回调，避免第 N 次叠加奖励
+            try { videoAdv.offClose(); } catch {}
             console.log("广告关闭，结果:", res);
             const finished = (res && res.isEnded) || res === undefined;
-            if (finished) {
-                onSuccess && onSuccess();
-            } else {
-                onFail && onFail();
+            const cb = finished ? onSuccess : onFail;
+            // 防止重复回调造成重复加奖励
+            if (this._rewarding) {
+                this._rewarding = false;
+                cb && cb();
             }
         });
     }
@@ -234,10 +279,12 @@ export class Ads {
                 // @ts-ignore
                 .then(() => {
                     console.log("广告重新加载成功，再次显示");
+                    // @ts-ignore
                     return videoAdv.show();
                 })
                 .catch((retryErr: any) => {
                     console.error('激励视频广告显示失败，重试也失败:', retryErr);
+                    this._rewarding = false;
                     onFail && onFail();
                 })
         });

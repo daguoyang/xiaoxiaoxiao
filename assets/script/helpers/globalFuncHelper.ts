@@ -116,6 +116,18 @@ class Helper {
         if (k != null) DataStore.setData(k, String(next));
     }
 
+    // ===================== 新增：刷新与锤子道具 =====================
+    getRefreshTool() { return +DataStore.getData(DataKey.ToolRefresh, 0); }
+    setRefreshTool(delta: number) {
+        const next = Math.max(0, this.getRefreshTool() + delta);
+        DataStore.setData(DataKey.ToolRefresh, String(next));
+    }
+    getHammerTool() { return +DataStore.getData(DataKey.ToolHammer, 0); }
+    setHammerTool(delta: number) {
+        const next = Math.max(0, this.getHammerTool() + delta);
+        DataStore.setData(DataKey.ToolHammer, String(next));
+    }
+
     /** 显示失败界面 */
     showLoseView() {
         App.view.openView(ViewName.Single.eloseView);

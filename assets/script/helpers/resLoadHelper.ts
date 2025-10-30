@@ -105,6 +105,25 @@ class ResLoadHelperCompat {
         });
     }
 
+    /** 通过 UUID 加载资源（Creator 3.x） */
+    loadUuidAssetSync(uuid: string, type: typeof Asset) {
+        return new Promise((resolve: (ret: any) => void) => {
+            try {
+                assetManager.loadAny({ uuid, ext: '.asset' }, type, (err, asset) => {
+                    if (err) {
+                        PrintError(`loadUuidAssetSync 加载asset失败, uuid:${uuid}, err: ${err}`);
+                        resolve(null);
+                    } else {
+                        resolve(asset);
+                    }
+                });
+            } catch (e) {
+                PrintError(`loadUuidAssetSync 异常, uuid:${uuid}, err:${e}`);
+                resolve(null);
+            }
+        });
+    }
+
     /**
      * 异步加载资源
      * 统一封装远程图片到 SpriteFrame 的转换逻辑，减少重复代码。
