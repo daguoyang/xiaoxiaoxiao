@@ -125,21 +125,26 @@ export class AudioManager extends SingletonClass<AudioManager> {
     }
 
     private playClip(soundCfg: string, type: number, clip: AudioClip, isLoop: boolean, isInterrupt = false) {
-        // 背景音乐先保存下来
-        if (isLoop) this._setupBgm(clip);
-
-        // 音乐/音效开关
-        if (!this._allowPlay(type)) return;
+        // 先检查音乐/音效开关，避免不必要的操作
+        if (!this._allowPlay(type)) {
+            console.log(`[AudioManager] 音频已关闭，跳过播放: ${soundCfg}`);
+            return;
+        }
 
         PrintLog(`  播放声音 = ${soundCfg}`);
+
         if (isLoop) {
-            // 背景音乐：仅在未播放或切换曲目时触发
+            // 背景音乐处理
+            // 仅在未播放或切换曲目时才停止和重新播放
             if (this._bgAudio.clip !== clip || !this._bgAudio.playing) {
-                this._bgAudio.clip = clip;
+                console.log(`[AudioManager] 切换/启动背景音乐: ${soundCfg}`);
+                this._setupBgm(clip);
                 this._bgAudio.play();
+            } else {
+                console.log(`[AudioManager] 背景音乐已在播放，无需重复播放: ${soundCfg}`);
             }
         } else {
-            // 可选中断控制；与原行为保持等价（同一 AudioSource 会替换 clip 并播放）
+            // 音效处理
             if (isInterrupt && this._effectCtrlAudio.playing) this._effectCtrlAudio.stop();
             this._effectCtrlAudio.clip = clip;
             this._effectCtrlAudio.loop = false;
