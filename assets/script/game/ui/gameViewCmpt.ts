@@ -21,6 +21,7 @@ import { getChild, buildTypeSpriteName } from '../../definitions/nodeNames';
 import { rocketCmpt } from './item/rocketCmpt';
 import { SelfRotatingComponent } from '../../base/rotateSelf';
 import { SHARD_TINT_BY_TYPE, DEFAULT_ORANGE_COLOR } from '../../definitions/shardTintConfig';
+import { StepsRing } from '../../ui/StepsRing';
 const { ccclass, property } = _decorator;
 
 @ccclass('gameViewCmpt')
@@ -37,6 +38,7 @@ export class StarlightBoardView extends BaseViewCmpt {
     private target2: Node = null;
     private targetBg: Node = null;
     private lbStep: Node = null;
+    private stepsRing: StepsRing = null;
     private spPro: Node = null;
     private star: Node = null;
     private lbTool1: Node = null;
@@ -103,6 +105,14 @@ export class StarlightBoardView extends BaseViewCmpt {
         this.target1 = this.viewList.get(PathMap.gameView.target1);
         this.target2 = this.viewList.get(PathMap.gameView.target2);
         this.lbStep = this.viewList.get(PathMap.gameView.lbStep);
+        const stepsRingNode = this.viewList.get(PathMap.gameView.stepsRing);
+        console.log('[GameView] stepsRingNode found:', !!stepsRingNode, 'path:', PathMap.gameView.stepsRing);
+        if (stepsRingNode) {
+            this.stepsRing = stepsRingNode.getComponent(StepsRing);
+            console.log('[GameView] StepsRing component:', !!this.stepsRing);
+        } else {
+            console.warn('[GameView] stepsRing node not found! Check if it exists in prefab at path:', PathMap.gameView.stepsRing);
+        }
         this.spPro = this.viewList.get(PathMap.gameView.spPro);
         this.star = this.viewList.get(PathMap.gameView.star);
         this.lbTool1 = this.viewList.get(PathMap.gameView.lbTool(1));
@@ -257,6 +267,10 @@ export class StarlightBoardView extends BaseViewCmpt {
         // 🎯 恢复原始步数显示逻辑公式
         let steps = this.data.moveCount - 10 > 0 ? this.data.moveCount - 10 : this.data.moveCount;
         this.stepCount = steps;
+        // 初始化环形步数进度条
+        if (this.stepsRing) {
+            this.stepsRing.setup(steps);
+        }
         this.updateTargetCount();
         this.updateStep();
         this.updateScorePercent();
@@ -386,9 +400,16 @@ export class StarlightBoardView extends BaseViewCmpt {
             console.warn('游戏组件已销毁，跳过 updateStep');
             return;
         }
-        
+
         if (this.stepCount < 0) this.stepCount = 0;
         CocosHelper.updateLabelText(this.lbStep, this.stepCount);
+
+        // 更新环形步数进度条
+        if (this.stepsRing && this.data) {
+            const maxSteps = this.data.moveCount - 10 > 0 ? this.data.moveCount - 10 : this.data.moveCount;
+            const usedSteps = maxSteps - this.stepCount;
+            this.stepsRing.setUsed(usedSteps, true);
+        }
     }
     /** Check end game result */
     checkResult() {

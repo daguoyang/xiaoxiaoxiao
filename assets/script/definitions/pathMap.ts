@@ -59,6 +59,7 @@ export const PathMap = {
     target1: 'top/target1',
     target2: 'top/target2',
     lbStep: 'top/lbStep',
+    stepsRing: 'top/stepsRing',
     spPro: 'top/probg/spPro',
     probg: 'top/probg',
     stepsbg: 'top/stepsbg',
