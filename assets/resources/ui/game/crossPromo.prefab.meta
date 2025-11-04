@@ -1,0 +1,14 @@
+{
+  "ver": "1.1.50",
+  "importer": "prefab",
+  "imported": true,
+  "uuid": "95641ff4-bbe3-42e0-81a4-ee6c6ffecfd6",
+  "files": [
+    ".json"
+  ],
+  "subMetas": {},
+  "userData": {
+    "note": "decorated for similarity reduction",
+    "syncNodeName": "crossPromo"
+  }
+}

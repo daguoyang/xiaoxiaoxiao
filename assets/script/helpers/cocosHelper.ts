@@ -315,6 +315,12 @@ class Helper_OLD_BACKUP {
             return;
         }
 
+        // 如果已经有 spriteFrame，跳过异步加载，避免闪烁
+        if (sprite.spriteFrame) {
+            console.log('[CocosHelper] 头像已在 prefab 中设置，跳过异步加载');
+            return;
+        }
+
         let defaultLogo = '1';
         if (!logo) logo = defaultLogo;
         let url = `head/head${logo}`;

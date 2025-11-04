@@ -1483,13 +1483,13 @@
     "_dstBlendFactor": 4,
     "_color": {
       "__type__": "cc.Color",
-      "r": 188,
-      "g": 196,
-      "b": 213,
+      "r": 243,
+      "g": 237,
+      "b": 237,
       "a": 255
     },
     "_spriteFrame": {
-      "__uuid__": "4f090b9b-4892-42be-a393-895527dea92d@f9941",
+      "__uuid__": "8a035297-a875-4f81-bc24-e88359111746@f9941",
       "__expectedType__": "cc.SpriteFrame"
     },
     "_type": 0,
@@ -1992,7 +1992,7 @@
     "_lpos": {
       "__type__": "cc.Vec3",
       "x": -2.409,
-      "y": -269.908,
+      "y": -272.931,
       "z": 0
     },
     "_lrot": {
@@ -8977,9 +8977,9 @@
     "maxDisplaySegments": 24,
     "colorActive": {
       "__type__": "cc.Color",
-      "r": 57,
-      "g": 87,
-      "b": 243,
+      "r": 66,
+      "g": 170,
+      "b": 52,
       "a": 255
     },
     "colorSpent": {

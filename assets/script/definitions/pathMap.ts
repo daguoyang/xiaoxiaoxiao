@@ -26,6 +26,7 @@ export const PathMap = {
   loading: {
     lbPro: 'lbPro',
     spPro: 'spPro',
+    loadingRing: 'loadingRing',
   },
   tips: {
     label: pathJoin(T.n, T.lb),

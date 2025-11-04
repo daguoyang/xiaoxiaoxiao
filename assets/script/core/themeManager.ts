@@ -1,6 +1,7 @@
 import { Color, Label, Node } from 'cc';
 import { DataStore } from '../helpers/dataStore';
 import { PathMap } from '../definitions/pathMap';
+// no extra theme assets; keep minimal to avoid runtime side-effects
 
 type ThemeVariant = 'A' | 'B';
 
@@ -47,12 +48,21 @@ export class ThemeManager {
       console.warn('[ThemeManager] applyGlobalFonts error:', e);
     }
 
-    if (variant !== 'B') {
+    // 为确保“设置/关卡开始/结算”三类弹窗在不切换主题开关时也采用新配色，
+    // 这里对白名单视图强制启用主题规则（仅样式覆盖，不改业务）。
+    const ALWAYS_ON_VIEWS = new Set([
+      'ui2/inGameOptions',
+      'ui2/challengeView',
+      'ui2/resultBoard',
+    ]);
+
+    if (variant !== 'B' && !ALWAYS_ON_VIEWS.has(viewId)) {
       console.log(`[ThemeManager] Skipping (variant is not B)`);
-      return; // 默认 A：不做任何视觉改动
+      return; // 默认 A：不做任何视觉改动（白名单除外）
     }
 
     await this.ensureConfig();
+    // no HUD glass auto-create in rollback
     const rules = this._config?.views?.[viewId];
     console.log(`[ThemeManager] Found ${rules?.length || 0} rules for ${viewId}`);
 
@@ -143,6 +153,8 @@ export class ThemeManager {
       target.setScale(s.x * (r.scale[0] || 1), s.y * (r.scale[1] || 1), s.z);
     }
   }
+
+  // rollback: no ensureHudGlass helper
 
   private static async ensureConfig() {
     if (this._config) return;
@@ -248,27 +260,30 @@ export class ThemeManager {
           { path: PathMap.result.loseContinueBtn, scale: [1.02, 1.02] },
         ],
         'ui2/resultBoard': [
-          { path: PathMap.result.winBg, color: '#FFF8F0', opacity: 245 },
-          { path: `${PathMap.result.winBg}/dialoguebg`, color: '#FFFAF5' },
-          { path: `${PathMap.result.winBg}/lbWin`, color: '#FFD700' },
-          { path: `${PathMap.result.winBg}/line`, color: '#FFE8CC' },
+          // Paper-Note：卡片为米白纸质（paper），文字深绿（textPrimary）
+          { path: PathMap.result.winBg, color: '#FFF7ED', opacity: 245 },
+          { path: `${PathMap.result.winBg}/dialoguebg`, color: '#FFF7ED' },
+          { path: `${PathMap.result.winBg}/lbWin`, color: '#14532D' },
+          { path: `${PathMap.result.winBg}/line`, color: '#D6BFA3' },
           { path: PathMap.result.winCloseBtn, scale: [1.02, 1.02] },
-          { path: PathMap.result.winNextBtn, color: '#E8F4FF', scale: [1.03, 1.03] },
-          { path: `${PathMap.result.winNextBtn}/Label`, color: '#FFFAF0' },
+          // 主按钮（下一步）：用柔和绿填充近似 Primary 胶囊
+          { path: PathMap.result.winNextBtn, color: '#DCFCE7', scale: [1.03, 1.03] },
+          { path: `${PathMap.result.winNextBtn}/Label`, color: '#14532D' },
           { path: PathMap.result.star, scale: [1.05, 1.05] },
           { path: `${PathMap.result.star}/1`, pos: [-2, 1] },
           { path: `${PathMap.result.star}/2`, pos: [0, 2] },
           { path: `${PathMap.result.star}/3`, pos: [2, 1] },
           { path: PathMap.result.winTarget, opacity: 245 },
 
-          { path: PathMap.result.loseBg, color: '#F5F5FF', opacity: 240 },
-          { path: `${PathMap.result.loseBg}/dialoguebg`, color: '#F8F8FF' },
-          { path: `${PathMap.result.loseBg}/lbLose`, color: '#E8E8FF' },
-          { path: `${PathMap.result.loseBtnRoot}/continueBtn`, color: '#FFE8D6', scale: [1.02, 1.02] },
-          { path: `${PathMap.result.loseBtnRoot}/continueBtn/Label`, color: '#FFFAF0' },
+          // 失败场：同样低饱和米白纸质底，提示文字用次级灰
+          { path: PathMap.result.loseBg, color: '#FFF7ED', opacity: 240 },
+          { path: `${PathMap.result.loseBg}/dialoguebg`, color: '#FFF7ED' },
+          { path: `${PathMap.result.loseBg}/lbLose`, color: '#6B7280' },
+          { path: `${PathMap.result.loseBtnRoot}/continueBtn`, color: '#F1F5F9', scale: [1.02, 1.02] },
+          { path: `${PathMap.result.loseBtnRoot}/continueBtn/Label`, color: '#14532D' },
           { path: `${PathMap.result.loseBtnRoot}/continueBtn/coin0`, scale: [1.05, 1.05] },
-          { path: `${PathMap.result.loseBtnRoot}/shareBtn`, color: '#E8FFE8', scale: [1.02, 1.02] },
-          { path: `${PathMap.result.loseBtnRoot}/shareBtn/Label`, color: '#F0FFF0' },
+          { path: `${PathMap.result.loseBtnRoot}/shareBtn`, color: '#ECFDF5', scale: [1.02, 1.02] },
+          { path: `${PathMap.result.loseBtnRoot}/shareBtn/Label`, color: '#14532D' },
           { path: PathMap.result.loseCloseBtn, scale: [1.02, 1.02] },
         ],
         'ui/resultBoard': [
@@ -334,24 +349,29 @@ export class ThemeManager {
         ],
         // 新路径（与 ui/challengeView 规则一致）
         'ui2/challengeView': [
-          { path: PathMap.challenge.bgRoot, color: '#FFF8F5', opacity: 245 },
-          { path: PathMap.challenge.bgDialog, color: '#FFFAF5' },
-          { path: PathMap.challenge.bgFrame, color: '#FFE8CC' },
+          // 背景：米白纸质卡片
+          { path: PathMap.challenge.bgRoot, color: '#FFF7ED', opacity: 245 },
+          { path: PathMap.challenge.bgDialog, color: '#FFF7ED' },
+          // 外框：细描边色（stroke）
+          { path: PathMap.challenge.bgFrame, color: '#D6BFA3' },
 
-          { path: PathMap.challenge.toolBtn(1), color: '#FFE8D6', scale: [1.02, 1.02] },
-          { path: PathMap.challenge.toolPrompt(1), color: '#FFFAF0' },
-          { path: PathMap.challenge.toolBtn(2), color: '#E8F4FF', scale: [1.02, 1.02] },
-          { path: PathMap.challenge.toolPrompt(2), color: '#F0F8FF' },
-          { path: PathMap.challenge.toolBtn(3), color: '#FFF0E8', scale: [1.02, 1.02] },
-          { path: PathMap.challenge.toolPrompt(3), color: '#FFFAF0' },
+          // 道具卡：统一低饱和灰蓝（chipOffBg），提示文字为主色
+          { path: PathMap.challenge.toolBtn(1), color: '#F1F5F9', scale: [1.02, 1.02] },
+          { path: PathMap.challenge.toolPrompt(1), color: '#14532D' },
+          { path: PathMap.challenge.toolBtn(2), color: '#F1F5F9', scale: [1.02, 1.02] },
+          { path: PathMap.challenge.toolPrompt(2), color: '#14532D' },
+          { path: PathMap.challenge.toolBtn(3), color: '#F1F5F9', scale: [1.02, 1.02] },
+          { path: PathMap.challenge.toolPrompt(3), color: '#14532D' },
 
           { path: PathMap.challenge.closeBtn, scale: [1.02, 1.02] },
-          { path: PathMap.challenge.playBtn, color: '#E8FFE8', scale: [1.03, 1.03] },
-          { path: PathMap.challenge.playBtnLabel, color: '#F0FFF0' },
+          // 主按钮“出发/开始”：柔和绿
+          { path: PathMap.challenge.playBtn, color: '#DCFCE7', scale: [1.03, 1.03] },
+          { path: PathMap.challenge.playBtnLabel, color: '#14532D' },
 
-          { path: PathMap.challenge.title, color: '#FFD700' },
-          { path: PathMap.challenge.titleVar1, color: '#8B1616' },
-          { path: PathMap.challenge.titleVar2, color: '#8B1616' },
+          // 标题
+          { path: PathMap.challenge.title, color: '#14532D' },
+          { path: PathMap.challenge.titleVar1, color: '#14532D' },
+          { path: PathMap.challenge.titleVar2, color: '#14532D' },
 
           { path: PathMap.challenge.targetBox, opacity: 245 },
         ],
@@ -384,22 +404,32 @@ export class ThemeManager {
         ]
         ,
         'ui2/inGameOptions': [
-          { path: PathMap.inGameOptions.dialogBg, color: '#FFF8F5', opacity: 245 },
-          { path: PathMap.inGameOptions.cardRewardBg, color: '#FFFAF5' },
-          { path: PathMap.inGameOptions.title, color: '#FFD700' },
-          { path: PathMap.inGameOptions.homeBtn, color: '#E8F4FF', scale: [1.02, 1.02] },
-          { path: PathMap.inGameOptions.homeBtnLabel, color: '#F0F8FF' },
-          { path: PathMap.inGameOptions.replayBtn, color: '#FFE8D6', scale: [1.02, 1.02] },
-          { path: PathMap.inGameOptions.replayBtnLabel, color: '#FFFAF0' },
+          // 背景：米白纸质卡
+          { path: PathMap.inGameOptions.dialogBg, color: '#FFF7ED', opacity: 245 },
+          { path: PathMap.inGameOptions.cardRewardBg, color: '#FFF7ED' },
+
+          // 标题文本：深绿色主色
+          { path: PathMap.inGameOptions.title, color: '#14532D' },
+
+          // 底部按钮：
+          // Secondary（回到地图）以米白填充近似描边态；Primary（再来一次）用柔和绿填充
+          { path: PathMap.inGameOptions.homeBtn, color: '#FFF7ED', scale: [1.02, 1.02] },
+          { path: PathMap.inGameOptions.homeBtnLabel, color: '#14532D' },
+          { path: PathMap.inGameOptions.replayBtn, color: '#DCFCE7', scale: [1.02, 1.02] },
+          { path: PathMap.inGameOptions.replayBtnLabel, color: '#14532D' },
           { path: PathMap.inGameOptions.closeBtn, scale: [1.02, 1.02] },
+
+          // Chip 开关：ON 绿色淡底，OFF 灰蓝淡底
           { path: PathMap.inGameOptions.btnMusic, scale: [1.02, 1.02] },
-          { path: PathMap.inGameOptions.btnMusicOn, color: '#E8FFE8' },
-          { path: PathMap.inGameOptions.btnMusicOff, opacity: 240 },
+          { path: PathMap.inGameOptions.btnMusicOn, color: '#ECFDF5' },
+          { path: PathMap.inGameOptions.btnMusicOff, color: '#F1F5F9' },
           { path: PathMap.inGameOptions.btnSound, scale: [1.02, 1.02] },
-          { path: PathMap.inGameOptions.btnSoundOn, color: '#E8FFE8' },
-          { path: PathMap.inGameOptions.btnSoundOff, opacity: 240 },
-          { path: PathMap.inGameOptions.itemUnderpin, color: '#FFF5E8' },
-          { path: PathMap.inGameOptions.heartLabel, color: '#444444' },
+          { path: PathMap.inGameOptions.btnSoundOn, color: '#ECFDF5' },
+          { path: PathMap.inGameOptions.btnSoundOff, color: '#F1F5F9' },
+
+          // 体力信息文字
+          { path: PathMap.inGameOptions.itemUnderpin, color: '#FFF7ED' },
+          { path: PathMap.inGameOptions.heartLabel, color: '#14532D' },
         ]
       }
     };

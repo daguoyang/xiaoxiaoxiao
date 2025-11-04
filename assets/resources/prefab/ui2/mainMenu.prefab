@@ -10045,7 +10045,7 @@
         "__id__": 452
       }
     ],
-    "_active": false,
+    "_active": true,
     "_components": [
       {
         "__id__": 570
@@ -10411,12 +10411,12 @@
     "_isUnderline": false,
     "_underlineHeight": 2,
     "_cacheMode": 0,
-    "_enableOutline": false,
+    "_enableOutline": true,
     "_outlineColor": {
       "__type__": "cc.Color",
-      "r": 247,
-      "g": 64,
-      "b": 64,
+      "r": 206,
+      "g": 129,
+      "b": 104,
       "a": 255
     },
     "_outlineWidth": 2,
@@ -12231,7 +12231,7 @@
     "_isUnderline": false,
     "_underlineHeight": 2,
     "_cacheMode": 0,
-    "_enableOutline": false,
+    "_enableOutline": true,
     "_outlineColor": {
       "__type__": "cc.Color",
       "r": 209,
@@ -19512,7 +19512,7 @@
         "__id__": 1011
       }
     ],
-    "_active": true,
+    "_active": false,
     "_components": [
       {
         "__id__": 1209
@@ -19825,7 +19825,7 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 137.29998779296875,
+      "width": 153.94998168945312,
       "height": 79.6
     },
     "_anchorPoint": {
@@ -19861,7 +19861,7 @@
       "b": 255,
       "a": 255
     },
-    "_string": "设  置",
+    "_string": "设   置",
     "_horizontalAlign": 1,
     "_verticalAlign": 1,
     "_actualFontSize": 50,
@@ -19878,12 +19878,12 @@
     "_isUnderline": false,
     "_underlineHeight": 2,
     "_cacheMode": 1,
-    "_enableOutline": true,
+    "_enableOutline": false,
     "_outlineColor": {
       "__type__": "cc.Color",
-      "r": 247,
-      "g": 64,
-      "b": 64,
+      "r": 206,
+      "g": 129,
+      "b": 104,
       "a": 255
     },
     "_outlineWidth": 2,
@@ -20655,7 +20655,7 @@
         "__id__": 900
       }
     ],
-    "_active": true,
+    "_active": false,
     "_components": [
       {
         "__id__": 906
@@ -21269,7 +21269,7 @@
         "__id__": 926
       }
     ],
-    "_active": true,
+    "_active": false,
     "_components": [
       {
         "__id__": 932
@@ -21880,7 +21880,7 @@
     "_isUnderline": false,
     "_underlineHeight": 2,
     "_cacheMode": 1,
-    "_enableOutline": true,
+    "_enableOutline": false,
     "_outlineColor": {
       "__type__": "cc.Color",
       "r": 31,
@@ -21963,7 +21963,7 @@
     },
     "_lpos": {
       "__type__": "cc.Vec3",
-      "x": 8.57,
+      "x": 1.442,
       "y": -72.235,
       "z": 0
     },
@@ -22004,7 +22004,7 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 700,
+      "width": 710,
       "height": 540
     },
     "_anchorPoint": {

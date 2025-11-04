@@ -49,13 +49,13 @@
         "borderLeft": 0,
         "borderRight": 0,
         "borderTop": 0,
-        "height": 218,
+        "height": 219,
         "imageUuidOrDatabaseUri": "df241bf9-30e1-451c-9a52-73ce2c346b65@6c48a",
         "isUuid": true,
         "meshType": 0,
         "note": "decorated for similarity reduction",
-        "offsetX": -0.5,
-        "offsetY": -0.5,
+        "offsetX": 0,
+        "offsetY": 0,
         "packable": true,
         "pivotX": 0.5,
         "pivotY": 0.5,
@@ -66,7 +66,7 @@
         "trimThreshold": 1,
         "trimType": "auto",
         "trimX": 0,
-        "trimY": 1,
+        "trimY": 0,
         "vertices": {
           "indexes": [
             0,
@@ -77,51 +77,51 @@
             3
           ],
           "maxPos": [
-            110,
-            109,
+            110.5,
+            109.5,
             0
           ],
           "minPos": [
-            -110,
-            -109,
+            -110.5,
+            -109.5,
             0
           ],
           "nuv": [
             0,
             0,
-            0.995475113122172,
+            1,
             0,
             0,
-            0.9954337899543378,
-            0.995475113122172,
-            0.9954337899543378
+            1,
+            1,
+            1
           ],
           "rawPosition": [
-            -110,
-            -109,
+            -110.5,
+            -109.5,
             0,
-            110,
-            -109,
+            110.5,
+            -109.5,
             0,
-            -110,
-            109,
+            -110.5,
+            109.5,
             0,
-            110,
-            109,
+            110.5,
+            109.5,
             0
           ],
           "uv": [
             0,
-            218,
-            220,
-            218,
+            219,
+            221,
+            219,
             0,
             0,
-            220,
+            221,
             0
           ]
         },
-        "width": 220
+        "width": 221
       },
       "uuid": "df241bf9-30e1-451c-9a52-73ce2c346b65@f9941",
       "ver": "1.0.12"

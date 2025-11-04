@@ -34,10 +34,13 @@
       },
       {
         "__id__": 369
+      },
+      {
+        "__id__": 371
       }
     ],
     "_prefab": {
-      "__id__": 371
+      "__id__": 373
     },
     "_lpos": {
       "__type__": "cc.Vec3",
@@ -323,7 +326,7 @@
     "_contentSize": {
       "__type__": "cc.Size",
       "width": 550,
-      "height": 521.99
+      "height": 501.99
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -355,13 +358,13 @@
     "_dstBlendFactor": 4,
     "_color": {
       "__type__": "cc.Color",
-      "r": 255,
-      "g": 255,
-      "b": 255,
+      "r": 237,
+      "g": 245,
+      "b": 240,
       "a": 255
     },
     "_spriteFrame": {
-      "__uuid__": "ff25d8a1-32cd-450e-bf5e-86f209ace5d6@f9941",
+      "__uuid__": "53c091ae-1590-438b-bb94-1662094b0ba4@f9941",
       "__expectedType__": "cc.SpriteFrame"
     },
     "_type": 1,
@@ -503,7 +506,7 @@
       "a": 255
     },
     "_spriteFrame": {
-      "__uuid__": "514a7625-c464-4c63-9241-416921ba836b@f9941",
+      "__uuid__": "86b7c4e9-54c9-4ed6-b262-d567e1eb49d3@f9941",
       "__expectedType__": "cc.SpriteFrame"
     },
     "_type": 1,
@@ -716,7 +719,7 @@
       "a": 255
     },
     "_spriteFrame": {
-      "__uuid__": "f6c5adc5-d649-4d50-bc14-fcda0253e46c@f9941",
+      "__uuid__": "77ff871d-6602-460e-a704-93f10c5830ed@f9941",
       "__expectedType__": "cc.SpriteFrame"
     },
     "_type": 0,
@@ -1814,7 +1817,7 @@
       "a": 255
     },
     "_spriteFrame": {
-      "__uuid__": "f6c5adc5-d649-4d50-bc14-fcda0253e46c@f9941",
+      "__uuid__": "d2222222-2222-4222-8222-22222222b002@f9941",
       "__expectedType__": "cc.SpriteFrame"
     },
     "_type": 0,
@@ -2912,7 +2915,7 @@
       "a": 255
     },
     "_spriteFrame": {
-      "__uuid__": "f6c5adc5-d649-4d50-bc14-fcda0253e46c@f9941",
+      "__uuid__": "d2222222-2222-4222-8222-22222222b002@f9941",
       "__expectedType__": "cc.SpriteFrame"
     },
     "_type": 0,
@@ -3887,7 +3890,7 @@
       "a": 255
     },
     "_spriteFrame": {
-      "__uuid__": "92f49a7d-49d8-4e8a-8688-619555eae3e4@f9941",
+      "__uuid__": "7113a563-22a7-49c7-865d-36110ed32cf4@f9941",
       "__expectedType__": "cc.SpriteFrame"
     },
     "_type": 1,
@@ -4090,7 +4093,7 @@
     },
     "_type": 0,
     "_fillType": 0,
-    "_sizeMode": 1,
+    "_sizeMode": 0,
     "_fillCenter": {
       "__type__": "cc.Vec2",
       "x": 0,
@@ -4351,8 +4354,8 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 104,
-      "height": 67
+      "width": 100,
+      "height": 63
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -4406,15 +4409,15 @@
     "_isUnderline": false,
     "_underlineHeight": 2,
     "_cacheMode": 1,
-    "_enableOutline": true,
+    "_enableOutline": false,
     "_outlineColor": {
       "__type__": "cc.Color",
-      "r": 94,
-      "g": 168,
-      "b": 44,
+      "r": 20,
+      "g": 83,
+      "b": 45,
       "a": 255
     },
-    "_outlineWidth": 2,
+    "_outlineWidth": 0,
     "_enableShadow": false,
     "_shadowColor": {
       "__type__": "cc.Color",
@@ -4445,7 +4448,7 @@
     "node": {
       "__id__": 167
     },
-    "_enabled": true,
+    "_enabled": false,
     "__prefab": {
       "__id__": 173
     },
@@ -4484,7 +4487,7 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 250,
+      "width": 180,
       "height": 114
     },
     "_anchorPoint": {
@@ -4523,7 +4526,7 @@
       "a": 255
     },
     "_spriteFrame": {
-      "__uuid__": "384a18af-1010-4a44-be94-9c769f842093@f9941",
+      "__uuid__": "65f8d881-dcc4-446c-b5ea-085ebb2aa585@f9941",
       "__expectedType__": "cc.SpriteFrame"
     },
     "_type": 1,
@@ -6864,7 +6867,7 @@
     "_lpos": {
       "__type__": "cc.Vec3",
       "x": 0,
-      "y": 0,
+      "y": 2.433,
       "z": 0
     },
     "_lrot": {
@@ -7089,7 +7092,7 @@
       "__id__": 331
     },
     "_children": [],
-    "_active": true,
+    "_active": false,
     "_components": [
       {
         "__id__": 341
@@ -7107,7 +7110,7 @@
     "_lpos": {
       "__type__": "cc.Vec3",
       "x": 0,
-      "y": 180.55,
+      "y": 168.402,
       "z": 0
     },
     "_lrot": {
@@ -7375,7 +7378,7 @@
       "b": 22,
       "a": 255
     },
-    "_string": "道具选择",
+    "_string": "选择道具",
     "_horizontalAlign": 1,
     "_verticalAlign": 1,
     "_actualFontSize": 30,
@@ -7678,6 +7681,30 @@
   {
     "__type__": "cc.CompPrefabInfo",
     "fileId": "fdsFc7iotIx4+ik/FvWEqn"
+  },
+  {
+    "__type__": "aa223Xf58JGnbWqEGnX42Jv",
+    "_name": "",
+    "_objFlags": 0,
+    "__editorExtras__": {},
+    "node": {
+      "__id__": 1
+    },
+    "_enabled": false,
+    "__prefab": {
+      "__id__": 372
+    },
+    "autoApply": true,
+    "applyBackgrounds": true,
+    "applyButtons": true,
+    "applyTexts": true,
+    "addAnimation": true,
+    "verbose": true,
+    "_id": ""
+  },
+  {
+    "__type__": "cc.CompPrefabInfo",
+    "fileId": "5c6q5S/3ZOd6g24OKUfc58"
   },
   {
     "__type__": "cc.PrefabInfo",

@@ -1,0 +1,14 @@
+{
+  "ver": "1.1.50",
+  "importer": "prefab",
+  "imported": true,
+  "uuid": "40556e63-b8e4-4783-a72f-f4e0bdcedd0c",
+  "files": [
+    ".json"
+  ],
+  "subMetas": {},
+  "userData": {
+    "note": "decorated for similarity reduction",
+    "syncNodeName": "inGameOptions"
+  }
+}
