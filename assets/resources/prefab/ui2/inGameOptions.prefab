@@ -826,8 +826,8 @@
     },
     "_lscale": {
       "__type__": "cc.Vec3",
-      "x": 1.1716593810022657,
-      "y": 1.1716593810022657,
+      "x": 1.195092568622311,
+      "y": 1.195092568622311,
       "z": 1
     },
     "_mobility": 0,
@@ -1374,7 +1374,9 @@
     "_disabledSprite": null,
     "_duration": 0.1,
     "_zoomScale": 0.95,
-    "_target": null,
+    "_target": {
+      "__id__": 30
+    },
     "_id": ""
   },
   {
@@ -1390,8 +1392,6 @@
       "__id__": 0
     },
     "fileId": "e47rzq8HlHpIo+SDSfM1eZ",
-    "instance": null,
-    "targetOverrides": null,
     "nestedPrefabInstanceRoots": null
   },
   {
@@ -1440,8 +1440,8 @@
     },
     "_lscale": {
       "__type__": "cc.Vec3",
-      "x": 1.1716593810022657,
-      "y": 1.1716593810022657,
+      "x": 1.195092568622311,
+      "y": 1.195092568622311,
       "z": 1
     },
     "_mobility": 0,
@@ -2048,8 +2048,8 @@
     },
     "_lscale": {
       "__type__": "cc.Vec3",
-      "x": 1.1716593810022657,
-      "y": 1.1716593810022657,
+      "x": 1.195092568622311,
+      "y": 1.195092568622311,
       "z": 1
     },
     "_mobility": 0,
@@ -2793,7 +2793,7 @@
     },
     "_lpos": {
       "__type__": "cc.Vec3",
-      "x": -128.876,
+      "x": -127.765,
       "y": 0,
       "z": 0
     },
@@ -2806,8 +2806,8 @@
     },
     "_lscale": {
       "__type__": "cc.Vec3",
-      "x": 1.1716593810022657,
-      "y": 1.1716593810022657,
+      "x": 1.195092568622311,
+      "y": 1.195092568622311,
       "z": 1
     },
     "_mobility": 0,
@@ -2996,8 +2996,6 @@
       "__id__": 0
     },
     "fileId": "53/serVGZHsZKYF0BmPDLI",
-    "instance": null,
-    "targetOverrides": null,
     "nestedPrefabInstanceRoots": null
   },
   {
@@ -3140,8 +3138,6 @@
       "__id__": 0
     },
     "fileId": "04s599Y+xCjrB2iLZ7PaF1",
-    "instance": null,
-    "targetOverrides": null,
     "nestedPrefabInstanceRoots": null
   },
   {
@@ -3174,8 +3170,8 @@
     },
     "_lpos": {
       "__type__": "cc.Vec3",
-      "x": 145.431,
-      "y": 6.125,
+      "x": 134.545,
+      "y": -0.799,
       "z": 0
     },
     "_lrot": {
@@ -3187,8 +3183,8 @@
     },
     "_lscale": {
       "__type__": "cc.Vec3",
-      "x": 1.1716593810022657,
-      "y": 1.1716593810022657,
+      "x": 1.195092568622311,
+      "y": 1.195092568622311,
       "z": 1
     },
     "_mobility": 0,
