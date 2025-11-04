@@ -48,7 +48,7 @@
         "borderLeft": 0,
         "borderRight": 0,
         "borderTop": 0,
-        "height": 1031,
+        "height": 618,
         "imageUuidOrDatabaseUri": "62800665-9265-49ad-81c3-9db595606e8e@6c48a",
         "isUuid": true,
         "meshType": 0,
@@ -58,8 +58,8 @@
         "pivotX": 0.5,
         "pivotY": 0.5,
         "pixelsToUnit": 100,
-        "rawHeight": 1031,
-        "rawWidth": 696,
+        "rawHeight": 618,
+        "rawWidth": 417,
         "rotated": false,
         "trimThreshold": 1,
         "trimType": "auto",
@@ -75,13 +75,13 @@
             3
           ],
           "maxPos": [
-            348,
-            515.5,
+            208.5,
+            309,
             0
           ],
           "minPos": [
-            -348,
-            -515.5,
+            -208.5,
+            -309,
             0
           ],
           "nuv": [
@@ -95,31 +95,31 @@
             1
           ],
           "rawPosition": [
-            -348,
-            -515.5,
+            -208.5,
+            -309,
             0,
-            348,
-            -515.5,
+            208.5,
+            -309,
             0,
-            -348,
-            515.5,
+            -208.5,
+            309,
             0,
-            348,
-            515.5,
+            208.5,
+            309,
             0
           ],
           "uv": [
             0,
-            1031,
-            696,
-            1031,
+            618,
+            417,
+            618,
             0,
             0,
-            696,
+            417,
             0
           ]
         },
-        "width": 696
+        "width": 417
       },
       "uuid": "62800665-9265-49ad-81c3-9db595606e8e@f9941",
       "ver": "1.0.12"

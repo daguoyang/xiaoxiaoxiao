@@ -88,6 +88,10 @@ export class StarlightBoardView extends BaseViewCmpt {
 
     // 仅用于记录每个类型（type）是否已输出过一次日志，方便定位胡萝卜的 type
     private _loggedTypes = new Set<number>();
+
+    // Sky-Shuffle 动画标志
+    private isAnimating: boolean = false;
+
     onLoad() {
         for (let i = 1; i < 5; i++) {
             this[`onAddTool${i}`] = this.onClickAddButton.bind(this);
@@ -2698,46 +2702,40 @@ export class StarlightBoardView extends BaseViewCmpt {
      */
     async shuffleBoard() {
         console.log("开始洗牌...");
-        
-        // 收集所有非特效元素的类型
-        let elementTypes = [];
+
+        // 1. 收集所有非特效元素的类型和位置
+        let elementData = [];
         for (let h = 0; h < this.H; h++) {
             for (let v = 0; v < this.V; v++) {
                 if (this.blockArr[h][v]) {
                     let grid = this.blockArr[h][v].getComponent(gridCmpt);
                     if (grid && !this.isBomb(grid)) {
-                        elementTypes.push(grid.type);
+                        elementData.push({ h, v, type: grid.type });
                     }
                 }
             }
         }
-        
-        console.log(`收集到${elementTypes.length}个普通元素进行洗牌`);
-        
-        // Fisher-Yates洗牌算法
-        for (let i = elementTypes.length - 1; i > 0; i--) {
+
+        console.log(`收集到${elementData.length}个普通元素进行洗牌`);
+
+        // 2. 提取类型并洗牌
+        let types = elementData.map(item => item.type);
+        for (let i = types.length - 1; i > 0; i--) {
             let j = Math.floor(Math.random() * (i + 1));
-            [elementTypes[i], elementTypes[j]] = [elementTypes[j], elementTypes[i]];
+            [types[i], types[j]] = [types[j], types[i]];
         }
-        
-        // 洗牌特效动画
-        await this.playShuffleAnimation();
-        
-        // 重新分配类型到棋盘
-        let typeIndex = 0;
-        for (let h = 0; h < this.H; h++) {
-            for (let v = 0; v < this.V; v++) {
-                if (this.blockArr[h][v]) {
-                    let grid = this.blockArr[h][v].getComponent(gridCmpt);
-                    if (grid && !this.isBomb(grid)) {
-                        grid.setType(elementTypes[typeIndex]);
-                        typeIndex++;
-                    }
-                }
-            }
-        }
-        
-        console.log("洗牌完成，重新分配了", typeIndex, "个元素");
+
+        // 3. 构建洗牌映射表（每个位置的新类型）
+        const shuffleMap = new Map<string, number>();
+        elementData.forEach((item, index) => {
+            const key = `${item.h}_${item.v}`;
+            shuffleMap.set(key, types[index]);
+        });
+
+        // 4. 播放 Sky-Shuffle 动画（在悬停时改变类型）
+        await this.playSkyShuffleAnimation(shuffleMap);
+
+        console.log("洗牌完成，重新分配了", elementData.length, "个元素");
     }
 
     /**
@@ -2808,6 +2806,218 @@ export class StarlightBoardView extends BaseViewCmpt {
             // 播放洗牌音效
             App.audio.play('banner_dismiss_audio');
         });
+    }
+
+    /**
+     * Sky-Shuffle 全盘飞散重排动画
+     * 5阶段动画: Lift → Scatter → Hover → Drop → Land
+     * @param shuffleMap 洗牌映射表，key: "h_v", value: 新类型
+     */
+    async playSkyShuffleAnimation(shuffleMap: Map<string, number>): Promise<void> {
+        console.log("🎬 开始 Sky-Shuffle 动画");
+
+        return new Promise(resolve => {
+            // 禁用交互
+            this.isAnimating = true;
+
+            // 生成随机序列（连珠落地节奏）
+            const sequence = this.generateShuffleSequence();
+
+            let animationCount = 0;
+            const totalAnimations = sequence.length;
+
+            // 并发启动所有棋子动画
+            sequence.forEach((index, i) => {
+                const h = Math.floor(index / this.V);
+                const v = index % this.V;
+
+                if (this.blockArr[h][v]) {
+                    const grid = this.blockArr[h][v].getComponent(gridCmpt);
+                    if (grid && !this.isBomb(grid)) {
+                        // 获取这个位置的新类型
+                        const key = `${h}_${v}`;
+                        const newType = shuffleMap.get(key);
+
+                        // 每个棋子延迟 18ms 启动
+                        this.scheduleOnce(() => {
+                            this.animateOnePiece(h, v, newType).then(() => {
+                                animationCount++;
+                                if (animationCount >= totalAnimations) {
+                                    this.isAnimating = false;
+                                    console.log("🎬 Sky-Shuffle 动画完成");
+                                    resolve();
+                                }
+                            });
+                        }, i * 0.018);
+                    } else {
+                        animationCount++;
+                    }
+                } else {
+                    animationCount++;
+                }
+            });
+
+            // 如果没有需要动画的元素，直接完成
+            if (totalAnimations === 0) {
+                this.isAnimating = false;
+                resolve();
+            }
+
+            // 播放音效
+            App.audio.play('banner_dismiss_audio');
+        });
+    }
+
+    /**
+     * 生成洗牌序列（Fisher-Yates 随机打乱）
+     */
+    private generateShuffleSequence(): number[] {
+        const indices: number[] = [];
+
+        // 收集所有有效索引
+        for (let h = 0; h < this.H; h++) {
+            for (let v = 0; v < this.V; v++) {
+                if (this.blockArr[h][v]) {
+                    const grid = this.blockArr[h][v].getComponent(gridCmpt);
+                    if (grid && !this.isBomb(grid)) {
+                        indices.push(h * this.V + v);
+                    }
+                }
+            }
+        }
+
+        // Fisher-Yates 洗牌
+        for (let i = indices.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [indices[i], indices[j]] = [indices[j], indices[i]];
+        }
+
+        return indices;
+    }
+
+    /**
+     * 单个棋子的 5 阶段动画
+     * @param h 行索引
+     * @param v 列索引
+     * @param newType 新的棋子类型（在悬停阶段会切换到这个类型）
+     */
+    private async animateOnePiece(h: number, v: number, newType: number): Promise<void> {
+        return new Promise(resolve => {
+            const node = this.blockArr[h][v];
+            const grid = node.getComponent(gridCmpt);
+            const originalPos = this.blockPosArr[h][v].clone();
+            const random = () => Math.random();
+
+            // 随机参数
+            const liftHeight = 12 + random() * 4;
+            const scatterDuration = 0.18 + random() * 0.04;
+            const hoverDuration = 0.06 + random() * 0.02;
+            const dropDuration = 0.14 + random() * 0.04;
+
+            // 计算贝塞尔曲线路径中间点（飞散路径）
+            const midX = originalPos.x + (random() - 0.5) * 16;
+            const midY = originalPos.y + 22 + random() * 12;
+            const hoverHeight = 4;
+
+            // 用两段动画模拟贝塞尔曲线：先上升弧线，再下降弧线
+            const scatterDuration1 = scatterDuration * 0.5;
+            const scatterDuration2 = scatterDuration * 0.5;
+
+            tween(node)
+                // 阶段1: Lift (抬起) 80ms
+                .to(0.08, {
+                    position: v3(originalPos.x, originalPos.y + liftHeight, 0),
+                    scale: v3(1.06, 1.06, 1),
+                    angle: (random() - 0.5) * 12
+                }, { easing: 'quadOut' })
+
+                // 阶段2a: Scatter 上升段（飞散到最高点）
+                .to(scatterDuration1, {
+                    position: v3(midX, midY, 0),
+                    scale: v3(0.98, 0.98, 1),
+                    angle: (random() - 0.5) * 18
+                }, { easing: 'quadOut' })
+
+                // 阶段2b: Scatter 下降段（从最高点落向悬停点）
+                .to(scatterDuration2, {
+                    position: v3(originalPos.x, originalPos.y + hoverHeight, 0),
+                    scale: v3(0.96, 0.96, 1),
+                    angle: (random() - 0.5) * 24
+                }, { easing: 'quadIn' })
+
+                // 🔄 关键：在悬停前改变类型，这样视觉上"换脸"了
+                .call(() => {
+                    if (grid && newType !== undefined) {
+                        grid.setType(newType);
+                        console.log(`🔄 棋子 [${h},${v}] 在空中变身为类型 ${newType}`);
+                    }
+                })
+
+                // 阶段3: Hover (悬停) 60-80ms
+                .to(hoverDuration, {
+                    position: v3(originalPos.x, originalPos.y + hoverHeight, 0),
+                    scale: v3(1.0, 1.0, 1)
+                }, { easing: 'sineInOut' })
+
+                // 阶段4: Drop (下落) 140-180ms
+                .to(dropDuration, {
+                    position: originalPos,
+                    angle: 0
+                }, { easing: 'quartIn' })
+
+                // 阶段5: Land (落地挤压) 90ms
+                .to(0.045, {
+                    scale: v3(1.06, 0.92, 1)
+                })
+                .to(0.045, {
+                    scale: v3(1.0, 1.0, 1)
+                }, { easing: 'backOut' })
+
+                // 完成回调
+                .call(() => {
+                    // 生成尘粒效果（简化版，后续可优化）
+                    this.spawnDustParticles(originalPos);
+                    resolve();
+                })
+                .start();
+        });
+    }
+
+    /**
+     * 生成落地尘粒效果（简化版）
+     */
+    private spawnDustParticles(position: Vec3) {
+        const particleCount = 8 + Math.floor(Math.random() * 5); // 8-12个
+
+        for (let i = 0; i < particleCount; i++) {
+            // 创建简单的粒子节点
+            const particle = new Node('dust_particle');
+            const sprite = particle.addComponent(Sprite);
+
+            // 使用简单的白色方块作为粒子（可后续替换为专门的粒子图片）
+            sprite.color = new Color(255, 255, 255, 180);
+            particle.setScale(0.3, 0.3, 1);
+            particle.setPosition(position);
+
+            this.node.addChild(particle);
+
+            // 随机方向飞散
+            const angle = Math.random() * Math.PI * 2;
+            const speed = 30 + Math.random() * 20;
+            const targetX = position.x + Math.cos(angle) * speed;
+            const targetY = position.y + Math.sin(angle) * speed;
+
+            tween(particle)
+                .to(0.18, {
+                    position: v3(targetX, targetY, 0),
+                    scale: v3(0, 0, 1)
+                }, { easing: 'quadOut' })
+                .call(() => {
+                    particle.removeFromParent();
+                    particle.destroy();
+                })
+                .start();
+        }
     }
 
     /**

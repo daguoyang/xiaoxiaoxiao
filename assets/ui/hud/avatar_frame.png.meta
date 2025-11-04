@@ -45,11 +45,11 @@
       "subMetas": {},
       "userData": {
         "atlasUuid": "",
-        "borderBottom": 450,
-        "borderLeft": 450,
-        "borderRight": 450,
-        "borderTop": 450,
-        "height": 1788,
+        "borderBottom": 0,
+        "borderLeft": 400,
+        "borderRight": 0,
+        "borderTop": 349,
+        "height": 349,
         "imageUuidOrDatabaseUri": "acec55ba-47ea-4c8d-8eca-86cf042e8355@6c48a",
         "isUuid": true,
         "meshType": 0,
@@ -60,8 +60,8 @@
         "pivotX": 0.5,
         "pivotY": 0.5,
         "pixelsToUnit": 100,
-        "rawHeight": 1788,
-        "rawWidth": 2048,
+        "rawHeight": 349,
+        "rawWidth": 400,
         "rotated": false,
         "trimThreshold": 1,
         "trimType": "auto",
@@ -77,13 +77,13 @@
             3
           ],
           "maxPos": [
-            1024,
-            894,
+            200,
+            174.5,
             0
           ],
           "minPos": [
-            -1024,
-            -894,
+            -200,
+            -174.5,
             0
           ],
           "nuv": [
@@ -97,31 +97,31 @@
             1
           ],
           "rawPosition": [
-            -1024,
-            -894,
+            -200,
+            -174.5,
             0,
-            1024,
-            -894,
+            200,
+            -174.5,
             0,
-            -1024,
-            894,
+            -200,
+            174.5,
             0,
-            1024,
-            894,
+            200,
+            174.5,
             0
           ],
           "uv": [
             0,
-            1788,
-            2048,
-            1788,
+            349,
+            400,
+            349,
             0,
             0,
-            2048,
+            400,
             0
           ]
         },
-        "width": 2048
+        "width": 400
       },
       "uuid": "acec55ba-47ea-4c8d-8eca-86cf042e8355@f9941",
       "ver": "1.0.12"
